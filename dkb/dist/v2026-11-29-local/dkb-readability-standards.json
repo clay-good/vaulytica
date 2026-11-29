@@ -1,0 +1,208 @@
+[
+  {
+    "citation": "D.C. Code § 31-4725",
+    "contents_over": {
+      "pages": 3,
+      "words": 3000
+    },
+    "id": "dc",
+    "index_ok": true,
+    "min_score": 40,
+    "name": "District of Columbia policy language simplification standards",
+    "retrieved_at": "2026-11-16",
+    "scope": "a policy form used in the District of Columbia under the chapter on life insurance companies (D.C. Code §§ 31-4725, 31-4727)",
+    "source_url": "https://code.dccouncil.gov/us/dc/council/code/sections/31-4725",
+    "version": "D.C. Law 5-160, § 3(h); D.C. Law 6-192, § 25(h); D.C. Law 11-268, § 10(j)"
+  },
+  {
+    "citation": "Fla. Stat. § 627.4145",
+    "contents_over": {
+      "pages": 3,
+      "words": 3000
+    },
+    "id": "fl",
+    "index_ok": true,
+    "min_score": 45,
+    "name": "Florida readable-language rule for insurance policies",
+    "retrieved_at": "2026-10-20",
+    "scope": "a policy form or endorsement filed on or after October 1, 1983",
+    "source_url": "https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0600-0699/0627/Sections/0627.4145.html",
+    "version": "ss. 368, 809(2nd), ch. 82-243; ss. 51, 79, ch. 82-386; s. 96, ch. 83-216; s. 13, ch. 83-288; s. 2, ch. 84-352; s. 114, ch. 92-318; s. 1118, ch. 2003-261"
+  },
+  {
+    "citation": "24-A M.R.S. § 2441",
+    "contents_over": {
+      "pages": 3,
+      "words": 3000
+    },
+    "id": "me",
+    "index_ok": true,
+    "min_score": 50,
+    "name": "Maine Insurance Policy Language Simplification Act",
+    "retrieved_at": "2026-11-16",
+    "scope": "a life, health, casualty or property policy form delivered or issued for delivery in Maine (24-A M.R.S. §§ 2439, 2440)",
+    "source_url": "https://legislature.maine.gov/statutes/24-A/title24-Asec2441.html",
+    "version": "PL 1979, c. 267, § 2 (NEW)"
+  },
+  {
+    "citation": "Mich. Comp. Laws § 500.2236(3)",
+    "contents_over": {
+      "pages": 3,
+      "words": 3000
+    },
+    "id": "mi",
+    "index_ok": false,
+    "min_score": 45,
+    "name": "Michigan readability requirement for personal insurance forms",
+    "retrieved_at": "2026-11-16",
+    "scope": "a form for an insurance policy or annuity contract for personal, family, or household purposes",
+    "source_url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-500-2236",
+    "version": "1956, Act 218; Am. 1963, Act 53; Am. 1970, Act 180; Am. 1987, Act 52; Am. 1990, Act 137; Am. 1990, Act 305; Am. 1993, Act 200; Am. 2002, Act 664; Am. 2014, Act 140; Am. 2016, Act 276"
+  },
+  {
+    "citation": "Minn. Stat. §§ 72C.08–72C.10",
+    "contents_over": "always",
+    "id": "mn",
+    "index_ok": true,
+    "min_exclusive": true,
+    "min_score": 40,
+    "name": "Minnesota Readability of Insurance Policies Act",
+    "retrieved_at": "2026-11-16",
+    "scope": "a private passenger vehicle, homeowner's, life, or accident and health policy, and the health plan contracts Minn. Stat. § 72C.11 names",
+    "source_url": "https://www.revisor.mn.gov/statutes/cite/72C.10",
+    "version": "1977 c 345 ss 8–10; 1980 c 353 s 2; 1986 c 444; 2006 c 255 s 61"
+  },
+  {
+    "citation": "Mont. Code Ann. § 33-15-325",
+    "contents_over": {
+      "pages": 3,
+      "words": 3000
+    },
+    "id": "mt",
+    "index_ok": true,
+    "min_score": 40,
+    "name": "Montana minimum policy language simplification standards",
+    "retrieved_at": "2026-11-16",
+    "scope": "a life, disability, credit life, or credit disability policy, contract or certificate delivered or issued for delivery in Montana (Mont. Code Ann. §§ 33-15-322, 33-15-323)",
+    "source_url": "https://leg.mt.gov/bills/mca/title_0330/chapter_0150/part_0030/section_0250/0330-0150-0030-0250.html",
+    "version": "En. Sec. 5, Ch. 302, L. 1981 (Montana Code Annotated 2025)"
+  },
+  {
+    "citation": "N.D. Cent. Code §§ 26.1-33-30, 26.1-36-14",
+    "contents_over": {
+      "pages": 3,
+      "words": 3000
+    },
+    "id": "nd",
+    "index_ok": true,
+    "min_score": 40,
+    "name": "North Dakota life and accident and health policy language simplification standards",
+    "retrieved_at": "2026-11-16",
+    "scope": "a life policy form (§ 26.1-33-30), or an individual or group accident and health policy or certificate (§§ 26.1-36-13, 26.1-36-14), delivered or issued for delivery in North Dakota",
+    "source_url": "https://ndlegis.gov/cencode/t26-1c36.pdf",
+    "version": "Chapters 26.1-33 and 26.1-36 as published at ndlegis.gov (t26-1c33.pdf, t26-1c36.pdf); no history note beside the sections"
+  },
+  {
+    "citation": "Neb. Rev. Stat. § 44-3405",
+    "contents_over": {
+      "pages": 3,
+      "words": 3000
+    },
+    "id": "ne",
+    "index_ok": true,
+    "min_score": 40,
+    "name": "Nebraska readability requirement for life and health policies",
+    "retrieved_at": "2026-11-16",
+    "scope": "a life, sickness and accident, credit life, or credit accident and health policy delivered or issued for delivery in Nebraska",
+    "source_url": "https://nebraskalegislature.gov/laws/statutes.php?statute=44-3405",
+    "version": "Laws 1979, LB 415, § 5"
+  },
+  {
+    "citation": "Nev. Rev. Stat. § 687B.124",
+    "contents_over": {
+      "pages": 3,
+      "words": 3000
+    },
+    "id": "nv",
+    "index_ok": true,
+    "min_score": 40,
+    "name": "Nevada readability requirement for life and health policies",
+    "retrieved_at": "2026-11-16",
+    "scope": "a life or health policy, certificate or contract delivered or issued for delivery in Nevada (Nev. Rev. Stat. § 687B.122)",
+    "source_url": "https://www.leg.state.nv.us/NRS/NRS-687B.html",
+    "version": "Added to NRS by 1981, 927"
+  },
+  {
+    "captions_required": true,
+    "citation": "N.Y. Gen. Oblig. Law § 5-702",
+    "id": "ny-consumer",
+    "index_ok": false,
+    "max_amount": 250000,
+    "name": "New York plain-language requirement for consumer transactions",
+    "not_measured": "the requirement in § 5-702(a)(1) that the agreement be \"written in a clear and coherent manner using words with common and every day meanings\", which is a judgment no formula makes",
+    "retrieved_at": "2026-11-23",
+    "scope": "a written agreement entered into after November 1, 1978 for a residential lease, a lease of personal property for personal, family or household purposes, or a consumer agreement for money, property or services primarily for personal, family or household purposes",
+    "source_url": "https://www.nysenate.gov/legislation/laws/GOB/5-702",
+    "version": "most recent revision from 2020-04-10"
+  },
+  {
+    "citation": "Ohio Rev. Code § 3902.04",
+    "contents_over": {
+      "pages": 3,
+      "words": 3000
+    },
+    "id": "oh",
+    "index_ok": true,
+    "min_score": 40,
+    "name": "Ohio readability requirement for life and health policy forms",
+    "retrieved_at": "2026-11-16",
+    "scope": "a life, annuity, credit life, credit disability, or sickness and accident policy form, or a health insuring corporation's contract, delivered or issued for delivery in Ohio (Ohio Rev. Code §§ 3902.02–3902.03)",
+    "source_url": "https://codes.ohio.gov/ohio-revised-code/section-3902.04",
+    "version": "Effective January 9, 1980; latest legislation Senate Bill 92, 113th General Assembly"
+  },
+  {
+    "citation": "Okla. Stat. tit. 36, § 3645",
+    "contents_over": {
+      "pages": 3,
+      "words": 3000
+    },
+    "id": "ok",
+    "index_ok": true,
+    "min_score": 40,
+    "name": "Oklahoma Life, Accident and Health Insurance Policy Language Simplification Act",
+    "retrieved_at": "2026-11-16",
+    "scope": "a life, accident or health policy form delivered or issued for delivery in Oklahoma (Okla. Stat. tit. 36, § 3644)",
+    "source_url": "https://www.oscn.net/applications/oscn/DeliverDocument.asp?CiteID=87154",
+    "version": "Laws 1986, HB 1947, c. 141, § 5, eff. January 1, 1987"
+  },
+  {
+    "citation": "Or. Rev. Stat. § 743.106",
+    "contents_over": {
+      "pages": 3,
+      "words": 3000
+    },
+    "id": "or",
+    "index_ok": true,
+    "min_score": 40,
+    "name": "Oregon reading ease standards for life and health policies",
+    "retrieved_at": "2026-11-16",
+    "scope": "a life or health insurance policy form delivered or issued for delivery in Oregon",
+    "source_url": "https://www.oregonlegislature.gov/bills_laws/ors/ors743.html",
+    "version": "Formerly 743.365; 2015 c.515 § 5"
+  },
+  {
+    "citation": "W. Va. Code § 33-29-5",
+    "contents_over": {
+      "pages": 3,
+      "words": 3000
+    },
+    "id": "wv",
+    "index_ok": true,
+    "min_score": 40,
+    "name": "West Virginia minimum policy language simplification standards",
+    "retrieved_at": "2026-11-16",
+    "scope": "a life, accident and sickness, credit life, or credit accident and sickness policy, contract or certificate delivered or issued for delivery in West Virginia (W. Va. Code §§ 33-29-2, 33-29-3)",
+    "source_url": "https://code.wvlegislature.gov/33-29-5/",
+    "version": "Current text as published by the West Virginia Legislature; the page prints no history note"
+  }
+]
