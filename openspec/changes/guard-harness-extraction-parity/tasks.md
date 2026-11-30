@@ -17,4 +17,5 @@
       the extraction is in `_pipeline.ts`, so unwiring the helper left the sweep GREEN. The reason
       now propagates one level through local imports, and all three golden helpers were re-proved.
       The sweep also caught `critical-dates-no-wallclock.test.ts`, which my hand survey missed.)*
-- [ ] 8. Full gate, then push and confirm the deploy.
+- [x] 8. Full gate, then push and confirm the deploy. *(`f6d3a58f21` deployed, but the Windows leg
+      of its test matrix failed on a timing check. All five workflows passed at `cbac487b45`.)*

@@ -410,15 +410,22 @@ const SIDE_LETTER = pack("side-letter", C, [
   },
   {
     id: "MNA-126",
+    // 1.1.0: "most favored nation" opened the gate AND satisfied the check, so
+    // the column could not fire. It now asks for the disclosure or election.
+    // Handing over a better right is not disclosing it, so "provide" counts
+    // only with copies of side letters.
+    ver: "1.1.0",
     name: "MFN scope and disclosure obligation",
     cite: practice("mfn", "most-favored-nation clauses in investor side letters"),
     pat: [
-      /most\s+favored\s+nation|mfn/i,
-      /(disclose|provide\s+copies\s+of\s+(all\s+)?side\s+letters|elect\s+to\s+(adopt|receive))/i,
+      /\b(?:disclos|notif|notice)\w{0,10}\b[^.]{0,120}\b(?:side\s+(?:letters?|agreements?)|more\s+favou?rable)\b/i,
+      /\b(?:provide|furnish|deliver)\b[^.]{0,80}\bside\s+(?:letters?|agreements?)\b/i,
+      /\bmore\s+favou?rable\b[^\n]{0,300}\b(?:disclose|notify|(?:give|provide)\b[^.\n]{0,40}\bnotice)\b/i,
+      /\belect\s+to\s+(?:adopt|receive)\b/i,
     ],
     why: "An MFN without a disclosure duty is unenforceable in practice: the investor cannot elect rights it never learns about. The company also needs the scope bounded or the MFN cascades across the whole round.",
     fix: "State the MFN scope (which investors and which rights), require the company to disclose other side letters within a stated period, and set the election deadline.",
-    when: [/most\s+favored\s+nation|mfn/i],
+    when: [/most[-\s]+favou?red[-\s]+nation|mfn/i],
   },
   {
     id: "MNA-127",

@@ -27,4 +27,4 @@
       `extractAll`. With both sides bare it had compared two reports that each showed `—` and
       agreed. Third instance this session of a harness constructing `extracted` differently from
       the product.)*
-- [ ] 7. Full gate, then push and confirm the deploy.
+- [x] 7. Full gate, then push and confirm the deploy. *(`c7ce89c6aa`: all five workflows passed.)*

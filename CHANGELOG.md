@@ -5,6 +5,19 @@ All notable changes to this project will be documented in this file. Format adap
 ## [Unreleased]
 
 ### Fixed
+- **Six rules stayed quiet on documents they exist to flag.** MNA-126, GOV-115,
+  IPL-108, IPL-118 and EQT-102 accepted a mention of their topic as the term
+  they ask for: minutes that said "conflict of interest" passed the check for a
+  recusal. They now ask for the term itself. PLDG-011 could not read "Defendant
+  lacks" or "lacking", so it skipped those answers.
+
+  **Every document's `result_hash` changes**, because the hashed execution log
+  records every rule's version. A report saved by an earlier build will not
+  match a new run. Across all 363 specimens, the 1,600 primary and 2,051
+  secondary findings are identical before and after. Thirteen other rules that
+  had never fired in a test now have a document that fires them, and the
+  known-silent ledger goes from 26 rules to 7.
+
 - 🚨 **Corrected an overstatement of mine about LibreOffice.** At 9.1016.0 the
   export script said accept/reject-all "only exists in its UI". I had not
   checked that, and the difference matters: it is "impossible" versus "nobody

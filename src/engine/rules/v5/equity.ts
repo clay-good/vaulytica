@@ -28,11 +28,16 @@ const PLAN = pack("equity-incentive-plan", C, [
   },
   {
     id: "EQT-102",
+    // 1.1.0: naming ISOs satisfied the check that asks for their limits. The
+    // limit must be in dollars (a share reserve can be 100,000 too), and a
+    // bare "five years" is a vesting schedule.
+    ver: "1.1.0",
     name: "ISO $100,000 limit and ten-year term",
     cite: irs("26 U.S.C. § 422(d)", "incentive stock options — $100,000 per year limitation"),
     pat: [
-      /(incentive\s+stock\s+option|\bisos?\b)/i,
-      /(\$100,000|100,000|ten\s+years|10\s*\)?\s*years|five\s+years|10%\s+(share|stock)holder)/i,
+      /\$\s?100,000\b(?!,\d)|\bone\s+hundred\s+thousand\s+dollars\b/i,
+      /\b(?:ten|10)(?:\s*\(\s*(?:10|ten)\s*\))?[-\s]+years?\b|\b(?:tenth|10th)\s+anniversary\b/i,
+      /(?:10%|\bten\s+percent)\s+(?:share|stock)holder/i,
     ],
     why: "§ 422 conditions ISO treatment on a ten-year maximum term, the $100,000 first-exercisable limit, and a five-year term and 110% exercise price for 10% shareholders. A plan that omits them cannot grant valid ISOs.",
     fix: "State the ISO limits: ten-year maximum term, the $100,000 per-calendar-year first-exercisable limit, and the 10%-shareholder five-year / 110% rules.",

@@ -177,17 +177,19 @@ const ANSWER = pack("answer", C, [
   },
   {
     id: "PLDG-011",
-    ver: "1.1.0",
+    // 1.2.0: `lack\s` could not read "Defendant lacks" or "lacking", so the
+    // gate never opened on an answer by a single defendant.
+    ver: "1.2.0",
     name: "Rule 8(b)(5) lack-of-knowledge formulation",
     cite: frcp("8(b)(5)", "defenses; admissions and denials — lacking knowledge or information"),
     pat: [
-      /(lack|without)\s+(sufficient\s+)?(knowledge|information)/i,
+      /(lack(?:s|ing)?|without)\s+(sufficient\s+)?(knowledge|information)/i,
       /(form\s+a\s+belief|belief\s+as\s+to\s+the\s+truth|on\s+that\s+basis\s+denies|therefore\s+denies)/i,
     ],
     all: true,
     why: "Rule 8(b)(5) requires the party to state that it lacks knowledge or information sufficient to form a belief about the truth of an allegation, and that statement has the effect of a denial. The rule requires no exact wording, but the response should convey that substance.",
     fix: "Track the Rule 8(b)(5) formulation, and add the resulting denial.",
-    when: [/(lack|without)\s+(sufficient\s+)?(knowledge|information)/i],
+    when: [/(lack(?:s|ing)?|without)\s+(sufficient\s+)?(knowledge|information)/i],
     sev: "critical",
   },
   {

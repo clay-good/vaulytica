@@ -106,21 +106,25 @@ const EXPECTED_PACK_RULES = 27;
  * thing that lets an entry outlive its truth.
  *
  * Where it came from: at the time this guard was written, 117 of the 1,973
- * catalog rules fired on none of the 363 specimens. Committing the defect
- * fixtures took that to 28, and then to 26 — see below. What remains falls into
- * two shapes, both of which are findings rather than gaps in the fixtures, and
- * both of which want a rule change rather than a document:
+ * catalog rules fired on none of the 363 specimens. Defect fixtures and one
+ * retirement took that to 26, and `fix-topic-satisfied-columns` took it to 7.
+ * Of those 19, 13 only lacked a document, five were satisfied by their own
+ * topic, and PLDG-011 could not read "lacks". What remains:
  *
- *  1. SELF-SATISFYING. A `pack()` column is satisfied by ANY ONE of its
- *     `pat` patterns (`require_all_present` defaults to false), so a column
- *     whose `when` trigger is also one of its `pat` patterns is satisfied by
- *     the very text that makes it applicable. COMM-205 is the clearest case:
- *     `when: [/arbitrat/i]` and `pat[0]: /arbitrat/i`.
+ *  1. SELF-SATISFYING. A `pack()` column is satisfied by ANY ONE of its `pat`
+ *     patterns (`require_all_present` defaults to false), so a `when` trigger
+ *     that also matches a `pat` entry satisfies the check. COMM-205 does this
+ *     on every trigger. BNK-113, COMM-204, EMP-151, EST-423 and RE-141 do it on
+ *     some, and their substance patterns overlap their triggers too.
  *  2. UNREACHABLE GUARD. CHOICE-002 returns null unless the extracted
  *     governing-law `raw_text` is shorter than three characters, and the
  *     extractor only records an entry when it recognizes a jurisdiction.
  *
- * 🚨 The two entries this list has lost are the reason it carries no reason
+ * 🚨 Do not clear a partly self-satisfying rule with a fixture that uses its
+ * rarer trigger. RE-141 fires on "built in 1962", so one sentence would take
+ * it off this list while a bare mention of lead paint still passed.
+ *
+ * 🚨 The first two entries this list lost are the reason it carries no reason
  * field. Both were first recorded here as SHADOWED — CHOICE-009 and CHOICE-012
  * each open with `if (CHOICE_004.check(ctx) !== null) return null;` and then
  * test substantially CHOICE-004's own condition — and that was a true
@@ -153,32 +157,13 @@ const EXPECTED_PACK_RULES = 27;
  * one would never have been written.
  */
 const KNOWN_SILENT: readonly string[] = [
-  "BNK-013",
   "BNK-113",
   "CHOICE-002",
-  "CHOICE-005",
-  "CHOICE-007",
-  "CHOICE-010",
-  "CITE-005",
   "COMM-204",
   "COMM-205",
-  "DARK-006",
   "EMP-151",
-  "EQT-102",
-  "EST-106",
   "EST-423",
-  "FIN-002",
-  "GOV-115",
-  "IPL-108",
-  "IPL-118",
-  "IPL-124",
-  "MNA-126",
-  "NDA-D-024",
-  "PERS-003",
-  "PLDG-011",
   "RE-141",
-  "REG-019",
-  "TEMP-003",
 ];
 
 function catalog(): Map<string, Rule> {

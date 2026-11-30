@@ -120,6 +120,10 @@ const TRADEMARK_ASSIGNMENT = pack("trademark-assignment", C, [
   },
   {
     id: "IPL-108",
+    // 1.1.0: listing an intent-to-use application satisfied the check that
+    // asks whether its restriction was respected. "Not assignable" must be
+    // about the application, because most assignment clauses say it too.
+    ver: "1.1.0",
     name: "Intent-to-use restriction respected",
     cite: usc(
       "15",
@@ -127,8 +131,9 @@ const TRADEMARK_ASSIGNMENT = pack("trademark-assignment", C, [
       "Lanham Act § 10(a)(1) — restriction on assignment of intent-to-use applications",
     ),
     pat: [
-      /(intent-?to-?use|(?:section|sec\.)\s+1\(b\)|1\(b\)\s+application)/i,
-      /(ongoing\s+and\s+existing\s+business|successor\s+to\s+the\s+business|statement\s+of\s+use|not\s+assignable)/i,
+      /(ongoing\s+and\s+existing\s+business|successor\s+to\s+the\s+business|(?:statement\s+of|amendment\s+to\s+allege)\s+use)/i,
+      /\b(?:exclud|except)[^.]{0,120}(?:intent-?to-?use|1\(b\))/i,
+      /(?:intent-?to-?use|1\(b\))[^.]{0,120}(?:\bexcluded\b|\bnot\s+(?:be\s+)?(?:assignable|assigned|transferred))/i,
     ],
     why: "An intent-to-use application may not be assigned before an amendment or statement of use, except to a successor to the ongoing business to which the mark pertains. A defective assignment voids the application.",
     fix: "Identify any intent-to-use applications and either exclude them or recite that the assignee is the successor to the ongoing and existing business to which the mark pertains.",
@@ -282,15 +287,18 @@ const JDA = pack("joint-development-agreement", C, [
   },
   {
     id: "IPL-118",
-    // Also accepts the HYPHENATED spelling of the compound this rule's own
-    // name hyphenates — the ordinary spelling when it is used as an
-    // adjective (`v5/title-vacuity.test.ts`).
-    ver: "1.1.0",
+    // 1.2.0: stating joint ownership satisfied the check that asks whether its
+    // § 262 default was addressed. Consent counts only for exploiting or
+    // licensing, because assignment and publicity clauses also require it, and
+    // "262" only as a section number.
+    ver: "1.2.0",
     name: "Section 262 joint-owner default addressed",
     cite: usc("35", "262", "Joint owners of patents"),
     pat: [
-      /(joint(ly)?[-\s]+own|co-?owner)/i,
-      /(262|without\s+the\s+consent\s+of|accounting\s+to\s+the\s+other|may\s+(not\s+)?licen[cs]e\s+independently)/i,
+      /(?:§|\bsection|\bsec\.)\s*262\b/i,
+      /\b(?:practi[cs]e|exploit|licen[cs]e)\b[^.;]{0,160}\bwithout\s+(?:(?:the|any|prior|written)\s+)*(?:consent|approval|accounting)\b/i,
+      /\b(?:duty|obligation)\s+(?:to\s+account|of\s+accounting)\b|\baccount(?:ing)?\s+to\s+the\s+other\b/i,
+      /\b(?:each|either|neither)\s+(?:party|co-?owner|joint\s+owner)\s+may\s+(?:not\s+)?(?:(?:independently|freely)\s+)?(?:practi[cs]e|exploit|licen[cs]e)\b|\blicen[cs]e\s+independently\b/i,
     ],
     why: "Under 35 U.S.C. § 262 each joint owner may make, use, and license the patent without the other's consent and without accounting — which usually destroys the exclusivity both parties assumed.",
     fix: "Override the § 262 default expressly: state whether independent licensing is permitted, whether consent is required, and whether an accounting is owed.",

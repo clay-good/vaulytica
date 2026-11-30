@@ -201,14 +201,17 @@ const MINUTES = pack("meeting-minutes", C, [
   },
   {
     id: "GOV-115",
+    // 1.1.0: naming the conflict satisfied the check that asks how it was
+    // handled. A bare "abstain" is not accepted: every vote tally has one.
+    ver: "1.1.0",
     name: "Conflict-of-interest recusals",
     cite: uniformAct(
       "Model Business Corporation Act § 8.61",
       "director's conflicting interest transaction",
     ),
     pat: [
-      /(conflict\s+of\s+interest|interested\s+director|related\s+party)/i,
-      /(recus|left\s+the\s+(meeting|room)|did\s+not\s+(vote|participate)|disinterested)/i,
+      /(recus|left\s+the\s+(meeting|room)|did\s+not\s+(vote|participate)|\bdisinterested\b)/i,
+      /\babstained\s+from\b|\binterested\s+director\b[^.]{0,60}\babstained\b/i,
     ],
     why: "Safe-harbor approval of a conflicting-interest transaction requires disclosure and approval by disinterested directors. The minutes are the record that both happened.",
     fix: "Record the disclosure of the interest, the recusal, and that the transaction was approved by a majority of the disinterested directors.",

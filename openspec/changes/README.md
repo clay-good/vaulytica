@@ -157,3 +157,9 @@ drafts language, or removes an export.
 Order: 36, then 37, then 38.
 
 Status at 9.971.0: **Built:** 36, 37 and 38.
+
+## Rule liveness follow-up — 2026-11-30
+
+[fix-topic-satisfied-columns](fix-topic-satisfied-columns/proposal.md) is **built**. It repairs six
+rules that stayed quiet on documents they exist to flag, and cuts the known-silent ledger from 26
+to 7. The seven left each need a rule fix, redesign or retirement, not a fixture.

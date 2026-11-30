@@ -128,6 +128,13 @@ export const LIVENESS_FIXTURES: readonly LivenessFixture[] = [
   { file: "defects-real-estate.txt", note: "real property and transfer" },
   { file: "defects-regulated.txt", note: "insurance, banking, privacy regimes" },
   { file: "defects-litigation.txt", note: "pleadings, discovery, citations" },
+  { file: "defects-topic-only.txt", note: "a topic named without its required term" },
+  { file: "defects-one-sided.txt", note: "one-sided, conflicting and misclassified terms" },
+  // CHOICE-007 reads top-level headings, and ingest nests every later heading
+  // under the first, so a consumer agreement needs its own title.
+  { file: "defects-consumer-waiver.txt", note: "a class-action waiver in consumer terms" },
+  { file: "defects-short-forms.txt", note: "one authority cited by both party names" },
+  { file: "defects-will-attestation.txt", note: "fewer witness blocks than the will recites" },
   {
     file: "defects-uncaptioned-consumer.txt",
     note: "consumer agreement with no section captions",
