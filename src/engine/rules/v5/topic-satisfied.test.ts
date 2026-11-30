@@ -112,6 +112,73 @@ const ROWS: Row[] = [
       "Defendant is without knowledge regarding paragraph 4.",
     ],
   },
+  {
+    id: "BNK-113",
+    heading: "SBA Loan Agreement",
+    compliant: [
+      "Borrower shall assign to Lender a collateral assignment of a key-person life insurance policy.",
+      "Life insurance on the sole owner must be collaterally assigned to Lender.",
+      "Lender has determined that life insurance is not required.",
+    ],
+    deficient: [
+      "The Borrower depends on its sole owner, Dana Reyes.",
+      "Borrower shall maintain life insurance on its key person.",
+    ],
+  },
+  {
+    id: "COMM-204",
+    heading: "Website Terms of Use",
+    compliant: [
+      "You may upload photos. You grant us a non-exclusive license to host and display them.",
+      "By posting user-generated content, you hereby grant the Company a license to reproduce it.",
+      "You agree not to upload malicious code. We grant you a license to use the Site.",
+    ],
+    deficient: [
+      "You may upload photos and other submissions. We grant you a license to use the Site.",
+      "We may remove user-generated content at any time.",
+    ],
+  },
+  {
+    id: "EMP-151",
+    heading: "Background Check Disclosure",
+    compliant: [
+      "We may obtain an investigative consumer report. You may request disclosure of the nature and scope of the investigation.",
+      "We may obtain an investigative consumer report. You have the right to request the additional disclosures provided under section 606(b).",
+    ],
+    deficient: [
+      "We may obtain an investigative consumer report about you.",
+      "An investigative consumer report may involve personal interviews. A copy of this form is available upon request.",
+    ],
+  },
+  {
+    id: "EST-423",
+    heading: "Qualified Domestic Relations Order",
+    compliant: [
+      "This order applies to the Pension Plan. The Alternate Payee shall be treated as the surviving spouse of the Participant.",
+      "This order applies to the Pension Plan. The Alternate Payee shall not be treated as the surviving spouse.",
+      "This order applies to the Pension Plan. The Alternate Payee shall be treated as the Participant\u2019s surviving spouse.",
+      "This order applies to the Pension Plan. Survivor benefits are payable to the Alternate Payee.",
+    ],
+    deficient: [
+      "This order applies to the Pension Plan. The Alternate Payee is the former spouse of the Participant.",
+      "The Plan is a defined benefit plan that offers a QPSA. The Alternate Payee is the former spouse of the Participant.",
+    ],
+  },
+  {
+    id: "RE-141",
+    heading: "Residential Purchase Agreement",
+    compliant: [
+      "Because the dwelling was built before 1978, Seller has delivered the Lead-Based Paint Disclosure.",
+      "The dwelling was built in 1962. Buyer received the pamphlet Protect Your Family From Lead In Your Home.",
+      "Seller has no knowledge of lead-based paint in the dwelling, which was built in 1962.",
+      "The dwelling was not built before 1978.",
+    ],
+    deficient: [
+      "The dwelling was built before 1978.",
+      "The dwelling was built in 1962. Seller has delivered the state property disclosure statement.",
+      "The dwelling may contain lead-based paint.",
+    ],
+  },
 ];
 
 const RULES = new Map([...V5_RULES, ...V6_RULES].map((r) => [r.id, r]));

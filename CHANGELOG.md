@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file. Format adap
 ## [Unreleased]
 
 ### Fixed
+- **Six more rules stayed quiet on documents they exist to flag.** BNK-113,
+  COMM-204, EMP-151, EST-423 and RE-141 accepted a mention of their topic as
+  the term they ask for: "built before 1978" passed the check for a lead-paint
+  disclosure. CHOICE-002 tested how long the governing law was, so "TBD" and
+  "applicable jurisdiction" went unreported. EST-423 also stops reporting an
+  order that says the payee is **not** treated as the surviving spouse.
+
+  **Every document's `result_hash` changes**, as with the entry below. Across
+  all 363 specimens, the 1,600 primary and 2,051 secondary findings are
+  identical before and after. COMM-205 is the only rule left on the
+  known-silent ledger.
+
 - **Six rules stayed quiet on documents they exist to flag.** MNA-126, GOV-115,
   IPL-108, IPL-118 and EQT-102 accepted a mention of their topic as the term
   they ask for: minutes that said "conflict of interest" passed the check for a

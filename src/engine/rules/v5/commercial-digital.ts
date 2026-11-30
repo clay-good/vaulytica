@@ -78,19 +78,22 @@ const WEBSITE_TOU = pack("website-terms-of-use", C, [
   },
   {
     id: "COMM-204",
-    // Also accepts the HYPHENATED spelling of the compound this rule's own
-    // name hyphenates — the ordinary spelling when it is used as an
-    // adjective (`v5/title-vacuity.test.ts`).
-    ver: "1.1.0",
+    // 1.2.0: "submissions" satisfied the check, and so did a license the SITE
+    // grants the user. It now asks for the user's grant. The gate reads
+    // permission to post, because "do not upload malware" is not user content.
+    ver: "1.2.0",
     name: "User-content license scope",
     cite: practice("ugc-license", "user-generated content licenses in online terms"),
     pat: [
-      /(you\s+grant\s+(us|the\s+company)|licen[cs]e\s+to\s+(use|reproduce|display))/i,
-      /(user[-\s]+content|your\s+content|submissions)/i,
+      /\b(?:you|users?)\s+(?:(?:hereby|automatically|irrevocably)\s+|agree\s+to\s+)?grants?\b/i,
+      /\blicen[cs]e\s+to\s+(?:host|store|use|reproduce|display|publish)\b[^.]{0,80}\b(?:your|user)[-\s]+content\b/i,
     ],
     why: "Without a license, a platform has no right to display, cache, or transcode what users post. Overbroad grants — perpetual, sublicensable, for any purpose — are the recurring source of user backlash and state AG attention.",
     fix: "Grant the narrowest license the service needs (host, display, reformat, and promote), state that the user retains ownership, and say what happens to the license on deletion.",
-    when: [/(user[- ](generated|submitted)\s+content|upload|post\s+content|submissions)/i],
+    when: [
+      /user[- ](?:generated|submitted)\s+content|post\s+content|submissions/i,
+      /\b(?:you|users?)\s+(?:may|can)\s+(?:upload|post|submit)\b|\b(?:content|materials?)\s+(?:that\s+)?you\s+(?:upload|post|submit)\b/i,
+    ],
   },
   {
     id: "COMM-205",

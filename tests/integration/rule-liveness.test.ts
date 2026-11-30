@@ -109,20 +109,17 @@ const EXPECTED_PACK_RULES = 27;
  * catalog rules fired on none of the 363 specimens. Defect fixtures and one
  * retirement took that to 26, and `fix-topic-satisfied-columns` took it to 7.
  * Of those 19, 13 only lacked a document, five were satisfied by their own
- * topic, and PLDG-011 could not read "lacks". What remains:
+ * topic, and PLDG-011 could not read "lacks". `fix-remaining-silent-rules`
+ * repaired six more, five of them satisfied by their own topic. CHOICE-002
+ * tested the length of a value that is never that short. What remains:
  *
- *  1. SELF-SATISFYING. A `pack()` column is satisfied by ANY ONE of its `pat`
- *     patterns (`require_all_present` defaults to false), so a `when` trigger
- *     that also matches a `pat` entry satisfies the check. COMM-205 does this
- *     on every trigger. BNK-113, COMM-204, EMP-151, EST-423 and RE-141 do it on
- *     some, and their substance patterns overlap their triggers too.
- *  2. UNREACHABLE GUARD. CHOICE-002 returns null unless the extracted
- *     governing-law `raw_text` is shorter than three characters, and the
- *     extractor only records an entry when it recognizes a jurisdiction.
+ *   COMM-205 is SELF-SATISFYING. A `pack()` column is satisfied by ANY ONE of
+ *   its `pat` patterns (`require_all_present` defaults to false), and every
+ *   trigger that opens this one also satisfies it.
  *
  * 🚨 Do not clear a partly self-satisfying rule with a fixture that uses its
- * rarer trigger. RE-141 fires on "built in 1962", so one sentence would take
- * it off this list while a bare mention of lead paint still passed.
+ * rarer trigger. Before its repair, RE-141 fired on "built in 1962", so one
+ * sentence would have cleared it while a bare mention of lead paint passed.
  *
  * 🚨 The first two entries this list lost are the reason it carries no reason
  * field. Both were first recorded here as SHADOWED — CHOICE-009 and CHOICE-012
@@ -156,15 +153,7 @@ const EXPECTED_PACK_RULES = 27;
  * would have read as settled for both, and the fixture that disproved it for
  * one would never have been written.
  */
-const KNOWN_SILENT: readonly string[] = [
-  "BNK-113",
-  "CHOICE-002",
-  "COMM-204",
-  "COMM-205",
-  "EMP-151",
-  "EST-423",
-  "RE-141",
-];
+const KNOWN_SILENT: readonly string[] = ["COMM-205"];
 
 function catalog(): Map<string, Rule> {
   return new Map([...BASE_RULES, ...OPT_IN_PACK_RULES].map((r) => [r.id, r]));

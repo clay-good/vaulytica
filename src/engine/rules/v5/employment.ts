@@ -801,11 +801,14 @@ const FCRA = pack("background-check-disclosure", C, [
   },
   {
     id: "EMP-151",
+    // 1.1.0: naming the report satisfied the check. It now asks for the notice
+    // of the right to learn its nature and scope (§ 1681d(a)(1), (b)).
+    ver: "1.1.0",
     name: "Investigative consumer report notice",
     cite: usc("15", "1681d", "FCRA § 606 — disclosure of investigative consumer reports"),
     pat: [
-      /investigative\s+consumer\s+report/i,
-      /(three\s+days|nature\s+and\s+scope|upon\s+(written\s+)?request|personal\s+interviews)/i,
+      /\bnature\s+and\s+(?:the\s+)?scope\b/i,
+      /\badditional\s+disclosures?\b|\b(?:1681d|606)\s*\(b\)/i,
     ],
     why: "Where the report includes interviews about character or reputation, § 606 requires a separate disclosure within three days and a right to request the nature and scope of the investigation.",
     fix: "Add the investigative consumer report disclosure, the three-day timing statement, and the right to request a written description of the nature and scope.",

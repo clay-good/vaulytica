@@ -14,7 +14,7 @@
       "fired": false,
       "ran": true,
       "rule_id": "CHOICE-002",
-      "rule_version": "1.2.0"
+      "rule_version": "1.3.0"
     },
     {
       "elapsed_ms": 0,
@@ -1085,7 +1085,7 @@
   "playbook_id": "lease-residential-us",
   "playbook_match_confidence": 1,
   "playbook_match_reasoning": "Selected lease-residential-us (score 1). Title matched: \"residential lease\". Distinguishing phrases: \"security deposit\", \"residential\".",
-  "result_hash": "e20dc9712543248f3e38dd7b41c596262cd66ac55e6b95f9d296af68408cff70",
+  "result_hash": "b16bdffc6d991ee731616184a262a21a51bc5043b2977a9a1b36c1a159f1be23",
   "source_file": {
     "name": "bad-residential-lease-deposit.docx",
     "sha256": "a3aaac8da5682c5a7ff4d3cd79191c3344d5f3bc6ec7abe5d833f6234acf6973",

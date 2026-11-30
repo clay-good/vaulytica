@@ -355,10 +355,10 @@ const QDRO = pack("qdro", C, [
   },
   {
     id: "EST-423",
-    // Also accepts the HYPHENATED spelling of the compound this rule's own
-    // name hyphenates — the ordinary spelling when it is used as an
-    // adjective (`v5/title-vacuity.test.ts`).
-    ver: "1.1.0",
+    // 1.2.0: "former spouse" satisfied the check, but it only says who the
+    // payee is. It now asks how survivor benefits are treated. "Shall NOT be
+    // treated as the surviving spouse" answers that, and used to be reported.
+    ver: "1.2.0",
     name: "Survivor-benefit treatment",
     cite: usc(
       "29",
@@ -366,8 +366,9 @@ const QDRO = pack("qdro", C, [
       "ERISA § 205 — requirement of joint and survivor annuity and preretirement survivor annuity",
     ),
     pat: [
-      /(survivor[-\s]+(benefit|annuity)|qpsa|qjsa|pre-?retirement\s+survivor)/i,
-      /(alternate\s+payee\s+((?:shall|will|must)\s+be\s+)?(treated\s+as\s+)?(the\s+)?(surviving\s+)?spouse|former\s+spouse)/i,
+      /\b(?:treated|deemed|considered|designated)\s+(?:as|to\s+be)\s+(?:the\s+|a\s+)?(?:participant['’]s\s+)?surviving\s+spouse\b/i,
+      /\b(?:survivor[-\s]+(?:benefits?|annuit(?:y|ies))|qpsa|qjsa)\b[^.]{0,120}\b(?:alternate\s+payee|former\s+spouse)\b/i,
+      /\b(?:alternate\s+payee|former\s+spouse)\b[^.]{0,120}\b(?:survivor[-\s]+(?:benefits?|annuit(?:y|ies))|qpsa|qjsa)\b/i,
     ],
     why: "The order may treat the alternate payee as the surviving spouse for QPSA and QJSA purposes. If it does not, the alternate payee's interest in a defined benefit plan can vanish if the participant dies before retirement.",
     fix: "State whether the alternate payee is treated as the surviving spouse for QPSA and QJSA purposes and to what extent.",

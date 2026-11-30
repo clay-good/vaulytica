@@ -613,13 +613,22 @@ const RESIDENTIAL_PSA = pack("residential-purchase-agreement", C, [
   },
   {
     id: "RE-141",
+    // 1.1.0: "1978", "lead-based paint" or any "disclosure" satisfied the check.
+    // The disclosure must be about lead. A home stated not to predate 1978 is
+    // outside the statute, and only the bare "1978" used to keep it quiet.
+    ver: "1.1.0",
     name: "Lead-based paint disclosure for pre-1978 housing",
     cite: usc(
       "42",
       "4852d",
       "Residential Lead-Based Paint Hazard Reduction Act — disclosure of known lead-based paint hazards",
     ),
-    pat: [/lead-?based\s+paint/i, /(1978|disclosure|pamphlet|10-?day|protect\s+your\s+family)/i],
+    pat: [
+      /\blead\b[^.]{0,120}\b(?:disclos|pamphlet|addendum|acknowledg)/i,
+      /\b(?:disclos\w{0,6}|pamphlet|addendum|knowledge|reports?|records?)\b[^.]{0,120}\blead(?:-?based)?\s+paint\b/i,
+      /protect\s+your\s+family\s+from\s+lead/i,
+      /\bnot\s+(?:built|constructed)\s+(?:before|prior\s+to)\s+1978\b|\bnot\s+target\s+housing\b/i,
+    ],
     why: "42 U.S.C. § 4852d and 24 C.F.R. Part 35 require a disclosure form, the EPA pamphlet, and a 10-day inspection opportunity for target housing. The penalty is treble damages, and the disclosure is a strict requirement.",
     fix: "Attach the lead-based paint disclosure and acknowledgment, confirm delivery of the EPA pamphlet, and give the 10-day assessment opportunity or the buyer's written waiver.",
     when: [

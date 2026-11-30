@@ -21,4 +21,19 @@ describe("CHOICE-002 — governing-law jurisdiction specificity (v1.1.0)", () =>
   it("stays silent when there is no governing-law clause to evaluate", () => {
     expect(fires("The parties agree to negotiate in good faith.")).toBe(false);
   });
+
+  it.each([
+    "This Agreement is governed by the laws of the applicable jurisdiction.",
+    "This Agreement is governed by the laws of the State of X.",
+    "Governing Law: TBD.",
+  ])("flags a recorded value that names no place: %s", (text) => {
+    expect(fires(text)).toBe(true);
+  });
+
+  it.each([
+    "This Agreement is governed by the laws of the UK.",
+    "This Agreement is governed by the laws of the state in which the Property is located.",
+  ])("does not flag a value that identifies a place: %s", (text) => {
+    expect(fires(text)).toBe(false);
+  });
 });

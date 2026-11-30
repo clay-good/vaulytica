@@ -14,7 +14,7 @@
       "fired": false,
       "ran": true,
       "rule_id": "CHOICE-002",
-      "rule_version": "1.2.0"
+      "rule_version": "1.3.0"
     },
     {
       "elapsed_ms": 0,
@@ -1150,7 +1150,7 @@
   "playbook_id": "msa-general",
   "playbook_match_confidence": 1,
   "playbook_match_reasoning": "Selected msa-general (score 1). Title matched: \"master services agreement\", \"services agreement\". Distinguishing phrases: \"SOW\", \"Deliverables\".",
-  "result_hash": "0123758e9acd91f608d3dfd1ecf290f8904d53160e697ce84eb628637dcf0c91",
+  "result_hash": "fff0ef240a5e5bcc1ba2056959f9ff2a7b1113a047c11c21d38e3bd320f7a195",
   "source_file": {
     "name": "bad-msa-mfn.docx",
     "sha256": "6c82de5ccf5a22064c5da0ad551848546762dc4f0b2fecf127a52f93798fe73d",

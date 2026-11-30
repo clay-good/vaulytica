@@ -1,10 +1,17 @@
 import type { Rule, RuleContext, Finding } from "../../finding.js";
 import { emit } from "../_helpers.js";
 
+/**
+ * Recorded values that name no place. The extractor records whatever sits where
+ * a jurisdiction belongs, so "TBD" keeps CHOICE-001 quiet: a clause was found.
+ */
+const NAMES_NO_PLACE =
+  /^(?:(?:the\s+)?(?:applicable|relevant|appropriate|respective)\s+(?:jurisdictions?|states?|countr(?:y|ies))|TBD|TBA|to\s+be\s+determined|(?:State\s+of\s+)?X{1,4})$/i;
+
 /** CHOICE-002 — Governing law unspecified or ambiguous (warning). */
 export const rule: Rule = {
   id: "CHOICE-002",
-  version: "1.2.0",
+  version: "1.3.0",
   name: "Governing law unspecified state",
   category: "choice-and-venue",
   default_severity: "warning",
@@ -14,12 +21,9 @@ export const rule: Rule = {
     const gov = ctx.extracted.jurisdictions.find((j) => j.clause_kind === "governing-law");
     if (!gov) return null;
     const raw = gov.raw_text?.trim() ?? "";
-    // A two-letter uppercase code is a state / territory abbreviation ("the
-    // laws of NY", "DE law") — a fully SPECIFIC jurisdiction, not the missing
-    // or ambiguous one this rule reports. The extractor only records a
-    // governing-law entry when it recognizes a jurisdiction, so the bare
-    // length >= 3 test mislabeled every such abbreviation as unspecified.
-    if (raw.length >= 3 || /^[A-Z]{2}$/.test(raw)) return null;
+    // Read the value, not its length. Until 1.3.0 this required fewer than
+    // three characters, which no placeholder has, so the rule could not fire.
+    if (!NAMES_NO_PLACE.test(raw)) return null;
     return emit(ctx, rule, {
       title: "Governing-law clause does not name a specific jurisdiction",
       description: `Extracted raw: '${gov.raw_text}'.`,

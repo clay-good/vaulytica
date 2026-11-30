@@ -207,10 +207,9 @@ const SBA = pack("sba-loan-agreement", C, [
   },
   {
     id: "BNK-113",
-    // Also accepts the HYPHENATED spelling of the compound this rule's own
-    // name hyphenates — the ordinary spelling when it is used as an
-    // adjective (`v5/title-vacuity.test.ts`).
-    ver: "1.1.0",
+    // 1.2.0: "sole owner" or "life insurance" opened the gate and satisfied the
+    // check. It now asks for the assignment, or a statement that none is needed.
+    ver: "1.2.0",
     name: "Life-insurance assignment where required",
     cite: agency(
       "US Small Business Administration",
@@ -218,8 +217,8 @@ const SBA = pack("sba-loan-agreement", C, [
       "https://www.sba.gov/document/sop-50-10-lender-development-company-loan-programs",
     ),
     pat: [
-      /life[-\s]+insurance/i,
-      /(assign|collateral\s+assignment|key\s+(person|man)|sole\s+(owner|proprietor))/i,
+      /\bassign\w{0,8}\b[^.]{0,120}\blife[-\s]+insurance\b/i,
+      /\blife[-\s]+insurance\b[^.]{0,160}\b(?:assign|not\s+required|waived)/i,
     ],
     why: "SBA requires collateral assignment of life insurance where the business depends on one owner. Closing without it is a documented repair risk.",
     fix: "Require a collateral assignment of life insurance in the required amount where the borrower is owner-dependent, with the carrier's acknowledgment.",

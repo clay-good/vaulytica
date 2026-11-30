@@ -162,4 +162,5 @@ Status at 9.971.0: **Built:** 36, 37 and 38.
 
 [fix-topic-satisfied-columns](fix-topic-satisfied-columns/proposal.md) is **built**. It repairs six
 rules that stayed quiet on documents they exist to flag, and cuts the known-silent ledger from 26
-to 7. The seven left each need a rule fix, redesign or retirement, not a fixture.
+to 7. [fix-remaining-silent-rules](fix-remaining-silent-rules/proposal.md) is **built** too. It
+repairs six of those seven. Only COMM-205 is left, and it needs a redesign or retirement.
