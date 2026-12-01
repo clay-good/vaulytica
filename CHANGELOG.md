@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file. Format adap
 ## [Unreleased]
 
 ### Fixed
+- **A GDPR DPIA was told it cited no data-protection regime.** IPDATA-005 (an
+  info-level nudge to name the governing data regime) recognizes HIPAA by its
+  terms of art — "Covered Entity", "designated record set" — so a Notice of
+  Privacy Practices is covered without the acronym, but it lacked the GDPR
+  equivalents. A Data Protection Impact Assessment that speaks GDPR's vocabulary
+  throughout ("Data Protection Impact Assessment", "Data Protection Officer",
+  "data subjects") but never writes "GDPR" was reported as regime-less. The
+  three GDPR document-type terms of art — Data Protection Impact Assessment
+  (Art. 35), Record of Processing Activities (Art. 30), and Data Protection
+  Officer (Arts. 37–39) — now count as naming the regime. A data-heavy document
+  that names no regime at all still fires. Bumped IPDATA-005 to 1.10.0.
+
 - **A GDPR record of processing activities and a DPIA were told their own
   governing articles were broken cross-references.** STRUCT-007 excused bare
   "Article N" citations as external only when the document literally named the

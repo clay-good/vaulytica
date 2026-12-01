@@ -192,3 +192,28 @@ describe("IPDATA-005 — a prohibition on handling personal data is not a denial
     expect(IPDATA005.check(ctx)).not.toBeNull();
   });
 });
+
+describe("IPDATA-005 — GDPR document types count as a regime reference (v1.10.0)", () => {
+  // As a Notice of Privacy Practices names HIPAA by its terms of art, a DPIA /
+  // ROPA names the GDPR by its — "Data Protection Impact Assessment" (Art. 35),
+  // "Record of Processing Activities" (Art. 30), "Data Protection Officer"
+  // (Arts. 37–39) — without necessarily writing "GDPR".
+  const base = "The controller processes the personal data of data subjects.";
+  for (const regime of [
+    "This Data Protection Impact Assessment covers the new processing.",
+    "This Record of Processing Activities is maintained under Article 30.",
+    "The Data Protection Officer has reviewed the processing.",
+  ]) {
+    it(`stays silent on: ${regime.slice(0, 44)}`, () => {
+      expect(IPDATA005.check(buildContext(["Assessment", `${base} ${regime}`])), regime).toBeNull();
+    });
+  }
+
+  it("still fires on personal data with no GDPR term and no named regime", () => {
+    expect(
+      IPDATA005.check(
+        buildContext(["Data", "We process the personal data of our users for internal analytics."]),
+      ),
+    ).not.toBeNull();
+  });
+});
