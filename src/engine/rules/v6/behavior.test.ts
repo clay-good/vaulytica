@@ -252,6 +252,39 @@ describe("v6 applicability gates", () => {
     ).toBeNull();
   });
 
+  it("DISC-022 reads the verification where 'answers' sits between 'foregoing' and the verb (v1.0.1)", () => {
+    // "the foregoing [interrogatory] answers ARE true and correct" is the
+    // commonest verification; the attestation pillar once required "the
+    // foregoing are" or "the answers are" as adjacent words and missed it.
+    for (const verif of [
+      "I declare under penalty of perjury that the foregoing interrogatory answers are true and correct.",
+      "I declare under penalty of perjury that the foregoing answers to interrogatories are true and correct.",
+      "I verify under oath that the foregoing answers are true and correct.",
+    ]) {
+      expect(
+        rule("DISC-022").check(
+          doc(
+            "Answers to Interrogatories",
+            "Answer to Interrogatory No. 1: The date was March 1.",
+            verif,
+          ),
+        ),
+        verif,
+      ).toBeNull();
+    }
+  });
+
+  it("DISC-022 still fires on interrogatory answers with no verification", () => {
+    expect(
+      rule("DISC-022").check(
+        doc(
+          "Answers to Interrogatories",
+          "Answer to Interrogatory No. 1: The date was March 1, 2025.",
+        ),
+      ),
+    ).not.toBeNull();
+  });
+
   it("flags the 'subject to and without waiving' formulation only when it appears", () => {
     expect(
       rule("DISC-019").check(

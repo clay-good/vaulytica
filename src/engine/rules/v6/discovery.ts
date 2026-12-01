@@ -433,11 +433,19 @@ const RESPONSES = pack("discovery-responses", C, [
   },
   {
     id: "DISC-022",
+    // 1.0.1 — the attestation pillar required "the foregoing are/is" or "the
+    // answers are/is" as adjacent words, so "the foregoing [interrogatory]
+    // answers ARE true and correct" — the commonest verification there is,
+    // where "answers" sits between "foregoing" and the verb — was read as
+    // missing, and a verified set of answers drew a `critical`. The verb now
+    // attaches to "foregoing"/"answers" across a bounded window and must land
+    // on "true / correct / accurate", which keeps it an attestation.
+    ver: "1.0.1",
     name: "Verification for interrogatory answers",
     cite: frcp("33(b)(5)", "interrogatories — signature of the answering party"),
     pat: [
       /(verif|under\s+oath|sworn|penalty\s+of\s+perjury)/i,
-      /(the\s+(answers|foregoing)\s+(are|is)|signed\s+by\s+the\s+(party|answering))/i,
+      /(the\s+(?:foregoing|above)\b[^.]{0,60}?\b(?:are|is)\s+(?:true|correct|accurate)|(?:answers?|responses?)\s+(?:are|is)\s+(?:true|correct|accurate)|signed\s+by\s+the\s+(?:party|answering))/i,
     ],
     all: true,
     why: "Interrogatory answers require the answering party's signature under oath; only objections are signed by counsel alone. An unverified set of answers is not usable evidence.",

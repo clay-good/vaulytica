@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file. Format adap
 ## [Unreleased]
 
 ### Fixed
+- **A verified set of interrogatory answers was told its verification was
+  missing.** DISC-022 (Rule 33(b)(5) verification, critical) required the
+  attestation to read "the foregoing are/is" or "the answers are/is" as adjacent
+  words, so the commonest form — "the foregoing [interrogatory] answers ARE true
+  and correct", where "answers" sits between "foregoing" and the verb — was read
+  as absent. The verb now attaches to "foregoing"/"answers" across a bounded
+  window and must land on "true / correct / accurate", so a genuine verification
+  is recognized while a response with no attestation still fires. Found by the
+  FP-hunt clean-document method; interrogatories and document-requests came back
+  clean, and DISC-014 (the Rule 36(a)(4) reasonable-inquiry statement) was
+  confirmed correct, not a false positive. Bumped DISC-022 to 1.0.1.
+
 - **A complaint and an answer with textbook captions were told they had none.**
   PLDG-001 and PLDG-009 (Rule 10(a) caption, both critical) required the court
   to be named "in the … Court", but the dominant federal caption writes it as a
