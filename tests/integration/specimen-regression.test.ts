@@ -4463,15 +4463,11 @@ export const EXPECTED: Record<string, Expectation> = {
   // owns the question on the SCC playbooks and reads the clause.
   "scc-module-3.txt": {
     playbook: "scc-module-3",
-    findings: [
-      "TRANSFER-019",
-      "DPA-030",
-      "DPA-034",
-      "DPA-051",
-      "DPA-055",
-      "STRUCT-007",
-      "CHOICE-003",
-    ],
+    // STRUCT-007 was removed in 1.7.0: it had reported this module's bare
+    // "Article 30" (a GDPR citation) as a broken internal cross-reference. The
+    // document names "Data Protection Officer" and "Standard Contractual
+    // Clauses", so the citation is now correctly read as external.
+    findings: ["TRANSFER-019", "DPA-030", "DPA-034", "DPA-051", "DPA-055", "CHOICE-003"],
   },
 
   // A D&O liability policy — Side A/B/C, a final-non-appealable-adjudication

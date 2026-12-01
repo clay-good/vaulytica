@@ -36,8 +36,18 @@ const ATTACHMENT_REF = new RegExp(`^(?:${ATTACHMENT_KIND})\\b`, "i");
 // A record of processing activities citing its own legal bases — "Article
 // 6(1)(b)", "Article 6(1)(a)", "Article 30(4)" — reported five broken internal
 // references to Articles a register does not have.
+// The regulation is also named by its own document-TYPES: a "Record of
+// Processing Activities" is Article 30's register, a "Data Protection Impact
+// Assessment" is Article 35's, and a "Data Protection Officer" is Articles
+// 37–39's role. Each phrase is GDPR-exclusive — a US agreement says "privacy
+// officer" and never "record of processing activities" — so a ROPA that cites
+// "Article 30(1)(a)…(g)" without spelling out "GDPR" (the register just cites
+// the article numbers) no longer reports seven broken internal references to
+// Articles it does not have. The suppression still applies only to bare
+// "Article N" refs, so a genuinely broken "Section 4.2" in the same document
+// still reports.
 const NAMES_GDPR =
-  /\b(?:general\s+data\s+protection\s+regulation|GDPR)\b|\bRegulation\s*\(EU\)\s*2016\/679\b/i;
+  /\b(?:general\s+data\s+protection\s+regulation|GDPR)\b|\bRegulation\s*\(EU\)\s*2016\/679\b|\brecord\s+of\s+processing\s+activities\b|\bdata\s+protection\s+impact\s+assessment\b|\bdata\s+protection\s+officer\b/i;
 const GDPR_ARTICLE_REF = /^(?:Articles?|Arts?\.)\s+\d/i;
 
 /**
@@ -70,6 +80,12 @@ function documentText(ctx: RuleContext): string {
   const parts: string[] = [];
   const walk = (sections: RuleContext["tree"]["sections"]): void => {
     for (const section of sections) {
+      // Section headings count: a document often names the regulation in its
+      // TITLE — "Record of Processing Activities", "Data Protection Impact
+      // Assessment" — which a structured .docx carries as a heading, not a body
+      // paragraph. This text is read only to decide whether the document names
+      // the regulation (never to resolve references), so headings only help.
+      if (section.heading) parts.push(section.heading);
       for (const p of section.paragraphs) for (const r of p.runs) parts.push(r.text);
       walk(section.children);
     }
@@ -80,7 +96,7 @@ function documentText(ctx: RuleContext): string {
 
 export const rule: Rule = {
   id: "STRUCT-007",
-  version: "1.6.0",
+  version: "1.7.0",
   name: "Cross-reference resolution",
   category: "structural",
   default_severity: "warning",

@@ -5,6 +5,23 @@ All notable changes to this project will be documented in this file. Format adap
 ## [Unreleased]
 
 ### Fixed
+- **A GDPR record of processing activities and a DPIA were told their own
+  governing articles were broken cross-references.** STRUCT-007 excused bare
+  "Article N" citations as external only when the document literally named the
+  GDPR ("GDPR", "Regulation (EU) 2016/679"), so a Record of Processing
+  Activities that cites "Article 30(1)(a)…(g)" — the register just cites the
+  article numbers — drew "7 unresolved cross-references", and a Data Protection
+  Impact Assessment citing "Article 35(7)(b)" and "Article 36" drew three. The
+  regulation's own document-type names ("record of processing activities",
+  "data protection impact assessment", "data protection officer") now count as
+  naming it, and the signal is read from section headings too (a structured
+  .docx carries the title as a heading, not a body paragraph). Only bare
+  "Article N" refs are excused, so a genuinely broken "Section 9.9" in the same
+  register still reports, as does a broken reference in any document that names
+  no regulation. Bumped STRUCT-007 to 1.7.0; because it runs on every document
+  and records its version in each execution log, result_hashes move broadly
+  (metadata only, except the corrected GDPR findings).
+
 - **A security agreement was told it lacked the debtor's no-liens
   representation it carried.** BNK-019's no-liens pillar expected the noun
   immediately after "any"/"all" ("free and clear of any liens"), so the

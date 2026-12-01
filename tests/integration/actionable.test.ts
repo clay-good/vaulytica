@@ -92,8 +92,11 @@ describe("actionable", { timeout: 600_000 }, () => {
     const all = results.flatMap(({ r }) => r.run.findings);
     const tasks = all.filter(isActionable);
     // Measured on 9.903.0. A change here is a rule gaining or losing advice.
-    expect(all).toHaveLength(1600);
-    expect(tasks).toHaveLength(952);
+    // 1600 → 1599 (and 952 → 951 actionable): STRUCT-007 1.7.0 no longer
+    // reports scc-module-3's bare GDPR "Article 30" citation as a broken
+    // cross-reference.
+    expect(all).toHaveLength(1599);
+    expect(tasks).toHaveLength(951);
     const silent = all.filter((f) => !isActionable(f) && f.severity !== "info");
     // The one non-info observation is a clause being present, not a gap.
     expect([...new Set(silent.map((f) => `${f.rule_id} ${f.title}`))]).toEqual([

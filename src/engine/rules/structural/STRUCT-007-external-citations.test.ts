@@ -77,3 +77,47 @@ describe("STRUCT-007 — the regulation named by its number", () => {
     expect(STRUCT_007.check(ctx)).not.toBeNull();
   });
 });
+
+/**
+ * The regulation is also named by its own document TYPES. A "Record of
+ * Processing Activities" (Article 30) and a "Data Protection Impact Assessment"
+ * (Article 35) cite their own governing articles bare — "Article 30(1)(a)",
+ * "Article 35(7)(b)" — and the register/assessment just cites the article
+ * numbers, often without spelling out "GDPR". Those bare citations were read as
+ * broken internal references to Articles the document does not have.
+ */
+describe("STRUCT-007 — the regulation named by its document type", () => {
+  it("stays silent on bare Article citations in a Record of Processing Activities", () => {
+    const ctx = buildContext(
+      ["Record of Processing Activities", "The controller is Example Ltd."],
+      ["Purposes", "The purposes of processing are stated under Article 30(1)(b)."],
+      ["Categories", "The categories of data are described under Article 30(1)(c)."],
+      ["Transfers", "International transfers are documented under Article 30(1)(e)."],
+    );
+    const f = STRUCT_007.check(ctx);
+    expect(f, `FALSE BROKEN-REF: ${f?.description ?? ""}`).toBeNull();
+  });
+
+  it("stays silent on bare Article citations in a Data Protection Impact Assessment", () => {
+    const ctx = buildContext(
+      ["Data Protection Impact Assessment", "This assessment covers the new processing."],
+      ["Necessity", "Necessity and proportionality are assessed under Article 35(7)(b)."],
+      [
+        "Prior Consultation",
+        "Where residual risk is high, the authority is consulted under Article 36.",
+      ],
+    );
+    const f = STRUCT_007.check(ctx);
+    expect(f, `FALSE BROKEN-REF: ${f?.description ?? ""}`).toBeNull();
+  });
+
+  it("still reports a broken Section reference inside a Record of Processing Activities", () => {
+    // Only bare "Article N" citations are excused; a genuinely broken internal
+    // Section reference in the same document still reports.
+    const ctx = buildContext(
+      ["Record of Processing Activities", "Maintained under Article 30."],
+      ["Retention", "Retention periods are set out in Section 9.9 of this register."],
+    );
+    expect(STRUCT_007.check(ctx)).not.toBeNull();
+  });
+});
