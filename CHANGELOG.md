@@ -5,6 +5,19 @@ All notable changes to this project will be documented in this file. Format adap
 ## [Unreleased]
 
 ### Fixed
+- **An earnout agreement was told it lacked the change-of-control acceleration
+  clause it stated.** MNA-070 read acceleration BEFORE the trigger ("all unpaid
+  earnout payments accelerate upon a change of control") and the sale EVENT
+  before its consequence, but not the commonest order with the label — "On a
+  change of control of the Buyer, the unpaid earnout accelerates and becomes
+  immediately due" — so a clause stating the exact seller protection drew a
+  warning that it was missing. The label-first, event-then-consequence order is
+  now read; a change-of-control mention with no acceleration still warns, as
+  does an earnout that states no acceleration at all. Found by the FP-hunt
+  clean-document method; convertible-note and trademark-license came back clean.
+  Bumped MNA-070 to 1.2.0; the earnout-agreement `result_hash` changes (metadata
+  only).
+
 - **A training-repayment agreement was told it lacked the employer-termination
   carve-out it stated.** TRA-006 (no repayment when the employer ends the
   employment without the employee's misconduct) read the termination vocabulary

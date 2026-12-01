@@ -1697,7 +1697,14 @@ const EARNOUT_RULES: Rule[] = [
   }),
   presence({
     id: "MNA-070",
-    version: "1.1.0",
+    // 1.2.0 — the patterns read acceleration BEFORE the trigger ("all unpaid
+    // Earnout Payments accelerate on a change of control") and the sale EVENT
+    // before the consequence, but not the commonest order with the label:
+    // "On a change of control of the Buyer, the unpaid earnout accelerates and
+    // becomes immediately due". That event-then-consequence form, with the
+    // "change of control" label, matched nothing, so a clause that states the
+    // exact protection drew a warning that it was missing.
+    version: "1.2.0",
     name: "Acceleration on change of control",
     description:
       "Earnout should address acceleration if buyer undergoes a subsequent change of control.",
@@ -1718,6 +1725,9 @@ const EARNOUT_RULES: Rule[] = [
       /accelerat(e|ion).{0,80}change\s+of\s+control/is,
       /(sell|sale|dispos\w+|transfer).{0,60}(business|company|assets).{0,120}(immediately\s+due|accelerat\w+|become\s+(?:due|payable))/is,
       /(immediately\s+due|accelerat\w+).{0,120}(sell|sale|dispos\w+|change\s+of\s+control)/is,
+      // The label-first, event-then-consequence order: "On a change of control
+      // …, the unpaid earnout accelerates / becomes immediately due".
+      /change\s+of\s+control.{0,120}(accelerat\w+|immediately\s+due|become[s]?\s+(?:immediately\s+)?(?:due|payable))/is,
     ],
     default_severity: "warning",
   }),
