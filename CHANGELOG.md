@@ -26,13 +26,14 @@ All notable changes to this project will be documented in this file. Format adap
   specimens carry no arbitration clause, so COMM-205 stays gated out of them.
 
   A standing guard pins the compliant direction: a complete, professionally-
-  drafted Terms of Use satisfies all six `website-terms-of-use` columns and
-  draws no missing-clause finding (`website-terms-clean.test.ts`). With
-  `rule-liveness` proving each column can fire on absence, the two bracket every
-  column — fires when the clause is gone, silent when it is present — so a future
-  tightening of COMM-205's waiver recognizer that stopped reading the standard
-  "individual capacity … not as a plaintiff or class member" form would fail
-  here rather than in production.
+  drafted document satisfies every column of its consumer compliance pack and
+  draws no missing-clause finding (`consumer-pack-clean.test.ts`, covering the
+  six `website-terms-of-use` columns and the six CRITICAL ROSCA/ARL
+  `auto-renewal-terms` columns). With `rule-liveness` proving each column can
+  fire on absence, the two bracket every column — fires when the clause is gone,
+  silent when it is present — so a future tightening of a recognizer (COMM-205's
+  waiver reader among them) that stopped reading a standard clause would fail
+  here rather than tell a compliant business it is violating a statute.
 
 - **Six more rules stayed quiet on documents they exist to flag.** BNK-113,
   COMM-204, EMP-151, EST-423 and RE-141 accepted a mention of their topic as
