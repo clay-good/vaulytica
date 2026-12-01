@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file. Format adap
 ## [Unreleased]
 
 ### Fixed
+- **A pilot agreement that said exactly what happens when the pilot ends was
+  told it said nothing.** PILOT-003 (conversion to a paid agreement, or none)
+  read "subscription" only as an adjective ("subscription agreement/contract/
+  plan"), but the ordinary way a pilot names the paid path is the standalone
+  noun ("the parties may enter a separate paid subscription") or the verb ("if
+  Customer does not subscribe, this agreement expires"). The recognizer now
+  reads the noun and verb forms; it still fires on a pilot that stops at the
+  last day and names no paid path. Found by the FP-hunt clean-document method —
+  support-maintenance, vehicle-purchase, roommate, and memorandum-of-
+  understanding came back clean. Bumped PILOT-003 to 1.1.0.
+
 - **Three litigation documents drawn exactly as their rules require were told
   they were deficient.** The FP-hunt clean-document method on six v6 litigation
   families found three recognizers too narrow for the standard drafting:

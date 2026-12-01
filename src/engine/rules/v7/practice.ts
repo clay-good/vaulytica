@@ -126,10 +126,18 @@ const PILOT = pack("pilot-evaluation-agreement", "commercial", [
   },
   {
     id: "PILOT-003",
+    // 1.1.0 — the conversion recognizer read "subscription" only as an
+    // ADJECTIVE ("subscription agreement/contract/plan"), but the ordinary way
+    // to name the paid path is the standalone noun ("enter a separate PAID
+    // SUBSCRIPTION") or the verb ("if Customer DOES NOT SUBSCRIBE, this
+    // agreement expires"). A pilot that said exactly what happens at the end —
+    // convert to a paid subscription or the agreement expires — was told it
+    // said nothing.
+    ver: "1.1.0",
     name: "What happens when the pilot ends",
     cite: practice("pilot-conversion", "conversion to a paid agreement, or none"),
     pat: [
-      /\b(convert\w*|conversion|(commercial|definitive|paid|subscription|master)\s+(subscription\s+)?(agreement|contract|licen[sc]e|plan)|order\s+form|no\s+obligation\s+to\s+(purchase|buy|enter|continue|licen[sc]e|subscribe)|not\s+obligated\s+to\s+(purchase|buy|enter|continue|licen[sc]e|subscribe))\b/i,
+      /\b(convert\w*|conversion|(commercial|definitive|paid|subscription|master)\s+(subscription\s+)?(agreement|contract|licen[sc]e|plan)|(?:paid|commercial|separate|monthly|annual|standard)\s+subscription|(?:decides?|elects?|chooses?|wishes?)\s+(?:not\s+)?to\s+subscribe|does\s+not\s+subscribe|order\s+form|no\s+obligation\s+to\s+(purchase|buy|enter|continue|licen[sc]e|subscribe)|not\s+obligated\s+to\s+(purchase|buy|enter|continue|licen[sc]e|subscribe))\b/i,
     ],
     why: "The commonest pilot dispute is about what was owed at the end: whether use continued on paid terms, at what price, and whether either side had committed to buy or sell. A document that stops at the last day of the pilot answers none of it.",
     fix: "Say what happens at the end of the pilot: that access stops unless the parties sign a commercial agreement, that neither party is obligated to enter one, and any pricing already agreed for conversion.",
