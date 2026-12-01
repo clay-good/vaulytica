@@ -5,6 +5,21 @@ All notable changes to this project will be documented in this file. Format adap
 ## [Unreleased]
 
 ### Fixed
+- **A training-repayment agreement was told it lacked the employer-termination
+  carve-out it stated.** TRA-006 (no repayment when the employer ends the
+  employment without the employee's misconduct) read the termination vocabulary
+  as terminate / laid off / dismiss / eliminate / reduction-in-force, but not
+  "ends the employment" — the plain phrasing the rule's own `fix` text leads
+  with ("if the employer ends the employment"). A carve-out written "no
+  repayment is owed if the Company ends the employment without cause" drew a
+  warning for lacking the clause it states. `end(s|ed|ing) … employment` is now
+  read in both orders; a bare "repayment is due when employment ends" (the
+  opposite of the carve-out) still fires, as does an agreement with no carve-out
+  at all. Found by the FP-hunt clean-document method on a complete TRAP; the
+  HIPAA data-use agreement (v7, 7 critical columns) came back clean. Bumped
+  TRA-006 to 1.1.0; the training-repayment-agreement `result_hash` changes
+  (metadata only).
+
 - **A compliant first-party special-needs trust drew two critical "missing
   clause" findings for clauses it plainly carried.** EST-408 (supplemental, not
   supplanting) read `supplement and not supplant` as adjacent words, so the

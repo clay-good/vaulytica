@@ -89,11 +89,18 @@ const TRAINING_REPAYMENT = pack("training-repayment-agreement", "employment", [
   },
   {
     id: "TRA-006",
+    // 1.1.0 — the termination vocabulary read terminate / laid off / dismiss /
+    // eliminate / RIF but not "ends the employment", the plain phrasing the
+    // rule's own `fix` leads with ("if the employer ENDS the employment"). A
+    // carve-out written "no repayment is owed if the Company ends the
+    // employment without cause" drew a `warning` for lacking the clause it
+    // states. `end(s|ed|ing) … employment` is added to both orders.
+    ver: "1.1.0",
     name: "No repayment when the employer ends the employment without misconduct",
     cite: practice("training-repayment-termination-carve-out", "a layoff is not a resignation"),
     pat: [
-      /\b(no|not|nothing)\b[^.]{0,120}?\b(repa\w+|reimburs\w+|owe[sd]?|due)\b[^.]{0,240}?\b(terminat\w+|laid\s+off|lay-?off|dismiss\w+|eliminat\w+|reduction\s+in\s+force)\b/i,
-      /\b(terminat\w+|laid\s+off|lay-?off|dismiss\w+|eliminat\w+|reduction\s+in\s+force)\b[^.]{0,240}?\b(no|not|nothing)\b[^.]{0,120}?\b(repa\w+|reimburs\w+|owe[sd]?|due)\b/i,
+      /\b(no|not|nothing)\b[^.]{0,120}?\b(repa\w+|reimburs\w+|owe[sd]?|due)\b[^.]{0,240}?\b(terminat\w+|laid\s+off|lay-?off|dismiss\w+|eliminat\w+|reduction\s+in\s+force|end(?:s|ed|ing)?\s+(?:the\s+|your\s+)?employment)\b/i,
+      /\b(terminat\w+|laid\s+off|lay-?off|dismiss\w+|eliminat\w+|reduction\s+in\s+force|end(?:s|ed|ing)?\s+(?:the\s+|your\s+)?employment)\b[^.]{0,240}?\b(no|not|nothing)\b[^.]{0,120}?\b(repa\w+|reimburs\w+|owe[sd]?|due)\b/i,
       /\b(repa\w+|reimburs\w+)\b[^.]{0,120}?\b(is|are|(?:shall|will|must)\s+be)\s+(waived|forgiven)\b/i,
     ],
     why: "The training was paid for on the expectation that the employee would stay. When the employer ends the employment for a reason other than the employee's misconduct, the employee did not break that expectation, and an agreement that still demands repayment charges the employee for the employer's decision.",
