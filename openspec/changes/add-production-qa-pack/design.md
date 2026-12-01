@@ -9,7 +9,7 @@ pollute the doc pipeline (no clauses, no outline) and the cross-doc pairing
 semantics. Instead:
 
 - `planBundle` learns one new member class: `data_members` (v1: exactly one
-  `.csv`, parsed by `src/ingest/privilege-log.ts` into a typed
+  `.csv`, parsed by `src/production/privilege-log.ts` into a typed
   `PrivilegeLog { rows[], header_map, warnings[] }`).
 - Header mapping is deterministic and conservative: recognized synonyms map
   (`BegBates`/`Beg Bates`/`BEGDOC` → `bates_start`); unrecognized columns are

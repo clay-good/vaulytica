@@ -14,5 +14,5 @@ Document productions fail in mechanical, checkable ways: Bates gaps and duplicat
 ## Impact
 
 - Affected specs: `production-qa` (new capability spec)
-- Affected code: `src/ingest/multi.ts` (csv member type), new `src/ingest/privilege-log.ts` parser, `src/engine/consistency/` new member kind + PROD rules, bundle report roll-up in `src/report/bundle.ts`, CSV export of the reconciliation; tests with fixture production sets
+- Affected code: `src/ingest/multi.ts` (csv member type), new `src/production/privilege-log.ts` parser, `src/engine/consistency/` new member kind + PROD rules, bundle report roll-up in `src/report/bundle.ts`, CSV export of the reconciliation; tests with fixture production sets
 - Risk: bundle ingest change touches a hashed path for existing bundles — the csv member type must be additive (bundles without a csv are byte-identical; regression test pins it).
