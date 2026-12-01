@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file. Format adap
 ## [Unreleased]
 
 ### Fixed
+- **A complaint and an answer with textbook captions were told they had none.**
+  PLDG-001 and PLDG-009 (Rule 10(a) caption, both critical) required the court
+  to be named "in the … Court", but the dominant federal caption writes it as a
+  centered heading — "UNITED STATES DISTRICT COURT / SOUTHERN DISTRICT OF NEW
+  YORK" — and a California caption is "SUPERIOR COURT OF CALIFORNIA, COUNTY OF
+  …", neither with "in the". "in the" is now optional and "Court of
+  California / Appeals" is read, so a properly captioned pleading is no longer
+  told its caption is missing; a pleading that names no court at all still
+  fires. Found by the FP-hunt clean-document method; deposition-notice and the
+  stipulated protective order came back clean. Bumped PLDG-001 and PLDG-009 to
+  1.0.1.
+
 - **A GDPR DPIA was told it cited no data-protection regime.** IPDATA-005 (an
   info-level nudge to name the governing data regime) recognizes HIPAA by its
   terms of art — "Covered Entity", "designated record set" — so a Notice of

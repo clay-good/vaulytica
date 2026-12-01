@@ -453,6 +453,61 @@ describe("v6 pleadings — the state-court complaint (v1.0.1)", () => {
       ),
     ).not.toBeNull();
   });
+
+  it("PLDG-001 reads the federal caption written as a heading, without 'in the' (v1.0.1)", () => {
+    // The dominant federal caption names the court as a centered heading —
+    // "UNITED STATES DISTRICT COURT / SOUTHERN DISTRICT OF NEW YORK" — not "In
+    // the United States District Court".
+    expect(
+      rule("PLDG-001").check(
+        doc(
+          "Caption",
+          "UNITED STATES DISTRICT COURT, SOUTHERN DISTRICT OF NEW YORK",
+          "Acme Corporation, Plaintiff, v. Beta Industries, Inc., Defendant. Case No. 26-cv-1234.",
+        ),
+      ),
+    ).toBeNull();
+  });
+
+  it("PLDG-001 reads a California 'Superior Court of California, County of …' caption", () => {
+    expect(
+      rule("PLDG-001").check(
+        doc(
+          "Caption",
+          "SUPERIOR COURT OF CALIFORNIA, COUNTY OF LOS ANGELES",
+          "Plaintiff Acme Corporation alleges against Defendant Beta Industries, Inc.",
+        ),
+      ),
+    ).toBeNull();
+  });
+
+  it("PLDG-001 still fires on a complaint that names no court at all", () => {
+    expect(
+      rule("PLDG-001").check(
+        doc("Allegations", "Plaintiff makes the following allegations about the contract."),
+      ),
+    ).not.toBeNull();
+  });
+
+  it("PLDG-009 reads the answer caption written as a heading (v1.0.1)", () => {
+    expect(
+      rule("PLDG-009").check(
+        doc(
+          "Caption",
+          "UNITED STATES DISTRICT COURT, SOUTHERN DISTRICT OF NEW YORK",
+          "Case No. 26-cv-1234. ANSWER AND AFFIRMATIVE DEFENSES.",
+        ),
+      ),
+    ).toBeNull();
+  });
+
+  it("PLDG-009 still fires on an answer that names no court", () => {
+    expect(
+      rule("PLDG-009").check(
+        doc("Answer", "Defendant admits the allegations in Paragraph 1 and denies Paragraph 2."),
+      ),
+    ).not.toBeNull();
+  });
 });
 
 describe("v6 discovery — the verb a Rule 34 request actually uses (v1.0.1)", () => {

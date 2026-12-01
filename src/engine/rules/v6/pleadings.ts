@@ -21,10 +21,17 @@ const C = "pleadings";
 const COMPLAINT = pack("complaint", C, [
   {
     id: "PLDG-001",
+    // 1.0.1 — the court pillar required "in the … Court", but the dominant
+    // federal caption writes the court as a centered heading — "UNITED STATES
+    // DISTRICT COURT / SOUTHERN DISTRICT OF NEW YORK" — and a California caption
+    // is "SUPERIOR COURT OF CALIFORNIA, COUNTY OF …", neither with "in the". A
+    // textbook caption drew a `critical` that it had none. "in the" is now
+    // optional, and "Court of" is also read.
+    ver: "1.0.1",
     name: "Caption naming the court and all parties",
     cite: frcp("10(a)", "form of pleadings — caption and names of parties"),
     pat: [
-      /(in\s+the\s+(united\s+states\s+)?(district|superior|circuit|supreme|county)\s+court|court\s+of\s+(common\s+pleas|chancery))/i,
+      /(?:in\s+the\s+)?(?:united\s+states\s+)?(?:district|superior|circuit|supreme|county)\s+court|court\s+of\s+(?:common\s+pleas|chancery|california|appeals?)/i,
       /(plaintiff|petitioner)/i,
     ],
     all: true,
@@ -151,10 +158,14 @@ const COMPLAINT = pack("complaint", C, [
 const ANSWER = pack("answer", C, [
   {
     id: "PLDG-009",
+    // 1.0.1 — same caption-heading fix as PLDG-001: the court is written as a
+    // heading ("UNITED STATES DISTRICT COURT") without "in the", which is now
+    // optional, and "Court of California / Appeals" is read.
+    ver: "1.0.1",
     name: "Caption and pleading designation",
     cite: frcp("10(a)", "form of pleadings — caption"),
     pat: [
-      /(in\s+the\s+(united\s+states\s+)?(district|superior|circuit|supreme|county)\s+court|court\s+of\s+(common\s+pleas|chancery))/i,
+      /(?:in\s+the\s+)?(?:united\s+states\s+)?(?:district|superior|circuit|supreme|county)\s+court|court\s+of\s+(?:common\s+pleas|chancery|california|appeals?)/i,
       /(answer|case\s+no|civil\s+action\s+no|docket)/i,
     ],
     all: true,
