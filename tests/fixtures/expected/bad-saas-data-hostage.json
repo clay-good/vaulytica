@@ -285,7 +285,7 @@
       "fired": true,
       "ran": true,
       "rule_id": "IPDATA-005",
-      "rule_version": "1.9.0"
+      "rule_version": "1.10.0"
     },
     {
       "elapsed_ms": 0,
@@ -668,7 +668,7 @@
       "fired": false,
       "ran": true,
       "rule_id": "STRUCT-007",
-      "rule_version": "1.6.0"
+      "rule_version": "1.7.0"
     },
     {
       "elapsed_ms": 0,
@@ -1145,7 +1145,7 @@
       "id": "IPDATA-005-s3-751",
       "recommendation": "Name the data-protection regime that governs the personal data (for example the GDPR, the CCPA, or HIPAA), or attach the data-processing terms that do.",
       "rule_id": "IPDATA-005",
-      "rule_version": "1.9.0",
+      "rule_version": "1.10.0",
       "severity": "info",
       "source_citations": [
         {
@@ -1197,7 +1197,7 @@
   "playbook_id": "saas-customer",
   "playbook_match_confidence": 1,
   "playbook_match_reasoning": "Selected saas-customer (score 1). Title matched: \"cloud service agreement\". Required clauses present: \"indemnification\". Distinguishing phrases: \"Subscription Term\", \"Customer Data\", \"subscription fee\".",
-  "result_hash": "ac347d876a09b3a001230a1b2f2e1dff6f33989b1a82aaa4806585f775dbca57",
+  "result_hash": "af51d120cbf6a4e994d00b44a24ba112df300097bb08bc0ba3c39641926f9a20",
   "source_file": {
     "name": "bad-saas-data-hostage.docx",
     "sha256": "04c3904456b9f20c3df66876ffc896b471f0b9c7c0bef4de0c6d2ea4597761fb",
