@@ -779,12 +779,60 @@ describe("v5 — the supplemental-needs recital a real trust writes", () => {
     ).toBeNull();
   });
 
+  it("reads the 'supplement, and not supplant' recital through its comma", () => {
+    // The commonest form there is, and the comma after "supplement" — ordinary
+    // punctuation — defeated the `supplement\s+and\s+not` adjacency. The rule's
+    // own `fix` text ("supplement and not supplant") was the form that passed.
+    expect(
+      est408().check(
+        buildContext([
+          "1. Supplemental Purpose",
+          "Distributions from this trust shall supplement, and not supplant, impair, reduce, or replace, any public benefits or government assistance for which the beneficiary may otherwise be eligible, including Medicaid and Supplemental Security Income.",
+        ]),
+      ),
+    ).toBeNull();
+  });
+
   it("still fires on a trust that says nothing about public benefits", () => {
     expect(
       est408().check(
         buildContext([
           "2.1 Distributions",
           "The Trustee shall distribute income and principal to the Beneficiary in the Trustee's sole and absolute discretion.",
+        ]),
+      ),
+    ).not.toBeNull();
+  });
+});
+
+describe("v5 — the trustee-discretion recital a real trust writes (EST-412)", () => {
+  /**
+   * EST-412 read only "sole and absolute discretion" and "absolute discretion".
+   * "sole, absolute, and uncontrolled discretion" — the list form, with
+   * "uncontrolled" (classic trust language) between "absolute" and the noun —
+   * was invisible, so a trust reciting it drew a `critical`.
+   */
+  const est412 = () => V5_RULES.find((x) => x.id === "EST-412")!;
+
+  it("reads the list form with 'uncontrolled discretion'", () => {
+    expect(
+      est412().check(
+        buildContext([
+          "3. Trustee Discretion",
+          "The trustee shall have sole, absolute, and uncontrolled discretion over distributions.",
+        ]),
+      ),
+    ).toBeNull();
+  });
+
+  it("still fires on a trust that gives only a reasonable, bare discretion", () => {
+    // "reasonable discretion" is not the SNT hallmark, and there is no
+    // no-compel statement, so the column must still report the absence.
+    expect(
+      est412().check(
+        buildContext([
+          "3. Distributions",
+          "The trustee may distribute for the beneficiary's needs in its reasonable discretion.",
         ]),
       ),
     ).not.toBeNull();

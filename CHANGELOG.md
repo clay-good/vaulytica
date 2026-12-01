@@ -5,6 +5,23 @@ All notable changes to this project will be documented in this file. Format adap
 ## [Unreleased]
 
 ### Fixed
+- **A compliant first-party special-needs trust drew two critical "missing
+  clause" findings for clauses it plainly carried.** EST-408 (supplemental, not
+  supplanting) read `supplement and not supplant` as adjacent words, so the
+  comma in the commonest recital there is — "distributions shall supplement,
+  and not supplant, impair, reduce, or replace, any public benefits" — made it
+  report the language absent; the rule's own `fix` text ("supplement and not
+  supplant") was the only form that passed. EST-412 (trustee discretion) read
+  only "sole and absolute discretion", so "sole, absolute, and uncontrolled
+  discretion" — the list form, with the classic term "uncontrolled" between
+  "absolute" and the noun — was invisible. EST-408 now tolerates the comma;
+  EST-412 matches a strong hallmark adverb (absolute / unfettered / uncontrolled)
+  near "discretion" while a bare "sole discretion" stays out. Both still fire on
+  a trust that omits the clause. Found by the FP-hunt clean-document method; the
+  WARN-notice and QDRO families came back clean. The special-needs-trust
+  `result_hash` changes (version bumps, metadata only); no committed specimen
+  gains or loses a finding.
+
 - **A compliant biometric-consent form was told it was missing its no-sale
   clause.** PRV-105 (BIPA § 15(c)) requires a statement that the entity does
   not sell, lease, or trade biometric data. Its negation pillar read `does not`

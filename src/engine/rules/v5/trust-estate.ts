@@ -134,7 +134,9 @@ const SNT = pack("special-needs-trust", C, [
     id: "EST-408",
     // 1.0.1 — written as a synonym OR, but the supplemental-not-supplanting recital and the benefits it names are distinct pillars; `ssi` alone matches inside "discussions". The check could not
     // fire on any realistic document.
-    ver: "1.1.0",
+    // 1.2.0 — the comma in "supplement, and not supplant" defeated the
+    // adjacency; see pat[0] below.
+    ver: "1.2.0",
     name: "Supplemental, not supplanting, benefits language",
     cite: agency_ssa(),
     pat: [
@@ -146,7 +148,14 @@ const SNT = pack("special-needs-trust", C, [
       // `critical` for having no supplemental-needs language. The window is
       // bounded to one sentence and must land on a benefits object, which is
       // what keeps it off an unrelated prohibition.
-      /(supplement(al)?\s+(to\s+and\s+not\s+in\s+place\s+of|and\s+not\s+(supplant|replace|impair|diminish))|shall\s+not\s+(supplant|replace|substitute\s+for)|(?:shall|will|must)\s+not\b[^.]{0,80}?\b(?:supplant|replace|substitute\s+for|impair|diminish|reduce)\b[^.]{0,60}?\b(?:benefit|assistance|eligibilit))/i,
+      // "Distributions shall supplement, and not supplant, impair, reduce, or
+      // replace, any public benefits" is the commonest recital there is — and
+      // the comma after "supplement", ordinary punctuation, defeated the
+      // adjacency `supplement\s+and\s+not`. The rule's own `fix` text ("State
+      // that distributions are intended to supplement and not supplant …") was
+      // the form that passed; the drafted one was not. Tolerate the comma and
+      // read `reduce` as a leading verb, which it often is.
+      /(supplement(al)?\s*,?\s*and\s+not\s+(supplant|replace|impair|diminish|reduce)|supplement(al)?\s+to\s+and\s+not\s+in\s+place\s+of|shall\s+not\s+(supplant|replace|substitute\s+for)|(?:shall|will|must)\s+not\b[^.]{0,80}?\b(?:supplant|replace|substitute\s+for|impair|diminish|reduce)\b[^.]{0,60}?\b(?:benefit|assistance|eligibilit))/i,
       /(public\s+benefits|government\s+(assistance|benefits)|ssi|medicaid)/i,
     ],
     all: true,
@@ -195,10 +204,21 @@ const SNT = pack("special-needs-trust", C, [
   },
   {
     id: "EST-412",
+    // 1.1.0 — the discretion pillar read only "sole and absolute discretion"
+    // and "absolute discretion", so "sole, absolute, and uncontrolled
+    // discretion" — the list form, with "uncontrolled" (classic trust
+    // language) sitting between "absolute" and the noun — was invisible, and a
+    // trust reciting it drew a `critical`. A strong hallmark adverb
+    // (absolute / unfettered / uncontrolled) now attaches to "discretion"
+    // across a bounded window. A BARE "sole discretion" is deliberately NOT a
+    // hallmark — it is the commonest discretion phrase in any clause and would
+    // satisfy the column on an unrelated sentence — and neither is "reasonable
+    // discretion".
+    ver: "1.1.0",
     name: "Trustee discretion with no support obligation",
     cite: agency_ssa(),
     pat: [
-      /(sole\s+and\s+absolute\s+discretion|absolute\s+discretion)/i,
+      /\b(?:absolute|unfettered|uncontrolled)\b[^.]{0,40}?\bdiscretion\b/i,
       /(no\s+(duty|obligation)\s+to\s+(make\s+any\s+distribution|provide\s+support)|beneficiary\s+(has\s+)?no\s+(right|power)\s+to\s+(compel|demand))/i,
     ],
     why: "If the beneficiary can compel a distribution, the trust is an available resource under the SSI rules. Absolute trustee discretion plus an express statement that the beneficiary cannot compel is what keeps it unavailable.",
