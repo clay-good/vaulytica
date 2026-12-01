@@ -130,6 +130,92 @@ const CLEAN_DOCS: CleanDoc[] = [
     ],
   },
   {
+    playbook: "sms-consent-disclosure",
+    columns: ["PRV-113", "PRV-114", "PRV-115", "PRV-116", "PRV-117"],
+    sections: [
+      [
+        "SMS/Text Message Program Consent",
+        "By entering your mobile number and checking the box, you provide your express written consent to receive recurring automated marketing text messages from us at the number provided, sent using an automatic telephone dialing system and prerecorded or autodialed technology.",
+      ],
+      [
+        "Not a Condition of Purchase",
+        "Consent is not a condition of any purchase. You do not have to agree to receive text messages to buy any goods or services from us.",
+      ],
+      [
+        "Message Frequency and Rates",
+        "Message frequency varies; we send up to 5 messages per month. Message and data rates may apply.",
+      ],
+      [
+        "Opt Out",
+        "You can opt out at any time: reply STOP to cancel and reply HELP for help. Carriers are not liable for delayed or undelivered messages.",
+      ],
+    ],
+  },
+  {
+    playbook: "childrens-privacy-notice",
+    columns: ["PRV-107", "PRV-108", "PRV-109", "PRV-110", "PRV-111", "PRV-112"],
+    sections: [
+      [
+        "1. Operator Identity",
+        "This service is operated by Example Kids, Inc. You may contact us at privacy@example.com or by mail at 1 Example Way, City, ST 00000, with any questions about this notice.",
+      ],
+      [
+        "2. Information We Collect",
+        "We collect a child's first name, username, and avatar selections, and we use that information solely to operate the service, personalize the experience, and respond to the child.",
+      ],
+      [
+        "3. Verifiable Parental Consent",
+        "Before collecting personal information from a child under 13, we obtain verifiable parental consent using a government-ID check or a credit-card transaction to verify the parent's identity.",
+      ],
+      [
+        "4. Parental Rights",
+        "A parent may review the personal information we have collected from their child, direct us to delete it, and revoke consent and refuse further collection at any time by contacting us.",
+      ],
+      [
+        "5. No Conditioning",
+        "We do not condition a child's participation in an activity on the child disclosing more personal information than is reasonably necessary to participate.",
+      ],
+      [
+        "6. Third Parties and Retention",
+        "We do not disclose a child's personal information to third parties except service providers bound to confidentiality, and we retain it only as long as reasonably necessary to fulfill the purpose for which it was collected, then delete it.",
+      ],
+    ],
+  },
+  {
+    playbook: "sweepstakes-official-rules",
+    columns: ["COMM-224", "COMM-225", "COMM-226", "COMM-227", "COMM-228", "COMM-229", "COMM-230"],
+    sections: [
+      [
+        "Official Sweepstakes Rules",
+        "NO PURCHASE NECESSARY TO ENTER OR WIN. A purchase will not improve your chances of winning. Void where prohibited. To enter without purchase (alternate method of entry), mail a 3x5 card with your name and address to the address below.",
+      ],
+      [
+        "Eligibility",
+        "Open to legal residents of the fifty United States who are 18 years of age or older at the time of entry. Employees of the Sponsor are not eligible.",
+      ],
+      [
+        "Sweepstakes Period",
+        "The sweepstakes begins on January 1, 2026 and ends on March 31, 2026. All entries must be received during the entry period.",
+      ],
+      [
+        "Odds of Winning",
+        "Odds of winning depend on the total number of eligible entries received.",
+      ],
+      [
+        "Prize",
+        "One grand prize winner will receive a laptop with an approximate retail value (ARV) of $1,200. The winner is solely responsible for all federal, state, and local taxes on the prize.",
+      ],
+      [
+        "Sponsor",
+        "The Sponsor is Example Corp, 1 Example Way, City, ST 00000. These Official Rules are available at example.com/rules.",
+      ],
+      [
+        "Winner List and Publicity",
+        "For the name of the winner, send a request to the Sponsor. Except where prohibited, acceptance of a prize constitutes consent to the use of the winner's name and likeness for publicity without further compensation.",
+      ],
+    ],
+  },
+  {
     playbook: "auto-renewal-terms",
     columns: ["COMM-231", "COMM-232", "COMM-233", "COMM-234", "COMM-235", "COMM-236"],
     sections: [

@@ -16,9 +16,12 @@ All notable changes to this project will be documented in this file. Format adap
   method on a complete BIPA consent form. The biometric-consent `result_hash`
   changes (and the secondary-family matrix of any document scanned against it);
   no committed specimen gains or loses a finding. The `consumer-pack-clean`
-  guard now covers the biometric-consent and background-check-disclosure
-  families, so a compliant form of each is pinned to draw no missing-clause
-  finding.
+  guard now pins a compliant form of each of seven consumer compliance packs —
+  website-terms-of-use, auto-renewal-terms (ROSCA), biometric-consent (BIPA),
+  background-check-disclosure (FCRA), sms-consent-disclosure (TCPA),
+  childrens-privacy-notice (COPPA), and sweepstakes-official-rules — to draw no
+  missing-clause finding, the compliant direction that complements
+  `rule-liveness`.
 
 - **The last self-satisfying rule now reports its defect; the known-silent
   ledger is empty.** COMM-205 claimed to check an arbitration clause's
