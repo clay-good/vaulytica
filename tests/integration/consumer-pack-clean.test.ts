@@ -74,6 +74,62 @@ const CLEAN_DOCS: CleanDoc[] = [
     ],
   },
   {
+    playbook: "biometric-consent",
+    columns: ["PRV-101", "PRV-102", "PRV-103", "PRV-104", "PRV-105", "PRV-106"],
+    sections: [
+      [
+        "1. Written Release",
+        "Before we collect, capture, or store any biometric identifier or biometric information, we obtain your written release and informed written consent as set out below.",
+      ],
+      [
+        "2. Purpose",
+        "We collect your fingerprint and facial geometry for the specific purpose of timekeeping and secure facility access, and for no other purpose.",
+      ],
+      [
+        "3. Length of Term",
+        "We will retain your biometric data for the length of the term of your employment and no longer than required to carry out the stated purpose.",
+      ],
+      [
+        "4. Retention and Destruction",
+        "We maintain a publicly available written retention schedule and guidelines for permanently destroying your biometric identifiers when the initial purpose has been satisfied or within three years of your last interaction, whichever occurs first.",
+      ],
+      [
+        // Written in the first-person-plural voice a company actually uses:
+        // "We do not sell …". PRV-105 read `does not` but not `do not`, so
+        // this compliant § 15(c) recital drew a "not found" finding (fixed in
+        // the same change that added this entry).
+        "5. No Sale",
+        "We do not sell, lease, trade, or otherwise profit from your biometric identifiers or biometric information.",
+      ],
+      [
+        "6. Standard of Care",
+        "We store, transmit, and protect your biometric data using a reasonable standard of care within our industry and in a manner at least as protective as the manner we store other confidential information.",
+      ],
+    ],
+  },
+  {
+    playbook: "background-check-disclosure",
+    columns: ["EMP-148", "EMP-149", "EMP-150", "EMP-151", "EMP-152", "EMP-153"],
+    sections: [
+      [
+        "DISCLOSURE REGARDING BACKGROUND INVESTIGATION",
+        "In connection with your application for employment, we will obtain a consumer report and may obtain an investigative consumer report about you for employment purposes. This is a clear and conspicuous written disclosure, made in a document that consists solely of this disclosure.",
+      ],
+      [
+        "Your Rights",
+        "You have the right to request disclosure of the nature and scope of any investigative consumer report, which concerns information on your character, general reputation, and mode of living, by sending a written request. A Summary of Your Rights Under the Fair Credit Reporting Act is provided to you with this disclosure.",
+      ],
+      [
+        "Adverse Action",
+        "If we intend to take adverse action based in whole or in part on the report, we will first provide you a pre-adverse action notice, a copy of the report, and the Summary of Rights, and after a reasonable period we will send an adverse action notice.",
+      ],
+      [
+        "AUTHORIZATION",
+        "I hereby authorize the Company to obtain a consumer report and investigative consumer report about me for employment purposes. I give my written authorization. Signature of Applicant and Date below.",
+      ],
+    ],
+  },
+  {
     playbook: "auto-renewal-terms",
     columns: ["COMM-231", "COMM-232", "COMM-233", "COMM-234", "COMM-235", "COMM-236"],
     sections: [

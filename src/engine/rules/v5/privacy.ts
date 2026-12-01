@@ -99,6 +99,12 @@ const BIOMETRIC = pack("biometric-consent", C, [
   },
   {
     id: "PRV-105",
+    // 1.1.0 — the negation pillar read `does not` but not `do not`, so the
+    // first-person-plural phrasing a company actually writes — "We do not
+    // sell, lease, or trade your biometric data" — was read as silent and a
+    // compliant § 15(c) recital drew a "not found" finding. `do(?:es)?` reads
+    // both numbers.
+    ver: "1.1.0",
     name: "No sale, lease, or trade of biometric data",
     cite: stateLaw(
       "biometric-sale",
@@ -113,7 +119,7 @@ const BIOMETRIC = pack("biometric-consent", C, [
       // not'", which is not what § 15(c) is about. Word boundaries, and the
       // inflections the statute's own verbs actually take.
       /\b(?:sells?|selling|sale|leases?|leasing|trades?|trading|profits?|profiting)\b/i,
-      /(will\s+not|shall\s+not|must\s+not|does\s+not|prohibited)/i,
+      /(will\s+not|shall\s+not|must\s+not|do(?:es)?\s+not|prohibited)/i,
     ],
     all: true,
     why: "§ 15(c) prohibits selling, leasing, trading, or otherwise profiting from biometric data outright — there is no consent that cures it.",

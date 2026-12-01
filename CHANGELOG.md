@@ -5,6 +5,21 @@ All notable changes to this project will be documented in this file. Format adap
 ## [Unreleased]
 
 ### Fixed
+- **A compliant biometric-consent form was told it was missing its no-sale
+  clause.** PRV-105 (BIPA § 15(c)) requires a statement that the entity does
+  not sell, lease, or trade biometric data. Its negation pillar read `does not`
+  but not `do not`, so the first-person-plural voice a company actually writes
+  — "We do not sell, lease, or trade your biometric data" — was read as silent
+  and the compliant recital drew a "not found" finding. The pillar now reads
+  both numbers (`do(?:es)?\s+not`); the rule still fires on a document that
+  mentions a sale without prohibiting it. Found by the FP-hunt clean-document
+  method on a complete BIPA consent form. The biometric-consent `result_hash`
+  changes (and the secondary-family matrix of any document scanned against it);
+  no committed specimen gains or loses a finding. The `consumer-pack-clean`
+  guard now covers the biometric-consent and background-check-disclosure
+  families, so a compliant form of each is pinned to draw no missing-clause
+  finding.
+
 - **The last self-satisfying rule now reports its defect; the known-silent
   ledger is empty.** COMM-205 claimed to check an arbitration clause's
   "conspicuousness" — something word matching cannot judge, and which, as the
