@@ -285,6 +285,29 @@ describe("v6 applicability gates", () => {
     ).not.toBeNull();
   });
 
+  it("DISC-027 reads a privilege-log date in month-name form (v1.0.1)", () => {
+    // A privilege log dates entries "Date: March 3, 2025", not in ISO or slash
+    // form, and the date pillar read only the latter two.
+    for (const entry of [
+      "Entry 1. Date: March 3, 2025. Author: Jane Roe, counsel. Description: email with legal advice.",
+      "Entry 1. Date: Jan. 3, 2025. Author: Jane Roe, counsel. Description: memorandum.",
+      "Entry 1. Date: 3 March 2025. Author: Jane Roe, counsel. Description: memorandum.",
+    ]) {
+      expect(rule("DISC-027").check(doc("Privilege Log", entry)), entry).toBeNull();
+    }
+  });
+
+  it("DISC-027 still fires on a privilege log that gives no document date", () => {
+    expect(
+      rule("DISC-027").check(
+        doc(
+          "Privilege Log",
+          "Entry 1. Author: Jane Roe, counsel. Description: email about the matter.",
+        ),
+      ),
+    ).not.toBeNull();
+  });
+
   it("flags the 'subject to and without waiving' formulation only when it appears", () => {
     expect(
       rule("DISC-019").check(

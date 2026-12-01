@@ -5,6 +5,15 @@ All notable changes to this project will be documented in this file. Format adap
 ## [Unreleased]
 
 ### Fixed
+- **A privilege log that dated every entry was told it dated none.** DISC-027
+  (Rule 26(b)(5) document date) read ISO (2025-03-03) and slash (3/3/2025)
+  dates but not the spelled-out month-name form a privilege log actually uses —
+  "Date: March 3, 2025". The month-name forms ("March 3, 2025", "Jan. 3, 2025",
+  "3 March 2025") are now read, anchored by the four-digit year so a bare
+  "Exhibit 5" is not mistaken for a date; a log that gives no date still fires.
+  Found by the FP-hunt clean-document method; litigation-hold, demand-letter,
+  and cease-and-desist came back clean. Bumped DISC-027 to 1.0.1.
+
 - **A verified set of interrogatory answers was told its verification was
   missing.** DISC-022 (Rule 33(b)(5) verification, critical) required the
   attestation to read "the foregoing are/is" or "the answers are/is" as adjacent
