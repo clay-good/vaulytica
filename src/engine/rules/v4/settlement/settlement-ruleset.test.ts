@@ -72,6 +72,47 @@ describe("v4 Settlement — compliant release fixture", () => {
   });
 });
 
+describe("SET-002 — a future-claims carve-out is not a withheld release (v1.1.2)", () => {
+  const SET002 = SETTLEMENT_RULES.find((r) => r.id === "SET-002")!;
+  const broad =
+    "Each party releases any and all claims, known or unknown, arising out of the dispute.";
+
+  for (const carveOut of [
+    "This Release does not release any future claims arising from conduct occurring after the date of this Release.",
+    "This Release does not release claims arising after the Effective Date.",
+    "The Release does not release any unaccrued or subsequent claims.",
+  ]) {
+    it(`stays silent on a broad release that excludes: ${carveOut.slice(20, 55)}`, () => {
+      const ctx = withPb(buildContext(["Release", broad], ["Scope", carveOut]), RELEASE_PB);
+      expect(SET002.check(ctx)).toBeNull();
+    });
+  }
+
+  it("still reports a genuine refusal to release any claims", () => {
+    const ctx = withPb(
+      buildContext(
+        ["Release", broad],
+        [
+          "Carve-out",
+          "Notwithstanding the above, this document does not release any claims against the Company.",
+        ],
+      ),
+      RELEASE_PB,
+    );
+    const f = SET002.check(ctx);
+    expect(f?.title).toBe("Release of claims expressly withheld");
+  });
+
+  it("still reports a release that states no scope at all", () => {
+    const ctx = withPb(
+      buildContext(["Release", "The parties agree to settle the dispute and walk away."]),
+      RELEASE_PB,
+    );
+    const f = SET002.check(ctx);
+    expect(f?.title).toBe("Scope-of-release clause missing");
+  });
+});
+
 describe("v4 Settlement — failure cases", () => {
   it("SET-001 fires when release omits party identification", async () => {
     const ctx = withPb(

@@ -82,7 +82,11 @@ const RELEASE_RULES: Rule[] = [
   }),
   presence({
     id: "SET-002",
-    version: "1.1.1",
+    // 1.1.2 — a broad release that carves out future claims ("does not release
+    // any future claims arising from conduct after the date") tripped the
+    // express-denial frame, which read it as a release withheld. The carve-out
+    // is now excluded from that frame; a genuine refusal still reports.
+    version: "1.1.2",
     name: "Scope of released claims — broad release language",
     description:
       "Release must state the scope of claims released (known / unknown, past / present).",
@@ -117,7 +121,13 @@ const RELEASE_RULES: Rule[] = [
     // release this rule looks for — scored clean, while one merely silent on
     // scope fired.
     denied_if: [
-      /\b(?:shall|will|must|does|do|may|can|is|are)\s+not\s+releas\w+\b[^.]{0,60}?\b(?:any\s+and\s+all|each\s+and\s+every|known\s+or\s+unknown)?\s*claims?/i,
+      // The negative lookahead keeps a CARVE-OUT out of the refusal frame: "does
+      // not release any FUTURE claims", "does not release claims ARISING AFTER
+      // the Effective Date" is the standard limitation that a release reaches
+      // only accrued claims — not a refusal to release at all. Without it, a
+      // broadly-scoped release that simply excludes future claims was reported
+      // as a release expressly withheld.
+      /\b(?:shall|will|must|does|do|may|can|is|are)\s+not\s+releas\w+\b(?![^.]{0,70}?\b(?:future|subsequent|unaccrued|later|not\s+yet\s+accrued|arising\s+(?:after|from)|accruing\s+after|occurring\s+after|after\s+the\s+(?:date|effective|closing))\b)[^.]{0,60}?\b(?:any\s+and\s+all|each\s+and\s+every|known\s+or\s+unknown)?\s*claims?/i,
       /\bno\s+claims?\b[^.]{0,40}?\b(?:are|is)\s+(?:hereby\s+)?released/i,
       // Deliberately NO blanket "reserves all claims" frame: carving claims
       // out of a release ("Releasor reserves all claims arising after the

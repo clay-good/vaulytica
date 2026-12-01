@@ -5,6 +5,20 @@ All notable changes to this project will be documented in this file. Format adap
 ## [Unreleased]
 
 ### Fixed
+- **A broad mutual release that carved out future claims was told its release
+  was withheld.** SET-002 (scope of released claims, critical) carries an
+  express-denial frame that reports a settlement which releases nothing. Its
+  pattern "does not release … claims" also matched the standard limitation "does
+  not release any FUTURE claims arising from conduct after the date" — a release
+  reaches only accrued claims — so a properly broad release ("any and all
+  claims, known or unknown") drew a critical that its release was expressly
+  withheld. A negative lookahead now keeps a carve-out (future / subsequent /
+  unaccrued / arising-after) out of the refusal frame; a genuine "does not
+  release any claims" still reports the withheld release, and a release with no
+  scope language still reports the missing scope. Found by the FP-hunt
+  clean-document method; confidential-settlement, covenant-not-to-sue, and
+  tolling-agreement came back clean. Bumped SET-002 to 1.1.2.
+
 - **A privilege log that dated every entry was told it dated none.** DISC-027
   (Rule 26(b)(5) document date) read ISO (2025-03-03) and slash (3/3/2025)
   dates but not the spelled-out month-name form a privilege log actually uses —
