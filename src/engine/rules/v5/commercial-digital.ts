@@ -97,12 +97,28 @@ const WEBSITE_TOU = pack("website-terms-of-use", C, [
   },
   {
     id: "COMM-205",
-    ver: "1.1.0",
-    name: "Arbitration clause and class waiver conspicuousness",
+    // 2.0.0 — was "Arbitration clause and class waiver conspicuousness", a
+    // self-satisfying rule: its when-gate /arbitrat/i also matched pat[0]
+    // /arbitrat/i, so any document that opened the check satisfied it and it
+    // never fired. Conspicuousness is not something word matching can judge,
+    // and the clause's own `why` noted the FAA does not require it. The
+    // detectable, non-redundant term it bundled is the class-action waiver:
+    // arbitration is now the gate, the waiver is the term the document must
+    // carry, and the rule fires when a terms page compels arbitration but is
+    // silent on class treatment.
+    ver: "2.0.0",
+    name: "Class-action waiver accompanying the arbitration clause",
     cite: usc("9", "2", "Federal Arbitration Act — validity of arbitration agreements"),
-    pat: [/arbitrat/i, /(class\s+action\s+waiver|on\s+an\s+individual\s+basis|no\s+class)/i],
-    why: "Under the FAA the arbitration clause itself need not be specially conspicuous — a state rule requiring that is preempted (Doctor's Associates v. Casarotto, 517 U.S. 681 (1996)). What matters is reasonably conspicuous notice of the terms as a whole and manifested assent under state contract-formation law.",
-    fix: "Set the arbitration and class-waiver clause in a conspicuous, separately-headed section, in bold or capitals, and add an opt-out window with a stated method.",
+    // The waiver recognizer is DARK-004's (which answers the same "is a class
+    // waiver present?" question), so the two rules agree on what counts as a
+    // waiver and COMM-205 never reads a present one as absent. The negative
+    // lookbehind keeps "no class action waiver" from satisfying — an express
+    // denial of the waiver is an absence COMM-205 should report, not clear.
+    pat: [
+      /(?<!\b(?:no|without|not)\s)class\s+action\s+waiver|\bwaives?\b[^.]{0,120}(?:class\s+action|collective\s+action|representative\s+action|class\s+arbitration|class-wide)|\bindividual\s+capacity\b[^.]{0,90}?\bnot\s+as\s+(?:a\s+)?(?:plaintiff|class\s+member|representative)\b|\bnot\s+as\s+a\s+(?:plaintiff\s+or\s+)?class\s+member\b|\bon\s+an\s+individual\s+basis\b|class\s+or\s+representative\s+(?:action|proceeding|basis)/i,
+    ],
+    why: "AT&T Mobility v. Concepcion, 563 U.S. 333 (2011), upholds class-action waivers in consumer arbitration clauses against state unconscionability rules, and most consumer terms pair the two deliberately. An arbitration clause that omits the waiver gives up that protection and invites argument over class and representative claims that an explicit waiver forecloses.",
+    fix: "State that claims must be brought in an individual capacity and waive any class, collective, consolidated, or representative proceeding — in arbitration and in court — then add an opt-out window with a stated method.",
     when: [/arbitrat/i],
   },
   {

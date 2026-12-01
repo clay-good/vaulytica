@@ -5,6 +5,26 @@ All notable changes to this project will be documented in this file. Format adap
 ## [Unreleased]
 
 ### Fixed
+- **The last self-satisfying rule now reports its defect; the known-silent
+  ledger is empty.** COMM-205 claimed to check an arbitration clause's
+  "conspicuousness" — something word matching cannot judge, and which, as the
+  rule's own note said, the Federal Arbitration Act does not require. Its gate
+  and its first recognizer pattern were the same word (`arbitrat`), so any
+  document that opened the check satisfied it and it never fired. It is
+  reframed to the term it actually bundled and can detect: the **class-action
+  waiver**. Arbitration is now the gate; the rule fires when a terms page
+  compels arbitration but is silent on class treatment — or expressly disclaims
+  the waiver. It shares DARK-004's waiver recognizer, so the two agree on what
+  counts as a waiver (DARK-004 flags the arbitration-plus-waiver pairing as a
+  consumer dark pattern; COMM-205 flags its absence), and never reads a present
+  waiver as missing.
+
+  **The `result_hash` of every `website-terms-of-use` document changes**, and
+  of any document scanned against that playbook as a secondary family, because
+  the compliance matrix records the column's renamed, re-versioned (1.1.0 →
+  2.0.0) entry. No committed specimen gains or loses a finding: the terms
+  specimens carry no arbitration clause, so COMM-205 stays gated out of them.
+
 - **Six more rules stayed quiet on documents they exist to flag.** BNK-113,
   COMM-204, EMP-151, EST-423 and RE-141 accepted a mention of their topic as
   the term they ask for: "built before 1978" passed the check for a lead-paint

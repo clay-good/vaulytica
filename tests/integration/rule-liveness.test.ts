@@ -111,11 +111,14 @@ const EXPECTED_PACK_RULES = 27;
  * Of those 19, 13 only lacked a document, five were satisfied by their own
  * topic, and PLDG-011 could not read "lacks". `fix-remaining-silent-rules`
  * repaired six more, five of them satisfied by their own topic. CHOICE-002
- * tested the length of a value that is never that short. What remains:
- *
- *   COMM-205 is SELF-SATISFYING. A `pack()` column is satisfied by ANY ONE of
- *   its `pat` patterns (`require_all_present` defaults to false), and every
- *   trigger that opens this one also satisfies it.
+ * tested the length of a value that is never that short. The last entry,
+ * COMM-205, was SELF-SATISFYING — a `pack()` column is satisfied by ANY ONE of
+ * its `pat` patterns (`require_all_present` defaults to false), and the trigger
+ * that opened it (`arbitrat`) was also its first pattern. It was reframed from
+ * an unjudgeable "conspicuousness" check to the term it bundled and can detect
+ * — the class-action waiver — with arbitration as the gate and the waiver as
+ * the required term. The ledger is now empty: every shipped rule has executed
+ * evidence that it can fire.
  *
  * 🚨 Do not clear a partly self-satisfying rule with a fixture that uses its
  * rarer trigger. Before its repair, RE-141 fired on "built in 1962", so one
@@ -153,7 +156,7 @@ const EXPECTED_PACK_RULES = 27;
  * would have read as settled for both, and the fixture that disproved it for
  * one would never have been written.
  */
-const KNOWN_SILENT: readonly string[] = ["COMM-205"];
+const KNOWN_SILENT: readonly string[] = [];
 
 function catalog(): Map<string, Rule> {
   return new Map([...BASE_RULES, ...OPT_IN_PACK_RULES].map((r) => [r.id, r]));
