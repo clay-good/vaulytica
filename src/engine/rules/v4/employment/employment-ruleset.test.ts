@@ -166,6 +166,21 @@ describe("v4 Employment — failure cases", () => {
     expect(nyRun.findings.some((f) => f.rule_id === "EMP-023")).toBe(false);
   });
 
+  it("EMP-023 reads the § symbol and the statutory 'does not know or suspect' (v1.3.0)", async () => {
+    // The statute is cited with the section symbol, and § 1542's own text reads
+    // "does not know or suspect" — the old patterns wanted the word "section"
+    // and "do not know or suspect", so a verbatim waiver read as missing.
+    const ctx = withPb(
+      buildContext([
+        "Separation Agreement",
+        "This Agreement is governed by California law. Employee waives the protection of California Civil Code § 1542, which provides that a general release does not extend to claims the releasing party does not know or suspect to exist in their favor at the time of signing.",
+      ]),
+      SEPARATION_PB,
+    );
+    const run = await runEngine({ rules: EMPLOYMENT_RULES, ctx, source_file: SRC });
+    expect(run.findings.some((f) => f.rule_id === "EMP-023")).toBe(false);
+  });
+
   it("EMP-015 / EMP-016 read the 'twenty-one (21) days' / 'seven (7) days' OWBPA form (v1.1.0)", async () => {
     const ctx = withPb(
       buildContext([

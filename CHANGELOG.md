@@ -5,6 +5,19 @@ All notable changes to this project will be documented in this file. Format adap
 ## [Unreleased]
 
 ### Fixed
+- **A California separation that quoted Civil Code § 1542 verbatim was told the
+  waiver was missing.** EMP-023 (California § 1542 waiver) had both of its
+  present-patterns tuned away from how the waiver is actually written: it read
+  the WORD "section 1542" but not the section SYMBOL "§ 1542" that every waiver
+  uses, and it wanted "do not know or suspect" while § 1542's own statutory text
+  reads "DOES not know or suspect". A separation that waived § 1542 in the
+  statutory form matched neither pattern and drew the "waiver missing" finding.
+  Both patterns now read the symbol and the third-person statutory phrasing; the
+  rule still fires on a California separation that omits the waiver, and stays
+  silent outside California. Found by the FP-hunt clean-document method —
+  offer-letter, promissory-note, section-83b-election, and rsu-grant came back
+  clean. Bumped EMP-023 to 1.3.0.
+
 - **A pilot agreement that said exactly what happens when the pilot ends was
   told it said nothing.** PILOT-003 (conversion to a paid agreement, or none)
   read "subscription" only as an adjective ("subscription agreement/contract/

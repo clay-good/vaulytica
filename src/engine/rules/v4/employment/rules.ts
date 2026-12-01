@@ -603,7 +603,13 @@ const SEPARATION_RULES: Rule[] = [
   }),
   presence({
     id: "EMP-023",
-    version: "1.2.0",
+    // 1.3.0 — both present-patterns missed the way a § 1542 waiver is actually
+    // written. The statute is cited with the SECTION SYMBOL ("§ 1542"), not the
+    // word "section", so the first pattern never fired on a real waiver; and the
+    // statutory text itself reads "does not know or suspect" (third person),
+    // while the pattern wanted "do not know or suspect". A separation that
+    // quoted § 1542 verbatim was told the waiver was missing.
+    version: "1.3.0",
     name: "California — § 1542 waiver (if applicable)",
     description:
       "California separations should include the § 1542 waiver to release unknown claims.",
@@ -619,8 +625,8 @@ const SEPARATION_RULES: Rule[] = [
       "For California employees, releases do not cover unknown claims unless § 1542 is specifically waived.",
     recommendation: "If California law applies, add a § 1542 waiver with the statutory text.",
     present_patterns: [
-      /(?:section|sec\.)\s+1542/i,
-      /(unknown\s+claims|do\s+not\s+know\s+or\s+suspect)/is,
+      /(?:section|sec\.|§)\s*1542/i,
+      /(unknown\s+claims|do(?:es)?\s+not\s+know\s+or\s+suspect)/is,
     ],
     // § 1542 is a California statute; a separation under another state's law is
     // not missing it. Gate on a California connection, matching SET-003.
