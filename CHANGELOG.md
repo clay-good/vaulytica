@@ -25,6 +25,15 @@ All notable changes to this project will be documented in this file. Format adap
   2.0.0) entry. No committed specimen gains or loses a finding: the terms
   specimens carry no arbitration clause, so COMM-205 stays gated out of them.
 
+  A standing guard pins the compliant direction: a complete, professionally-
+  drafted Terms of Use satisfies all six `website-terms-of-use` columns and
+  draws no missing-clause finding (`website-terms-clean.test.ts`). With
+  `rule-liveness` proving each column can fire on absence, the two bracket every
+  column — fires when the clause is gone, silent when it is present — so a future
+  tightening of COMM-205's waiver recognizer that stopped reading the standard
+  "individual capacity … not as a plaintiff or class member" form would fail
+  here rather than in production.
+
 - **Six more rules stayed quiet on documents they exist to flag.** BNK-113,
   COMM-204, EMP-151, EST-423 and RE-141 accepted a mention of their topic as
   the term they ask for: "built before 1978" passed the check for a lead-paint
