@@ -555,11 +555,18 @@ const PRIV_LOG = pack("privilege-log", C, [
   },
   {
     id: "DISC-029",
+    // 1.1.0 — a privilege log carries its identifier ABBREVIATED, "Control
+    // No.: ACME-PRIV-00001", not spelled out "control number", and it numbers
+    // per entry by LABELLING the rows "Entry 1 / Entry 2". The first pillar read
+    // only the spelled-out "control number" and the second wanted the literal
+    // "each entry", so a log that assigned a control number to every row in the
+    // standard form was told it had assigned none.
+    ver: "1.1.0",
     name: "Bates or control number for each entry",
     cite: practice("privilege-log-identifiers", "unique identifiers on a privilege log"),
     pat: [
-      /(bates|control\s+number|document\s+id|beg\s?bates)/i,
-      /(each\s+(entry|document)|log\s+entry|number)/i,
+      /(bates|control\s+(?:number|no\.?)|document\s+id|beg\s?bates)/i,
+      /(each\s+(?:entry|document)|log\s+entry|\bentry\s+\d|\bno\.?\s*:|number)/i,
     ],
     all: true,
     why: "Entries need stable identifiers so a challenge, an in camera submission, and a later production of the same document all refer to the same thing.",
@@ -738,12 +745,18 @@ const DEPO = pack("deposition-notice", C, [
   },
   {
     id: "DISC-040",
-    ver: "1.1.0",
+    // 1.2.0 — the production pillar read "requested to be PRODUCED" (past
+    // participle) but not the active "requested to PRODUCE", and its list of
+    // where the request lives (schedule, exhibit, annex, appendix) omitted the
+    // commonest label of all, "Attachment A". A notice that asked a party
+    // deponent to produce the documents listed in an attachment — ordinary
+    // Rule 30(b)(2) drafting — was told it requested nothing.
+    ver: "1.2.0",
     name: "Documents requested with the deposition",
     cite: frcp("30(b)(2)", "depositions — producing documents"),
     pat: [
       /(document|material|produce)/i,
-      /(rule\s+34|attached|(?:schedule|exhibit|annexure|annex|appendix)\s+[a-z]|request(ed)?\s+(to\s+be\s+)?produced|subpoena\s+duces\s+tecum)/i,
+      /(rule\s+34|attached|(?:schedule|exhibit|annexure|annex|appendix|attachment)\s+[a-z]|request(?:ed|s)?\s+(?:to\s+)?(?:be\s+)?produce(?:d)?|subpoena\s+duces\s+tecum)/i,
     ],
     all: true,
     why: "Under Rule 30(b)(2), only a notice to a party deponent may carry a Rule 34 request, and that party gets the full Rule 34 response period, not until the deposition date. A nonparty's documents require a Rule 45 subpoena.",

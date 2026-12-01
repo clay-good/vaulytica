@@ -5,6 +5,23 @@ All notable changes to this project will be documented in this file. Format adap
 ## [Unreleased]
 
 ### Fixed
+- **Three litigation documents drawn exactly as their rules require were told
+  they were deficient.** The FP-hunt clean-document method on six v6 litigation
+  families found three recognizers too narrow for the standard drafting:
+  (1) PLDG-005 (Rule 9(b) fraud particularity, critical) wanted an APPROXIMATE
+  date ("on or about") and had no form for the exact date a pleader states when
+  known ("on February 2, 2023"), nor for the "with particularity" / "time,
+  place, speaker, and content" recitals — so a fully particular fraud count read
+  as generalized; (2) DISC-040 (documents requested with a deposition) read
+  "requested to be PRODUCED" but not the active "requested to PRODUCE", and its
+  list of where the request lives omitted "Attachment A"; (3) DISC-029 (Bates or
+  control number on a privilege log) read the spelled-out "control number" but
+  not the abbreviated "Control No.", and wanted the literal "each entry" rather
+  than the "Entry 1 / Entry 2" row labels a log actually uses. All three still
+  fire when the term is genuinely absent. Bumped PLDG-005 to 1.1.0, DISC-029 to
+  1.1.0, and DISC-040 to 1.2.0. The other three families (answer,
+  interrogatories, discovery-responses) came back clean.
+
 - **A contingency agreement that reserved the settlement decision to the client
   was told it had not.** ENG-013 (client's settlement authority, critical,
   Rule 1.2(a)) read "will not settle WITHOUT …" only with the two words

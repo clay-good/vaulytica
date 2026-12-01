@@ -100,11 +100,19 @@ const COMPLAINT = pack("complaint", C, [
   },
   {
     id: "PLDG-005",
+    // 1.1.0 — the particularity pillar wanted an APPROXIMATE date ("on or about
+    // <month> <day>"), but a pleader who knows the date pleads it exactly ("on
+    // February 2, 2023"), and it had no form for the two commonest particularity
+    // recitals: the express "stated WITH PARTICULARITY" and the Rule 9(b)
+    // elements named ("the time, place, speaker, and content"). A complaint that
+    // pleaded fraud with a specific date, speaker, content, and falsity — the
+    // whole of Rule 9(b) — was told at `critical` that it had pleaded none of it.
+    ver: "1.1.0",
     name: "Rule 9(b) particularity for fraud or mistake",
     cite: frcp("9(b)", "pleading special matters — fraud or mistake"),
     pat: [
       /(fraud|misrepresent|mistake|conceal)/i,
-      /(on\s+or\s+about\s+\w+\s+\d{1,2}|specifically\s+(stated|alleged)|who,?\s+what,?\s+when|the\s+following\s+statements?\s+(were|was)\s+made)/i,
+      /(on\s+(?:or\s+about\s+)?\w+\s+\d{1,2},?\s+\d{4}|specifically\s+(?:stated|alleged)|who,?\s+what,?\s+when|the\s+following\s+statements?\s+(?:were|was)\s+made|with\s+particularity|particulars?\s+of\s+the\s+(?:fraud|misrepresentation))/i,
     ],
     all: true,
     why: "Rule 9(b) requires the circumstances of fraud or mistake to be stated with particularity — the who, what, when, where, and how. Generalized fraud allegations are the most commonly dismissed pleading defect in federal practice.",

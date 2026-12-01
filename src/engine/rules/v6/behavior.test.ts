@@ -935,3 +935,85 @@ describe("DISC-010 — the relevant period as a date range", () => {
     expect(fires('"Shipment" means any transport of goods tendered to You.')).toBe(true);
   });
 });
+
+describe("PLDG-005 — fraud pleaded with the particularity Rule 9(b) wants (v1.1.0)", () => {
+  // The pleader who knows the date states it exactly ("on February 2, 2023"),
+  // not "on or about", and recites "with particularity"/the 9(b) elements —
+  // none of which the old approximate-date-only pillar read.
+  it("reads an exact date plus a 'with particularity' recital", () => {
+    expect(
+      rule("PLDG-005").check(
+        doc(
+          "Complaint",
+          "Defendant represented on February 2, 2023 to Plaintiff's purchasing officer that it held sufficient inventory to perform, knowing that representation was false. These circumstances of fraud are stated with particularity as to the time, place, speaker, and content of the misrepresentation.",
+        ),
+      ),
+    ).toBeNull();
+  });
+
+  it("still fires on a generalized fraud allegation with no particulars", () => {
+    expect(
+      rule("PLDG-005").check(
+        doc(
+          "Complaint",
+          "Defendant defrauded Plaintiff by making false statements to induce the contract.",
+        ),
+      ),
+    ).not.toBeNull();
+  });
+});
+
+describe("DISC-040 — the documents a deposition notice actually requests (v1.2.0)", () => {
+  // "requested to PRODUCE ... listed in Attachment A" is the ordinary form; the
+  // old pillar wanted "produced" (past participle) and never listed "attachment".
+  it("reads 'requested to produce ... listed in Attachment A'", () => {
+    expect(
+      rule("DISC-040").check(
+        doc(
+          "Notice of Deposition of Defendant",
+          "Under Rule 30(b)(2), the deponent is requested to produce at the deposition the documents listed in Attachment A.",
+        ),
+      ),
+    ).toBeNull();
+  });
+
+  it("still fires on a notice that mentions documents but requests none", () => {
+    // The `when` gate is tripped by "documents", but the notice never asks the
+    // deponent to produce anything — no attachment, schedule, or Rule 34 request.
+    expect(
+      rule("DISC-040").check(
+        doc(
+          "Notice of Deposition of Defendant",
+          "The deponent should review the relevant documents before the deposition, which will be recorded stenographically.",
+        ),
+      ),
+    ).not.toBeNull();
+  });
+});
+
+describe("DISC-029 — the control number a privilege log actually assigns (v1.1.0)", () => {
+  // A log abbreviates "Control No.: ACME-PRIV-00001" and numbers per row by
+  // labelling "Entry 1 / Entry 2"; the old pillars wanted the spelled-out
+  // "control number" and the literal "each entry".
+  it("reads 'Control No.:' assigned to a labelled entry", () => {
+    expect(
+      rule("DISC-029").check(
+        doc(
+          "Defendant's Privilege Log",
+          "Entry 1\nControl No.: MSC-PRIV-00001\nDate: March 3, 2024\nDescription: Confidential email from counsel providing legal advice.",
+        ),
+      ),
+    ).toBeNull();
+  });
+
+  it("still fires on a log with no identifiers at all", () => {
+    expect(
+      rule("DISC-029").check(
+        doc(
+          "Defendant's Privilege Log",
+          "This log describes each withheld document by its date, author, and recipients.",
+        ),
+      ),
+    ).not.toBeNull();
+  });
+});
