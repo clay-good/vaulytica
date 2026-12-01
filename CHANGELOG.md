@@ -5,6 +5,19 @@ All notable changes to this project will be documented in this file. Format adap
 ## [Unreleased]
 
 ### Fixed
+- **A contingency agreement that reserved the settlement decision to the client
+  was told it had not.** ENG-013 (client's settlement authority, critical,
+  Rule 1.2(a)) read "will not settle WITHOUT …" only with the two words
+  adjacent, but the ordinary drafting puts the object between them ("will not
+  settle THE CLAIM without the client's approval"), and the column had no form
+  at all for the equally common "the decision whether to settle is the client's
+  alone" / "rests with the client" phrasing. The recognizer now tolerates the
+  object before "without" and reads the "decision … to settle … is/rests …
+  client" form; it still fires when the firm keeps the settlement decision for
+  itself. Found by the FP-hunt clean-document method — engagement-letter,
+  flat-fee-agreement, and limited-scope-representation came back clean. Bumped
+  ENG-013 to 1.1.0.
+
 - **A joint-representation waiver written as an agreement was told it named no
   clients and stated no conflict consequence.** Two Rule 1.7 columns were tuned
   for the LETTER form that addresses "you": ENG-021 (identify every jointly

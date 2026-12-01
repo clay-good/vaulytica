@@ -739,6 +739,45 @@ describe("the exclusion a fee agreement actually writes", () => {
   });
 });
 
+describe("the settlement authority a fee agreement actually reserves (v1.1.0)", () => {
+  // "will not settle THE CLAIM without the client's approval" puts the object
+  // between the verb and "without", and "the decision whether to settle is the
+  // client's alone" carries none of the adjacent tokens ENG-013 wanted — both
+  // are the ordinary drafting of the reservation Rule 1.2(a) requires.
+  it("ENG-013 reads 'will not settle the claim without the client's approval'", () => {
+    expect(
+      rule("ENG-013").check(
+        doc(
+          "Contingency Fee Agreement",
+          "The Firm will present every settlement offer to the Client and will not settle the claim without the Client's approval.",
+        ),
+      ),
+    ).toBeNull();
+  });
+
+  it("ENG-013 reads 'the decision whether to settle is the client's alone'", () => {
+    expect(
+      rule("ENG-013").check(
+        doc(
+          "Contingency Fee Agreement",
+          "The decision whether to settle is the Client's alone, and the Firm will present every offer it receives.",
+        ),
+      ),
+    ).toBeNull();
+  });
+
+  it("ENG-013 still fires when the firm keeps the settlement decision", () => {
+    expect(
+      rule("ENG-013").check(
+        doc(
+          "Contingency Fee Agreement",
+          "The Firm may accept or reject any settlement offer it considers reasonable and will notify the Client of the result.",
+        ),
+      ),
+    ).not.toBeNull();
+  });
+});
+
 describe("a deposition notice names its deponent", () => {
   // DISC-037 wanted Rule 30(b)(1)'s own vocabulary — "the name of the deponent
   // is" — which no compliant notice contains. A notice NAMES the person.

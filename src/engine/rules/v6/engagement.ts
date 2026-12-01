@@ -229,11 +229,19 @@ const CONTINGENCY = pack("contingency-fee-agreement", C, [
   },
   {
     id: "ENG-013",
+    // 1.1.0 — the authority pillar read "will not settle WITHOUT …" only when
+    // the two words were adjacent, but the commonest drafting puts the object
+    // between them ("will not settle the claim without the client's approval"),
+    // and it had no form at all for the equally common "the decision whether to
+    // settle is the client's alone" / "rests with the client" phrasing. A
+    // contingency agreement that reserved the settlement decision to the client
+    // exactly as Rule 1.2(a) requires was told at `critical` that it had not.
+    ver: "1.1.0",
     name: "Client's settlement authority",
     cite: modelRule("1.2(a)", "allocation of authority — the client decides whether to settle"),
     pat: [
       /(settle|settlement)/i,
-      /(client(\s+alone)?\s+(shall\s+)?(decide|has\s+the\s+(sole\s+)?(right|authority))|your\s+decision|will\s+not\s+settle\s+without)/i,
+      /(client(?:\s+alone)?\s+(?:shall\s+)?(?:decides?|has\s+the\s+(?:sole\s+)?(?:right|authority))|your\s+decision|(?:decision|choice)\b[^.]{0,20}?\bsettle\b[^.]{0,40}?\b(?:is|rests|belongs|remains)\b[^.]{0,30}?\bclient|will\s+not\s+settle\b[^.]{0,40}?\bwithout)/i,
     ],
     all: true,
     why: "Rule 1.2(a) reserves the settlement decision to the client. Contingency agreements that read as though counsel may accept an offer are unenforceable on that point and invite a malpractice claim.",
