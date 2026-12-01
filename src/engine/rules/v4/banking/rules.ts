@@ -572,7 +572,12 @@ const SECURITY_AGREEMENT_RULES: Rule[] = [
     // ("and"), but the patterns were a synonym OR: the ownership representation and the no-liens representation are distinct pillars, and `(own(s|ership)|title)` alone is satisfied by the word "title" in a signature block.
     // The check could not fire on a document that carried nothing but
     // execution boilerplate.
-    version: "1.0.1",
+    // 1.0.2 — the no-liens pillar expected the noun immediately after
+    // "any"/"all" ("free and clear of any liens"), so "free and clear of any
+    // OTHER lien" — the standard phrase, where "other" distinguishes the lien
+    // being granted — and "liens and encumbrances" were missed. An optional
+    // intervening "other"/"such" and an "encumbrance" synonym now read them.
+    version: "1.0.2",
     name: "Debtor representations as to ownership / no liens",
     description: "Debtor must represent it owns the collateral free of competing liens.",
     citation: ucc("9-203(b)(2)", "Debtor rights"),
@@ -593,7 +598,7 @@ const SECURITY_AGREEMENT_RULES: Rule[] = [
       /(own(s|ership)|title)/i,
       // "free AND CLEAR of all liens" is the standard phrase; `free of` alone
       // missed it, which only became visible once the pillars were conjoined.
-      /(no\s+(competing\s+)?liens|free\s+(and\s+clear\s+)?of\s+(any\s+|all\s+)?liens?)/i,
+      /(no\s+(competing\s+)?(?:lien|encumbrance)s?|free\s+(?:and\s+clear\s+)?of\s+(?:any\s+and\s+all\s+|any\s+|all\s+)?(?:other\s+|such\s+)?(?:lien|encumbrance)s?)/i,
     ],
     require_all_present: true,
   }),

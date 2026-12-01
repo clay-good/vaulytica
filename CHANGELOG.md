@@ -5,6 +5,19 @@ All notable changes to this project will be documented in this file. Format adap
 ## [Unreleased]
 
 ### Fixed
+- **A security agreement was told it lacked the debtor's no-liens
+  representation it carried.** BNK-019's no-liens pillar expected the noun
+  immediately after "any"/"all" ("free and clear of any liens"), so the
+  standard phrase "free and clear of any OTHER lien" — where "other"
+  distinguishes the security interest being granted — and "liens and
+  encumbrances" were read as missing, and a compliant § 9-203(b)(2)
+  representation drew a critical. An optional intervening "other"/"such" and an
+  "encumbrance" synonym are now read; the conjunctive pillars still fire when
+  the ownership or the no-liens half is genuinely absent. Found by the FP-hunt
+  clean-document method; merger-agreement and stockholders-agreement came back
+  clean. Bumped BNK-019 to 1.0.2; the result_hash of documents that evaluate it
+  moves (metadata only — no committed fixture's findings change).
+
 - **An earnout agreement was told it lacked the change-of-control acceleration
   clause it stated.** MNA-070 read acceleration BEFORE the trigger ("all unpaid
   earnout payments accelerate upon a change of control") and the sale EVENT
