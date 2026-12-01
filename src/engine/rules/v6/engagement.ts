@@ -348,7 +348,13 @@ const FLAT_FEE = pack("flat-fee-agreement", C, [
 const JOINT_REP = pack("joint-representation-waiver", C, [
   {
     id: "ENG-021",
-    ver: "1.1.0",
+    // 1.2.0 — the second pillar read only the LETTER form (addressing "you").
+    // An AGREEMENT form names the clients as entities — "the Firm will jointly
+    // represent both Acme Corporation and Acme Holdings, Inc. (each a jointly
+    // represented client)" — and was told it identified none. "represent both
+    // …" (not only "both of you") and "jointly represented client(s)" are now
+    // read.
+    ver: "1.2.0",
     name: "Identification of every jointly represented client",
     cite: modelRule("1.7", "conflict of interest — current clients"),
     pat: [
@@ -356,8 +362,10 @@ const JOINT_REP = pack("joint-representation-waiver", C, [
       // A joint-representation letter identifies its clients by ADDRESSING
       // them — the address block, the salutation, the consent signature blocks
       // — and almost never says "the clients are". Requiring that made the
-      // column unsatisfiable by a well-drafted letter.
-      /(client(s)?\s+(are|is)|the\s+following\s+(parties|persons|entities)|you\s+have\s+each\s+asked|each\s+of\s+you\s+(?:has|have)\s+asked|represent(?:ing)?\s+both\s+of\s+you|(?:joint|common)\s+representation\s+of)/i,
+      // column unsatisfiable by a well-drafted letter. An agreement instead
+      // names them: "represent both X and Y", "each a jointly represented
+      // client".
+      /(client(s)?\s+(are|is)|the\s+following\s+(parties|persons|entities)|you\s+have\s+each\s+asked|each\s+of\s+you\s+(?:has|have)\s+asked|represent(?:ing)?\s+both\b|(?:joint|common)\s+representation\s+of|(?:jointly|commonly)\s+represented\s+clients?)/i,
     ],
     all: true,
     why: "A joint-representation waiver that does not name every client cannot establish informed consent from each of them, which is the only thing that makes the joint representation permissible.",
@@ -382,7 +390,11 @@ const JOINT_REP = pack("joint-representation-waiver", C, [
   },
   {
     id: "ENG-023",
-    ver: "1.1.0",
+    // 1.2.0 — "if an actual conflict LATER develops" (the name itself) put
+    // "later" between the noun and the verb, and the pillar wanted them
+    // adjacent, so the clause the column is named for read as missing. The verb
+    // now attaches to the noun across a bounded window.
+    ver: "1.2.0",
     name: "Consequence if a conflict later develops",
     cite: modelRule(
       "1.7",
@@ -393,7 +405,7 @@ const JOINT_REP = pack("joint-representation-waiver", C, [
       // conflict becomes actual" as readily as "if a conflict arises", and a
       // section HEADED "What happens if a conflict becomes actual" was
       // reported as missing at `critical`.
-      /(if\s+(?:an?\s+)?(?:actual\s+)?(conflict|dispute|disagreement)\s+(arises|develops|becomes)|should\s+an?\s+(?:actual\s+)?(?:conflict|dispute|disagreement)|(?:conflict|dispute)\s+becomes\s+actual)/i,
+      /if\s+(?:an?\s+)?(?:actual\s+)?(?:conflict|dispute|disagreement)\b[^.]{0,20}?\b(?:aris\w+|develop\w+|becom\w+)|should\s+an?\s+(?:actual\s+)?(?:conflict|dispute|disagreement)|(?:conflict|dispute)\s+becomes\s+actual/i,
       /(withdraw|cease\s+to\s+represent|resign|may\s+be\s+required\s+to)/i,
     ],
     all: true,

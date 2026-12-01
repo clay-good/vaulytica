@@ -686,6 +686,30 @@ describe("a joint-representation waiver as a letter is written", () => {
       ),
     ).not.toBeNull();
   });
+
+  it("ENG-021 identifies clients named as entities in an agreement form (v1.2.0)", () => {
+    // An agreement, as opposed to a letter, names the clients rather than
+    // addressing "you".
+    expect(
+      rule("ENG-021").check(
+        doc(
+          "Joint Representation Engagement and Waiver",
+          "The Firm will jointly represent both Acme Corporation and Acme Holdings, Inc. (each a jointly represented client) in the transaction.",
+        ),
+      ),
+    ).toBeNull();
+  });
+
+  it("ENG-023 reads 'if a conflict LATER develops', with the adverb between noun and verb (v1.2.0)", () => {
+    expect(
+      rule("ENG-023").check(
+        doc(
+          "Joint Representation Engagement and Waiver",
+          "If an actual conflict later develops between the clients, the Firm may be required to withdraw from representing one or both clients.",
+        ),
+      ),
+    ).toBeNull();
+  });
 });
 
 describe("the exclusion a fee agreement actually writes", () => {

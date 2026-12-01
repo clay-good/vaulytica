@@ -5,6 +5,22 @@ All notable changes to this project will be documented in this file. Format adap
 ## [Unreleased]
 
 ### Fixed
+- **A joint-representation waiver written as an agreement was told it named no
+  clients and stated no conflict consequence.** Two Rule 1.7 columns were tuned
+  for the LETTER form that addresses "you": ENG-021 (identify every jointly
+  represented client) read "you have each asked" but not the agreement form
+  that names the clients as entities — "the Firm will jointly represent both
+  Acme Corporation and Acme Holdings, Inc. (each a jointly represented
+  client)"; and ENG-023 (consequence if a conflict later develops) required
+  "conflict develops" as adjacent words, so "if an actual conflict LATER
+  develops" — the column's own name — put the adverb between the noun and the
+  verb and read as missing. ENG-021 now reads "represent both …" and "jointly
+  represented client(s)"; ENG-023 lets the verb attach to the noun across a
+  bounded window. Both still fire when the clause is genuinely absent. Found by
+  the FP-hunt clean-document method; consent-judgment, stipulation-of-dismissal,
+  and expert-witness-retention came back clean, and the caption column SET-101
+  correctly read the heading-form caption. Bumped ENG-021 and ENG-023 to 1.2.0.
+
 - **A broad mutual release that carved out future claims was told its release
   was withheld.** SET-002 (scope of released claims, critical) carries an
   express-denial frame that reports a settlement which releases nothing. Its
