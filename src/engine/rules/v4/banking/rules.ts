@@ -485,7 +485,17 @@ const SECURITY_AGREEMENT_RULES: Rule[] = [
   }),
   presence({
     id: "BNK-015",
-    version: "1.1.0",
+    // 1.2.0 — the generic express-denial frames read "no <…> security interest
+    // … has been granted", which also matched the ownership representation every
+    // security agreement carries: "no OTHER security interest has been granted
+    // in the Collateral" (a no-competing-liens rep that presupposes THIS grant
+    // exists). A properly granted interest was reported as expressly denied at
+    // `critical`. Replaced the generic spread with grant-denial frames that
+    // require "security interest" adjacent to the negation or the grant verb, so
+    // "no OTHER security interest" (filler between "no" and the topic) no longer
+    // reads as a denial; genuine denials ("does not grant", "grants no", "no
+    // security interest is created/granted") still fire.
+    version: "1.2.0",
     name: "Granting clause — grant of security interest",
     description:
       "Security agreement must contain an operative granting clause creating the security interest.",
@@ -501,12 +511,21 @@ const SECURITY_AGREEMENT_RULES: Rule[] = [
       /(grants?|hereby\s+grants?|assigns?\s+and\s+grants?).{0,80}security\s+interest/is,
       /security\s+interest/i,
     ],
+    // Grant-denial frames only. The topic must sit adjacent to the negation or
+    // the grant verb — "no OTHER security interest has been granted" (the
+    // no-competing-liens ownership rep) is a filler word away from "no" and is
+    // deliberately not reached.
     denied_if: [
-      ...expressDenial(String.raw`security\s+interest`),
-      // The granting clause names the secured party between the verb and the
-      // topic ("does not grant Secured Party any security interest"), which is
-      // one word more than the shared frames' gap allows.
-      /\b(?:do|does|shall|will|must)\s+not\s+grant\b[^.]{0,40}?security\s+interest/i,
+      // "(does/shall/is/hereby) not grant … security interest" — the secured
+      // party may sit between the verb and the topic.
+      /\b(?:do|does|shall|will|must|is|are|hereby)\s+not\s+grant\b[^.]{0,40}?security\s+interest/i,
+      // "grants no security interest"
+      /\bgrants?\s+no\s+security\s+interest/i,
+      // "no security interest is/has been created or granted" (no filler before
+      // the topic, so "no OTHER security interest" cannot match)
+      /\bno\s+security\s+interest\s+(?:is|are|shall\s+be|will\s+be|must\s+be|has\s+been|have\s+been)\s+(?:created|granted|conveyed)/i,
+      // topic-first: "the security interest … is not created/granted"
+      /security\s+interest\b[^.]{0,40}?\b(?:is|are|shall|will|must)\s+not\s+(?:be\s+)?(?:created|granted|conveyed)/i,
     ],
     denied_title: "Grant of a security interest expressly denied",
     denied_description:

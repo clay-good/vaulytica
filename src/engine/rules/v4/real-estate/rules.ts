@@ -54,7 +54,12 @@ const language = (s: Omit<V4LanguageSpec, "category">): Rule =>
 const NET_LEASE_RULES: Rule[] = [
   presence({
     id: "RE-001",
-    version: "1.3.0",
+    // 1.4.0 — the tax pillar read "real estate taxes" with a space but not
+    // "real-estate taxes" with the hyphen a careful drafter uses on the
+    // compound modifier (the rule's own missing_description writes it that way).
+    // A NNN lease that allocated hyphenated "real-estate taxes" to the tenant
+    // was told it allocated nothing, at `critical`.
+    version: "1.4.0",
     name: "Triple-net (NNN) cost allocation stated",
     description:
       "Net lease must specify which expenses (real estate taxes, insurance, CAM / operating expenses) pass through to tenant.",
@@ -83,7 +88,7 @@ const NET_LEASE_RULES: Rule[] = [
       // common as "real estate taxes ... payable by Tenant", and the
       // one-directional form flagged the standard drafting once the pillars
       // were conjoined.
-      /(real\s+estate\s+taxes?.{0,80}(?:tenant|lessee)|(?:tenant|lessee).{0,80}real\s+estate\s+taxes?)/is,
+      /(real[\s-]+estate\s+taxes?.{0,80}(?:tenant|lessee)|(?:tenant|lessee).{0,80}real[\s-]+estate\s+taxes?)/is,
       // The third pillar demanded CAM / operating expenses — the MULTITENANT
       // vocabulary — from a family named "Single-Tenant Net Lease". An
       // absolute net lease has no common area and no landlord-billed expense
@@ -100,6 +105,11 @@ const NET_LEASE_RULES: Rule[] = [
   }),
   presence({
     id: "RE-002",
+    // 1.1.0 — same hyphen miss as RE-001: the first pillar read "real estate
+    // taxes" but not "real-estate taxes", so a tax clause written with the
+    // hyphen fell through to the (multitenant) "impositions / property taxes"
+    // pillar and the rule reported the mechanics missing.
+    version: "1.1.0",
     name: "Real-estate-tax pass-through mechanics",
     description:
       "Net lease should specify whether taxes are paid directly by tenant or reimbursed.",
@@ -116,7 +126,7 @@ const NET_LEASE_RULES: Rule[] = [
       "Direct payment shifts tax-bill risk; reimbursement keeps landlord on the bill and creates timing disputes.",
     recommendation:
       "Add a 'Taxes' clause specifying direct payment or estimated-and-reconciled reimbursement.",
-    present_patterns: [/real\s+estate\s+taxes?/i, /(impositions|property\s+taxes)/i],
+    present_patterns: [/real[\s-]+estate\s+taxes?/i, /(impositions|property\s+taxes)/i],
     default_severity: "warning",
   }),
   presence({

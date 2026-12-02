@@ -156,6 +156,13 @@ const CASES: [string, boolean, string][] = [
     false,
     "Debtor grants a security interest in all accounts and inventory. Secured Party's failure to perfect its security interest does not affect the validity of the grant.",
   ],
+  [
+    // The no-competing-liens ownership rep — presupposes THIS grant exists, and
+    // is not a denial of the granting clause (regression for v1.2.0).
+    "BNK-015",
+    false,
+    "To secure the Obligations, Debtor grants Secured Party a security interest in the Collateral. Debtor owns the Collateral free and clear of any other lien, except the security interest granted here, and no other security interest has been granted in the Collateral.",
+  ],
   // BNK-013 — TILA / Reg Z
   [
     "BNK-013",

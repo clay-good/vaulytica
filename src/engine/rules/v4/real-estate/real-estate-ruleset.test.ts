@@ -82,6 +82,21 @@ describe("v4 Real-estate — failure cases", () => {
     expect(run.findings.some((f) => f.rule_id === "RE-001")).toBe(true);
   });
 
+  it("RE-001 / RE-002 read the hyphenated 'real-estate taxes' (v1.4.0 / v1.1.0)", async () => {
+    // The compound modifier is as often hyphenated as spaced; the pillars read
+    // only the spaced form and reported a fully-allocating NNN lease as silent.
+    const ctx = withPb(
+      buildContext([
+        "Triple Net Lease",
+        "This is a triple-net (NNN) lease. As additional rent, Tenant is responsible for all real-estate taxes, insurance premiums, and operating expenses attributable to the premises, and will pay the real-estate taxes before they become delinquent.",
+      ]),
+      NET_LEASE_PB,
+    );
+    const run = await runEngine({ rules: REAL_ESTATE_RULES, ctx, source_file: SRC });
+    expect(run.findings.some((f) => f.rule_id === "RE-001")).toBe(false);
+    expect(run.findings.some((f) => f.rule_id === "RE-002")).toBe(false);
+  });
+
   it("RE-009 fires when PSA omits legal description", async () => {
     const ctx = withPb(
       buildContext([

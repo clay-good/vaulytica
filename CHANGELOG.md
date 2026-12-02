@@ -5,6 +5,27 @@ All notable changes to this project will be documented in this file. Format adap
 ## [Unreleased]
 
 ### Fixed
+- **A security agreement with a proper granting clause was told the grant was
+  expressly denied.** BNK-015 (granting clause) carries an express-denial frame
+  that outranks the presence check. Its generic frames matched "no OTHER
+  security interest has been granted in the Collateral" — the no-competing-liens
+  ownership representation every security agreement carries, which presupposes
+  that THIS grant exists — and reported a properly granted interest as denied at
+  critical. The denial frames are now grant-specific and require "security
+  interest" adjacent to the negation or grant verb, so the "no other …"
+  representation (a filler word away from "no") no longer reads as a denial;
+  genuine denials ("does not grant", "grants no security interest", "no security
+  interest is created") still fire. Bumped BNK-015 to 1.2.0.
+
+- **A triple-net lease that allocated "real-estate taxes" to the tenant was told
+  it allocated nothing.** RE-001 (NNN cost allocation, critical) and RE-002
+  (tax pass-through) read "real estate taxes" with a space but not the
+  hyphenated "real-estate taxes" a careful drafter uses on the compound modifier
+  (RE-001's own missing_description writes it with the hyphen). Both pillars now
+  accept the hyphen. Bumped RE-001 to 1.4.0 and RE-002 to 1.1.0. Found by the
+  FP-hunt clean-document method — real-estate-psa, phi-authorization, and
+  npp-acknowledgment came back clean.
+
 - **A California separation that quoted Civil Code § 1542 verbatim was told the
   waiver was missing.** EMP-023 (California § 1542 waiver) had both of its
   present-patterns tuned away from how the waiver is actually written: it read
