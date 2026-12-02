@@ -624,8 +624,13 @@ export function expandSurvivalSectionRefs(ctx: RuleContext, survivalText: string
   // "2", so every section after the first parenthetical was invisible. The
   // qualifier is dropped before the numbers are split out, so a numeral inside
   // it ("(other than Section 2.3)") cannot be mistaken for a listed section.
+  // The lead-in is a WORD (Section/Sec./Clause/Article/Art.) or the SECTION
+  // SYMBOL (§ / §§): "§§ 5, 7, and 9 survive" is the same enumeration as
+  // "Sections 5, 7, and 9 survive", and reading only the word form made the
+  // survival list notation-sensitive — the exact EMP-023 class, here across
+  // TEMP-006/007/012.
   const LIST =
-    /\b(?:Sections?|Secs?\.|Clauses?|Articles?|Arts?\.)\s+(\d+(?:\.\d+)*(?:\s*\([^()]{0,80}\))?(?:(?:\s*(?:,|and|&)\s*)+\d+(?:\.\d+)*(?:\s*\([^()]{0,80}\))?)*)/gi;
+    /(?:\b(?:Sections?|Secs?\.|Clauses?|Articles?|Arts?\.)\s+|§§?\s*)(\d+(?:\.\d+)*(?:\s*\([^()]{0,80}\))?(?:(?:\s*(?:,|and|&)\s*)+\d+(?:\.\d+)*(?:\s*\([^()]{0,80}\))?)*)/gi;
   // "Articles" belongs beside them. A long-form agreement divides itself into
   // Articles and its survival clause names them — "Articles 4, 6, 8 and 9
   // survive termination" — and a list that reads only Sections and Clauses
@@ -636,7 +641,7 @@ export function expandSurvivalSectionRefs(ctx: RuleContext, survivalText: string
   // only its first endpoint, so the sections in between were never
   // incorporated.
   const RANGE =
-    /\b(?:Sections?|Secs?\.|Clauses?|Articles?|Arts?\.)\s+(\d+)\s*(?:through|thru|to|[-–—])\s*(\d+)\b/gi;
+    /(?:\b(?:Sections?|Secs?\.|Clauses?|Articles?|Arts?\.)\s+|§§?\s*)(\d+)\s*(?:through|thru|to|[-–—])\s*(\d+)\b/gi;
   const nums = new Set<string>();
   LIST.lastIndex = 0;
   let m: RegExpExecArray | null;
@@ -676,7 +681,7 @@ export function expandSurvivalSectionRefs(ctx: RuleContext, survivalText: string
     // survive" was told it names neither the confidentiality section (6.3) nor
     // the indemnity (8.2) that it incorporates by number. The uppercase
     // lookahead keeps a sentence that merely opens on a numeral out.
-    const label = /^\s*(\d+(?:\.\d+){0,3})[.)]?\s+(?=[A-Z"\u201C(])/.exec(p.text)?.[1];
+    const label = /^\s*(?:\u00A7\u00A7?\s*)?(\d+(?:\.\d+){0,3})[.)]?\s+(?=[A-Z"\u201C(])/.exec(p.text)?.[1];
     // A reference to Section 6 incorporates 6.1, 6.2 and 6.3 — the survival
     // clause names the SECTION, and the obligations live in its subsections.
     if (label && (nums.has(label) || [...nums].some((n) => label.startsWith(`${n}.`)))) {
@@ -690,7 +695,7 @@ export function expandSurvivalSectionRefs(ctx: RuleContext, survivalText: string
   // missing from a list that names it. A matching heading brings its section.
   forEachSection(ctx.tree, (s) => {
     const label =
-      /^\s*(?:(?:(?:Section|Sec\.)|(?:Article|Art\.)|Clause)\s+)?(\d+(?:\.\d+){0,3})[.)]?\s+(?=[A-Z"\u201C(])/i.exec(
+      /^\s*(?:(?:Section|Sec\.|Article|Art\.|Clause)\s+|\u00A7\u00A7?\s*)?(\d+(?:\.\d+){0,3})[.)]?\s+(?=[A-Z"\u201C(])/i.exec(
         s.heading ?? "",
       )?.[1];
     if (!label || !(nums.has(label) || [...nums].some((n) => label.startsWith(`${n}.`)))) return;

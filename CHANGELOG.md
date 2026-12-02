@@ -5,6 +5,21 @@ All notable changes to this project will be documented in this file. Format adap
 ## [Unreleased]
 
 ### Fixed
+- **A survival clause that named its sections by the § symbol lost its
+  incorporated sections.** `expandSurvivalSectionRefs` — the helper TEMP-006
+  (survival present), TEMP-007 (survival completeness) and TEMP-012 (sticky
+  obligations) all read to pull a survival clause's numbered sections into the
+  text they audit — recognized the words "Section(s) / Sec. / Clause(s) /
+  Article(s)" but not the section symbol, so "§§ 5, 7, and 9 survive" (identical
+  in meaning to "Sections 5, 7, and 9 survive") incorporated nothing, and the
+  three rules then judged the survival clause on its bare sentence — reporting
+  confidentiality, indemnity, and payment as unnamed in a clause that names
+  them. Found by a metamorphic sweep (rewrite the corpus "Section N" → "§ N",
+  diff the findings): it moved findings on 51 specimens, all in this family. The
+  helper now reads the symbol in its list, range, and section-heading lookups.
+  Corpus-neutral (no specimen writes a survival list by symbol), so no finding
+  or golden changes; a unit test locks both notations to the same result.
+
 - **An endorsement that named its Coverage Part and an IRA with the standard
   NVCA termination were told they lacked clauses they carried.** Two narrow
   recognizers found by the FP-hunt clean-document method: INS-008 (coverage

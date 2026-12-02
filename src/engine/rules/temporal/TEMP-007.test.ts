@@ -82,3 +82,29 @@ describe("TEMP-007 — a category named only in a heading", () => {
     expect(TEMP_007.check(ctx)?.title).toMatch(/payment/);
   });
 });
+
+describe("the survival list resolves the § symbol like the word 'Section' (v1.7.0)", () => {
+  // "§§ 5 and 8 survive" is the same enumeration as "Sections 5 and 8 survive";
+  // reading only the word form made TEMP-006/007/012 notation-sensitive (the
+  // EMP-023 class). A survival clause that names its sections by symbol must
+  // incorporate them just the same.
+  const doc = (survival: string) =>
+    buildContext([
+      "5. Confidentiality",
+      "Each party shall keep the other's confidential information in confidence.",
+      "8. Indemnity",
+      "Supplier shall indemnify Customer against all third-party claims arising from the Services.",
+      "12. Term and Survival",
+      survival,
+    ]);
+
+  it("does not report confidentiality or indemnity missing when named by § symbol", () => {
+    expect(TEMP_007.check(doc("§§ 5 and 8 survive termination of this Agreement."))).toBeNull();
+  });
+
+  it("resolves the same clause written with the word 'Sections'", () => {
+    expect(
+      TEMP_007.check(doc("Sections 5 and 8 survive termination of this Agreement.")),
+    ).toBeNull();
+  });
+});
