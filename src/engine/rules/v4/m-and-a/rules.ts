@@ -158,7 +158,14 @@ const LOI_TERM_SHEET_RULES: Rule[] = [
   }),
   presence({
     id: "MNA-005",
-    version: "1.1.0",
+    // 1.2.0 — a merger structure is as often stated by its MECHANICS as by the
+    // "merger transaction" noun compound: "a merger of a Buyer subsidiary WITH
+    // AND INTO the Target, with the Target SURVIVING as a wholly owned
+    // subsidiary" is the ordinary way an LOI outlines a triangular merger, and
+    // it carried none of the three existing forms (it is not "reverse
+    // triangular merger" in those words, nor "merger transaction", nor "acquire
+    // the stock"). Added the merger-direction / surviving-entity form.
+    version: "1.2.0",
     name: "Transaction structure outline",
     description: "LOI should outline the transaction structure (stock vs asset vs merger).",
     citation: dealPoints("loi-structure", "LOI structure outline"),
@@ -172,6 +179,10 @@ const LOI_TERM_SHEET_RULES: Rule[] = [
     present_patterns: [
       /(stock|asset|merger|share)\s+(purchase|acquisition|transaction)/i,
       /reverse\s+(triangular\s+)?merger/i,
+      // Merger stated by its mechanics: "merge with and into", "surviving
+      // corporation / entity / as a subsidiary", "forward/reverse triangular
+      // merger".
+      /\bwith\s+and\s+into\b|\bsurviv\w+\s+(?:corporation|entity|company|subsidiary|as\b)|(?:forward|reverse)\s+(?:triangular\s+)?merger|\bmerge[sd]?\s+into\b/i,
       // The structure is as often stated as the operative verb + object —
       // "acquire all of the outstanding capital stock", "the acquisition of
       // all the equity", "purchase all of the assets" — not the "stock
@@ -1362,7 +1373,12 @@ const ESCROW_AGREEMENT_RULES: Rule[] = [
 const TSA_RULES: Rule[] = [
   presence({
     id: "MNA-055",
-    version: "1.2.0",
+    // 1.3.0 — the "services schedule" pillar required the plural, but a TSA
+    // just as often defines the attachment in the singular — "the Service
+    // Schedule attached as Exhibit A" — so a TSA whose services live on a named
+    // Service Schedule was told the scope schedule was missing. Made the plural
+    // optional.
+    version: "1.3.0",
     name: "Transition services scope / schedule",
     description: "TSA must include a scope schedule listing the services being provided.",
     citation: maPractice(
@@ -1392,7 +1408,7 @@ const TSA_RULES: Rule[] = [
     // Services enumerating each service, duration, and fee".
     present_patterns: [
       /schedule\s+(of\s+)?services/i,
-      /services\s+schedule/i,
+      /services?\s+schedule/i,
       /(?:service|services)\s+description/i,
       /description\s+of\s+(?:the\s+)?services/i,
       // "SCHEDULE A - SERVICES", "Exhibit 1: Services", "Annex B — Services".

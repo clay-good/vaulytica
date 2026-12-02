@@ -173,6 +173,37 @@ describe("v4 M&A — failure cases", () => {
     ).toBe(true);
   });
 
+  it("MNA-005 reads a merger stated by its mechanics ('with and into … surviving') (v1.2.0)", async () => {
+    const has = withPb(
+      buildContext([
+        "Letter of Intent",
+        "The transaction is structured as a merger of a Buyer subsidiary with and into the Target, with the Target surviving as a wholly owned subsidiary of the Buyer.",
+      ]),
+      LOI_PB,
+    );
+    expect(
+      (await runEngine({ rules: M_AND_A_RULES, ctx: has, source_file: SRC })).findings.some(
+        (f) => f.rule_id === "MNA-005",
+      ),
+    ).toBe(false);
+  });
+
+  it("MNA-055 reads a singular 'Service Schedule' (v1.3.0)", async () => {
+    const TSA_PB: Playbook = { id: "transition-services-agreement", version: "1.0.0" };
+    const has = withPb(
+      buildContext([
+        "Transition Services Agreement",
+        "The Provider will provide the transition services described on the Service Schedule attached as Exhibit A, which sets out each service, its scope, and the service level.",
+      ]),
+      TSA_PB,
+    );
+    expect(
+      (await runEngine({ rules: M_AND_A_RULES, ctx: has, source_file: SRC })).findings.some(
+        (f) => f.rule_id === "MNA-055",
+      ),
+    ).toBe(false);
+  });
+
   it("MNA-010 fires when SPA omits the operative purchase-and-sale clause", async () => {
     const ctx = withPb(
       buildContext([

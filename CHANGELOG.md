@@ -5,6 +5,19 @@ All notable changes to this project will be documented in this file. Format adap
 ## [Unreleased]
 
 ### Fixed
+- **An LOI that outlined its merger structure and a TSA with a Service Schedule
+  were told they lacked clauses they carried.** Two narrow recognizers found by
+  the FP-hunt clean-document method: MNA-005 (transaction-structure outline) read
+  "merger transaction / acquisition" and "reverse triangular merger" but not a
+  merger stated by its mechanics — "a merger of a Buyer subsidiary WITH AND INTO
+  the Target, with the Target SURVIVING as a wholly owned subsidiary" — the
+  ordinary way an LOI outlines a triangular merger; and MNA-055 (transition-
+  services scope) required the plural "services schedule" and missed the singular
+  defined term "the Service Schedule attached as Exhibit A". Both still fire when
+  the clause is absent. Bumped MNA-005 to 1.2.0 and MNA-055 to 1.3.0. Clean
+  probes of marketing-services-agreement, manufacturing-supply-agreement, and
+  ma-restrictive-covenant came back clean.
+
 - **A non-member charter and a SAFE with a reps section were told they lacked
   clauses they plainly carried.** Two more narrow recognizers found by the
   FP-hunt clean-document method: GOV-077 (member vs. non-member structure) read
