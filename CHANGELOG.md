@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file. Format adap
 ## [Unreleased]
 
 ### Fixed
+- **An attachment list that used a spaced hyphen read as a missing attachment.**
+  STRUCT-018 (attachment completeness) recognizes a title line like "Exhibit A —
+  Services" as the attachment being present, but its list-entry pattern required
+  an en/em dash and so missed the identical "Exhibit A - Services" with a plain
+  hyphen spaced on each side — a form many drafters type — and reported the
+  attachment as referenced-but-absent. The pattern now accepts a space-
+  surrounded hyphen as the same separator, while the compound id "Exhibit A-1"
+  (hyphen with no space) stays excluded. Found by a metamorphic sweep (rewrite
+  the corpus em-dash → hyphen, diff the findings): it moved findings on 9
+  specimens, all STRUCT-018, now zero. Corpus-neutral; a unit test pins the
+  spaced-hyphen entry to presence.
+
 - **A survival clause that named its sections by the § symbol lost its
   incorporated sections.** `expandSurvivalSectionRefs` — the helper TEMP-006
   (survival present), TEMP-007 (survival completeness) and TEMP-012 (sticky

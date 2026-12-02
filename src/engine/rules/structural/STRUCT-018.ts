@@ -67,12 +67,16 @@ const TITLE_RE = new RegExp(
 
 /**
  * One entry of an attachment LIST — `Exhibit B — Depiction of the Easement
- * Area`. The em/en dash and the Title-Case name after it are what separate an
- * entry from a body reference; a plain hyphen is excluded because it is part
- * of a compound id ("Exhibit A-1").
+ * Area`. The dash and the Title-Case name after it are what separate an entry
+ * from a body reference. An en/em dash needs no surrounding space; a plain
+ * hyphen does — " - " with a space on each side is the hyphen form of the same
+ * separator ("Exhibit A - Services"), while the compound id "Exhibit A-1" takes
+ * the hyphen with NO space and stays excluded. Before, only the dash form
+ * counted and a spaced-hyphen list entry read as a missing attachment (found by
+ * a metamorphic em-dash → hyphen sweep).
  */
 const LIST_ENTRY_RE = new RegExp(
-  String.raw`\b(${ATTACH_KINDS})\s+(\d{1,2}(?:\.\d{1,2})*|[A-Z])(-\d{1,2})?\s*[\u2013\u2014]\s*[A-Z]`,
+  String.raw`\b(${ATTACH_KINDS})\s+(\d{1,2}(?:\.\d{1,2})*|[A-Z])(-\d{1,2})?(?:\s*[\u2013\u2014]\s*|\s+-\s+)[A-Z]`,
   "g",
 );
 

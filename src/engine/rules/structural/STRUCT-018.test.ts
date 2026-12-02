@@ -23,6 +23,17 @@ describe("STRUCT-018 — attachment completeness", () => {
     expect(STRUCT_018.check(ctx)).toBeNull();
   });
 
+  it("reads a spaced-hyphen list entry as presence, like the em-dash form", () => {
+    // "Exhibit A - Services" (hyphen with a space on each side) is the same
+    // list entry as "Exhibit A — Services"; only the compound id "Exhibit A-1"
+    // (no space) is a reference rather than a title.
+    const ctx = buildContext(
+      ["Body", "The Services are described in Exhibit A."],
+      ["Exhibit A - Services", "The Provider will deliver the following services in detail."],
+    );
+    expect(STRUCT_018.check(ctx)).toBeNull();
+  });
+
   it("treats an in-paragraph title line as presence", () => {
     const ctx = buildContext(
       ["Body", "Pricing is set forth in Schedule 2."],
