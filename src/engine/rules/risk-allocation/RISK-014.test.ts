@@ -30,4 +30,14 @@ describe("RISK-014 — confidentiality term length", () => {
       false,
     );
   });
+
+  // The same-sentence span steps over an abbreviated cross-reference before a
+  // number ("Sec. 5"), so the term is not cut off at the abbreviation period.
+  it("reads a term stated across an abbreviated section reference", () => {
+    expect(
+      fires(
+        "The confidentiality obligations in Sec. 5 shall survive for a period of three (3) years after termination.",
+      ),
+    ).toBe(true);
+  });
 });

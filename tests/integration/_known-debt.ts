@@ -534,14 +534,15 @@ export const KNOWN_DEBT = {
   "section-abbreviation": {
     reason:
       'On {n} specimens, writing a cross-reference as "Sec. 4" instead of "Section 4" changes a finding, because the rule reads the reference through a window that admits no period at all.',
-    // RISK-014 keeps a bespoke character class (`[^.;\n]{0,200}`) between its
-    // anchors, and RISK-016 reads the reference word itself through a
-    // division-noun list that names "Section" but not "Sec."; the shared
-    // sentence idiom learned to step over "Sec." in 9.953.0 and these two do
-    // not use it. (FIN-005 was the third: its invoice/amount-due branch kept a
-    // `[\s\w,%§]{0,40}` window, now aligned with the rule's own verb-led
-    // branches, which already step over an abbreviation period.)
-    entries: ["legend-nda.txt: lost RISK-014", "venue-rental.txt: gained RISK-016"],
+    // RISK-016 reads the reference word itself through a division-noun list
+    // that names "Section" but not "Sec."; widening that list is the FP-prone
+    // reference-vocabulary campaign the project declined, so it stays.
+    // (Two siblings were repaired, not declared: FIN-005's invoice/amount-due
+    // branch kept a `[\s\w,%§]{0,40}` window, and RISK-014's confidentiality-
+    // survival span kept a bespoke `[^.;\n]{0,200}`; both now step over an
+    // abbreviation period via the shared ABBREV_BEFORE_NUMBER idiom their
+    // sibling branches already used.)
+    entries: ["venue-rental.txt: gained RISK-016"],
   },
   // expected-defined-terms.test.ts — FALSE_ACCUSATIONS
   "expected-defined-terms": {

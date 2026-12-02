@@ -62,11 +62,6 @@
    "sentence": "On 3 specimens that already have Articles, renaming every Section to an Article makes two numbering schemes collide, and a cross-reference finding appears that the original does not draw."
   },
   {
-   "id": "section-abbreviation",
-   "count": 2,
-   "sentence": "On 2 specimens, writing a cross-reference as \"Sec. 4\" instead of \"Section 4\" changes a finding, because the rule reads the reference through a window that admits no period at all."
-  },
-  {
    "id": "critical-dates-double-spacing",
    "count": 1,
    "sentence": "On 1 specimen, double-spacing the document changes which deadline the critical-dates register derives."
@@ -85,6 +80,11 @@
    "id": "passive-voice-indemnity",
    "count": 1,
    "sentence": "On 1 specimen, rewriting an indemnity in the passive voice (\"shall be indemnified by\") draws a one-sided-indemnity finding the original does not."
+  },
+  {
+   "id": "section-abbreviation",
+   "count": 1,
+   "sentence": "On 1 specimen, writing a cross-reference as \"Sec. 4\" instead of \"Section 4\" changes a finding, because the rule reads the reference through a window that admits no period at all."
   },
   {
    "id": "section-renamed-clause",

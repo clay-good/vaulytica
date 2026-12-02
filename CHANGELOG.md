@@ -27,6 +27,17 @@ All notable changes to this project will be documented in this file. Format adap
   folds move no finding.
 
 ### Fixed
+- **A confidentiality term stated across an abbreviated section reference read
+  as absent.** RISK-014 (confidentiality term length) ties the survival term to
+  the word "confidential" within one sentence, using a `[^.;\n]{0,200}` span. A
+  reference abbreviated inside that span — "the confidentiality obligations in
+  Sec. 5 shall survive for three (3) years" — ended the span at the period in
+  "Sec.", so the term was not surfaced. The span now steps over a decimal or an
+  abbreviation-before-a-number via the shared `ABBREV_BEFORE_NUMBER` list, the
+  same idiom FIN-005's sibling branches use. Corpus-neutral; this retires the
+  second of the three original `section-abbreviation.test.ts` declared debts,
+  leaving only RISK-016 (a declined reference-vocabulary widening).
+
 - **A note's maturity date written in ISO 8601 read as no payment term.**
   FIN-005 (payment terms present) reads a note's maturity recital — "due and
   payable on September 15, 2028" — as its payment term, and its date branch

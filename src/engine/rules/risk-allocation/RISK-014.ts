@@ -1,7 +1,15 @@
 import type { Rule, RuleContext, Finding } from "../../finding.js";
 import { emit, firstParagraphMatch, matchedSentence } from "../_helpers.js";
 import { PERIOD_COUNT } from "../../../extract/counts.js";
+import { ABBREV_BEFORE_NUMBER } from "../../../extract/walk.js";
 import { truncateQuote } from "../../text.js";
+
+/**
+ * A same-sentence span (`[^.;\n]`) that still steps over a period that is a
+ * decimal or an abbreviation before a number, so "Sec. 5" / "$3.00" does not
+ * read as a sentence end. Built from the shared ABBREV_BEFORE_NUMBER list.
+ */
+const ABBREV_SPAN = String.raw`(?:[^.;\n]|\.(?=\d)|(?<=\b(?:${ABBREV_BEFORE_NUMBER})\b)\.(?=\s+\d))`;
 
 /** RISK-014 — Confidentiality term length (info). */
 export const rule: Rule = {
@@ -24,8 +32,14 @@ export const rule: Rule = {
       // dominant "Confidential Information shall remain confidential for five
       // (5) years" phrasing, which the survive/continue/remain-in-effect-only
       // list missed.
+      //
+      // The same-sentence span crosses a period that is a decimal or an
+      // abbreviated cross-reference before a number ("the obligations in Sec. 5
+      // survive for three (3) years"), rather than reading it as a sentence
+      // boundary — the FIN-005 / ratification idiom, built on the shared
+      // ABBREV_BEFORE_NUMBER list so the two windows cannot drift from it.
       new RegExp(
-        String.raw`\bconfidential(?:ity)?[^.;\n]{0,200}?(?:survive|continue|remain\s+in\s+effect|remain\s+confidential|(?:be\s+)?(?:kept|held|maintained)\s+(?:strictly\s+)?(?:in\s+)?confiden\w*)[^.;\n]{0,40}?(?:for|until)\s+(?:a\s+period\s+of\s+)?(${PERIOD_COUNT})\s+(year|years|month|months)`,
+        String.raw`\bconfidential(?:ity)?${ABBREV_SPAN}{0,200}?(?:survive|continue|remain\s+in\s+effect|remain\s+confidential|(?:be\s+)?(?:kept|held|maintained)\s+(?:strictly\s+)?(?:in\s+)?confiden\w*)${ABBREV_SPAN}{0,40}?(?:for|until)\s+(?:a\s+period\s+of\s+)?(${PERIOD_COUNT})\s+(year|years|month|months)`,
         "i",
       ),
     );
