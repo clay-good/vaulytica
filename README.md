@@ -11,7 +11,7 @@ Drop in a contract, get back a report of what looks wrong or missing. No sign-up
 ## What it does
 
 - **Finds problems** like uncapped liability, missing signature lines, blank `[placeholders]`, broken cross-references, and risky auto-renewals.
-- **Knows the document type.** An NDA, a lease, and a will each get the checks that fit them, across 260+ kinds of documents.
+- **Knows the document type.** An NDA, a lease, and a will each get the checks that fit them, across 280+ kinds of documents.
 - **Checks a whole deal at once.** Drop a folder and it flags documents that disagree with each other, like two different governing laws.
 - **Catches things before you hit send**, like leftover tracked changes, reviewer comments, and hidden text.
 - **Gives you a Word report** you can share, with every finding tied to a numbered rule and, where it applies, a cited source.
