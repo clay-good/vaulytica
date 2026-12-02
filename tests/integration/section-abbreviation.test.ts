@@ -22,11 +22,16 @@
  * reader filed "Art. 5" under no namespace, so it was looked up as a SECTION
  * and reported broken in documents that have an Article 5.
  *
- * ⚠️ THREE moves are declared rather than fixed (and STRUCT-006 lists one more
+ * ⚠️ TWO moves are declared rather than fixed (and STRUCT-006 lists one more
  * undefined term on an operating agreement, which a rule-id relation does not
- * see). Each rule keeps a bespoke
- * window — a character class such as `[\s\w,%§]{0,40}` — that admits no
- * period at all, so it cannot reach past "Sec." without a rewrite of its own.
+ * see). RISK-014 keeps a bespoke window — a character class such as
+ * `[^.;\n]{0,200}` — that admits no period at all, so it cannot reach past
+ * "Sec." without a rewrite of its own; RISK-016 reads the reference word
+ * itself through a division-noun list that names "Section" but not "Sec.",
+ * which the catalog declines to widen (venue is read, not the abbreviation).
+ * FIN-005 was the third: its invoice/amount-due branch used the same bespoke
+ * `[\s\w,%§]{0,40}` window and now steps over "Sec." like the rule's own
+ * verb-led branches already do.
  */
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";

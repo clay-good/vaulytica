@@ -600,3 +600,26 @@ describe("FIN-005 — 'shall repay … in N equal monthly payments'", () => {
     expect(f?.title ?? "").not.toMatch(/No payment-term clause/);
   });
 });
+
+describe("FIN-005 — an abbreviated cross-reference does not strand the deadline", () => {
+  // The run-up between the amount and its deadline cites a section by its
+  // abbreviation; the period in "Sec. 4" must not break the window, the same
+  // way the verb-led branches already cross "Sec." / "Jan." in a payment clause.
+  it("reads 'amount you owe under Sec. 4 is due within sixty (60) days'", () => {
+    expect(
+      FIN_005.check(
+        doc("Any amount you owe under Sec. 4 is due within sixty (60) days after your last day."),
+      ),
+    ).toBeNull();
+  });
+
+  it("reads the same clause written with the full word 'Section'", () => {
+    expect(
+      FIN_005.check(
+        doc(
+          "Any amount you owe under Section 4 is due within sixty (60) days after your last day.",
+        ),
+      ),
+    ).toBeNull();
+  });
+});

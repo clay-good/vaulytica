@@ -26,6 +26,17 @@ All notable changes to this project will be documented in this file. Format adap
   the extractor. Corpus-neutral; found by the month-abbreviation metamorphic
   fold.
 
+- **A payment term stated after an abbreviated section reference read as
+  missing.** FIN-005 (payment terms present) reads a deadline stated in the
+  run-up to the amount — "any amount you owe under Section 4 is due within
+  sixty (60) days". Its invoice/amount-due branch used a narrow same-span
+  window that stopped at the period in an abbreviated cross-reference ("under
+  Sec. 4"), while the rule's verb-led branches already crossed such a period;
+  the branch now matches its siblings, so the abbreviated form no longer warns
+  that no payment term was stated. Corpus-neutral. This retires one of the
+  three declared debts in `section-abbreviation.test.ts` (the "Sec. N" fold
+  guard, 9.953.0); RISK-014 and RISK-016 remain declared by design.
+
 - **An amendment's absence checks fired when its ratification date was
   abbreviated.** The ratification recognizer that suppresses governing-law,
   indemnity, and termination absence findings on an amendment ("Except as

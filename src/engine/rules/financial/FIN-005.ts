@@ -76,7 +76,13 @@ const PAYMENT_TERMS = new RegExp(
     `\\bat\\s+(?:the\\s+)?closing\\b(?:[^.;]|\\.(?=\\d)|(?<=\\b(?:No|Nos|Art|Arts|Sec|Secs|Fig|Ex|Sch|Ch|Para|Paras|Pt|Vol|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec))\\.(?=\\s+\\d)){0,80}?\\b${OBLIGATION_MODAL}${MODAL_QUALIFIER}(?:pay|remit|deliver|wire)\\b`,
     `\\b${OBLIGATION_MODAL}${MODAL_QUALIFIER}(?:pay|remit|wire)\\b(?:[^.;]|\\.(?=\\d)|(?<=\\b(?:No|Nos|Art|Arts|Sec|Secs|Fig|Ex|Sch|Ch|Para|Paras|Pt|Vol|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec))\\.(?=\\s+\\d)){0,80}?\\bat\\s+(?:the\\s+)?closing\\b`,
     `\\bpayment\\s+terms?\\s*[:–-]\\s*${NUM_WORDS}\\s*(?:\\(${NUM_WORDS}\\))?\\s*(?:business\\s+|calendar\\s+|working\\s+)?days?`,
-    `\\b(?:payment|invoice|invoices|amount[s]?\\s+(?:due|owed|owing|(?:you|he|she|they|it)\\s+owes?)|balance|fees?|royalt(?:y|ies))\\s+[\\s\\w,%§]{0,40}?(?:is|are|(?:shall|will)\\s+be|must\\s+be|to\\s+be)?\\s*(?:due\\s+(?:and\\s+payable\\s+)?|payable\\s+|paid\\s+|made\\s+)(?:within|not?\\s+later\\s+than)\\s+${NUM_WORDS}\\s*(?:\\(${NUM_WORDS}\\))?\\s*(?:business\\s+|calendar\\s+|working\\s+)?days?`,
+    // The restrictive window admits an abbreviation period the same way the
+    // verb-led branches above do, so a cross-reference in the run-up —
+    // "any amount you owe under Sec. 4 is due within sixty (60) days" — does
+    // not strand the deadline. The base class stays narrow (word / space /
+    // comma / % / §) to avoid over-matching; only a known abbreviation's period
+    // before a digit is crossed.
+    `\\b(?:payment|invoice|invoices|amount[s]?\\s+(?:due|owed|owing|(?:you|he|she|they|it)\\s+owes?)|balance|fees?|royalt(?:y|ies))\\s+(?:[\\s\\w,%§]|(?<=\\b(?:No|Nos|Art|Arts|Sec|Secs|Fig|Ex|Sch|Ch|Para|Paras|Pt|Vol|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec))\\.(?=\\s+\\d)){0,40}?(?:is|are|(?:shall|will)\\s+be|must\\s+be|to\\s+be)?\\s*(?:due\\s+(?:and\\s+payable\\s+)?|payable\\s+|paid\\s+|made\\s+)(?:within|not?\\s+later\\s+than)\\s+${NUM_WORDS}\\s*(?:\\(${NUM_WORDS}\\))?\\s*(?:business\\s+|calendar\\s+|working\\s+)?days?`,
     `\\b(?:due\\s+(?:and\\s+payable\\s+)?|payable\\s+|paid\\s+)(?:within|not?\\s+later\\s+than)\\s+${NUM_WORDS}\\s*(?:\\(${NUM_WORDS}\\))?\\s*(?:business\\s+|calendar\\s+|working\\s+)?days?\\s+(?:of|from|after)\\s+(?:the\\s+)?(?:invoice|receipt)`,
     // The verb is not always "pay": a funder "shall FUND each conforming
     // draw within fifteen (15) business days", a lender "shall ADVANCE", an
