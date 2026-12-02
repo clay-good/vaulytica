@@ -76,6 +76,16 @@ describe("FIN-005 — a note's maturity date is its payment term (v1.3.0)", () =
       FIN_005.check(doc("All outstanding amounts are due and payable on the Maturity Date.")),
     ).toBeNull();
   });
+
+  it("reads an ISO 8601 maturity date 'due and payable on 2028-09-15'", () => {
+    expect(
+      FIN_005.check(
+        doc(
+          "Unless earlier converted, all outstanding principal and accrued interest are due and payable on 2028-09-15.",
+        ),
+      ),
+    ).toBeNull();
+  });
 });
 
 describe("FIN-005 — anniversary and Effective Date fee terms (v1.4.0)", () => {

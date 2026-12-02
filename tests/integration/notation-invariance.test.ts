@@ -21,6 +21,11 @@
  * an abbreviated date ("dated Jun. 3, 2025") as a sentence boundary — which
  * broke the ratification and fired every absence check the amendment suppresses.
  *
+ * The ISO-8601 fold ("September 15, 2028" → "2028-09-15") caught a third:
+ * FIN-005's maturity-date branch read a date written with slashes
+ * ("due and payable on 09/15/2028") but not the hyphenated ISO form a document
+ * system exports, so a conventional note warned it stated no payment term.
+ *
  * Meaning-preserving by construction: "§" is the typographic equivalent of the
  * word "Section" before a number, and an em dash and a hyphen are
  * interchangeable as a heading separator. Neither changes what any clause says,
@@ -69,6 +74,34 @@ const MONTH_ABBR: ReadonlyArray<readonly [string, string]> = [
 const abbreviateMonths = (t: string): string =>
   MONTH_ABBR.reduce((acc, [full, abbr]) => acc.replace(new RegExp(`\\b${full}\\b`, "g"), abbr), t);
 
+/**
+ * "Month D, YYYY" → ISO 8601 "YYYY-MM-DD": the same calendar date a document
+ * system writes when it exports a date into a form field. The value is
+ * unchanged, so no finding may move. This caught FIN-005's maturity-date branch
+ * reading the slash form "09/15/2028" but not the hyphenated ISO form, warning
+ * a conventional note that it stated no payment term.
+ */
+const MONTH_NUM: Readonly<Record<string, string>> = {
+  January: "01",
+  February: "02",
+  March: "03",
+  April: "04",
+  May: "05",
+  June: "06",
+  July: "07",
+  August: "08",
+  September: "09",
+  October: "10",
+  November: "11",
+  December: "12",
+};
+const isoDates = (t: string): string =>
+  t.replace(
+    /\b(January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{1,2})(?:st|nd|rd|th)?,\s+(\d{4})\b/g,
+    (_m, mon: string, day: string, year: string) =>
+      `${year}-${MONTH_NUM[mon]}-${day.padStart(2, "0")}`,
+  );
+
 /** Notational folds that must move no finding, with the floor each must reach. */
 const FOLDS: Array<[string, (t: string) => string, number, readonly string[]]> = [
   [
@@ -79,6 +112,7 @@ const FOLDS: Array<[string, (t: string) => string, number, readonly string[]]> =
   ],
   ["em dash → hyphen", (t) => t.replace(/—/g, "-"), 80, []],
   ["full month → abbreviation", abbreviateMonths, 300, []],
+  ["long-form date → ISO 8601", isoDates, 300, []],
 ];
 
 const findings = (r: Awaited<ReturnType<typeof analyzeText>>): string[] =>

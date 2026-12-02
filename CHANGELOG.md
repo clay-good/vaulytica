@@ -15,16 +15,27 @@ All notable changes to this project will be documented in this file. Format adap
   ends. (Consolidating the inline copies onto the constant remains a follow-up.)
 
 - **A notation-invariance guard over the findings register.** A new
-  `notation-invariance.test.ts` rewrites the whole specimen corpus with three
-  meaning-preserving folds — "Section N" → "§ N", em dash → hyphen, and a full
-  month name → its abbreviation ("February" → "Feb.") — and asserts no finding
-  appears or disappears. It locks the EMP-023 notation class (a recognizer that
-  reads a word but not its symbol, or the full form but not the abbreviation)
-  across the catalog so a new rule cannot reintroduce it. One documented
-  known-debt specimen remains for the § fold, a TEMP-006 window-length artifact
-  (not a notation-recognition gap); the month fold moves no finding.
+  `notation-invariance.test.ts` rewrites the whole specimen corpus with four
+  meaning-preserving folds — "Section N" → "§ N", em dash → hyphen, a full
+  month name → its abbreviation ("February" → "Feb."), and a long-form date →
+  its ISO 8601 form ("September 15, 2028" → "2028-09-15") — and asserts no
+  finding appears or disappears. It locks the EMP-023 notation class (a
+  recognizer that reads a word but not its symbol, or one date format but not
+  another) across the catalog so a new rule cannot reintroduce it. One
+  documented known-debt specimen remains for the § fold, a TEMP-006
+  window-length artifact (not a notation-recognition gap); the month and ISO
+  folds move no finding.
 
 ### Fixed
+- **A note's maturity date written in ISO 8601 read as no payment term.**
+  FIN-005 (payment terms present) reads a note's maturity recital — "due and
+  payable on September 15, 2028" — as its payment term, and its date branch
+  already admitted the slash form a form field produces ("09/15/2028"). It did
+  not admit the hyphenated ISO form ("2028-09-15") a document system exports, so
+  a conventional note templated in ISO warned that it stated no payment term.
+  The branch now admits `YYYY-MM-DD` beside the slash form. Corpus-neutral;
+  found by an ISO-date metamorphic fold and now guarded by it.
+
 - **A signed instrument dated with an abbreviated month read as undated.**
   STRUCT-002 (effective date present) recognizes the formal execution line at
   the foot of a bond, deed, or affidavit — "SIGNED AND SEALED this 2nd day of
