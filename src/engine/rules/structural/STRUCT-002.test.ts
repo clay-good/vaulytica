@@ -109,6 +109,11 @@ describe("STRUCT-002 — the formal execution line", () => {
     ["mixed case", "Executed this 6th day of February, 2026."],
     ["the attesting hand", "WITNESS my hand this 14th day of March, 2026."],
     ["the older form still", "Dated this 3rd day of April, 2026."],
+    // The month abbreviated with its trailing period — the date extractor reads
+    // "Feb., 2026" as a valid absolute date everywhere else, and this inline
+    // recital must agree rather than report the instrument undated.
+    ["an abbreviated month with a period", "SIGNED AND SEALED this 2nd day of Feb., 2026."],
+    ["a four-letter abbreviation with a period", "Executed this 6th day of Sept., 2026."],
   ])("finds the date in %s", (_label, closing) => {
     expect(STRUCT_002.check(bond(closing))).toBeNull();
   });

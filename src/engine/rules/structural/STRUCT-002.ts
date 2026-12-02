@@ -77,8 +77,13 @@ export const rule: Rule = {
       // the oldest form there is was told it states no effective date. The
       // verb list is spelled in both cases rather than flagged `i`, because
       // the month anchor beside it has to stay case-sensitive.
+      // The month anchor carries an optional trailing period, because the
+      // date extractor reads "this 2nd day of Feb., 2026" as a valid absolute
+      // date everywhere else (`extract/dates.ts` admits every month name with
+      // a `\.?`), and this inline pattern read the same recital as undated —
+      // telling an instrument signed "day of Feb., 2026" it names no date.
       if (
-        /\b(?:[Dd]ated|DATED|[Ss]igned|SIGNED|[Ss]ealed|SEALED|[Ee]xecuted|EXECUTED|[Dd]elivered|DELIVERED|hand)\b[^.]{0,60}?\bthis\s+\d{1,2}(?:st|nd|rd|th)?\s+day\s+of\s+(?:[A-Z][a-z]+|[A-Z]{3,}),?\s+\d{4}/.test(
+        /\b(?:[Dd]ated|DATED|[Ss]igned|SIGNED|[Ss]ealed|SEALED|[Ee]xecuted|EXECUTED|[Dd]elivered|DELIVERED|hand)\b[^.]{0,60}?\bthis\s+\d{1,2}(?:st|nd|rd|th)?\s+day\s+of\s+(?:[A-Z][a-z]+|[A-Z]{3,})\.?,?\s+\d{4}/.test(
           p.text,
         )
       )

@@ -681,7 +681,9 @@ export function expandSurvivalSectionRefs(ctx: RuleContext, survivalText: string
     // survive" was told it names neither the confidentiality section (6.3) nor
     // the indemnity (8.2) that it incorporates by number. The uppercase
     // lookahead keeps a sentence that merely opens on a numeral out.
-    const label = /^\s*(?:\u00A7\u00A7?\s*)?(\d+(?:\.\d+){0,3})[.)]?\s+(?=[A-Z"\u201C(])/.exec(p.text)?.[1];
+    const label = /^\s*(?:\u00A7\u00A7?\s*)?(\d+(?:\.\d+){0,3})[.)]?\s+(?=[A-Z"\u201C(])/.exec(
+      p.text,
+    )?.[1];
     // A reference to Section 6 incorporates 6.1, 6.2 and 6.3 — the survival
     // clause names the SECTION, and the obligations live in its subsections.
     if (label && (nums.has(label) || [...nums].some((n) => label.startsWith(`${n}.`)))) {
@@ -843,8 +845,17 @@ export function expressDenial(topic: string): RegExp[] {
 const SUPPLEMENTS_PARENT =
   /\b(?:supplements?|supplemented|amends\s+and\s+supplements|is\s+(?:attached\s+to\s+and\s+)?(?:hereby\s+)?made\s+a\s+part\s+of)\s+(?:that\s+certain\s+)?the\s+(?:[A-Z][\w&.-]*\s+){1,5}(?:Agreement|Lease|Contract|MSA)\b/;
 
+// The same-sentence span is `[^.]` so it cannot run past the sentence that
+// carries the ratification, EXCEPT across a period that is followed by a digit
+// — a date abbreviation ("Jun. 3, 2025"), a numbered reference ("No. 5"), a
+// clause number ("§ 3.1") — which is a false sentence boundary, never a real
+// one (a sentence terminator is followed by a capital or the end, essentially
+// never a digit). Without this, "all terms of the Contract dated Jun. 3, 2025
+// remain in full force" lost its ratification and the amendment's suppressed
+// absence checks all fired, reporting the governing law and indemnity that
+// live in the parent as missing.
 const RATIFIES_PARENT =
-  /(?:except\s+as\s+(?:expressly\s+|otherwise\s+){0,2}(?:modified|amended|changed|provided|set\s+forth)|all\s+other\s+(?:terms|provisions|covenants)\b)[^.]{0,160}?(?:remains?|(?:shall|will|must)\s+remain|continues?|(?:shall|will|must)\s+continue|are\s+unchanged|is\s+unchanged)\s+(?:unchanged\s+and\s+)?in\s+full\s+force|in\s+all\s+other\s+respects[^.]{0,100}?(?:ratified|confirmed|unchanged)/i;
+  /(?:except\s+as\s+(?:expressly\s+|otherwise\s+){0,2}(?:modified|amended|changed|provided|set\s+forth)|all\s+other\s+(?:terms|provisions|covenants)\b)(?:[^.]|\.(?=\s*\d)){0,160}?(?:remains?|(?:shall|will|must)\s+remain|continues?|(?:shall|will|must)\s+continue|are\s+unchanged|is\s+unchanged)\s+(?:unchanged\s+and\s+)?in\s+full\s+force|in\s+all\s+other\s+respects(?:[^.]|\.(?=\s*\d)){0,100}?(?:ratified|confirmed|unchanged)/i;
 
 /**
  * The other half of the same shape: a document ISSUED UNDER a named parent.

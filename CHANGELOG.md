@@ -6,14 +6,37 @@ All notable changes to this project will be documented in this file. Format adap
 
 ### Added
 - **A notation-invariance guard over the findings register.** A new
-  `notation-invariance.test.ts` rewrites the whole specimen corpus with two
-  meaning-preserving folds — "Section N" → "§ N" and em dash → hyphen — and
-  asserts no finding appears or disappears. It locks the EMP-023 notation class
-  (a recognizer that reads a word but not its symbol) across the catalog so a new
-  rule cannot reintroduce it. One documented known-debt specimen remains for the
-  § fold, a TEMP-006 window-length artifact (not a notation-recognition gap).
+  `notation-invariance.test.ts` rewrites the whole specimen corpus with three
+  meaning-preserving folds — "Section N" → "§ N", em dash → hyphen, and a full
+  month name → its abbreviation ("February" → "Feb.") — and asserts no finding
+  appears or disappears. It locks the EMP-023 notation class (a recognizer that
+  reads a word but not its symbol, or the full form but not the abbreviation)
+  across the catalog so a new rule cannot reintroduce it. One documented
+  known-debt specimen remains for the § fold, a TEMP-006 window-length artifact
+  (not a notation-recognition gap); the month fold moves no finding.
 
 ### Fixed
+- **A signed instrument dated with an abbreviated month read as undated.**
+  STRUCT-002 (effective date present) recognizes the formal execution line at
+  the foot of a bond, deed, or affidavit — "SIGNED AND SEALED this 2nd day of
+  February, 2026" — as the date the instrument adopts. Its month anchor read
+  only the full name, so the same recital written "this 2nd day of Feb., 2026"
+  (which the date extractor parses everywhere else) was told it names no
+  Effective Date. The anchor now carries an optional trailing period, matching
+  the extractor. Corpus-neutral; found by the month-abbreviation metamorphic
+  fold.
+
+- **An amendment's absence checks fired when its ratification date was
+  abbreviated.** The ratification recognizer that suppresses governing-law,
+  indemnity, and termination absence findings on an amendment ("Except as
+  expressly modified, all terms of the Contract dated June 3, 2025 remain in
+  full force and effect") used a same-sentence `[^.]` span to stay within one
+  sentence — and the period in an abbreviated date ("dated Jun. 3, 2025") sat in
+  that span as a false sentence boundary, breaking the match so every suppressed
+  absence check fired and reported clauses that live in the parent as missing.
+  The span now crosses a period only when it is followed by a digit (a date or
+  numbered reference), never a true sentence boundary. Corpus-neutral; found by
+  the same fold.
 - **An indemnity's clause boundaries were lost when sections were numbered by
   symbol.** RISK-011 (indemnity procedure clause) walks a section's clauses to
   decide which paragraphs belong to the indemnity it audits, and its

@@ -12,8 +12,14 @@
  * found it living in SHARED machinery, not one rule: survival-section
  * incorporation (TEMP-006/007/012), the indemnity clause-boundary walk
  * (RISK-011), and the attachment list-entry separator (STRUCT-018). This guard
- * asserts the whole catalog is immune to those two substitutions at once, so a
+ * asserts the whole catalog is immune to those substitutions at once, so a
  * new rule cannot reintroduce the class.
+ *
+ * The month-abbreviation fold caught two more: STRUCT-002's formal execution
+ * line ("this 2nd day of Feb., 2026") read only the full month, and the
+ * amendment ratification recognizer's same-sentence span treated the period in
+ * an abbreviated date ("dated Jun. 3, 2025") as a sentence boundary — which
+ * broke the ratification and fired every absence check the amendment suppresses.
  *
  * Meaning-preserving by construction: "§" is the typographic equivalent of the
  * word "Section" before a number, and an em dash and a hyphen are
@@ -40,16 +46,39 @@ import { KNOWN_DEBT } from "./_known-debt.js";
 
 const DIR = join(process.cwd(), "tests", "fixtures", "specimens");
 
+/**
+ * The full month name and the abbreviation-with-period a drafter writes for it —
+ * "February" / "Feb.". May has no abbreviation, so it is absent and never
+ * rewritten. The date extractor reads both forms (`extract/dates.ts` admits
+ * every abbreviation with a trailing `\.?`), so a rule that reads only the full
+ * name has fallen behind its own inputs.
+ */
+const MONTH_ABBR: ReadonlyArray<readonly [string, string]> = [
+  ["January", "Jan."],
+  ["February", "Feb."],
+  ["March", "Mar."],
+  ["April", "Apr."],
+  ["June", "Jun."],
+  ["July", "Jul."],
+  ["August", "Aug."],
+  ["September", "Sept."],
+  ["October", "Oct."],
+  ["November", "Nov."],
+  ["December", "Dec."],
+];
+const abbreviateMonths = (t: string): string =>
+  MONTH_ABBR.reduce((acc, [full, abbr]) => acc.replace(new RegExp(`\\b${full}\\b`, "g"), abbr), t);
+
 /** Notational folds that must move no finding, with the floor each must reach. */
 const FOLDS: Array<[string, (t: string) => string, number, readonly string[]]> = [
   [
     "Section N → § N",
-    (t) =>
-      t.replace(/\bSections\s+(?=\d)/g, "§§ ").replace(/\bSection\s+(?=\d)/g, "§ "),
+    (t) => t.replace(/\bSections\s+(?=\d)/g, "§§ ").replace(/\bSection\s+(?=\d)/g, "§ "),
     150,
     KNOWN_DEBT["findings-section-symbol"].entries,
   ],
   ["em dash → hyphen", (t) => t.replace(/—/g, "-"), 80, []],
+  ["full month → abbreviation", abbreviateMonths, 300, []],
 ];
 
 const findings = (r: Awaited<ReturnType<typeof analyzeText>>): string[] =>
