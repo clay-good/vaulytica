@@ -1238,6 +1238,14 @@ const IRA_RULES: Rule[] = [
   }),
   presence({
     id: "EQT-056",
+    // 1.1.0 — the rule's own name is "upon IPO / MERGER", but the pattern read
+    // only "sale of the company" as the event, and its 80-character window could
+    // not reach the IPO reference when the clause terminates "on the earlier of
+    // a deemed-liquidation event (merger) and the date three years after the
+    // Company's initial public offering" — the exact NVCA two-prong form. Added
+    // merger / deemed-liquidation / change-of-control and widened the window
+    // within the sentence.
+    version: "1.1.0",
     name: "Termination of rights upon IPO / merger",
     description:
       "Most rights in the IRA terminate on IPO or sale of the company (except registration rights, which terminate later).",
@@ -1250,7 +1258,7 @@ const IRA_RULES: Rule[] = [
     recommendation:
       "Add 'Termination of Covenants' terminating most rights on IPO / sale, with registration rights surviving for a fixed post-IPO term.",
     present_patterns: [
-      /termin(ate|ation).{0,80}(ipo|initial\s+public\s+offering|sale\s+of\s+the\s+company)/is,
+      /termin(?:ate|ation|ates)\b[^.]{0,120}?(?:ipo|initial\s+public\s+offering|sale\s+of\s+the\s+company|\bmerger\b|deemed[-\s]liquidation|change\s+of\s+control|acquisition\s+of\s+the\s+company)/is,
     ],
     default_severity: "warning",
   }),

@@ -647,3 +647,33 @@ describe("EQT-007 — a SAFE's 'Representations' section in its verb form (v1.1.
     expect(run.findings.some((f) => f.rule_id === "EQT-007")).toBe(true);
   });
 });
+
+describe("EQT-056 — the NVCA 'earlier of merger and post-IPO' termination (v1.1.0)", () => {
+  const IRA_PB: Playbook = { id: "investor-rights-agreement", version: "1.0.0" };
+  // The rule's own name is "upon IPO / MERGER", but the pattern read only "sale
+  // of the company" and its 80-char window could not reach the IPO reference in
+  // the two-prong NVCA form.
+  it("reads 'terminate on the earlier of a deemed-liquidation event (merger) and … initial public offering'", async () => {
+    const ctx = withPb(
+      buildContext([
+        "Investor Rights Agreement",
+        "These registration and participation rights terminate on the earlier of a deemed-liquidation event (merger) and the date three years after the Company's initial public offering.",
+      ]),
+      IRA_PB,
+    );
+    const run = await runEngine({ rules: EQUITY_RULES, ctx, source_file: SRC });
+    expect(run.findings.some((f) => f.rule_id === "EQT-056")).toBe(false);
+  });
+
+  it("still fires on an IRA with no termination event", async () => {
+    const ctx = withPb(
+      buildContext([
+        "Investor Rights Agreement",
+        "The Investors have demand and piggyback registration rights and pro rata participation rights as set out above.",
+      ]),
+      IRA_PB,
+    );
+    const run = await runEngine({ rules: EQUITY_RULES, ctx, source_file: SRC });
+    expect(run.findings.some((f) => f.rule_id === "EQT-056")).toBe(true);
+  });
+});

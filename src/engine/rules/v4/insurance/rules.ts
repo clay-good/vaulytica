@@ -179,7 +179,14 @@ const ENDORSEMENT_RULES: Rule[] = [
   }),
   presence({
     id: "INS-008",
-    version: "1.2.0",
+    // 1.3.0 — the locator pillar required a NUMBERED section/paragraph, but an
+    // endorsement identifies what it modifies by naming the Coverage Part or a
+    // named section just as often as by number: the ISO additional-insured
+    // endorsement "modifies the Commercial General Liability COVERAGE PART" and
+    // amends "SECTION II — WHO IS AN INSURED" by name. An endorsement that named
+    // the coverage it changed was told it identified none. Added the
+    // coverage-part / named-section forms.
+    version: "1.3.0",
     name: "Coverage being modified identified",
     description: "Endorsement must identify the coverage / policy provisions being modified.",
     citation: stateInsCode(),
@@ -194,8 +201,10 @@ const ENDORSEMENT_RULES: Rule[] = [
     present_patterns: [
       /(this\s+endorsement\s+modifies|amends?|changes?\s+the\s+policy)/i,
       // A policy section is numbered with a ROMAN numeral — "Section II — Who
-      // Is An Insured is amended" — as often as with a digit.
-      /\b(?:(?:section|sec\.)|clause|paragraph|provision)\s+(?:\w*\d|[IVXLC]{1,6}\b)/i,
+      // Is An Insured is amended" — as often as with a digit; and an endorsement
+      // as often names the COVERAGE PART / FORM or the named section
+      // ("Coverage A", "Who Is An Insured", the Insuring Agreement) it amends.
+      /\b(?:(?:section|sec\.)|clause|paragraph|provision)\s+(?:\w*\d|[IVXLC]{1,6}\b)|\bcoverage\s+(?:part|form|[A-C])\b|who\s+is\s+an\s+insured|insuring\s+agreement/i,
     ],
     // Both pillars. The locator alone — "Section 1" — is carried by every
     // document, so an endorsement that identifies nothing it modifies passed

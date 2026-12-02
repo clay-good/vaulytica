@@ -5,6 +5,20 @@ All notable changes to this project will be documented in this file. Format adap
 ## [Unreleased]
 
 ### Fixed
+- **An endorsement that named its Coverage Part and an IRA with the standard
+  NVCA termination were told they lacked clauses they carried.** Two narrow
+  recognizers found by the FP-hunt clean-document method: INS-008 (coverage
+  being modified) required a NUMBERED section/paragraph locator, but an ISO
+  endorsement names the Coverage Part it amends ("modifies the Commercial
+  General Liability Coverage Part") or a named section ("Section II — Who Is An
+  Insured"); and EQT-056 (IRA termination), whose own name is "upon IPO /
+  merger", read only "sale of the company" and had an 80-character window too
+  short to reach the IPO reference in the NVCA two-prong form ("terminate on the
+  earlier of a deemed-liquidation event (merger) and the date three years after
+  the Company's initial public offering"). Both still fire when the clause is
+  absent. Bumped INS-008 to 1.3.0 and EQT-056 to 1.1.0. Clean probes of
+  stockholders-agreement and ppm-narrative came back clean.
+
 - **An LOI that outlined its merger structure and a TSA with a Service Schedule
   were told they lacked clauses they carried.** Two narrow recognizers found by
   the FP-hunt clean-document method: MNA-005 (transaction-structure outline) read

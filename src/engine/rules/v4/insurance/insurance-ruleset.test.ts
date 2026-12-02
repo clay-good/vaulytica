@@ -425,3 +425,32 @@ describe("INS-020 / INS-021 — a release's own words", () => {
     expect(rule(id).check(RELEASE), id).toBeNull();
   });
 });
+
+describe("INS-008 — the coverage an endorsement names, not just numbers (v1.3.0)", () => {
+  // The locator pillar wanted a numbered Section/paragraph, but an endorsement
+  // names the Coverage Part it modifies: "modifies the Commercial General
+  // Liability Coverage Part".
+  it("reads a named Coverage Part", async () => {
+    const ctx = withPb(
+      buildContext([
+        "Additional Insured Endorsement",
+        "This endorsement modifies the Commercial General Liability Coverage Part of the policy identified in the declarations and adds an additional insured.",
+      ]),
+      ENDORSEMENT_PB,
+    );
+    const run = await runEngine({ rules: INSURANCE_RULES, ctx, source_file: SRC });
+    expect(run.findings.some((f) => f.rule_id === "INS-008")).toBe(false);
+  });
+
+  it("still fires when the endorsement names nothing it modifies", async () => {
+    const ctx = withPb(
+      buildContext([
+        "Endorsement",
+        "This endorsement changes some things about your coverage. It is effective on the policy inception date.",
+      ]),
+      ENDORSEMENT_PB,
+    );
+    const run = await runEngine({ rules: INSURANCE_RULES, ctx, source_file: SRC });
+    expect(run.findings.some((f) => f.rule_id === "INS-008")).toBe(true);
+  });
+});
