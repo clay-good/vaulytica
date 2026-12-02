@@ -5,6 +5,15 @@ All notable changes to this project will be documented in this file. Format adap
 ## [Unreleased]
 
 ### Added
+- **A drift guard over the abbreviation-before-a-number list.** `walk.ts` owns
+  `ABBREV_BEFORE_NUMBER` — the abbreviations ("No", "Sec", "Art", the months)
+  whose trailing period precedes a number rather than ends a sentence — but
+  about forty sentence windows across the rule engine inline the identical list
+  literally. A new `abbreviation-list-drift.test.ts` holds every inline copy
+  equal to the canonical constant, so the set can only grow in one place and two
+  readers of the same document cannot come to disagree about where a sentence
+  ends. (Consolidating the inline copies onto the constant remains a follow-up.)
+
 - **A notation-invariance guard over the findings register.** A new
   `notation-invariance.test.ts` rewrites the whole specimen corpus with three
   meaning-preserving folds — "Section N" → "§ N", em dash → hyphen, and a full
