@@ -165,6 +165,13 @@ const SAFE_RULES: Rule[] = [
   }),
   presence({
     id: "EQT-007",
+    // 1.1.0 — the reps pillar read the NOUN "representations of" / "and
+    // warranties", but a SAFE carries a "Representations" section whose
+    // operative sentence uses the VERB — "the Company and the Investor each
+    // REPRESENT THAT they have the authority …". A SAFE with a plain reps
+    // section was told it had none. Now reads the bare "Representations"
+    // heading and the "represents (and warrants) that" verb form.
+    version: "1.1.0",
     name: "Representations of the company and the investor",
     description:
       "SAFE should carry baseline representations of the company and accredited-investor representation of the investor (Reg D Rule 506).",
@@ -176,7 +183,10 @@ const SAFE_RULES: Rule[] = [
       "YC templates include reciprocal representations and the investor's accredited-investor representation under Reg D Rule 506(b)/(c).",
     recommendation:
       "Add 'Representations' covering the company's authority and the investor's accredited-investor status.",
-    present_patterns: [/accredited\s+investor/i, /representations?\s+(of|and\s+warranties)/i],
+    present_patterns: [
+      /accredited\s+investor/i,
+      /representations?\s+(?:of|and\s+warranties)|\brepresents?\s+and\s+warrants?\b|(?:company|investor|part(?:y|ies)|each)\s+(?:hereby\s+)?represents?\s+(?:and\s+warrants?\s+)?that\b|(?:^|\n)\s*(?:\d+\.?\s*)?representations?\s*[.:]/i,
+    ],
   }),
   language({
     id: "EQT-008",

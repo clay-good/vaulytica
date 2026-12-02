@@ -5,6 +5,19 @@ All notable changes to this project will be documented in this file. Format adap
 ## [Unreleased]
 
 ### Fixed
+- **A non-member charter and a SAFE with a reps section were told they lacked
+  clauses they plainly carried.** Two more narrow recognizers found by the
+  FP-hunt clean-document method: GOV-077 (member vs. non-member structure) read
+  "the Corporation has no members" but not "has no VOTING members" (the
+  qualifier that distinguishes voting from non-voting members), and its heading
+  pillar could not see past an "ARTICLE VII — NO MEMBERS" label; and EQT-007
+  (SAFE representations) read the noun "representations of / and warranties" but
+  not the bare "Representations" section heading or the verb form every SAFE
+  uses ("the Company and the Investor each represent that …"). Both still fire
+  when the clause is genuinely absent. Bumped GOV-077 to 1.3.0 and EQT-007 to
+  1.1.0. Found alongside clean probes of loan-agreement, partnership-agreement,
+  and insurance-policy-summary.
+
 - **A security agreement with a proper granting clause was told the grant was
   expressly denied.** BNK-015 (granting clause) carries an express-denial frame
   that outranks the presence check. Its generic frames matched "no OTHER

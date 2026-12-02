@@ -617,3 +617,33 @@ describe("EQT-036 — a price stated per share (1.1.0)", () => {
     expect(rule.check(ctx)).not.toBeNull();
   });
 });
+
+describe("EQT-007 — a SAFE's 'Representations' section in its verb form (v1.1.0)", () => {
+  // The reps pillar read the NOUN "representations of / and warranties", but a
+  // SAFE's Representations section states the reps with the VERB: "the Company
+  // and the Investor each represent that they have the authority". A SAFE with
+  // a plain reps section was told it carried none.
+  it("reads 'Representations. … each represent that …'", async () => {
+    const ctx = withPb(
+      buildContext([
+        "Simple Agreement for Future Equity",
+        "Representations. The Company and the Investor each represent that they have the authority to enter this SAFE and that it is a valid and binding obligation.",
+      ]),
+      SAFE_PB,
+    );
+    const run = await runEngine({ rules: EQUITY_RULES, ctx, source_file: SRC });
+    expect(run.findings.some((f) => f.rule_id === "EQT-007")).toBe(false);
+  });
+
+  it("still fires on a SAFE with no representations at all", async () => {
+    const ctx = withPb(
+      buildContext([
+        "Simple Agreement for Future Equity",
+        "In exchange for the Purchase Amount, the Company will issue shares on an Equity Financing at the conversion price set by the valuation cap.",
+      ]),
+      SAFE_PB,
+    );
+    const run = await runEngine({ rules: EQUITY_RULES, ctx, source_file: SRC });
+    expect(run.findings.some((f) => f.rule_id === "EQT-007")).toBe(true);
+  });
+});

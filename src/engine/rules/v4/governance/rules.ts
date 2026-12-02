@@ -1726,7 +1726,14 @@ const NONPROFIT_RULES: Rule[] = [
   }),
   presence({
     id: "GOV-077",
-    version: "1.2.0",
+    // 1.3.0 — two misses the clean-document method surfaced on a non-member
+    // charter: "the Corporation has no VOTING members" put the qualifier
+    // between "no" and "members" (the statement distinguishes voting from
+    // non-voting members, the distinction that matters), and the membership
+    // article is headed "ARTICLE VII — NO MEMBERS", which the heading pillar
+    // could not see past the article label. Both are the ordinary way bylaws
+    // state a non-member structure, and the rule reported it as unstated.
+    version: "1.3.0",
     name: "Member vs. non-member structure",
     description: "Bylaws should specify whether the nonprofit has voting members.",
     citation: govPractice(
@@ -1745,9 +1752,11 @@ const NONPROFIT_RULES: Rule[] = [
       // "The Corporation HAS no members" / "shall have no members" / "will
       // have members" — and the bare "No Members" article heading — all state
       // the membership structure; the "shall have" -only form missed "has".
-      /(?:the\s+)?corporation\s+(?:shall\s+have|has|will\s+have|does\s+not\s+have)\s+(?:no\s+)?members/i,
+      /(?:the\s+)?corporation\s+(?:shall\s+have|has|will\s+have|does\s+not\s+have)\s+(?:no\s+)?(?:voting\s+)?members/i,
       /members?\s+of\s+the\s+corporation/i,
-      /(?:^|\n)\s*(?:(?:(?:section|sec\.)|clause)\s+[\d.]+\.?\s*)?no\s+members\b/i,
+      // The "No Members" article/section heading, allowing an "Article VII — "
+      // or "Section 2.1 " label (and roman numerals) before it.
+      /(?:^|\n)\s*(?:(?:article|section|sec\.|clause)\s+[\dIVXLC.]+\.?\s*[—–:-]*\s*)?no\s+members\b/i,
     ],
     default_severity: "warning",
   }),

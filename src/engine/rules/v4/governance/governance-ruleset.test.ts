@@ -316,6 +316,19 @@ describe("Nonprofit COI & no-members in real wording (v1.1.0)", () => {
     ).toBe(false);
     expect((await run1("The Board consists of five directors.")).has("GOV-077")).toBe(true);
   });
+
+  it("GOV-077 reads 'has no VOTING members' and the 'ARTICLE VII — NO MEMBERS' heading (v1.3.0)", async () => {
+    expect(
+      (await run1("The Corporation has no voting members. The Board exercises all powers.")).has(
+        "GOV-077",
+      ),
+    ).toBe(false);
+    expect(
+      (await run1("ARTICLE VII — NO MEMBERS. The Board exercises all powers of the Corporation.")).has(
+        "GOV-077",
+      ),
+    ).toBe(false);
+  });
 });
 
 describe("GOV-045 — 'unanimous written consent' is the unanimity statement (v1.1.0)", () => {
