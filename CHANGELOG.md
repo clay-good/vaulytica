@@ -4,7 +4,25 @@ All notable changes to this project will be documented in this file. Format adap
 
 ## [Unreleased]
 
+### Added
+- **A notation-invariance guard over the findings register.** A new
+  `notation-invariance.test.ts` rewrites the whole specimen corpus with two
+  meaning-preserving folds — "Section N" → "§ N" and em dash → hyphen — and
+  asserts no finding appears or disappears. It locks the EMP-023 notation class
+  (a recognizer that reads a word but not its symbol) across the catalog so a new
+  rule cannot reintroduce it. One documented known-debt specimen remains for the
+  § fold, a TEMP-006 window-length artifact (not a notation-recognition gap).
+
 ### Fixed
+- **An indemnity's clause boundaries were lost when sections were numbered by
+  symbol.** RISK-011 (indemnity procedure clause) walks a section's clauses to
+  decide which paragraphs belong to the indemnity it audits, and its
+  clause-number recognizer read "Section 7.1" but not "§ 7.1" — so a document
+  that numbered its sections by symbol lost its clause boundaries, and the audit
+  pulled an adjacent section's "notice" in or out depending only on the
+  notation. The clause-number and clause-title patterns now read the § symbol.
+  Corpus-neutral. Found by the metamorphic sweep.
+
 - **An attachment list that used a spaced hyphen read as a missing attachment.**
   STRUCT-018 (attachment completeness) recognizes a title line like "Exhibit A —
   Services" as the attachment being present, but its list-entry pattern required

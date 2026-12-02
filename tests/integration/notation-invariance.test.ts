@@ -1,0 +1,93 @@
+/**
+ * Notation invariance of the FINDINGS register.
+ *
+ * `register-format-invariance.test.ts` proves the critical-dates register
+ * survives the character folds a PDF or Word export applies. This sibling makes
+ * the same demand of every FINDING: a rule must read a clause the same whether
+ * the drafter wrote "Section 3" or "§ 3", an em dash or a hyphen in a heading.
+ *
+ * The defect this exists to catch is the EMP-023 class — a recognizer that reads
+ * the WORD "Section" but not the SYMBOL "§", so a compliant clause reads as
+ * absent. A metamorphic sweep (rewrite the whole corpus and diff the findings)
+ * found it living in SHARED machinery, not one rule: survival-section
+ * incorporation (TEMP-006/007/012), the indemnity clause-boundary walk
+ * (RISK-011), and the attachment list-entry separator (STRUCT-018). This guard
+ * asserts the whole catalog is immune to those two substitutions at once, so a
+ * new rule cannot reintroduce the class.
+ *
+ * Meaning-preserving by construction: "§" is the typographic equivalent of the
+ * word "Section" before a number, and an em dash and a hyphen are
+ * interchangeable as a heading separator. Neither changes what any clause says,
+ * so no finding may appear or disappear.
+ *
+ * KNOWN DEBT (Section → §): one specimen, work-for-hire, flips TEMP-006
+ * "Survival clause present". Its survival clause — "On termination, Contractor
+ * shall deliver all work in progress, and Sections 2, 3, 4, 5, 6, and 10
+ * survive" — sits just past TEMP-006's 80-character termination→survive window,
+ * and shortening "Sections" to "§§" pulls "survive" back inside it. That is a
+ * window-length artifact of a length-bounded pattern, not a notation-recognition
+ * gap; widening the window to admit it flips three unrelated specimens, so it is
+ * recorded here rather than papered over.
+ */
+import { readFileSync, readdirSync } from "node:fs";
+import { join } from "node:path";
+
+import { describe, expect, it } from "vitest";
+
+import { analyzeText } from "../../tools/cli/api.js";
+import { loadAccuracyDeps } from "../../tools/accuracy/pipeline.js";
+import { KNOWN_DEBT } from "./_known-debt.js";
+
+const DIR = join(process.cwd(), "tests", "fixtures", "specimens");
+
+/** Notational folds that must move no finding, with the floor each must reach. */
+const FOLDS: Array<[string, (t: string) => string, number, readonly string[]]> = [
+  [
+    "Section N → § N",
+    (t) =>
+      t.replace(/\bSections\s+(?=\d)/g, "§§ ").replace(/\bSection\s+(?=\d)/g, "§ "),
+    150,
+    KNOWN_DEBT["findings-section-symbol"].entries,
+  ],
+  ["em dash → hyphen", (t) => t.replace(/—/g, "-"), 80, []],
+];
+
+const findings = (r: Awaited<ReturnType<typeof analyzeText>>): string[] =>
+  (r.run?.findings ?? []).map((f) => `${f.rule_id}|${f.title ?? ""}`).sort();
+
+async function moved(
+  mutate: (t: string) => string,
+): Promise<{ broken: string[]; reached: number }> {
+  const deps = await loadAccuracyDeps({});
+  const opts = { deps } as const;
+  const broken: string[] = [];
+  let reached = 0;
+  for (const name of readdirSync(DIR).filter((f) => f.endsWith(".txt"))) {
+    const text = readFileSync(join(DIR, name), "utf8");
+    const mutated = mutate(text);
+    if (mutated === text) continue;
+    reached++;
+    const before = findings(await analyzeText(text, name, opts));
+    const after = findings(await analyzeText(mutated, name, opts));
+    const lost = before.filter((x) => !after.includes(x));
+    const gained = after.filter((x) => !before.includes(x));
+    if (lost.length || gained.length) {
+      broken.push(`${name}: lost ${lost.join(";") || "-"} gained ${gained.join(";") || "-"}`);
+    }
+  }
+  return { broken, reached };
+}
+
+describe("the findings register is notation-invariant", () => {
+  it.each(FOLDS)(
+    "survives %s",
+    async (_label, mutate, floor, debt) => {
+      const { broken, reached } = await moved(mutate);
+      // A floor, so a fold cannot pass by reaching no specimen that writes the
+      // notation it rewrites.
+      expect(reached, "this fold reached no specimen").toBeGreaterThanOrEqual(floor);
+      expect(broken).toEqual([...debt]);
+    },
+    600_000,
+  );
+});

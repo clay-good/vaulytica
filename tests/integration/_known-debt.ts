@@ -318,6 +318,12 @@ export const KNOWN_DEBT = {
       "security-incident-response-plan.txt: lost cure-window|unresolved gained notice-period|unresolved",
     ],
   },
+  // notation-invariance.test.ts — SECTION_SYMBOL_DEBT
+  "findings-section-symbol": {
+    reason:
+      "On {n} specimens, rewriting the document's section references from the word “Section” to the § symbol moves a survival-clause finding, because one clause's wording then sits a few characters inside the window that detects survival where the longer word left it just outside.",
+    entries: ["work-for-hire.txt: lost - gained TEMP-006|Survival clause present"],
+  },
   // shall-will.test.ts — MUST_DEBT
   "shall-written-as-must": {
     reason: 'On {n} specimens, writing every "shall" as "must" moves a finding.',

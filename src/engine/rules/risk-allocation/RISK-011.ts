@@ -74,7 +74,13 @@ const OPERATIVE_INDEMNITY = new RegExp(
   "i",
 );
 
-const CLAUSE_NUMBER = /^\s*(?:(?:article|(?:section|sec\.)|clause)\s+)?(\d+(?:\.\d+)*)\.?\s+\S/i;
+// The clause number may be introduced by the section SYMBOL (§ / §§) as well
+// as the word, so "§ 7.1 Indemnification" closes and reopens a clause run the
+// same way "Section 7.1" does — without it, a document that numbered its
+// sections by symbol lost its clause boundaries and the indemnity audit pulled
+// in an adjacent section's "notice", reporting that element present or absent
+// depending only on the notation.
+const CLAUSE_NUMBER = /^\s*(?:(?:article|section|sec\.|clause)\s+|§§?\s*)?(\d+(?:\.\d+)*)\.?\s+\S/i;
 // "Notice" only as "Notice and …" / "Notice of …": a general "Notices;
 // Counterparts" clause is not the claims procedure.
 const PROCEDURE_TITLE =
@@ -84,7 +90,7 @@ const PROCEDURE_TITLE =
  * "Indemnification Procedure", or a heading line's own text.
  */
 const clauseTitle = (p: string): string =>
-  /^\s*(?:(?:article|(?:section|sec\.)|clause)\s+)?[\d.]*\s*([^.]{0,80})(?:\.|$)/i.exec(p)?.[1] ??
+  /^\s*(?:(?:article|section|sec\.|clause)\s+|§§?\s*)?[\d.]*\s*([^.]{0,80})(?:\.|$)/i.exec(p)?.[1] ??
   "";
 
 /**

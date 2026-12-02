@@ -72,6 +72,11 @@
    "sentence": "On 1 specimen, double-spacing the document changes which deadline the critical-dates register derives."
   },
   {
+   "id": "findings-section-symbol",
+   "count": 1,
+   "sentence": "On 1 specimen, rewriting the document's section references from the word “Section” to the § symbol moves a survival-clause finding, because one clause's wording then sits a few characters inside the window that detects survival where the longer word left it just outside."
+  },
+  {
    "id": "party-name-fragments",
    "count": 1,
    "sentence": "On 1 party name, the extracted name runs past the name itself — into the sentence around it, into a recital, or into an address, ZIP or date."
