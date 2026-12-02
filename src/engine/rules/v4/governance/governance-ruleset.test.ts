@@ -324,9 +324,9 @@ describe("Nonprofit COI & no-members in real wording (v1.1.0)", () => {
       ),
     ).toBe(false);
     expect(
-      (await run1("ARTICLE VII — NO MEMBERS. The Board exercises all powers of the Corporation.")).has(
-        "GOV-077",
-      ),
+      (
+        await run1("ARTICLE VII — NO MEMBERS. The Board exercises all powers of the Corporation.")
+      ).has("GOV-077"),
     ).toBe(false);
   });
 });

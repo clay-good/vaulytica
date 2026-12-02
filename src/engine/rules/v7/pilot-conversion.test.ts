@@ -28,7 +28,9 @@ describe("PILOT-003 — the paid path a pilot names when it ends (v1.1.0)", () =
   it("reads 'does not subscribe, this agreement expires'", () => {
     expect(
       pilot003().check(
-        ctx("If Customer does not subscribe, this agreement simply expires at the end of the pilot."),
+        ctx(
+          "If Customer does not subscribe, this agreement simply expires at the end of the pilot.",
+        ),
       ),
     ).toBeNull();
   });
@@ -44,7 +46,9 @@ describe("PILOT-003 — the paid path a pilot names when it ends (v1.1.0)", () =
   it("still fires on a pilot that stops at the last day and names no paid path", () => {
     expect(
       pilot003().check(
-        ctx("The pilot runs for 60 days, during which Customer may evaluate the Software internally."),
+        ctx(
+          "The pilot runs for 60 days, during which Customer may evaluate the Software internally.",
+        ),
       ),
     ).not.toBeNull();
   });

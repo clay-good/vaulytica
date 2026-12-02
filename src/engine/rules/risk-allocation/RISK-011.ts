@@ -90,8 +90,9 @@ const PROCEDURE_TITLE =
  * "Indemnification Procedure", or a heading line's own text.
  */
 const clauseTitle = (p: string): string =>
-  /^\s*(?:(?:article|section|sec\.|clause)\s+|§§?\s*)?[\d.]*\s*([^.]{0,80})(?:\.|$)/i.exec(p)?.[1] ??
-  "";
+  /^\s*(?:(?:article|section|sec\.|clause)\s+|§§?\s*)?[\d.]*\s*([^.]{0,80})(?:\.|$)/i.exec(
+    p,
+  )?.[1] ?? "";
 
 /**
  * The indemnity paragraph and the paragraphs that belong to it: its own
