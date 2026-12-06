@@ -1,0 +1,49 @@
+[
+  {
+    "citation": "16 C.F.R. § 429.1(a)",
+    "form": {
+      "bold": true,
+      "min_points": 10,
+      "statement": "in bold face type of a minimum size of 10 points"
+    },
+    "id": "ftc-cooling-off-statement",
+    "name": "door-to-door cancellation statement",
+    "retrieved_at": "2026-10-20",
+    "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-10-01/title-16.xml?part=429&section=429.1",
+    "variants": [
+      {
+        "content_sha256": "6cea192b77fb069746aae937792e683392ea6f984e364ed938fb573a41ef75a0",
+        "text": "You, the buyer, may cancel this transaction at any time prior to midnight of the third business day after the date of this transaction.",
+        "where": "§ 429.1(a)"
+      }
+    ],
+    "version": "37 FR 22934, Oct. 26, 1972, as amended at 38 FR 30105, Nov. 1, 1973; 38 FR 31828, Nov. 19, 1973; 53 FR 45459, Nov. 10, 1988; 60 FR 54186, Oct. 20, 1995",
+    "wording": "substantially"
+  },
+  {
+    "citation": "16 C.F.R. § 433.2",
+    "form": {
+      "bold": true,
+      "min_points": 10,
+      "statement": "in at least ten point, bold face, type"
+    },
+    "id": "ftc-holder-notice",
+    "name": "FTC Holder Rule notice",
+    "retrieved_at": "2026-10-20",
+    "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-10-01/title-16.xml?part=433&section=433.2",
+    "variants": [
+      {
+        "content_sha256": "c35a7f549f5853a38b3f89338a02dc6c47eec4933aa68d5dbc5422df3f0ab1e7",
+        "text": "NOTICE ANY HOLDER OF THIS CONSUMER CREDIT CONTRACT IS SUBJECT TO ALL CLAIMS AND DEFENSES WHICH THE DEBTOR COULD ASSERT AGAINST THE SELLER OF GOODS OR SERVICES OBTAINED PURSUANT HERETO OR WITH THE PROCEEDS HEREOF. RECOVERY HEREUNDER BY THE DEBTOR SHALL NOT EXCEED AMOUNTS PAID BY THE DEBTOR HEREUNDER.",
+        "where": "§ 433.2(a)"
+      },
+      {
+        "content_sha256": "8a9fc5f0ee26d74ff4fbc07d965fde6d81867c922298e874de088fb3ae306932",
+        "text": "NOTICE ANY HOLDER OF THIS CONSUMER CREDIT CONTRACT IS SUBJECT TO ALL CLAIMS AND DEFENSES WHICH THE DEBTOR COULD ASSERT AGAINST THE SELLER OF GOODS OR SERVICES OBTAINED WITH THE PROCEEDS HEREOF. RECOVERY HEREUNDER BY THE DEBTOR SHALL NOT EXCEED AMOUNTS PAID BY THE DEBTOR HEREUNDER.",
+        "where": "§ 433.2(b)"
+      }
+    ],
+    "version": "40 FR 53506, Nov. 18, 1975; 40 FR 58131, Dec. 15, 1975",
+    "wording": "exact"
+  }
+]
