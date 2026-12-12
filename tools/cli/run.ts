@@ -2501,9 +2501,10 @@ ${usageFormatLines()}
   verify  <report.json|certificate.json> <original> [--playbook <id>] [--dkb <dir>] [--as-text]
   init    [--force]       Write an example vaulytica.config.json here.
 
-Project configuration: analyze reads the nearest vaulytica.config.json at or
-above its input (stopping at the repository root) for default playbooks,
-document types by glob, gates and formats. A typed flag always wins, an
+Project configuration: analyze (and compare, for the keys that shape what is
+analyzed) reads the nearest vaulytica.config.json at or above its input
+(stopping at the repository root) for default playbooks, document types by
+glob, gates and formats. A typed flag always wins, an
 unknown key is an error, and every run that applies a file names it on stderr
 and in the JSON report's config block.
 

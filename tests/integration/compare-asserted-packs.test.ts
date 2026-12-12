@@ -9,7 +9,7 @@
  * reproduced in CI. The first case is the regression: without the wiring,
  * the dense-to-plain revision resolves nothing that starts with `READ-`.
  */
-import { mkdtempSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -30,12 +30,13 @@ const PLAIN =
   "HOMEOWNERS INSURANCE POLICY\n\nWe pay for loss to your home. We do not pay for wear and tear. You must tell us of a loss soon. We will pay you within thirty days. We may ask you for proof of the loss.\n";
 
 type Json = {
+  config?: { applied: string[]; overridden: string[]; ignored?: string[] };
   resolved: { rule_id: string }[];
   introduced: { rule_id: string }[];
   unchanged: { rule_id: string }[];
 };
 
-async function compareJson(extra: string[]): Promise<Json> {
+async function compareJson(extra: string[], files?: [string, string]): Promise<Json> {
   const chunks: string[] = [];
   const spy = vi.spyOn(process.stdout, "write").mockImplementation((c) => {
     chunks.push(String(c));
@@ -43,8 +44,7 @@ async function compareJson(extra: string[]): Promise<Json> {
   });
   try {
     await runCompare([
-      write("dense.txt", DENSE),
-      write("plain.txt", PLAIN),
+      ...(files ?? [write("dense.txt", DENSE), write("plain.txt", PLAIN)]),
       "--format",
       "json",
       ...extra,
@@ -104,4 +104,30 @@ describe("compare under asserted packs", () => {
       /unknown --court profile/,
     );
   });
+
+  it("applies the project configuration's packs, and names the keys it does not", async () => {
+    // A repository (its `.git` bounds discovery) asserting a statute and an
+    // exit gate. `fail_on` gates every finding in `analyze` and what a revision
+    // INTRODUCED in `compare`, so it is named as not applied here.
+    const repo = join(dir, "repo");
+    mkdirSync(join(repo, ".git"), { recursive: true });
+    writeFileSync(
+      join(repo, "vaulytica.config.json"),
+      JSON.stringify({ readability: "fl", fail_on: "critical" }),
+    );
+    const pair: [string, string] = [join(repo, "dense.txt"), join(repo, "plain.txt")];
+    writeFileSync(pair[0], DENSE);
+    writeFileSync(pair[1], PLAIN);
+
+    const fromFile = await compareJson([], pair);
+    expect(fromFile.config).toMatchObject({ applied: ["readability"], ignored: ["fail_on"] });
+    expect(fromFile.resolved.some((f) => f.rule_id.startsWith("READ-"))).toBe(true);
+    // Equal to the typed flag, but for the config block.
+    const typed = await compareJson(["--readability", "fl"]);
+    expect(fromFile.resolved.map((f) => f.rule_id)).toEqual(typed.resolved.map((f) => f.rule_id));
+
+    // A typed flag wins, and the file says it was overridden.
+    const over = await compareJson(["--readability", "me"], pair);
+    expect(over.config).toMatchObject({ applied: [], overridden: ["readability"] });
+  }, 60_000);
 });

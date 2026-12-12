@@ -157,7 +157,7 @@ previous round's and fails on a position that moved against you:
 | `emit-consistency`             | analyze | a path to write the cross-document consistency report to as JSON. Implies the bundle run                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
 | `executed`                     | compare | `true` to read `base` as the final draft and `revised` as its **signed copy**: what differs once execution's own fills (signature lines, dates written into blanks, execution legends) are set aside, with a verdict                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
 | `executed-set`                 | compare | `true` to read `base` and `revised` as two **folders** — the finals and the signed copies — pairing each by the document's own title. Unpaired files and tied titles are listed, never guessed. Conformity only: `fail-on`, `posture` and `fail-on-regression` do not apply                                                                                                                                                                                                                                                                                                                                                                                                                         |
-| `fail-on-nonconformity`        | compare | `true` — non-zero exit when a signed copy differs from its final outside the execution allowance, **or when its text is too incomplete to compare** (a scan whose text layer covers only some pages gets no verdict, not even "identical"). Requires `executed` or `executed-set`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| `fail-on-nonconformity`        | compare | `true` — non-zero exit when a signed copy differs from its final outside the execution allowance, **or when its text is too incomplete to compare** (a scan whose text layer covers only some pages gets no verdict, not even "identical"). Requires `executed` or `executed-set`                                                                                                                                                                                                                                                                                                                                                                                                                   |
 | `confirm-pairing`              | compare | `true` to confirm that two documents of **different families** are meant to be compared. Without it a cross-family compare refuses rather than diffing two unrelated documents                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
 | `fail-on-regression`           | compare | `true` — non-zero exit when a posture position moved against you between the two versions. Requires `playbook-file`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 
@@ -218,8 +218,9 @@ documents each one's flags and exit codes.
 ### Configuration file
 
 A repository can pin its settings once, in `vaulytica.config.json`, instead of
-repeating them in the Action, the shell and the agent. `analyze` and the MCP
-server read the nearest one at or above the input, and stop at the repository
+repeating them in the Action, the shell and the agent. `analyze`, `compare` and
+the MCP server read the nearest one at or above the input (for `compare`, the
+base draft), and stop at the repository
 root (the first folder holding `.git`), so a stray file in a home folder never
 reaches a project. Write an example with:
 
@@ -239,16 +240,16 @@ node bin/vaulytica.mjs init
 }
 ```
 
-| Key                                                                               | Stands for                                                                                                                   |
-| --------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| `playbook`, `playbook_file`                                                       | `--playbook`, `--playbook-file`                                                                                              |
-| `document_types`                                                                  | a document type per file, by glob; a typed `--playbook` names one type for every input and wins                              |
-| `related`                                                                         | folders (globs) whose documents are one deal: analyzing one of them runs the cross-document checks, as `--consistency` would |
-| `exclude`                                                                         | files (globs) never analyzed; the run says how many                                                                          |
-| `fail_on`, `formats`, `out`                                                       | `--fail-on`, `--format`, `--out`                                                                                             |
-| `deadline_profile`, `service_method`, `court`, `regime`, `state`, `estate_checks` | the flags of the same names                                                                                                  |
-| `delivery`, `consistency`                                                         | `--delivery`, `--consistency`                                                                                                |
-| `extends`                                                                         | one base file inside the same folder, one level deep; the file's own keys replace the base's                                 |
+| Key                                                                                              | Stands for                                                                                                                   |
+| ------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------- |
+| `playbook`, `playbook_file`                                                                      | `--playbook`, `--playbook-file`                                                                                              |
+| `document_types`                                                                                 | a document type per file, by glob; a typed `--playbook` names one type for every input and wins                              |
+| `related`                                                                                        | folders (globs) whose documents are one deal: analyzing one of them runs the cross-document checks, as `--consistency` would |
+| `exclude`                                                                                        | files (globs) never analyzed; the run says how many                                                                          |
+| `fail_on`, `formats`, `out`                                                                      | `--fail-on`, `--format`, `--out`                                                                                             |
+| `deadline_profile`, `service_method`, `court`, `regime`, `state`, `estate_checks`, `readability` | the flags of the same names                                                                                                  |
+| `delivery`, `consistency`                                                                        | `--delivery`, `--consistency`                                                                                                |
+| `extends`                                                                                        | one base file inside the same folder, one level deep; the file's own keys replace the base's                                 |
 
 The rules, each because the alternative fails silently:
 
@@ -265,7 +266,11 @@ The rules, each because the alternative fails silently:
   `estate_checks` does nothing there. Those keys are listed as `ignored` — a
   separate list from `overridden`, which means a value was read and then
   replaced by an argument. Without it, a team that set a gate in the file could
-  not tell it had been skipped: silence reads exactly like success.
+  not tell it had been skipped: silence reads exactly like success. `compare`
+  honours the type, the team playbook and the asserted packs (`court`,
+  `regime`, `state`, `estate_checks`, `readability`), which it holds both
+  drafts to; `fail_on` is named as ignored there, because `compare --fail-on`
+  gates what a revision introduced, not every finding.
 - **Paths and globs are relative to the file**, and `playbook_file` and
   `extends` are refused when they resolve outside its folder.
 - **The file enters no hash.** The settings it selects reach `result_hash`
@@ -385,17 +390,17 @@ hard error: there is nothing to survive for.
 
 `analyze` has seven gates, each scoped to what it reads:
 
-| Gate                             | Breaches on                                                                                        |
-| -------------------------------- | -------------------------------------------------------------------------------------------------- |
-| `--fail-on <sev>`                | a finding in the run, for a single document                                                        |
-| `--fail-on-delivery <sev>`       | a pre-disclosure (`HANDOFF-*`) finding — these sit outside the run, so `--fail-on` never sees them |
-| `--fail-on-posture <rung>`       | a dimension of **this** document at or below the rung (a not-stated dimension never counts)        |
-| `--fail-on-consistency <sev>`    | a cross-document conflict in the bundle                                                            |
-| `--fail-on-divergence`           | a posture front the documents disagree on                                                          |
-| `--fail-on-coherence-regression` | a binding floor that moved to a worse stated rung vs. a baseline                                   |
-| `--fail-on-production-gap`       | a Bates gap in a production set (`--production-qa`)                                                |
+| Gate                             | Breaches on                                                                                         |
+| -------------------------------- | --------------------------------------------------------------------------------------------------- |
+| `--fail-on <sev>`                | a finding in the run, for a single document                                                         |
+| `--fail-on-delivery <sev>`       | a pre-disclosure (`HANDOFF-*`) finding — these sit outside the run, so `--fail-on` never sees them  |
+| `--fail-on-posture <rung>`       | a dimension of **this** document at or below the rung (a not-stated dimension never counts)         |
+| `--fail-on-consistency <sev>`    | a cross-document conflict in the bundle                                                             |
+| `--fail-on-divergence`           | a posture front the documents disagree on                                                           |
+| `--fail-on-coherence-regression` | a binding floor that moved to a worse stated rung vs. a baseline                                    |
+| `--fail-on-production-gap`       | a Bates gap in a production set (`--production-qa`)                                                 |
 | `--fail-on-nonconformity`        | a signed copy differing from its final, **or one too incomplete to compare** (`compare --executed`) |
-| `--fail-on-regression`           | a posture position the revision moved against you (`compare --posture`)                            |
+| `--fail-on-regression`           | a posture position the revision moved against you (`compare --posture`)                             |
 
 All nine are reachable from the Action as inputs of the same name. Until
 9.1002.0 two were not: `fail-on-coherence-regression` needs a **baseline

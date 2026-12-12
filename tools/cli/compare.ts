@@ -50,6 +50,18 @@ import {
   RedlineRefusedError,
 } from "./api.js";
 import { packOptionsFrom, parsePackFlag, type PackArgs } from "./pack-flags.js";
+import {
+  CONFIG_KEYS,
+  discoverConfig,
+  discoveryStart,
+  documentTypeFor,
+  namedTypeIds,
+  provenance,
+  provenanceLine,
+  type ConfigKey,
+  type ConfigProvenance,
+} from "./config.js";
+import { isDocumentType } from "./api.js";
 import { closingSetConforms, closingSetMarkdown } from "../../src/report/closing-set.js";
 import { conformityLine, type Conformity } from "../../src/report/conformity.js";
 import { buildComparisonBrief, comparisonBriefMarkdown } from "./comparison-brief.js";
@@ -429,8 +441,84 @@ function renderWordDiff(pair: ClauseDiff["changed"][number]): string {
     .join("");
 }
 
+/**
+ * Apply the nearest `vaulytica.config.json` above the base draft
+ * (add-project-config-file). `compare` honours the keys that shape WHAT is
+ * analyzed — the document type, the team playbook and the asserted packs — so
+ * a comparison in a repository that asserts, say, a readability statute holds
+ * both drafts to it, as `analyze` holds each one. Gates, formats and output
+ * folders mean something else here (`--fail-on` gates what a revision
+ * INTRODUCED), so they are named as not applied, never silently dropped. A
+ * typed flag always wins.
+ */
+export async function applyCompareConfig(
+  args: CompareArgs,
+  typed: readonly string[],
+): Promise<ConfigProvenance | undefined> {
+  const target = args.redline ?? args.base;
+  const start = await discoveryStart(target, process.cwd());
+  // A ConfigError's message names the file and the key; `main` prints it.
+  const config = await discoverConfig(start);
+  if (config === null) return undefined;
+  for (const id of namedTypeIds(config)) {
+    if (!(await isDocumentType(id))) {
+      throw new Error(
+        `${config.path}: "${id}" is not a document type id (list them with the MCP list_document_types tool, or see docs/reference.md)`,
+      );
+    }
+  }
+  const v = config.values;
+  const applied: ConfigKey[] = [];
+  const overridden: ConfigKey[] = [];
+  const typedFlag = (flag: string): boolean => typed.includes(flag);
+  /** Apply one key unless its flag was typed. */
+  const take = (key: ConfigKey, flag: string, apply: () => void): void => {
+    if (v[key] === undefined) return;
+    if (typedFlag(flag)) overridden.push(key);
+    else {
+      apply();
+      applied.push(key);
+    }
+  };
+  // The type: a typed --playbook, then the base draft's glob, then the file's
+  // playbook. The revision is held to the same type.
+  const globType = v.document_types !== undefined ? documentTypeFor(config, target) : undefined;
+  take("document_types", "--playbook", () => {
+    if (globType !== undefined) args.playbook = globType;
+  });
+  take("playbook", "--playbook", () => {
+    if (globType === undefined) args.playbook = v.playbook;
+  });
+  take("playbook_file", "--playbook-file", () => (args.playbookFile = v.playbook_file));
+  // The packs go through the same parser the flags do: one set of messages.
+  const pack = (key: ConfigKey, flag: string, value: string | undefined): void =>
+    take(key, flag, () => {
+      try {
+        parsePackFlag(flag, value, args);
+      } catch (e) {
+        throw new Error(`${config.path}: ${e instanceof Error ? e.message : String(e)}`, {
+          cause: e,
+        });
+      }
+    });
+  pack("court", "--court", v.court);
+  pack("regime", "--regime", v.regime?.join(","));
+  pack("state", "--state", v.state);
+  take("estate_checks", "--estate-checks", () => {
+    if (v.estate_checks) args.estateChecks = true;
+  });
+  pack("readability", "--readability", v.readability);
+
+  const seen = new Set<string>([...applied, ...overridden]);
+  const ignored = CONFIG_KEYS.filter((k) => v[k] !== undefined && !seen.has(k));
+  const p = provenance(config, start, applied, overridden, ignored);
+  process.stderr.write(provenanceLine(p));
+  return p;
+}
+
 export async function runCompare(argv: string[]): Promise<void> {
   const args = parseCompareArgs(argv);
+  const config = await applyCompareConfig(args, argv);
 
   // spec-v11 — load + validate the custom playbook whose positions drive the
   // posture movement. A malformed file is a hard error, never a silent no-op.
@@ -467,7 +555,9 @@ export async function runCompare(argv: string[]): Promise<void> {
   if (args.executedSet) {
     const set = await compareExecutedSet(args.base, args.revised, compareOpts);
     process.stdout.write(
-      args.format === "json" ? JSON.stringify(set, null, 2) + "\n" : closingSetMarkdown(set),
+      args.format === "json"
+        ? JSON.stringify({ ...set, ...(config ? { config } : {}) }, null, 2) + "\n"
+        : closingSetMarkdown(set),
     );
     if (args.failOnNonconformity && !closingSetConforms(set)) {
       // 🚨 The message used to name four causes — a difference, an unpaired
@@ -530,6 +620,7 @@ export async function runCompare(argv: string[]): Promise<void> {
             ? { revision_authors: fileComparison.revision_authors }
             : {}),
           ...(conformity ? { conformity } : {}),
+          ...(config ? { config } : {}),
         },
         null,
         2,

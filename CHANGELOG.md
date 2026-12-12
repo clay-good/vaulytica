@@ -13,7 +13,12 @@ All notable changes to this project will be documented in this file. Format adap
   `--state` and `--readability` now hold both drafts to the assertion, parsed
   by the same code (and with the same messages) as `analyze`. The deadline
   flags are not among them: they move only the critical-dates register, which
-  a comparison does not read.
+  a comparison does not read. `compare` also reads the nearest
+  `vaulytica.config.json` above the base draft, for the keys that shape what
+  is analyzed (type, team playbook, packs); it ignored the file before, so a
+  repository asserting a statute got it in `analyze` and not in `compare`.
+  Keys it does not use, such as `fail_on`, are named on stderr and in the
+  JSON's `config` block as not applied.
 
 - **A folder's archive carries each document's critical-dates register.** A
   single document downloads its computed deadlines as `critical-dates .md /
