@@ -18,7 +18,9 @@ All notable changes to this project will be documented in this file. Format adap
   is analyzed (type, team playbook, packs); it ignored the file before, so a
   repository asserting a statute got it in `analyze` and not in `compare`.
   Keys it does not use, such as `fail_on`, are named on stderr and in the
-  JSON's `config` block as not applied.
+  JSON's `config` block as not applied. The GitHub Action passes its `state`,
+  `regime`, `readability`, `estate-checks`, `court` and `reply` inputs to
+  `compare` as well.
 
 - **A folder's archive carries each document's critical-dates register.** A
   single document downloads its computed deadlines as `critical-dates .md /

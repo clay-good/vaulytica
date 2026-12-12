@@ -90,21 +90,22 @@ inputs:
   # The assertions. Each switches on a body of rules that no document's own
   # text can be read to request: nothing in a lease says which state's law a
   # filer must satisfy, so the engine never guesses and the caller asserts.
-  # Until 9.1002.0 a CI consumer could not assert any of them.
+  # Until 9.1002.0 a CI consumer could not assert any of them; compare takes
+  # them as well, holding both drafts to the assertion.
   state:
-    description: "analyze only: a two-letter state code (e.g. ca, ny, tx). Switches on that state's overlay rules — the statutory requirements that apply only there. Asserted, never inferred: nothing in a document says which state's law governs its form."
+    description: "analyze and compare: a two-letter state code (e.g. ca, ny, tx). Switches on that state's overlay rules — the statutory requirements that apply only there. Asserted, never inferred: nothing in a document says which state's law governs its form."
     required: false
     default: ""
   regime:
-    description: "analyze only: comma list of privacy regimes to hold the documents to: ccpa,gdpr,gdpr-13,gdpr-14,co,va,tx,or. Asserted — which regimes reach a controller is a fact about the business, not about the text."
+    description: "analyze and compare: comma list of privacy regimes to hold the documents to: ccpa,gdpr,gdpr-13,gdpr-14,co,va,tx,or. Asserted — which regimes reach a controller is a fact about the business, not about the text."
     required: false
     default: ""
   readability:
-    description: "analyze only: a readability standard id (see docs/readability.md — fl, me, mi, mn, nv, oh, or, mt, wv, nd, ne, dc, ok). Holds the document to that state's minimum Flesch reading ease and its table-of-contents requirement. Without it the score is reported and no finding fires."
+    description: "analyze and compare: a readability standard id (see docs/readability.md — fl, me, mi, mn, nv, oh, or, mt, wv, nd, ne, dc, ok). Holds the document to that state's minimum Flesch reading ease and its table-of-contents requirement. Without it the score is reported and no finding fires."
     required: false
     default: ""
   estate-checks:
-    description: "analyze only: set to true to run the estate-formalities checks (execution requirements for wills and trusts) in addition to the ordinary rules."
+    description: "analyze and compare: set to true to run the estate-formalities checks (execution requirements for wills and trusts) in addition to the ordinary rules."
     required: false
     default: ""
   sec-exhibit:
@@ -112,11 +113,11 @@ inputs:
     required: false
     default: ""
   court:
-    description: "analyze only: a filing-format profile id (frap-default, ca9-appellate, cal-rules-8.204). Checks the brief against that court's length, type and cover requirements."
+    description: "analyze and compare: a filing-format profile id (frap-default, ca9-appellate, cal-rules-8.204). Checks the brief against that court's length, type and cover requirements."
     required: false
     default: ""
   reply:
-    description: "analyze only: set to true to read the brief as a REPLY rather than a principal brief, which the court profiles hold to a shorter length. Requires court."
+    description: "analyze and compare: set to true to read the brief as a REPLY rather than a principal brief, which the court profiles hold to a shorter length. Requires court."
     required: false
     default: ""
   deadline-profile:
@@ -376,22 +377,23 @@ runs:
         fi
         # The assertions. Each names a body of law the caller says applies; the
         # engine never infers one, so an unset input means those rules do not
-        # run. All analyze-only, and each independent of the others.
+        # run. Each is independent of the others, and compare takes them too:
+        # it holds both drafts to them, as the tab's comparisons do.
+        [ -n "${STATE:-}" ] && args+=(--state "$STATE")
+        [ -n "${REGIME:-}" ] && args+=(--regime "$REGIME")
+        [ -n "${READABILITY:-}" ] && args+=(--readability "$READABILITY")
+        [ "${ESTATE_CHECKS:-}" = "true" ] && args+=(--estate-checks)
+        # A court profile, and the shorter length a reply is held to. `--reply`
+        # means nothing on its own, so it goes on only with the profile.
+        if [ -n "${COURT:-}" ]; then
+          args+=(--court "$COURT")
+          [ "${REPLY:-}" = "true" ] && args+=(--reply)
+        elif [ "${REPLY:-}" = "true" ]; then
+          echo "::error::'reply' requires 'court'" >&2
+          exit 1
+        fi
         if [ "$CMD" = "analyze" ]; then
-          [ -n "${STATE:-}" ] && args+=(--state "$STATE")
-          [ -n "${REGIME:-}" ] && args+=(--regime "$REGIME")
-          [ -n "${READABILITY:-}" ] && args+=(--readability "$READABILITY")
-          [ "${ESTATE_CHECKS:-}" = "true" ] && args+=(--estate-checks)
           [ "${AS_TEXT:-}" = "true" ] && args+=(--as-text)
-          # A court profile, and the shorter length a reply is held to. `--reply`
-          # means nothing on its own, so it goes on only with the profile.
-          if [ -n "${COURT:-}" ]; then
-            args+=(--court "$COURT")
-            [ "${REPLY:-}" = "true" ] && args+=(--reply)
-          elif [ "${REPLY:-}" = "true" ]; then
-            echo "::error::'reply' requires 'court'" >&2
-            exit 1
-          fi
           # The deadline profile, and the method service was made by, which only
           # that profile adds days for.
           if [ -n "${DEADLINE_PROFILE:-}" ]; then

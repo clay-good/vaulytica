@@ -299,7 +299,10 @@ describe("the Action can assert the law that applies", () => {
     expect(() => argv({ FILES: "deal/", CERTIFICATE: "true" })).toThrow();
   });
 
-  it("sends none of them to compare, which takes none of them", () => {
+  it("sends compare the packs it holds both drafts to, and nothing analyze-only", () => {
+    // `compare` takes the asserted packs (the tab compares under them too);
+    // the registers, the certificate, the SEC scan and the deadline profile
+    // are analyze's alone.
     const line = argv({
       CMD: "compare",
       BASE: "a.docx",
@@ -312,10 +315,14 @@ describe("the Action can assert the law that applies", () => {
       CERTIFICATE: "true",
       SEC_EXHIBIT: "true",
       COURT: "frap-default",
+      REPLY: "true",
       DEADLINE_PROFILE: "frcp-6",
       EMIT_CONSISTENCY: "c.json",
     });
-    expect(line).toBe("compare a.docx b.docx");
+    expect(line).toBe(
+      "compare a.docx b.docx --state ca --regime gdpr --readability fl --estate-checks --court frap-default --reply",
+    );
+    expect(() => argv({ CMD: "compare", BASE: "a", REVISED: "b", REPLY: "true" })).toThrow();
   });
 
   it("composes a line the real analyze parser accepts", async () => {
@@ -590,5 +597,29 @@ describe("the Action can check a signed copy against its final", () => {
     expect(regression.failOnRegression).toBe(true);
     expect(regression.confirmPairing).toBe(true);
     expect(regression.playbookFile).toBe("team.json");
+
+    const packs = parseCompareArgs(
+      argv({
+        CMD: "compare",
+        BASE: "a.docx",
+        REVISED: "b.docx",
+        STATE: "ca",
+        REGIME: "ccpa,gdpr",
+        READABILITY: "fl",
+        ESTATE_CHECKS: "true",
+        COURT: "ca9-appellate",
+        REPLY: "true",
+      })
+        .split(" ")
+        .slice(1),
+    );
+    expect(packs).toMatchObject({
+      estateState: "us-ca",
+      regimes: ["ccpa", "gdpr-13", "gdpr-14"],
+      readability: "fl",
+      estateChecks: true,
+      court: "ca9-appellate",
+      reply: true,
+    });
   });
 });
