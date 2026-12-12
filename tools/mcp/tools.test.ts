@@ -37,6 +37,9 @@ import {
 
 const SPECIMENS = join(process.cwd(), "tests", "fixtures", "specimens");
 const NDA = join(SPECIMENS, "mutual-nda-complete.txt");
+/** One 70-word sentence: below every seeded readability minimum. */
+const DENSE_POLICY =
+  "HOMEOWNERS INSURANCE POLICY\n\nThe insurer's obligation to indemnify the insured for consequential, incidental, or derivative losses occasioned by the occurrence of any peril enumerated in the declarations, notwithstanding any contrary provision of any endorsement, rider, or supplementary documentation incorporated by reference, shall be determined exclusively in accordance with the provisions of the applicable valuation methodology and the limitations, conditions, and exclusions specified in this policy.\n";
 
 /** Windows needs a privilege to create a symlink; there the link checks are skipped. */
 async function symlink(target: string, path: string): Promise<boolean> {
@@ -475,39 +478,53 @@ describe("a vaulytica.config.json under an allowed root", { timeout: 120_000 }, 
   /**
    * 🚨 A GATE THIS SERVER CANNOT APPLY USED TO BE APPLIED IN SILENCE.
    *
-   * The server honours only the keys that shape WHAT is analyzed —
-   * `document_types`, `playbook`, `playbook_file`, `related` — which is
-   * deliberate (add-project-config-file task 4), so that a result never claims
-   * a gate shaped it. But a team that writes `readability` or `estate_checks`
-   * into the file believes it is in force everywhere, and the result said
-   * nothing either way: an ignored gate read exactly like an applied one.
-   * `ignored` names them. It is NOT `overridden`, which means a value was read
-   * and then replaced by an argument; these were never consulted at all.
+   * A team that writes `fail_on` into the file believes it is in force
+   * everywhere; an exit gate has no meaning to a tool call, and the result
+   * said nothing either way. `ignored` names such keys. It is NOT
+   * `overridden`, which means a value was read and then replaced by an
+   * argument; these were never consulted at all.
+   *
+   * The asserted packs (`readability`, `estate_checks`, `court`, `regime`,
+   * `state`) used to be ignored here too, though the proposal named the MCP
+   * server among the surfaces that apply them: an agent and a CI run over the
+   * same repository reached different findings. They now apply.
    */
-  it("names the keys it does not apply, rather than passing over them in silence", async () => {
+  it("applies the packs, and names the keys it does not apply", async () => {
     const gated = join(tmp, "gated-config");
     await mkdir(gated, { recursive: true });
-    await writeFile(join(gated, "policy.txt"), await readFile(NDA));
+    await writeFile(join(gated, "policy.txt"), DENSE_POLICY);
     await writeFile(
       join(gated, "vaulytica.config.json"),
-      JSON.stringify({
-        playbook: "mutual-nda-deep",
-        readability: "fl",
-        estate_checks: true,
-        fail_on: "critical",
-      }),
+      JSON.stringify({ readability: "fl", estate_checks: true, fail_on: "critical" }),
     );
-    const r = await analyzeDocumentTool({ path: "policy.txt" }, { roots: [gated], deps: ctx.deps });
+    const gctx = { roots: [gated], deps: ctx.deps };
+    const r = await analyzeDocumentTool({ path: "policy.txt" }, gctx);
     if ("not_analyzed" in r) throw new Error(r.not_analyzed);
-
-    // The one key it honours is applied and claimed…
-    expect(r.config?.applied).toEqual(["playbook"]);
+    expect(r.config?.applied).toEqual(["estate_checks", "readability"]);
     expect(r.config?.overridden).toEqual([]);
-    // …and the three it cannot use are NAMED, sorted, never claimed as applied.
-    expect(r.config?.ignored).toEqual(["estate_checks", "fail_on", "readability"]);
-    // The gates really did stay dormant: naming them is honesty, not a change
-    // of behaviour.
-    expect(r.findings.some((f) => f.rule_id.startsWith("READ-"))).toBe(false);
+    // The exit gate is NAMED, never claimed as applied.
+    expect(r.config?.ignored).toEqual(["fail_on"]);
+    // The statute really ran: the dense policy fails Florida's minimum.
+    expect(r.findings.some((f) => f.rule_id.startsWith("READ-"))).toBe(true);
+
+    // analyze_folder applies it to every file it reads…
+    const folder = await analyzeFolderTool({ dir: "." }, gctx);
+    expect(folder.config?.applied).toEqual(["estate_checks", "readability"]);
+
+    // compare_documents holds both drafts to it…
+    const cmp = (await compareDocumentsTool(
+      { base_path: "policy.txt", revised_path: "policy.txt" },
+      gctx,
+    )) as { config?: { applied: string[] } };
+    expect(cmp.config?.applied).toEqual(["estate_checks", "readability"]);
+
+    // …and export_report, whose writer takes no pack, names them instead.
+    await exportReportTool({ path: "policy.txt", formats: ["json"], out_dir: "out" }, gctx);
+    const report = JSON.parse(await readFile(join(gated, "out", "policy.json"), "utf8")) as {
+      config: { applied: string[]; ignored?: string[] };
+    };
+    expect(report.config.applied).toEqual([]);
+    expect(report.config.ignored).toEqual(["estate_checks", "fail_on", "readability"]);
   });
 
   it("omits `ignored` entirely when every key the file sets was used", async () => {

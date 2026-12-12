@@ -24,9 +24,11 @@ import {
   isRelated,
   namedTypeIds,
   provenance,
+  type ConfigKey,
   type ConfigProvenance,
   type LoadedConfig,
 } from "../cli/config.js";
+import { packOptionsFrom, parsePackFlag, type PackArgs } from "../cli/pack-flags.js";
 import {
   EXPORT_FORMATS,
   FolderTooLargeError,
@@ -152,10 +154,13 @@ async function assertReadableSize(real: string, shown: string): Promise<void> {
 /**
  * What a `vaulytica.config.json` contributes to one call (add-project-config-file).
  * The server honours the keys that shape WHAT is analyzed — `document_types`,
- * `playbook`, `playbook_file` and `related`. Exit gates, formats and output
- * folders belong to a command line and have no meaning here.
+ * `playbook`, `playbook_file`, `related` and the asserted packs (`court`,
+ * `regime`, `state`, `estate_checks`, `readability`). Exit gates, formats and
+ * output folders belong to a command line and have no meaning here.
  */
 type Applied = {
+  /** The asserted packs the file sets, as analysis options. */
+  packs?: ReturnType<typeof packOptionsFrom>;
   playbookId?: string;
   customPlaybook?: CustomPlaybook;
   playbookFor?: (file: string) => string | undefined;
@@ -176,7 +181,10 @@ async function projectConfig(
    * Which keys this tool can honour. Provenance lists only those, so a result
    * never claims a key shaped it when the tool had no use for it.
    */
-  honours: { playbookFile?: boolean; related?: boolean } = { playbookFile: true },
+  honours: { playbookFile?: boolean; related?: boolean; packs?: boolean } = {
+    playbookFile: true,
+    packs: true,
+  },
 ): Promise<Applied> {
   const root = ctx.roots.find((r) => real === r || real.startsWith(r.endsWith(sep) ? r : r + sep));
   if (root === undefined) return {};
@@ -229,6 +237,29 @@ async function projectConfig(
     out.customPlaybook = parsed.playbook;
     applied.push("playbook_file");
   }
+  // The packs: a repository that asserts a statute or a court gets it here as
+  // `analyze` gives it at a terminal, so an agent and a CI run of the same
+  // file reach the same findings. The schema has validated each value; the
+  // flag parser turns them into the options the CLI builds.
+  if (honours.packs) {
+    const packArgs: PackArgs = {};
+    const keyed: [ConfigKey, string, string | undefined][] = [
+      ["court", "--court", v.court],
+      ["regime", "--regime", v.regime?.join(",")],
+      ["state", "--state", v.state],
+      ["readability", "--readability", v.readability],
+    ];
+    for (const [key, flag, value] of keyed) {
+      if (value === undefined) continue;
+      parsePackFlag(flag, value, packArgs);
+      applied.push(key);
+    }
+    if (v.estate_checks !== undefined) {
+      if (v.estate_checks) packArgs.estateChecks = true;
+      applied.push("estate_checks");
+    }
+    out.packs = packOptionsFrom(packArgs);
+  }
   if (v.related !== undefined && honours.related) {
     if (explicit.related !== undefined) overridden.push("related");
     else {
@@ -237,11 +268,11 @@ async function projectConfig(
     }
   }
   // Every key the file actually sets that this tool neither applied nor had
-  // overridden was never consulted — `readability`, `estate_checks`, `court`,
-  // a deadline profile. The server honours only the keys that shape WHAT is
-  // analyzed (see add-project-config-file task 4), and that is deliberate; what
-  // was not deliberate is saying nothing, so a team reading the result cannot
-  // tell an ignored gate from an applied one. Named here, never claimed as
+  // overridden was never consulted — an exit gate like `fail_on`, a format, a
+  // deadline profile, or a pack a tool cannot take (`export_report`). The
+  // server honours only the keys that shape WHAT is analyzed; what it must not
+  // do is say nothing, so a team reading the result cannot tell an ignored
+  // gate from an applied one. Named here, never claimed as
   // applied.
   const seen = new Set([...applied, ...overridden]);
   const ignored = CONFIG_KEYS.filter((k) => v[k] !== undefined && !seen.has(k));
@@ -322,6 +353,7 @@ async function analyzeInput(
       ...opts,
       playbookId: args.document_type ?? applied.playbookFor?.(real) ?? applied.playbookId,
       ...(applied.customPlaybook ? { customPlaybook: applied.customPlaybook } : {}),
+      ...applied.packs,
     };
   } else {
     if (args.text!.length > MAX_TEXT_CHARS) {
@@ -581,7 +613,7 @@ export async function analyzeFolderTool(
     anchor,
     ctx,
     { related: args.related },
-    { playbookFile: true, related: true },
+    { playbookFile: true, related: true, packs: true },
   );
   const related = args.related ?? applied.related ?? false;
 
@@ -593,6 +625,7 @@ export async function analyzeFolderTool(
       ...(applied.playbookId ? { playbookId: applied.playbookId } : {}),
       ...(applied.playbookFor ? { playbookFor: applied.playbookFor } : {}),
       ...(applied.customPlaybook ? { customPlaybook: applied.customPlaybook } : {}),
+      ...applied.packs,
       limits: { maxFiles: MAX_FOLDER_FILES, maxDepth: MAX_FOLDER_DEPTH },
       // One oversized file becomes a not-read row, not a stalled server.
       maxFileBytes: sizeLimit,
@@ -740,6 +773,7 @@ export async function compareDocumentsTool(args: CompareDocumentsArgs, ctx: Cont
           ("path" in base ? applied.playbookFor?.(base.path) : undefined) ??
           applied.playbookId,
         ...(applied.customPlaybook ? { customPlaybook: applied.customPlaybook } : {}),
+        ...("packs" in applied ? applied.packs : {}),
         pinType: true,
       }),
     );
@@ -773,6 +807,7 @@ async function compareRedlineTool(args: CompareDocumentsArgs, path: string, ctx:
       deps: ctx.deps,
       playbookId: args.document_type ?? applied.playbookFor?.(real) ?? applied.playbookId,
       ...(applied.customPlaybook ? { customPlaybook: applied.customPlaybook } : {}),
+      ...applied.packs,
     });
     // Who made the change each finding quotes; an absence names no one.
     const revision_authors = [
@@ -877,7 +912,8 @@ export async function exportReportTool(
   if (args.formats.length === 0) throw new ToolError("Pass at least one format.");
   // The writer takes a document type, not a team playbook: `playbook_file`
   // shapes analyze_document and analyze_folder, not the exported files.
-  const applied = await projectConfig(path, ctx, {}, { playbookFile: false });
+  // Nor does it take the asserted packs, so those are listed as ignored.
+  const applied = await projectConfig(path, ctx, {}, { playbookFile: false, packs: false });
   try {
     const r = await exportArtifacts(path, args.formats as ExportFormat[], outDir, {
       deps: ctx.deps,

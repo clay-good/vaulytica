@@ -262,8 +262,8 @@ The rules, each because the alternative fails silently:
   and the file's SHA-256. The path is relative to the input, never absolute.
 - **A key a surface cannot use is named, not passed over.** The MCP server
   honours only the keys that shape what is analyzed (`document_types`,
-  `playbook`, `playbook_file`, `related`), so a gate like `readability` or
-  `estate_checks` does nothing there. Those keys are listed as `ignored` — a
+  `playbook`, `playbook_file`, `related` and the asserted packs), so an exit
+  gate like `fail_on` does nothing there. Those keys are listed as `ignored` — a
   separate list from `overridden`, which means a value was read and then
   replaced by an argument. Without it, a team that set a gate in the file could
   not tell it had been skipped: silence reads exactly like success. `compare`
@@ -280,7 +280,8 @@ The rules, each because the alternative fails silently:
 The Action runs the same CLI in your workspace, so a file at the root of your
 repository applies to it too; an Action input is a typed flag and wins. The MCP
 server honours the keys that shape what is analyzed (`document_types`,
-`playbook`, `playbook_file`, `related`) for a `path` under an allowed folder,
+`playbook`, `playbook_file`, `related`, and the packs `court`, `regime`,
+`state`, `estate_checks`, `readability`) for a `path` under an allowed folder,
 never above it, and names the file in its result. `docs/config.schema.json` is
 the schema, for editor autocomplete.
 

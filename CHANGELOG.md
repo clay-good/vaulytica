@@ -20,7 +20,10 @@ All notable changes to this project will be documented in this file. Format adap
   Keys it does not use, such as `fail_on`, are named on stderr and in the
   JSON's `config` block as not applied. The GitHub Action passes its `state`,
   `regime`, `readability`, `estate-checks`, `court` and `reply` inputs to
-  `compare` as well.
+  `compare` as well. The MCP server now applies the same packs from the
+  file (they were listed as `ignored`, so an agent and a CI run over one
+  repository reached different findings); `export_report`, whose writer
+  takes no pack, still names them as ignored.
 
 - **A folder's archive carries each document's critical-dates register.** A
   single document downloads its computed deadlines as `critical-dates .md /
