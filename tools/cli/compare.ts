@@ -49,7 +49,7 @@ import {
   ExecutedRefusedError,
   RedlineRefusedError,
 } from "./api.js";
-import { packOptionsFrom, parsePackFlag, type PackArgs } from "./pack-flags.js";
+import { checkPackArgs, packOptionsFrom, parsePackFlag, type PackArgs } from "./pack-flags.js";
 import {
   CONFIG_KEYS,
   discoverConfig,
@@ -519,6 +519,7 @@ export async function applyCompareConfig(
 export async function runCompare(argv: string[]): Promise<void> {
   const args = parseCompareArgs(argv);
   const config = await applyCompareConfig(args, argv);
+  checkPackArgs(args);
 
   // spec-v11 — load + validate the custom playbook whose positions drive the
   // posture movement. A malformed file is a hard error, never a silent no-op.

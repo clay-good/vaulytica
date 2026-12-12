@@ -238,7 +238,7 @@ import {
 import { runConsistency } from "../../src/engine/consistency/runner.js";
 import { ALL_CONSISTENCY_RULES } from "../../src/engine/consistency/rules/index.js";
 import type { ConsistencyDocument, ConsistencyRun } from "../../src/engine/consistency/types.js";
-import { filingOptionFrom, parsePackFlag } from "./pack-flags.js";
+import { checkPackArgs, filingOptionFrom, parsePackFlag } from "./pack-flags.js";
 import { DEADLINE_PROFILE_IDS, getDeadlineProfile } from "../../src/deadlines/profile.js";
 import { SERVICE_METHODS } from "../../src/deadlines/profile.js";
 import type { DeadlineResolution } from "../../src/report/critical-dates.js";
@@ -859,6 +859,7 @@ async function applyProjectConfig(args: Args, typed: readonly string[]): Promise
 export async function resolveAnalyzeArgs(argv: string[]): Promise<Args> {
   const args = parseArgs(argv);
   await applyProjectConfig(args, argv.slice(1));
+  checkPackArgs(args);
   return args;
 }
 

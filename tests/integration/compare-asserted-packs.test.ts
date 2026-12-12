@@ -130,4 +130,22 @@ describe("compare under asserted packs", () => {
     const over = await compareJson(["--readability", "me"], pair);
     expect(over.config).toMatchObject({ applied: [], overridden: ["readability"] });
   }, 60_000);
+
+  it("refuses --reply without a court, after the configuration had its say", async () => {
+    // `--reply` only shortens a court profile's limits; alone it parsed and
+    // then changed nothing, and both commands exited 0 without a word.
+    const { resolveAnalyzeArgs } = await import("../../tools/cli/run.js");
+    const a = write("a.txt", PLAIN);
+    await expect(resolveAnalyzeArgs([a, "--reply"])).rejects.toThrow(/--reply requires --court/);
+    await expect(runCompare([a, a, "--reply"])).rejects.toThrow(/--reply requires --court/);
+
+    // The file names the court and the flag the brief kind: a valid pair.
+    const repo = join(dir, "court-repo");
+    mkdirSync(join(repo, ".git"), { recursive: true });
+    writeFileSync(join(repo, "vaulytica.config.json"), JSON.stringify({ court: "frap-default" }));
+    const brief = join(repo, "brief.txt");
+    writeFileSync(brief, PLAIN);
+    const args = await resolveAnalyzeArgs([brief, "--reply"]);
+    expect(args).toMatchObject({ court: "frap-default", reply: true });
+  }, 60_000);
 });

@@ -92,6 +92,12 @@ All notable changes to this project will be documented in this file. Format adap
   folds move no finding.
 
 ### Fixed
+- **`--reply` without `--court` is refused.** It only shortens a court
+  profile's limits, so alone it changed nothing, and `analyze` and `compare`
+  exited 0 without a word (the Action and the MCP server already refused it).
+  The check runs after `vaulytica.config.json` is applied, so a typed
+  `--reply` with the file's `court` still works.
+
 - **A toggled compliance frame made an unchanged revision "add" findings.**
   With a frame chip switched off, the rendered result is a frame-filtered re-run,
   but the revised draft (and a signed copy) was analyzed unfiltered, so every

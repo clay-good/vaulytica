@@ -123,6 +123,18 @@ export function parsePackFlag(
   }
 }
 
+/**
+ * Refuse a combination that would parse and then do nothing. `--reply` only
+ * shortens a court profile's limits, so without one it changed nothing and the
+ * run said nothing. Called after the project configuration is applied, since
+ * a typed `--reply` with the file's `court` is a valid pair.
+ */
+export function checkPackArgs(args: PackArgs): void {
+  if (args.reply && !args.court) {
+    throw new Error("--reply requires --court (the court profile whose reply limits apply)");
+  }
+}
+
 /** Build the filing activation from parsed args, or undefined when no `--court`. */
 export function filingOptionFrom(
   args: PackArgs,
