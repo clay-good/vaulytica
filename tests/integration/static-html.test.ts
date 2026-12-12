@@ -122,9 +122,10 @@ describe("Static accessibility checks (LAUNCH row h)", () => {
    * that is worth saying out loud rather than leaving behind a green tick.
    *
    * Each iterates an element type and asserts a property of each one. The page
-   * currently contains no `<img>`, three static form controls (the paste box,
-   * since 9.876.0, and the court picker's select and reply checkbox since
-   * 2026-12-12 — so the label guard below tests all three; the dropzone's file
+   * currently contains no `<img>`, five static form controls (the paste box,
+   * since 9.876.0; the court picker's select and reply checkbox and the
+   * deadline picker's two selects since 2026-12-12 — so the label guard below
+   * tests all five; the dropzone's file
    * input is created by JS and never appears in this HTML), no
    * `role="button"` element, and exactly one `<nav>` — and the nav check only
    * has a body when there is more than one. So every one of those loops is
@@ -167,7 +168,7 @@ describe("Static accessibility checks (LAUNCH row h)", () => {
     expect(
       { img: imgs, formControl: controls, roleButton, navs },
       "a dormant guard just woke up — that is good news: the element now exists, so update this record and make sure the guard above really covers it",
-    ).toEqual({ img: 0, formControl: 3, roleButton: 0, navs: 1 });
+    ).toEqual({ img: 0, formControl: 5, roleButton: 0, navs: 1 });
   });
 
   it("every <img> has an alt attribute", () => {

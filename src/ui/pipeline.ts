@@ -91,7 +91,11 @@ import {
   definitionsCsvBlob,
   definitionsJsonBlob,
 } from "../report/definitions.js";
-import { buildCriticalDates, type CriticalDatesRegister } from "../report/critical-dates.js";
+import {
+  buildCriticalDates,
+  type CriticalDatesRegister,
+  type DeadlineResolution,
+} from "../report/critical-dates.js";
 import { buildClosingChecklist, type ClosingChecklist } from "../report/closing-checklist.js";
 import {
   criticalDatesMarkdownBlob,
@@ -560,6 +564,15 @@ export type PipelineOptions = {
    */
   readability?: string;
   /**
+   * add-deadline-computation — resolve the critical-dates register's court-day
+   * and business-day offsets under a cited rule (FRCP 6 / CCP 12) and an
+   * optional service method, as the CLI's `--deadline-profile` /
+   * `--service-method`. Moves only the register (and its own
+   * `critical_dates_hash`), never `result_hash`. Omit to leave those offsets
+   * "verify manually" (default).
+   */
+  deadline?: DeadlineResolution;
+  /**
    * v6 Part II bring-your-own-playbook (Step 92). When set, the run is
    * driven by the user-supplied playbook: the built-in catalog is narrowed
    * per its `rule_selection` / `rule_overrides` (or dropped entirely in
@@ -918,7 +931,12 @@ export async function runReport(
 
   // spec-v9 Thrust C — compute the critical-dates register (additive, its own
   // hash, outside result_hash). Empty register → omitted, no surfaces shown.
-  const critical_dates = await buildCriticalDates(prepared.extracted, prepared.ingest.tree);
+  // add-deadline-computation — an asserted profile resolves court-day offsets.
+  const critical_dates = await buildCriticalDates(
+    prepared.extracted,
+    prepared.ingest.tree,
+    options.deadline,
+  );
   const hasCriticalDates = critical_dates.register.length > 0;
   // spec-v9 Thrust B — consolidate the closing checklist from the run's own
   // readiness findings plus the delivery handoff items (render-side, outside
@@ -1154,6 +1172,8 @@ export { resolvePositionsForRole } from "../playbooks/index.js";
 // re-exported through this lazy chunk so the eager UI bundle stays free of the
 // profile data and `zod`.
 export { getCourtProfile } from "../filing/court-profile.js";
+// add-deadline-computation — likewise for the tab's deadline-profile picker.
+export { getDeadlineProfile } from "../deadlines/profile.js";
 
 export function validateAndPreviewPlaybook(
   text: string,

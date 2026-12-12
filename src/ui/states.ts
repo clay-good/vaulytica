@@ -288,6 +288,8 @@ export type DropzoneState =
           responsible: string;
           section?: string;
           reason?: string;
+          /** The counting steps under an asserted deadline rule, "<rule>: <detail>". */
+          steps?: readonly string[];
         }>;
       };
       /**
@@ -2576,11 +2578,14 @@ function renderCriticalDates(
       if (r.section) meta.push(`§${escapeHtml(r.section)}`);
       const reason =
         !r.resolved && r.reason ? `<div class="cd-reason">${escapeHtml(r.reason)}</div>` : "";
+      const steps = r.steps?.length
+        ? `<ol class="cd-steps" data-role="cd-steps">${r.steps.map((s) => `<li>${escapeHtml(s)}</li>`).join("")}</ol>`
+        : "";
       return `<li class="cd-card cd-${r.resolved ? "resolved" : "unresolved"}">
         <div class="cd-card-head"><span class="cd-date">${date}</span> <span class="cd-kind">${escapeHtml(label)}</span></div>
         <div class="cd-trigger">${escapeHtml(r.trigger)}</div>
         ${meta.length ? `<div class="cd-meta">${meta.join(" · ")}</div>` : ""}
-        ${reason}
+        ${reason}${steps}
       </li>`;
     })
     .join("");

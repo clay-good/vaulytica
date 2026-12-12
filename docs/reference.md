@@ -1110,7 +1110,8 @@ npm run cli -- coherence-matrix round1.coherence.json round2.coherence.json roun
 npm run cli -- analyze brief.docx --court frap-default --reply
 
 # resolve the critical-dates register's court-day / calendar-day deadlines under a cited rule
-# (FRCP 6 / CCP 12); without the flag those offsets stay "verify manually" and the hash is unchanged
+# (FRCP 6 / CCP 12); without the flag those offsets stay "verify manually" and the hash is unchanged.
+# The tab's "Counting court days?" picker is the same choice for one document
 npm run cli -- analyze complaint.docx --deadline-profile frcp-6 --service-method mail
 
 # a .zip is unpacked and read as the folder it holds (same caps as the browser: 200 MB, 200x per entry)

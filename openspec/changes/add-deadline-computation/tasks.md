@@ -11,6 +11,19 @@
 
 ## Deviations
 
+- 🚨 **Task 4's "tab picker" was checked but did not exist until 2026-12-12.**
+  The browser pipeline built the register with `buildCriticalDates(extracted,
+  tree)` and no profile, and `PipelineOptions` had no field to carry one, so in
+  the tab every court-day and business-day deadline stayed "verify manually".
+  Now built: a "Counting court days?" panel (`src/ui/deadline-panel.ts`, static
+  markup in `site/index.html`) chooses the rule and a service method; the tab's
+  dates block shows each computed date's counting steps. A dropped folder builds
+  no register at all, so `bundle-option-reach.test.ts` records `deadline` as a
+  bundle exemption with that reason. Guarded by
+  `tests/integration/pipeline-deadline-profile.test.ts`,
+  `src/ui/deadline-panel.test.ts` and `tests/e2e/deadline-picker.spec.ts` (which
+  fails with the tab wiring removed).
+
 - **DDL-001 / DDL-002 deferred to a follow-up.** The core feature — profile- and
   calendar-driven resolution of the critical-dates register, CLI flags, .ics
   provenance, and the full arithmetic battery — is complete and verified. The two

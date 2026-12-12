@@ -5,6 +5,19 @@ All notable changes to this project will be documented in this file. Format adap
 ## [Unreleased]
 
 ### Added
+- **A deadline-counting rule in the tab.** `--deadline-profile` and
+  `--service-method` (FRCP 6 / CCP 12) had no browser path: the tab built its
+  critical-dates register with no profile, so every court-day or business-day
+  deadline stayed "verify manually" there, though the spec's task list marked a
+  tab picker done. A "Counting court days? Compute deadlines under a court's
+  rule…" panel now chooses the rule and how the paper was served, and each
+  computed date in the tab's dates block lists how it was counted ("excluded
+  the trigger day…", "landed on the 10th court day…"). It moves only the
+  register and its own hash, never `result_hash`. A dropped folder builds no
+  register, so it is recorded as a bundle exemption with that reason. The total
+  JS ceiling moves 1,190 → 1,195 KB with the measurement (1,189.70 KB before,
+  1,190.20 KB after).
+
 - **A court picker in the tab.** The filing-format pack (FILE-001…008: a
   brief's word and page limits and required blocks against a court's cited
   rules) could only be run from the CLI's `--court`; the browser pipeline

@@ -27,6 +27,7 @@ import { bindRegimePanel } from "./regime-panel.js";
 import { bindEstatePanel, type EstateAssertion } from "./estate-panel.js";
 import { bindReadabilityPanel } from "./readability-panel.js";
 import { bindCourtPanel, type CourtAssertion } from "./court-panel.js";
+import { bindDeadlinePanel, type DeadlineAssertion } from "./deadline-panel.js";
 import type { RegimeId } from "../privacy/regime-data.js";
 import {
   reportLinkForFinding,
@@ -60,6 +61,12 @@ let activeReadability: string | undefined;
  * profile inside the lazy pipeline chunk by {@link assertedPacks}.
  */
 let activeCourt: CourtAssertion;
+/**
+ * add-deadline-computation — the counting rule chosen in the tab (the
+ * `--deadline-profile` / `--service-method` counterpart). Undefined = the
+ * register's court-day offsets stay "verify manually".
+ */
+let activeDeadline: DeadlineAssertion;
 
 /**
  * The asserted-pack options every analysis takes — privacy regimes, estate
@@ -71,18 +78,22 @@ let activeCourt: CourtAssertion;
  * lazy pipeline chunk, so `pipeline` is that module.
  */
 function assertedPacks(
-  pipeline: Pick<typeof import("./pipeline.js"), "getCourtProfile">,
+  pipeline: Pick<typeof import("./pipeline.js"), "getCourtProfile" | "getDeadlineProfile">,
 ): Pick<
   import("./pipeline.js").PipelineOptions,
-  "regimes" | "estate_checks" | "estate_state" | "readability" | "filing"
+  "regimes" | "estate_checks" | "estate_state" | "readability" | "filing" | "deadline"
 > {
   const profile = activeCourt && pipeline.getCourtProfile(activeCourt.id);
+  const counting = activeDeadline && pipeline.getDeadlineProfile(activeDeadline.id);
   return {
     regimes: activeRegimes.length > 0 ? activeRegimes : undefined,
     estate_checks: activeEstate.checks || undefined,
     estate_state: activeEstate.state,
     readability: activeReadability,
     filing: profile ? { profile, brief_kind: activeCourt!.brief_kind } : undefined,
+    deadline: counting
+      ? { profile: counting, service_method: activeDeadline!.service_method }
+      : undefined,
   };
 }
 
@@ -129,6 +140,8 @@ export async function bootUi(opts: {
   readabilityPanelContainer?: HTMLElement | null;
   /** Container for the court-profile picker (add-filing-format-lint). */
   courtPanelContainer?: HTMLElement | null;
+  /** Container for the deadline-profile picker (add-deadline-computation). */
+  deadlinePanelContainer?: HTMLElement | null;
 }): Promise<void> {
   if (opts.playbookPanelContainer) {
     bindPlaybookPanel(opts.playbookPanelContainer, {
@@ -166,6 +179,14 @@ export async function bootUi(opts: {
     bindCourtPanel(opts.courtPanelContainer, {
       onChange: (court) => {
         activeCourt = court;
+      },
+    });
+  }
+
+  if (opts.deadlinePanelContainer) {
+    bindDeadlinePanel(opts.deadlinePanelContainer, {
+      onChange: (deadline) => {
+        activeDeadline = deadline;
       },
     });
   }
@@ -566,6 +587,8 @@ function renderCompleteState(
             responsible: r.responsible,
             section: r.section,
             reason: r.reason,
+            // add-deadline-computation — how a date was counted under the chosen rule.
+            steps: r.deadline_steps?.map((s) => `${s.rule}: ${s.detail}`),
           })),
         }
       : undefined,
@@ -1290,6 +1313,7 @@ if (typeof document !== "undefined") {
     const estateHost = document.getElementById("estate-panel") ?? undefined;
     const readabilityHost = document.getElementById("readability-panel") ?? undefined;
     const courtHost = document.getElementById("court-panel") ?? undefined;
+    const deadlineHost = document.getElementById("deadline-panel") ?? undefined;
     void bootUi({
       dropzone: dz,
       folderPickContainer: folderHost,
@@ -1299,6 +1323,7 @@ if (typeof document !== "undefined") {
       estatePanelContainer: estateHost,
       readabilityPanelContainer: readabilityHost,
       courtPanelContainer: courtHost,
+      deadlinePanelContainer: deadlineHost,
     });
     void registerServiceWorker({ badge: document.getElementById("offline-badge") });
     void hydrateDkbValidation();

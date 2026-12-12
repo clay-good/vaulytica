@@ -1592,11 +1592,16 @@
         overflow-wrap: anywhere;
       }
       .cd-meta,
-      .cd-reason {
+      .cd-reason,
+      .cd-steps {
         margin-top: 4px;
         font-size: 12px;
         color: var(--muted);
         overflow-wrap: anywhere;
+      }
+      .cd-steps {
+        margin-bottom: 0;
+        padding-left: 18px;
       }
       .cd-note {
         margin-top: 8px;
@@ -2731,6 +2736,33 @@
         <div class="regime-panel dropzone-extras" id="regime-panel" role="group" aria-label="Assert privacy-notice regimes"></div>
         <div class="regime-panel dropzone-extras" id="estate-panel" role="group" aria-label="Assert estate checks"></div>
         <div class="regime-panel dropzone-extras" id="readability-panel" role="group" aria-label="Assert a readability statute"></div>
+        <!-- add-deadline-computation — the deadline-profile picker (the CLI's
+             --deadline-profile / --service-method). Static markup, bound by
+             src/ui/deadline-panel.ts; deadline-panel.test.ts pins the options. -->
+        <div class="regime-panel dropzone-extras" id="deadline-panel" role="group" aria-label="Choose a deadline-counting rule">
+          <details class="regime-details">
+            <summary class="btn-link">Counting court days? Compute deadlines under a court's rule…</summary>
+            <fieldset class="regime-fieldset">
+              <legend>Deadline-counting rule</legend>
+              <label for="deadline-profile">Rule</label>
+              <select id="deadline-profile" data-role="deadline-profile">
+                <option value="">None chosen</option>
+                <option value="cal-ccp-12">California Code of Civil Procedure §§ 12, 12a</option>
+                <option value="frcp-6">Federal Rules of Civil Procedure, Rule 6</option>
+              </select>
+              <label for="deadline-service">Served by</label>
+              <select id="deadline-service" data-role="deadline-service">
+                <option value="">Not stated</option>
+                <option value="electronic">Electronic means</option>
+                <option value="mail">Mail</option>
+                <option value="clerk">Leaving it with the clerk</option>
+                <option value="other-consented">Other means consented to</option>
+                <option value="personal">Personal delivery</option>
+              </select>
+              <div class="regime-hint">Counts the document's court-day and business-day deadlines under the rule you choose: weekends and the rule's holidays are skipped, and a service method adds the days the rule allows for it. Each computed date shows how it was counted. Without a rule those deadlines say "verify manually". Nothing here decides whether a deadline applies or was met.</div>
+            </fieldset>
+          </details>
+        </div>
         <!-- add-filing-format-lint — the court picker (the CLI's --court / --reply). Static
              markup, bound by src/ui/court-panel.ts; court-panel.test.ts pins the options
              to the shipped court profiles. -->
