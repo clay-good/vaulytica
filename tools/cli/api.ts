@@ -815,6 +815,17 @@ export async function compareFiles(
     pinType?: boolean;
     deps?: AccuracyDeps;
     dkbDir?: string;
+    /**
+     * The asserted packs (`--court`, `--regime`, `--estate-checks`, `--state`,
+     * `--readability`), held for BOTH drafts. The tab compares under the
+     * base's assertions; without these a comparison made there under, say, a
+     * readability statute could not be reproduced headless.
+     */
+    filing?: AnalyzeFileOptions["filing"];
+    regimes?: AnalyzeFileOptions["regimes"];
+    estateChecks?: boolean;
+    estateState?: string;
+    readability?: string;
   } = {},
 ): Promise<FileComparison> {
   const deps = opts.deps ?? (await loadAccuracyDeps({ dkbDir: opts.dkbDir }));
@@ -823,6 +834,11 @@ export async function compareFiles(
     deps,
     customPlaybook: opts.customPlaybook,
     posture: opts.posture,
+    filing: opts.filing,
+    regimes: opts.regimes,
+    estateChecks: opts.estateChecks,
+    estateState: opts.estateState,
+    readability: opts.readability,
   };
   const baseR = await analyzeDocument(base, analyzeOpts);
   const pin = opts.pinType && !opts.playbookId ? baseR.playbook_id : undefined;

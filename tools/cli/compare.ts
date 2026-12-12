@@ -49,6 +49,7 @@ import {
   ExecutedRefusedError,
   RedlineRefusedError,
 } from "./api.js";
+import { packOptionsFrom, parsePackFlag, type PackArgs } from "./pack-flags.js";
 import { closingSetConforms, closingSetMarkdown } from "../../src/report/closing-set.js";
 import { conformityLine, type Conformity } from "../../src/report/conformity.js";
 import { buildComparisonBrief, comparisonBriefMarkdown } from "./comparison-brief.js";
@@ -65,7 +66,7 @@ import type { Severity } from "../../src/engine/index.js";
 
 const SEVERITY_RANK: Record<Severity, number> = { critical: 0, warning: 1, info: 2 };
 
-type CompareArgs = {
+type CompareArgs = PackArgs & {
   base: string;
   revised: string;
   /** `--redline <file.docx>`: the two readings of one redline, in place of two files. */
@@ -122,6 +123,11 @@ export function parseCompareArgs(argv: string[]): CompareArgs {
   };
   for (let i = 0; i < argv.length; i++) {
     const flag = argv[i]!;
+    const packValues = parsePackFlag(flag, argv[i + 1], args);
+    if (packValues !== undefined) {
+      i += packValues;
+      continue;
+    }
     switch (flag) {
       case "--playbook":
         args.playbook = requireValue(flag, argv[++i]);
@@ -183,7 +189,7 @@ export function parseCompareArgs(argv: string[]): CompareArgs {
   }
   if (args.redline === undefined && positional.length !== 2) {
     throw new Error(
-      "usage: compare <base> <revised> | --redline <file.docx> | --executed <final> <signed> | --executed-set <final-dir> <signed-dir> [--fail-on-nonconformity] [--playbook <id>] [--playbook-file <path>] [--posture] [--format json|markdown|docx] [--out <path>] [--fail-on <sev>] [--fail-on-regression] [--confirm-pairing] [--dkb <dir>]",
+      "usage: compare <base> <revised> | --redline <file.docx> | --executed <final> <signed> | --executed-set <final-dir> <signed-dir> [--fail-on-nonconformity] [--playbook <id>] [--playbook-file <path>] [--posture] [--format json|markdown|docx] [--out <path>] [--fail-on <sev>] [--fail-on-regression] [--confirm-pairing] [--dkb <dir>] [--court <id> [--reply]] [--regime <ids>] [--estate-checks] [--state <xx>] [--readability <id>]",
     );
   }
   if (args.executed && args.redline !== undefined) {
@@ -242,6 +248,14 @@ export function parseCompareArgs(argv: string[]): CompareArgs {
     // an explicit DKB directory silently used the default one instead — the
     // opposite of what a caller pinning the DKB is asking for.
     ...(args.dkb ? { dkb: args.dkb } : {}),
+    // The pack flags, carried for the same reason: dropped here, they parse
+    // and then assert nothing.
+    ...(args.court ? { court: args.court } : {}),
+    ...(args.reply ? { reply: true } : {}),
+    ...(args.regimes ? { regimes: args.regimes } : {}),
+    ...(args.estateChecks ? { estateChecks: true } : {}),
+    ...(args.estateState ? { estateState: args.estateState } : {}),
+    ...(args.readability ? { readability: args.readability } : {}),
   };
 }
 
@@ -448,6 +462,7 @@ export async function runCompare(argv: string[]): Promise<void> {
     posture: args.posture,
     confirmPairing: args.confirmPairing,
     dkbDir: args.dkb,
+    ...packOptionsFrom(args),
   };
   if (args.executedSet) {
     const set = await compareExecutedSet(args.base, args.revised, compareOpts);

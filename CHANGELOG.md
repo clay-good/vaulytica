@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file. Format adap
 ## [Unreleased]
 
 ### Added
+- **`compare` takes the asserted-pack flags.** The tab runs every comparison
+  under the base's assertions (court, privacy regimes, estate checks,
+  readability statute); `compare` took none of the flags, so a revision the tab
+  showed fixing a readability failure was, headless, a comparison in which no
+  readability rule ran. `--court`/`--reply`, `--regime`, `--estate-checks`,
+  `--state` and `--readability` now hold both drafts to the assertion, parsed
+  by the same code (and with the same messages) as `analyze`. The deadline
+  flags are not among them: they move only the critical-dates register, which
+  a comparison does not read.
+
 - **A folder's archive carries each document's critical-dates register.** A
   single document downloads its computed deadlines as `critical-dates .md /
   .ics`; a dropped folder's "everything" ZIP carried only each member's plain

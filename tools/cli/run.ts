@@ -202,7 +202,6 @@
  * shipped behavior. Build/CI-only; never imported by `src/`.
  */
 
-import { READABILITY_STANDARDS, readabilityStandard } from "../../src/readability/standards.js";
 import "./no-localstorage.js";
 import { mkdir, mkdtemp, readFile, rm, stat, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -239,18 +238,12 @@ import {
 import { runConsistency } from "../../src/engine/consistency/runner.js";
 import { ALL_CONSISTENCY_RULES } from "../../src/engine/consistency/rules/index.js";
 import type { ConsistencyDocument, ConsistencyRun } from "../../src/engine/consistency/types.js";
-import { COURT_PROFILE_IDS, getCourtProfile } from "../../src/filing/court-profile.js";
-import type { CourtProfile } from "../../src/filing/court-profile.js";
-import type { BriefKind } from "../../src/filing/run-options.js";
+import { filingOptionFrom, parsePackFlag } from "./pack-flags.js";
 import { DEADLINE_PROFILE_IDS, getDeadlineProfile } from "../../src/deadlines/profile.js";
 import { SERVICE_METHODS } from "../../src/deadlines/profile.js";
 import type { DeadlineResolution } from "../../src/report/critical-dates.js";
-import { REGIME_IDS } from "../../src/privacy/regime-data.js";
 import type { RegimeId } from "../../src/privacy/regime-data.js";
-import { normalizeUsStateId } from "../../src/dkb/estate-formalities.js";
 
-/** Values the `--regime` flag accepts (`gdpr` expands to both articles). */
-const REGIME_FLAG_VALUES = ["ccpa", "gdpr", "gdpr-13", "gdpr-14", "co", "va", "tx", "or"] as const;
 import { TIER_RANK } from "../../src/report/posture-movement.js";
 import { ENGINE_VERSION } from "../../src/engine/runner.js";
 import { KNOWN_LIMITS_STATEMENT, REPORT_PROBLEM_LABEL } from "../../src/report/disclaimers.js";
@@ -486,16 +479,6 @@ export type Args = {
   playbookFromFlag?: boolean;
 };
 
-/** Build the filing activation from parsed args, or undefined when no `--court`. */
-function filingOptionFrom(
-  args: Args,
-): { profile: CourtProfile; brief_kind: BriefKind } | undefined {
-  if (!args.court) return undefined;
-  const profile = getCourtProfile(args.court);
-  if (!profile) return undefined; // already validated in parseArgs; defensive
-  return { profile, brief_kind: args.reply ? "reply" : "principal" };
-}
-
 /** Build the deadline resolution from parsed args, or undefined when no profile. */
 function deadlineOptionFrom(args: Args): DeadlineResolution | undefined {
   if (!args.deadlineProfile) return undefined;
@@ -539,6 +522,11 @@ function parseArgs(argv: string[]): Args {
   for (let i = 1; i < argv.length; i++) {
     const flag = argv[i];
     const val = argv[i + 1];
+    const packValues = parsePackFlag(flag!, val, args);
+    if (packValues !== undefined) {
+      i += packValues;
+      continue;
+    }
     switch (flag) {
       case "--playbook":
         args.playbook = requireValue(flag, val);
@@ -705,23 +693,6 @@ function parseArgs(argv: string[]): Args {
       case "--definitions":
         args.definitions = true;
         break;
-      case "--court":
-        if (!val || val.startsWith("--")) {
-          throw new Error(
-            `--court requires a profile id (one of: ${COURT_PROFILE_IDS.join(", ")})`,
-          );
-        }
-        if (!COURT_PROFILE_IDS.includes(val)) {
-          throw new Error(
-            `unknown --court profile "${val}" (valid: ${COURT_PROFILE_IDS.join(", ")})`,
-          );
-        }
-        args.court = val;
-        i++;
-        break;
-      case "--reply":
-        args.reply = true;
-        break;
       case "--deadline-profile":
         if (!val || val.startsWith("--")) {
           throw new Error(
@@ -748,62 +719,6 @@ function parseArgs(argv: string[]): Args {
         args.serviceMethod = val;
         i++;
         break;
-      case "--regime": {
-        if (!val || val.startsWith("--")) {
-          throw new Error(`--regime requires a value (${REGIME_FLAG_VALUES.join(", ")})`);
-        }
-        const requested = val
-          .split(",")
-          .map((r) => r.trim().toLowerCase())
-          .filter(Boolean);
-        const resolved: string[] = [];
-        for (const r of requested) {
-          if (r === "gdpr") {
-            resolved.push("gdpr-13", "gdpr-14");
-          } else if ((REGIME_IDS as readonly string[]).includes(r)) {
-            resolved.push(r);
-          } else {
-            throw new Error(`unknown --regime "${r}" (valid: ${REGIME_FLAG_VALUES.join(", ")})`);
-          }
-        }
-        // The same defect `--format` carried: a repeated flag ADDS. Swept
-        // here as the second instance of the class — `--regime gdpr --regime
-        // ccpa` asserted only ccpa, and the regime checks a caller asked for
-        // simply did not run. Unlike `--format` this union stays tolerant of
-        // a repeat, because `--regime gdpr,gdpr` always was.
-        args.regimes = [...new Set([...(args.regimes ?? []), ...resolved])];
-        i++;
-        break;
-      }
-      case "--estate-checks":
-        args.estateChecks = true;
-        break;
-      case "--readability": {
-        const value = argv[i + 1];
-        const ids = READABILITY_STANDARDS.map((s) => s.id);
-        if (!value || value.startsWith("--")) {
-          throw new Error(`--readability requires a standard: ${ids.join(", ")}`);
-        }
-        if (!readabilityStandard(value)) {
-          throw new Error(`unknown --readability "${value}" (known: ${ids.join(", ")})`);
-        }
-        args.readability = value.toLowerCase();
-        i += 1;
-        break;
-      }
-      case "--state": {
-        const value = argv[i + 1];
-        if (!value || value.startsWith("--")) {
-          throw new Error('--state requires a two-letter state value (e.g. "pa" or "us-pa")');
-        }
-        const normalized = normalizeUsStateId(value);
-        if (!normalized) {
-          throw new Error(`unknown --state "${value}" (expected a US state code, e.g. pa, la, co)`);
-        }
-        args.estateState = normalized;
-        i++;
-        break;
-      }
       case "--production-qa":
         args.productionQa = true;
         break;
@@ -2503,6 +2418,10 @@ ${usageFormatLines()}
                           [--format json|markdown]
                           [--fail-on critical|warning|info] [--fail-on-regression]
                           [--confirm-pairing] [--dkb <dir>]
+                          [--court <id> [--reply]] [--regime <ids>]
+                          [--estate-checks] [--state <xx>] [--readability <id>]
+                          The pack flags hold BOTH drafts to the assertion,
+                          as the tab's comparisons do.
   compare --executed <final> <signed> [--fail-on-nonconformity] [the same flags]
                           The signed copy against the final draft: what remains
                           once execution's fills (signature lines, dates in
