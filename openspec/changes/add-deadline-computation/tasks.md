@@ -17,9 +17,12 @@
   the tab every court-day and business-day deadline stayed "verify manually".
   Now built: a "Counting court days?" panel (`src/ui/deadline-panel.ts`, static
   markup in `site/index.html`) chooses the rule and a service method; the tab's
-  dates block shows each computed date's counting steps. A dropped folder builds
-  no register at all, so `bundle-option-reach.test.ts` records `deadline` as a
-  bundle exemption with that reason. Guarded by
+  dates block shows each computed date's counting steps. A dropped folder built
+  no register at all; it now builds one per member under the chosen rule and
+  writes it into the folder's archive as `<doc>.critical-dates.md` / `.ics`, as
+  the CLI's `bundle-zip` does under `--critical-dates` / `--deadline-profile`
+  (`tests/integration/bundle-critical-dates.test.ts`,
+  `cli-bundle-artifacts.test.ts`), so `deadline` needs no bundle exemption. Guarded by
   `tests/integration/pipeline-deadline-profile.test.ts`,
   `src/ui/deadline-panel.test.ts` and `tests/e2e/deadline-picker.spec.ts` (which
   fails with the tab wiring removed).

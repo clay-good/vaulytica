@@ -18,7 +18,7 @@
  */
 
 import { describe, expect, it, afterAll } from "vitest";
-import { mkdtemp, mkdir, copyFile, readFile, readdir, rm } from "node:fs/promises";
+import { mkdtemp, mkdir, copyFile, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { unzipSync, strFromU8 } from "fflate";
@@ -89,6 +89,33 @@ describe("analyze --format bundle-*", () => {
     expect(names.some((n) => n.endsWith(".fixlist.md"))).toBe(true);
     expect(names.some((n) => n.endsWith(".fixlist.csv"))).toBe(true);
     expect(names.some((n) => n.endsWith(".report.json"))).toBe(true);
+  }, 180_000);
+
+  it("carries each document's critical-dates register when one was asked for", async () => {
+    // The tab's folder archive and this one are built by the same function from
+    // different document lists; this one only gets a register under
+    // --critical-dates or --deadline-profile, which is the CLI's own rule.
+    const d = await tmp("vaulytica-bundle-dates-");
+    const room = join(d, "room");
+    await mkdir(room, { recursive: true });
+    await writeFile(
+      join(room, "cure.txt"),
+      'SUPPLY AGREEMENT\n\nThis Supply Agreement is entered into as of March 2, 2026 (the "Effective Date") between Acme Corp. and Beta LLC.\n\n1. Cure. The breaching party shall cure within 10 business days after the Effective Date.\n',
+    );
+    await copyFile(join(SPECIMENS, "legend-nda.txt"), join(room, "legend-nda.txt"));
+    const zipNames = async (extra: string[]): Promise<Record<string, Uint8Array>> => {
+      const out = await tmp("vaulytica-bundle-dates-out-");
+      await runAnalyze([room, ...extra, "--format", "bundle-zip", "--out", out]);
+      return unzipSync(new Uint8Array(await readFile(join(out, "bundle.zip"))));
+    };
+    const plain = await zipNames([]);
+    expect(Object.keys(plain).some((n) => n.includes("critical-dates"))).toBe(false);
+
+    const dated = await zipNames(["--deadline-profile", "frcp-6"]);
+    const md = Object.keys(dated).find((n) => n.endsWith("cure.txt.critical-dates.md"));
+    expect(md, Object.keys(dated).join(", ")).toBeDefined();
+    expect(strFromU8(dated[md!]!)).toContain("2026-03-16");
+    expect(Object.keys(dated)).toContain("per-document/cure.txt.critical-dates.ics");
   }, 180_000);
 
   it("says so rather than writing a one-document 'bundle'", async () => {

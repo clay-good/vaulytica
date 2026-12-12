@@ -69,7 +69,14 @@ import {
 } from "./execution-log.js";
 import type { ReportSecondaryFamily } from "./json.js";
 import { buildJsonReport } from "./json.js";
-import { buildFixListMarkdown, buildFixListCsv, buildDeadlinesIcs } from "./exports.js";
+import {
+  buildFixListMarkdown,
+  buildFixListCsv,
+  buildDeadlinesIcs,
+  buildCriticalDatesMarkdown,
+  buildCriticalDatesIcs,
+} from "./exports.js";
+import type { CriticalDatesRegister } from "./critical-dates.js";
 import type { ExtractedData } from "../extract/types.js";
 import type { PostureCoherence, PostureCoherenceKind } from "./posture-coherence.js";
 import type {
@@ -171,6 +178,14 @@ export type BundleDocument = {
    * archive emits a per-document JSON report. Optional / back-compat.
    */
   ingest?: IngestResult;
+  /**
+   * The document's critical-dates register (spec-v9 Thrust C), under the
+   * caller's deadline rule when one was chosen. When present and non-empty,
+   * the "everything" archive emits `<doc>.critical-dates.md` and `.ics`, the
+   * same two files a single document downloads. Optional: omitting it (or an
+   * empty register) adds nothing, so an existing archive is byte-identical.
+   */
+  critical_dates?: CriticalDatesRegister;
   /**
    * Additional families this document also contains beyond the primary
    * match (spec-v6 multi-family activation). Same per-document semantics as
@@ -707,6 +722,12 @@ export async function buildBundleZip(input: BundleZipInput): Promise<Blob> {
       );
       if (doc.extracted) {
         files[`${stem}.deadlines.ics`] = enc.encode(buildDeadlinesIcs(doc.extracted));
+      }
+      if (doc.critical_dates && doc.critical_dates.register.length > 0) {
+        files[`${stem}.critical-dates.md`] = enc.encode(
+          buildCriticalDatesMarkdown(doc.critical_dates),
+        );
+        files[`${stem}.critical-dates.ics`] = enc.encode(buildCriticalDatesIcs(doc.critical_dates));
       }
       if (doc.ingest) {
         const jsonBlob = buildJsonReport(doc.run, doc.ingest);

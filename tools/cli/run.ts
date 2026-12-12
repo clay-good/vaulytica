@@ -1483,6 +1483,10 @@ async function analyzeTarget(
           run: r.run,
           extracted,
           ingest: r.ingest,
+          // The derived critical-dates register, when `--critical-dates` or a
+          // `--deadline-profile` built one: the "everything" archive then
+          // carries it per document, as the tab's folder archive does.
+          ...(r.critical_dates ? { critical_dates: r.critical_dates } : {}),
           ...(r.secondary_families.length > 0 ? { secondary_families: r.secondary_families } : {}),
           ...(omitted > 0 ? { secondary_families_omitted: omitted } : {}),
         });

@@ -1399,6 +1399,12 @@ export type BundlePerDocument = {
    */
   ingest: IngestResult;
   extracted: import("../extract/types.js").ExtractedData;
+  /**
+   * The member's critical-dates register, under the chosen deadline rule
+   * (`options.deadline`) when there is one — the register `analyze <dir>
+   * --critical-dates` writes per file. Absent when it would be empty.
+   */
+  critical_dates?: CriticalDatesRegister;
   docx_blob: Blob;
   json_blob: Blob;
   /** v3 family auto-detection (spec-v3 §60), computed per-doc. */
@@ -1784,6 +1790,11 @@ export async function prepareBundle(
     // classified against the **same** positions so the postures can be diffed
     // into a cross-document coherence. Additive (own posture_hash, independent
     // of which rule set drove the engine run above).
+    // spec-v9 Thrust C / add-deadline-computation — the member's critical-dates
+    // register, under the chosen deadline rule, as `analyze <dir>
+    // --critical-dates` builds one per file. Outside every hash but its own.
+    const critical_dates = await buildCriticalDates(extracted, ingest.tree, options.deadline);
+
     let negotiation_posture: NegotiationPosture | undefined;
     const bundlePositions = options.custom_playbook?.negotiation_positions;
     if (bundlePositions && bundlePositions.length > 0) {
@@ -1841,6 +1852,7 @@ export async function prepareBundle(
         ? { secondary_families_omitted: secondarySelection.omitted }
         : {}),
       negotiation_posture,
+      ...(critical_dates.register.length > 0 ? { critical_dates } : {}),
     });
     consistencyDocs.push({
       doc_id: `doc-${i + 1}-${entry.filename}`,
@@ -1994,6 +2006,7 @@ export async function runBundleReport(
       // per-document fix-list/CSV/ICS/JSON (spec-v8 §25).
       extracted: d.extracted,
       ingest: d.ingest,
+      ...(d.critical_dates ? { critical_dates: d.critical_dates } : {}),
       secondary_families: d.secondary_families.length > 0 ? d.secondary_families : undefined,
       ...(d.secondary_families_omitted
         ? { secondary_families_omitted: d.secondary_families_omitted }

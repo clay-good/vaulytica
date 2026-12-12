@@ -5,6 +5,15 @@ All notable changes to this project will be documented in this file. Format adap
 ## [Unreleased]
 
 ### Added
+- **A folder's archive carries each document's critical-dates register.** A
+  single document downloads its computed deadlines as `critical-dates .md /
+  .ics`; a dropped folder's "everything" ZIP carried only each member's plain
+  deadlines calendar, because the folder path never built a register — so a
+  deadline rule chosen in the tab could not reach a folder either. Each member
+  now gets `<doc>.critical-dates.md` and `.ics` (when it has deadlines to
+  compute), under the chosen rule. The CLI's `bundle-zip` carries the same
+  files under `--critical-dates` or `--deadline-profile`.
+
 - **A deadline-counting rule in the tab.** `--deadline-profile` and
   `--service-method` (FRCP 6 / CCP 12) had no browser path: the tab built its
   critical-dates register with no profile, so every court-day or business-day

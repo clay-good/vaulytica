@@ -33,16 +33,12 @@ import { describe, expect, it } from "vitest";
  * cannot mean anything for a folder.
  */
 const NOT_IN_BUNDLE: Readonly<Record<string, string>> = {
-  // (`filing` was listed here as "CLI-only" until it was wired into
+  // Empty. (`filing` was listed here as "CLI-only" until it was wired into
   // prepareBundle with the tab's court picker — bundle-filing.test.ts. That
   // exemption had also hidden that the citation pack, which needs no court at
-  // all, never ran on a brief inside a dropped folder.)
-  //
-  // add-deadline-computation — the profile resolves the critical-dates
-  // register, and the bundle path builds no register at all: no folder member
-  // has a dates block, a dates .ics or a dates .md in the tab. If one is ever
-  // added it must take this option at the same time, and this entry goes.
-  deadline: "the bundle path builds no critical-dates register for a profile to resolve",
+  // all, never ran on a brief inside a dropped folder. `deadline` was listed
+  // because the bundle path built no critical-dates register; it builds one
+  // per member now — bundle-critical-dates.test.ts.)
 };
 
 const SOURCE = readFileSync(join(process.cwd(), "src", "ui", "pipeline.ts"), "utf8");
