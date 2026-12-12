@@ -159,14 +159,59 @@ async function assertReadableSize(real: string, shown: string): Promise<void> {
  * output folders belong to a command line and have no meaning here.
  */
 type Applied = {
-  /** The asserted packs the file sets, as analysis options. */
-  packs?: ReturnType<typeof packOptionsFrom>;
+  /** The asserted packs the file sets, parsed; a call's own arguments go over them. */
+  packArgs?: PackArgs;
   playbookId?: string;
   customPlaybook?: CustomPlaybook;
   playbookFor?: (file: string) => string | undefined;
   related?: boolean;
   config?: ConfigProvenance;
 };
+
+/**
+ * The asserted packs a tool call can name. Each is the CLI flag of the same
+ * name (`estate_checks` is `--estate-checks`), and each wins over the
+ * project configuration's value, which is then listed as `overridden`.
+ */
+export type PackToolArgs = {
+  court?: string;
+  reply?: boolean;
+  regime?: readonly string[];
+  state?: string;
+  estate_checks?: boolean;
+  readability?: string;
+};
+
+/**
+ * A call's pack arguments, through the CLI's own parser so both surfaces give
+ * one set of messages — reworded to name the argument, not the flag.
+ */
+function packArgsOf(a: PackToolArgs): PackArgs {
+  const out: PackArgs = {};
+  try {
+    if (a.court !== undefined) parsePackFlag("--court", a.court, out);
+    if (a.reply) {
+      if (a.court === undefined) throw new Error("--reply requires --court");
+      out.reply = true;
+    }
+    if (a.regime !== undefined) parsePackFlag("--regime", a.regime.join(","), out);
+    if (a.state !== undefined) parsePackFlag("--state", a.state, out);
+    if (a.readability !== undefined) parsePackFlag("--readability", a.readability, out);
+  } catch (e) {
+    const message = e instanceof Error ? e.message : String(e);
+    throw new ToolError(
+      message.replace(/--([a-z]+)(?:-([a-z]+))?/g, (_, x, y) => (y ? `${x}_${y}` : x)),
+    );
+  }
+  // An explicit `false` is kept: it turns off a file's `estate_checks: true`.
+  if (a.estate_checks !== undefined) out.estateChecks = a.estate_checks;
+  return out;
+}
+
+/** The pack options a call runs under: its own arguments over the file's. */
+function packsFor(applied: Applied, explicit: PackArgs): ReturnType<typeof packOptionsFrom> {
+  return packOptionsFrom({ ...applied.packArgs, ...explicit });
+}
 
 /**
  * The configuration for a path under an allowed root: the nearest file at or
@@ -176,7 +221,7 @@ type Applied = {
 async function projectConfig(
   real: string,
   ctx: Context,
-  explicit: { type?: string; related?: boolean } = {},
+  explicit: { type?: string; related?: boolean; packs?: PackArgs } = {},
   /**
    * Which keys this tool can honour. Provenance lists only those, so a result
    * never claims a key shaped it when the tool had no use for it.
@@ -243,22 +288,29 @@ async function projectConfig(
   // flag parser turns them into the options the CLI builds.
   if (honours.packs) {
     const packArgs: PackArgs = {};
-    const keyed: [ConfigKey, string, string | undefined][] = [
-      ["court", "--court", v.court],
-      ["regime", "--regime", v.regime?.join(",")],
-      ["state", "--state", v.state],
-      ["readability", "--readability", v.readability],
+    const mine = explicit.packs ?? {};
+    const keyed: [ConfigKey, string, string | undefined, keyof PackArgs][] = [
+      ["court", "--court", v.court, "court"],
+      ["regime", "--regime", v.regime?.join(","), "regimes"],
+      ["state", "--state", v.state, "estateState"],
+      ["readability", "--readability", v.readability, "readability"],
     ];
-    for (const [key, flag, value] of keyed) {
+    for (const [key, flag, value, field] of keyed) {
       if (value === undefined) continue;
-      parsePackFlag(flag, value, packArgs);
-      applied.push(key);
+      if (mine[field] !== undefined) overridden.push(key);
+      else {
+        parsePackFlag(flag, value, packArgs);
+        applied.push(key);
+      }
     }
     if (v.estate_checks !== undefined) {
-      if (v.estate_checks) packArgs.estateChecks = true;
-      applied.push("estate_checks");
+      if (mine.estateChecks !== undefined) overridden.push("estate_checks");
+      else {
+        if (v.estate_checks) packArgs.estateChecks = true;
+        applied.push("estate_checks");
+      }
     }
-    out.packs = packOptionsFrom(packArgs);
+    out.packArgs = packArgs;
   }
   if (v.related !== undefined && honours.related) {
     if (explicit.related !== undefined) overridden.push("related");
@@ -284,7 +336,7 @@ async function projectConfig(
 
 /* ---------------- analyze_document ---------------- */
 
-export type AnalyzeDocumentArgs = {
+export type AnalyzeDocumentArgs = PackToolArgs & {
   path?: string;
   text?: string;
   filename?: string;
@@ -311,7 +363,7 @@ export type AnalyzeDocumentResult =
  * A file that could not be checked comes back as `not_analyzed`.
  */
 async function analyzeInput(
-  args: Pick<AnalyzeDocumentArgs, "path" | "text" | "filename" | "document_type">,
+  args: Pick<AnalyzeDocumentArgs, "path" | "text" | "filename" | "document_type"> & PackToolArgs,
   ctx: Context,
   extra: { delivery?: boolean } = {},
 ): Promise<
@@ -328,10 +380,13 @@ async function analyzeInput(
       `"${args.document_type}" is not a document type id. Find one with list_document_types.`,
     );
   }
+  const explicitPacks = packArgsOf(args);
   let opts: Parameters<typeof analyzeDocument>[1] = {
     deps: ctx.deps,
     playbookId: args.document_type,
     secondaryFamilies: true,
+    // Pasted text reads no configuration, but takes the call's own packs.
+    ...packsFor({}, explicitPacks),
   };
   let applied: Applied = {};
 
@@ -348,12 +403,15 @@ async function analyzeInput(
     input = { path: real };
     name = args.path;
     // Text arrives with no location, so only a path reads a project configuration.
-    applied = await projectConfig(real, ctx, { type: args.document_type });
+    applied = await projectConfig(real, ctx, {
+      type: args.document_type,
+      packs: explicitPacks,
+    });
     opts = {
       ...opts,
       playbookId: args.document_type ?? applied.playbookFor?.(real) ?? applied.playbookId,
       ...(applied.customPlaybook ? { customPlaybook: applied.customPlaybook } : {}),
-      ...applied.packs,
+      ...packsFor(applied, explicitPacks),
     };
   } else {
     if (args.text!.length > MAX_TEXT_CHARS) {
@@ -531,7 +589,7 @@ export type FolderRow = {
   same_as?: string[];
 };
 
-export type AnalyzeFolderArgs = {
+export type AnalyzeFolderArgs = PackToolArgs & {
   dir?: string;
   paths?: readonly string[];
   related?: boolean;
@@ -609,10 +667,11 @@ export async function analyzeFolderTool(
   // each can be handed straight back to analyze_document.
   const anchor = typeof target === "string" ? target : target[0]!;
   const root = ctx.roots.find((r) => anchor === r || anchor.startsWith(r));
+  const explicitPacks = packArgsOf(args);
   const applied = await projectConfig(
     anchor,
     ctx,
-    { related: args.related },
+    { related: args.related, packs: explicitPacks },
     { playbookFile: true, related: true, packs: true },
   );
   const related = args.related ?? applied.related ?? false;
@@ -625,7 +684,7 @@ export async function analyzeFolderTool(
       ...(applied.playbookId ? { playbookId: applied.playbookId } : {}),
       ...(applied.playbookFor ? { playbookFor: applied.playbookFor } : {}),
       ...(applied.customPlaybook ? { customPlaybook: applied.customPlaybook } : {}),
-      ...applied.packs,
+      ...packsFor(applied, explicitPacks),
       limits: { maxFiles: MAX_FOLDER_FILES, maxDepth: MAX_FOLDER_DEPTH },
       // One oversized file becomes a not-read row, not a stalled server.
       maxFileBytes: sizeLimit,
@@ -716,7 +775,7 @@ async function crossDocument(
 
 /* ---------------- compare_documents ---------------- */
 
-export type CompareDocumentsArgs = {
+export type CompareDocumentsArgs = PackToolArgs & {
   /** A DOCX redline, compared rejected-against-accepted, in place of the two sides. */
   redline_path?: string;
   base_path?: string;
@@ -759,8 +818,11 @@ export async function compareDocumentsTool(args: CompareDocumentsArgs, ctx: Cont
   }
   // The base draft's location decides the project configuration: the revision
   // is held to the base's type anyway.
-  const applied =
-    "path" in base ? await projectConfig(base.path, ctx, { type: args.document_type }) : {};
+  const explicitPacks = packArgsOf(args);
+  const applied: Applied =
+    "path" in base
+      ? await projectConfig(base.path, ctx, { type: args.document_type, packs: explicitPacks })
+      : {};
   try {
     // The two drafts are one document by construction, so the revision is held
     // to the base draft's type: a heavy rewrite must not turn every
@@ -773,7 +835,7 @@ export async function compareDocumentsTool(args: CompareDocumentsArgs, ctx: Cont
           ("path" in base ? applied.playbookFor?.(base.path) : undefined) ??
           applied.playbookId,
         ...(applied.customPlaybook ? { customPlaybook: applied.customPlaybook } : {}),
-        ...("packs" in applied ? applied.packs : {}),
+        ...packsFor(applied, explicitPacks),
         pinType: true,
       }),
     );
@@ -801,13 +863,17 @@ async function compareRedlineTool(args: CompareDocumentsArgs, path: string, ctx:
   }
   const real = await resolveInRoots(path, ctx.roots);
   await assertReadableSize(real, path);
-  const applied = await projectConfig(real, ctx, { type: args.document_type });
+  const explicitPacks = packArgsOf(args);
+  const applied = await projectConfig(real, ctx, {
+    type: args.document_type,
+    packs: explicitPacks,
+  });
   try {
     const compared = await compareRedline(real, {
       deps: ctx.deps,
       playbookId: args.document_type ?? applied.playbookFor?.(real) ?? applied.playbookId,
       ...(applied.customPlaybook ? { customPlaybook: applied.customPlaybook } : {}),
-      ...applied.packs,
+      ...packsFor(applied, explicitPacks),
     });
     // Who made the change each finding quotes; an absence names no one.
     const revision_authors = [

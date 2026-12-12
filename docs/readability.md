@@ -6,14 +6,14 @@ Every JSON report carries a `readability` block: the Flesch reading ease score, 
 
 A statute is something you assert, not something a document declares — nothing in a policy form says where it was filed. So the assertion is the whole gate, and it applies to **every document in the run**: one file, or every member of a folder, a `.zip` or a deal round. Each member is scored on its own text and carries the statute in its own hashed run, so in a bundle the member below the minimum is the one named.
 
-| Surface                               | How                                                                                |
-| ------------------------------------- | ---------------------------------------------------------------------------------- |
-| CLI, one document or many             | `vaulytica analyze … --readability fl`                                             |
-| `vaulytica.config.json`               | `"readability": "fl"` (a flag wins over the file)                                  |
-| Browser tab, one document or a folder | the "Hold it to a readability statute" panel                                       |
-| CLI comparison of two drafts          | `vaulytica compare a.docx b.docx --readability fl` (both drafts are held to it)    |
-| GitHub Action                         | `readability: fl` (since 9.1002.0; on `compare` too)                               |
-| MCP server                            | `"readability": "fl"` in `vaulytica.config.json` above the file (no tool argument) |
+| Surface                               | How                                                                                                                              |
+| ------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| CLI, one document or many             | `vaulytica analyze … --readability fl`                                                                                           |
+| `vaulytica.config.json`               | `"readability": "fl"` (a flag wins over the file)                                                                                |
+| Browser tab, one document or a folder | the "Hold it to a readability statute" panel                                                                                     |
+| CLI comparison of two drafts          | `vaulytica compare a.docx b.docx --readability fl` (both drafts are held to it)                                                  |
+| GitHub Action                         | `readability: fl` (since 9.1002.0; on `compare` too)                                                                             |
+| MCP server                            | `readability: "fl"` on `analyze_document`, `analyze_folder` or `compare_documents`, or in `vaulytica.config.json` above the file |
 
 ## The formula and the counting rules
 

@@ -527,6 +527,57 @@ describe("a vaulytica.config.json under an allowed root", { timeout: 120_000 }, 
     expect(report.config.ignored).toEqual(["estate_checks", "fail_on", "readability"]);
   });
 
+  /**
+   * The packs as CALL ARGUMENTS. Without them an agent could assert the law a
+   * document answers to only by writing a file, and pasted text — which reads
+   * no file — could not be held to any statute at all.
+   */
+  it("takes the packs as arguments, which win over the file's", async () => {
+    const plain =
+      "HOMEOWNERS INSURANCE POLICY\n\nWe pay for loss to your home. We do not pay for wear and tear. You must tell us of a loss soon.\n";
+    // Pasted text: no file, so the argument is the only way in.
+    const pasted = await analyzeDocumentTool(
+      { text: DENSE_POLICY, readability: "fl" },
+      { roots: [tmp], deps: ctx.deps },
+    );
+    if ("not_analyzed" in pasted) throw new Error(pasted.not_analyzed);
+    expect(pasted.findings.some((f) => f.rule_id.startsWith("READ-"))).toBe(true);
+
+    // A file asserts Florida and the estate checks; the call names Maine and
+    // turns the estate checks off. Both keys are listed as overridden.
+    const dir = join(tmp, "pack-args");
+    await mkdir(dir, { recursive: true });
+    await writeFile(join(dir, "policy.txt"), DENSE_POLICY);
+    await writeFile(
+      join(dir, "vaulytica.config.json"),
+      JSON.stringify({ readability: "fl", estate_checks: true }),
+    );
+    const pctx = { roots: [dir], deps: ctx.deps };
+    const over = await analyzeDocumentTool(
+      { path: "policy.txt", readability: "me", estate_checks: false },
+      pctx,
+    );
+    if ("not_analyzed" in over) throw new Error(over.not_analyzed);
+    expect(over.config?.applied).toEqual([]);
+    expect(over.config?.overridden).toEqual(["estate_checks", "readability"]);
+    expect(over.findings.some((f) => f.rule_id.startsWith("READ-"))).toBe(true);
+
+    // compare_documents over two pasted drafts: the revision fixed the failure.
+    const cmp = (await compareDocumentsTool(
+      { base_text: DENSE_POLICY, revised_text: plain, readability: "fl" },
+      pctx,
+    )) as { fixed: { rule_id: string }[] };
+    expect(cmp.fixed.some((f) => f.rule_id.startsWith("READ-"))).toBe(true);
+
+    // A bad value is refused in the argument's own name, not a flag's.
+    await expect(analyzeDocumentTool({ text: DENSE_POLICY, reply: true }, pctx)).rejects.toThrow(
+      /reply requires court/,
+    );
+    await expect(
+      analyzeDocumentTool({ text: DENSE_POLICY, readability: "zz" }, pctx),
+    ).rejects.toThrow(/unknown readability "zz"/);
+  });
+
   it("omits `ignored` entirely when every key the file sets was used", async () => {
     const clean = join(tmp, "clean-config");
     await mkdir(clean, { recursive: true });

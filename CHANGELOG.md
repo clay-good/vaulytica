@@ -23,7 +23,11 @@ All notable changes to this project will be documented in this file. Format adap
   `compare` as well. The MCP server now applies the same packs from the
   file (they were listed as `ignored`, so an agent and a CI run over one
   repository reached different findings); `export_report`, whose writer
-  takes no pack, still names them as ignored.
+  takes no pack, still names them as ignored. `analyze_document`,
+  `analyze_folder` and `compare_documents` also take the packs as arguments
+  (`court`, `reply`, `regime`, `state`, `estate_checks`, `readability`),
+  which win over the file's; pasted text, which reads no file, could not be
+  held to any statute before.
 
 - **A folder's archive carries each document's critical-dates register.** A
   single document downloads its computed deadlines as `critical-dates .md /

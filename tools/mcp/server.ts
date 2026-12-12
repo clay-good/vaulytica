@@ -29,6 +29,9 @@ import { serveStdio } from "@modelcontextprotocol/server/stdio";
 import { z } from "zod";
 import { loadAccuracyDeps } from "../cli/api.js";
 import { parseRoots } from "./roots.js";
+import { REGIME_FLAG_VALUES } from "../cli/pack-flags.js";
+import { COURT_PROFILE_IDS } from "../../src/filing/court-profile.js";
+import { READABILITY_STANDARDS } from "../../src/readability/standards.js";
 import {
   EXPORT_FORMATS,
   ToolError,
@@ -52,6 +55,36 @@ import {
   INSTRUCTIONS,
   LIST_DOCUMENT_TYPES,
 } from "./text.js";
+
+/**
+ * The asserted packs, as tool arguments: the law a document is held to, which
+ * nothing in its text can say. Each is the CLI flag of the same name and wins
+ * over a `vaulytica.config.json` value. The value lists come from the parser's
+ * own tables, so a profile or statute added there is offered here.
+ */
+const PACK_ARGS = {
+  court: z
+    .enum(COURT_PROFILE_IDS as [string, ...string[]])
+    .optional()
+    .describe("A court's filing rules for a brief: length, type and cover."),
+  reply: z.boolean().optional().describe("With `court`: the brief is a reply."),
+  regime: z
+    .array(z.enum(REGIME_FLAG_VALUES))
+    .optional()
+    .describe("Privacy laws a privacy notice must answer to (`gdpr` is both articles)."),
+  state: z
+    .string()
+    .optional()
+    .describe("A US state code (e.g. pa): a will or trust's execution formalities there."),
+  estate_checks: z
+    .boolean()
+    .optional()
+    .describe("true: the estate-planning checks on a will, trust or codicil."),
+  readability: z
+    .enum(READABILITY_STANDARDS.map((r) => r.id) as [string, ...string[]])
+    .optional()
+    .describe("A readability statute an insurance policy or consumer form is held to."),
+};
 
 type ToolResult = { content: Array<{ type: "text"; text: string }>; isError?: boolean };
 
@@ -123,6 +156,7 @@ async function main(): Promise<void> {
             .optional()
             .describe("false: offsets only, no quoted document text."),
           cursor: z.string().optional().describe("`next_cursor` from a truncated result."),
+          ...PACK_ARGS,
         }),
         annotations: READ_ONLY,
       },
@@ -183,6 +217,7 @@ async function main(): Promise<void> {
           paths: z.array(z.string()).optional().describe("Instead of `dir`: the files to read."),
           related: z.boolean().optional().describe("true: these files are one deal."),
           cursor: z.string().optional().describe("`next_cursor` from the previous page."),
+          ...PACK_ARGS,
         }),
         annotations: READ_ONLY,
       },
@@ -224,6 +259,7 @@ async function main(): Promise<void> {
           revised_path: z.string().optional(),
           revised_text: z.string().optional(),
           document_type: z.string().optional().describe("Hold both versions to one type id."),
+          ...PACK_ARGS,
         }),
         annotations: READ_ONLY,
       },
