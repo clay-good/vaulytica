@@ -33,7 +33,13 @@
   the hashed run. A non-notice document (or one with no `--regime`) is
   byte-identical — verified (an NDA with `--regime ccpa,gdpr` has an unchanged
   `result_hash`).
-- **Coverage table in JSON; DOCX section still deferred.** The per-regime
+- **Coverage table in JSON ~~; DOCX section still deferred~~.** *(Corrected
+  2026-12-12: the two follow-ups this note lists as open both shipped in
+  `9061cc46c6` on 2026-07-17 — the DOCX "Privacy Regime Coverage" section
+  (`renderRegimeCoverageSection` in `src/report/docx.ts`) and the bundle path's
+  regime assertion per member (`tests/integration/bundle-privacy-regimes.test.ts`).
+  The tab's revised-draft, signed-copy and redline comparisons also run under
+  the asserted regimes since 2026-12-12.)* The per-regime
   found/not-detected table ships in the CLI JSON (`regime_coverage`, a render-
   side projection outside the hash) and the not-detected items are the PNOT
   findings themselves. The tab multi-select SHIPPED (follow-up, 2026-07-17):
