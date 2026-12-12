@@ -254,6 +254,8 @@ describe("precedence", { timeout: 60_000 }, () => {
     fromFile: unknown;
     flag: string[];
     fromFlag: unknown;
+    /** Keys the row's key needs beside it to mean anything. */
+    with?: Record<string, unknown>;
   }> = [
     {
       key: "playbook",
@@ -294,6 +296,8 @@ describe("precedence", { timeout: 60_000 }, () => {
       fromFile: "mail",
       flag: ["--service-method", "electronic"],
       fromFlag: "electronic",
+      // A service method only counts under a deadline rule; alone it is refused.
+      with: { deadline_profile: "frcp-6" },
     },
     {
       key: "court",
@@ -322,17 +326,24 @@ describe("precedence", { timeout: 60_000 }, () => {
   ];
 
   it.each(table)("$key: the file applies without the flag, the flag wins with it", async (row) => {
-    const { dir, doc } = await repo(`prec-${row.key}`, { [row.key]: row.value });
+    const companion = row.with ?? {};
+    const { dir, doc } = await repo(`prec-${row.key}`, { ...companion, [row.key]: row.value });
     const plain = (await resolveAnalyzeArgs([doc])) as unknown as Record<string, unknown>;
     expect(plain[row.field]).toEqual(row.fromFile);
-    expect(plain.configProvenance).toMatchObject({ applied: [row.key], overridden: [] });
+    expect(plain.configProvenance).toMatchObject({
+      applied: [...Object.keys(companion), row.key].sort(),
+      overridden: [],
+    });
 
     const typed = (await resolveAnalyzeArgs([doc, ...row.flag])) as unknown as Record<
       string,
       unknown
     >;
     expect(typed[row.field]).toEqual(row.fromFlag);
-    expect(typed.configProvenance).toMatchObject({ applied: [], overridden: [row.key] });
+    expect(typed.configProvenance).toMatchObject({
+      applied: Object.keys(companion),
+      overridden: [row.key],
+    });
     expect(String(stderr.mock.calls.at(-1)?.[0])).toContain(`overridden by flags: ${row.key}`);
     expect(dir).toBeTruthy();
   });

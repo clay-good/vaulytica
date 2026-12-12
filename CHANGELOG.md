@@ -92,6 +92,10 @@ All notable changes to this project will be documented in this file. Format adap
   folds move no finding.
 
 ### Fixed
+- **`--service-method` without `--deadline-profile` is refused** by
+  `analyze`, for the same reason: it only adds days under a deadline rule, so
+  alone it changed nothing and the run exited 0.
+
 - **`--reply` without `--court` is refused.** It only shortens a court
   profile's limits, so alone it changed nothing, and `analyze` and `compare`
   exited 0 without a word (the Action and the MCP server already refused it).

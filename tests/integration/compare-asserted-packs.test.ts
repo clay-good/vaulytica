@@ -147,5 +147,18 @@ describe("compare under asserted packs", () => {
     writeFileSync(brief, PLAIN);
     const args = await resolveAnalyzeArgs([brief, "--reply"]);
     expect(args).toMatchObject({ court: "frap-default", reply: true });
+
+    // The same shape: a service method adds days only under a deadline rule.
+    await expect(resolveAnalyzeArgs([a, "--service-method", "mail"])).rejects.toThrow(
+      /--service-method requires --deadline-profile/,
+    );
+    writeFileSync(
+      join(repo, "vaulytica.config.json"),
+      JSON.stringify({ deadline_profile: "frcp-6" }),
+    );
+    expect(await resolveAnalyzeArgs([brief, "--service-method", "mail"])).toMatchObject({
+      deadlineProfile: "frcp-6",
+      serviceMethod: "mail",
+    });
   }, 60_000);
 });

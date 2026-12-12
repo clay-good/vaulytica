@@ -860,6 +860,14 @@ export async function resolveAnalyzeArgs(argv: string[]): Promise<Args> {
   const args = parseArgs(argv);
   await applyProjectConfig(args, argv.slice(1));
   checkPackArgs(args);
+  // The service method only adds days under a deadline profile; alone it
+  // changed nothing, and the run said nothing. Checked after the file, whose
+  // `deadline_profile` can pair with a typed `--service-method`.
+  if (args.serviceMethod !== undefined && args.deadlineProfile === undefined) {
+    throw new Error(
+      "--service-method requires --deadline-profile (the rule that adds days for it)",
+    );
+  }
   return args;
 }
 
