@@ -59,6 +59,14 @@ All notable changes to this project will be documented in this file. Format adap
   folds move no finding.
 
 ### Fixed
+- **A toggled compliance frame made an unchanged revision "add" findings.**
+  With a frame chip switched off, the rendered result is a frame-filtered re-run,
+  but the revised draft (and a signed copy) was analyzed unfiltered, so every
+  finding the frame had removed came back as "added": the sample data-processing
+  addendum with GDPR off, compared against itself, reported "added 39". The
+  pipeline result now records the frame filter it ran under (`active_frames`),
+  and both comparisons re-run the other document under it.
+
 - **A revised draft dropped the base's asserted packs, so unchanged findings
   read as "resolved".** The tab's three comparisons — a revised draft, a signed
   copy against its final, and a Word redline's two readings — re-ran with only

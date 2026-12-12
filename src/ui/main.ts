@@ -363,6 +363,8 @@ function renderCompleteState(
     ingest: import("./pipeline.js").PipelineResult["ingest"];
     /** A DOCX with tracked changes: its two readings can be compared. */
     tracked_changes?: boolean;
+    /** The frame filter the run was made under; a comparison reuses it. */
+    active_frames?: import("./pipeline.js").PipelineResult["active_frames"];
     docx_blob: Blob;
     json_blob: Blob;
     fixlist_md_blob: Blob;
@@ -649,13 +651,21 @@ function renderCompleteState(
         result.ingest.tree,
         result.negotiation_posture,
         revisedFile,
+        result.active_frames,
       );
     },
     ...(result.tracked_changes && file
       ? { on_compare_redline: () => void runRedline(dz, file) }
       : {}),
     on_check_signed: (signedFile) => {
-      void runSigned(dz, filename, result.run, result.ingest.tree, signedFile);
+      void runSigned(
+        dz,
+        filename,
+        result.run,
+        result.ingest.tree,
+        signedFile,
+        result.active_frames,
+      );
     },
   });
 }
@@ -671,6 +681,8 @@ async function runSigned(
   finalRun: import("./pipeline.js").PipelineResult["run"],
   finalTree: import("../ingest/types.js").DocumentTree,
   signedFile: File,
+  /** The final's frame filter, so the signed copy is read under the same one. */
+  finalFrames?: import("./pipeline.js").PipelineResult["active_frames"],
 ): Promise<void> {
   try {
     const checked = validateFile(signedFile);
@@ -697,7 +709,11 @@ async function runSigned(
       {},
       // The signed copy runs under the final's assertions, or a finding an
       // asserted pack produced on the final would read as "resolved".
-      { custom_playbook: activeCustomPlaybook ?? undefined, ...assertedPacks(executedPipeline) },
+      {
+        custom_playbook: activeCustomPlaybook ?? undefined,
+        ...assertedPacks(executedPipeline),
+        active_frames: finalFrames,
+      },
     );
     await showComparison(dz, {
       baseRun: finalRun,
@@ -772,6 +788,8 @@ async function runComparison(
   baseTree: import("../ingest/types.js").DocumentTree,
   basePosture: import("./pipeline.js").PipelineResult["negotiation_posture"],
   revisedFile: File,
+  /** The base's frame filter, so the revision is read under the same one. */
+  baseFrames?: import("./pipeline.js").PipelineResult["active_frames"],
 ): Promise<void> {
   try {
     const checked = validateFile(revisedFile);
@@ -801,7 +819,11 @@ async function runComparison(
       // ...and under the base's asserted packs (regimes, estate, readability,
       // court, deadline rule). Without them every finding those packs drew on
       // the base read as "resolved" in a revision that changed nothing.
-      { custom_playbook: activeCustomPlaybook ?? undefined, ...assertedPacks(revisedPipeline) },
+      {
+        custom_playbook: activeCustomPlaybook ?? undefined,
+        ...assertedPacks(revisedPipeline),
+        active_frames: baseFrames,
+      },
     );
 
     await showComparison(dz, {

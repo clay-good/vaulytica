@@ -414,6 +414,14 @@ export type PipelineResult = {
    */
   v3_frames: FrameDefaults;
   /**
+   * The compliance-frame filter this run was made under (`options.active_frames`),
+   * or `undefined` for the unfiltered default run. A comparison re-runs the
+   * revision under the SAME filter: with a frame toggled off, a revision run
+   * unfiltered drew every frame-gated finding again and reported them "added"
+   * (39 on the sample DPA compared against itself).
+   */
+  active_frames?: ReadonlyArray<ComplianceFrame>;
+  /**
    * v6 Part II custom-playbook provenance (Step 92). Present only when a
    * user-supplied playbook was active for the run. Lets the complete-state
    * surface "N findings from your playbook" + any unevaluable rules so the
@@ -1113,6 +1121,7 @@ export async function runReport(
       : false,
     v3_detection,
     v3_frames,
+    ...(options.active_frames ? { active_frames: options.active_frames } : {}),
     custom_playbook: customProvenance,
     secondary_families,
     ...(prepared.secondary_families_omitted

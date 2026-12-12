@@ -9,7 +9,8 @@
  * the revision changed nothing. Here the data-processing addendum, held to
  * Florida's readability statute, scores 22.2 and draws READ-001; compared
  * against ITSELF it must report nothing added and nothing resolved. Before the
- * fix the headline read "resolved 1".
+ * fix the headline read "resolved 1". The second case is the same gap for a
+ * toggled compliance frame.
  */
 import { test, expect } from "@playwright/test";
 import { join, dirname } from "node:path";
@@ -45,4 +46,31 @@ test("a document held to a statute, compared against itself, resolves nothing", 
     timeout: 60_000,
   });
   await expect(headline).toHaveText(`The revision added 0, resolved 0, left ${alone} open`);
+});
+
+test("a frame toggled off, then compared against itself, adds and resolves nothing", async ({
+  page,
+}) => {
+  // The same gap for compliance frames. The rendered base is the frame-filtered
+  // re-run; the revision was re-run UNFILTERED, so every finding the toggled
+  // frame had removed came back as "added" — 39 on this document.
+  await page.goto("/");
+  await page.locator(singleFileInput).setInputFiles(DPA);
+  const headline = page.locator('[data-role="results-headline"]');
+  await headline.waitFor({ state: "visible", timeout: 60_000 });
+  const before = await headline.textContent();
+
+  await page.locator('[data-role="covered-fold"] > summary').click();
+  await page
+    .locator('[data-role="compliance-frame-chips"] [data-frame="GDPR"][aria-checked="true"]')
+    .click();
+  // The re-run is done when the headline changes (GDPR findings fold away).
+  await expect(headline).not.toHaveText(before ?? "", { timeout: 60_000 });
+  const filtered = countIn(await headline.textContent());
+
+  await page.locator('[data-role="compare-input"]').setInputFiles(DPA);
+  await expect(page.locator("#dropzone")).toHaveAttribute("data-state", "comparison-complete", {
+    timeout: 60_000,
+  });
+  await expect(headline).toHaveText(`The revision added 0, resolved 0, left ${filtered} open`);
 });
