@@ -679,7 +679,8 @@ async function runSigned(
       return;
     }
     setState(dz, { kind: "analyzing", filename: signedFile.name });
-    const { runExecutedComparison } = await import("./pipeline.js");
+    const executedPipeline = await import("./pipeline.js");
+    const { runExecutedComparison } = executedPipeline;
     const { checkConformity } = await import("../report/conformity.js");
     const { incompleteTextReason } = await import("../report/_incomplete-text.js");
     const progress = createProgressBar(select(dz, "progress")!);
@@ -694,7 +695,9 @@ async function runSigned(
         onRule: (rule) => ticker.push(rule.id, rule.name),
       },
       {},
-      { custom_playbook: activeCustomPlaybook ?? undefined },
+      // The signed copy runs under the final's assertions, or a finding an
+      // asserted pack produced on the final would read as "resolved".
+      { custom_playbook: activeCustomPlaybook ?? undefined, ...assertedPacks(executedPipeline) },
     );
     await showComparison(dz, {
       baseRun: finalRun,
@@ -725,7 +728,8 @@ async function runSigned(
 async function runRedline(dz: HTMLElement, file: File): Promise<void> {
   try {
     setState(dz, { kind: "analyzing", filename: file.name });
-    const { runRedlineComparison } = await import("./pipeline.js");
+    const redlinePipeline = await import("./pipeline.js");
+    const { runRedlineComparison } = redlinePipeline;
     const progress = createProgressBar(select(dz, "progress")!);
     const ticker = createRuleTicker(select(dz, "ticker")!);
     progress.reset();
@@ -736,7 +740,8 @@ async function runRedline(dz: HTMLElement, file: File): Promise<void> {
         onRule: (rule) => ticker.push(rule.id, rule.name),
       },
       {},
-      { custom_playbook: activeCustomPlaybook ?? undefined },
+      // Both readings run under the user's asserted packs, like any analysis.
+      { custom_playbook: activeCustomPlaybook ?? undefined, ...assertedPacks(redlinePipeline) },
     );
     await showComparison(dz, {
       baseRun: base.run,
@@ -776,7 +781,8 @@ async function runComparison(
     }
     const kind = checked.kind;
     setState(dz, { kind: "analyzing", filename: revisedFile.name });
-    const { runPipeline } = await import("./pipeline.js");
+    const revisedPipeline = await import("./pipeline.js");
+    const { runPipeline } = revisedPipeline;
     const progress = createProgressBar(select(dz, "progress")!);
     const ticker = createRuleTicker(select(dz, "ticker")!);
     progress.reset();
@@ -792,7 +798,10 @@ async function runComparison(
         onRule: (rule) => ticker.push(rule.id, rule.name),
       },
       {},
-      { custom_playbook: activeCustomPlaybook ?? undefined },
+      // ...and under the base's asserted packs (regimes, estate, readability,
+      // court, deadline rule). Without them every finding those packs drew on
+      // the base read as "resolved" in a revision that changed nothing.
+      { custom_playbook: activeCustomPlaybook ?? undefined, ...assertedPacks(revisedPipeline) },
     );
 
     await showComparison(dz, {

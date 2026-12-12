@@ -59,6 +59,17 @@ All notable changes to this project will be documented in this file. Format adap
   folds move no finding.
 
 ### Fixed
+- **A revised draft dropped the base's asserted packs, so unchanged findings
+  read as "resolved".** The tab's three comparisons — a revised draft, a signed
+  copy against its final, and a Word redline's two readings — re-ran with only
+  the custom playbook, never the privacy regimes, estate checks, readability
+  statute, court or deadline rule the user had asserted. A finding one of those
+  packs drew on the base had no counterpart in the revision: a data-processing
+  addendum held to Florida's readability statute and compared against itself
+  reported "resolved 1". Every comparison now runs under the same assertions as
+  the base, through the one `assertedPacks` helper the other analyses use.
+  `tests/e2e/compare-asserted-packs.spec.ts` reproduces the original headline.
+
 - **The tab ignored a playbook's deal-size bands.** With no explicit
   `--deal-value`, the CLI selects a position's size band from the document's
   labeled total ("total contract value is $5,000,000") and names the source;
