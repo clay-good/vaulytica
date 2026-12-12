@@ -75,3 +75,18 @@ What remains open on this change: nothing. The one thing the Deviations
 paragraph asked for that is NOT in the code is a *decision* it already records
 — the resolved band is DETAIL, outside `posture_hash` — which task 4 made and
 pinned by test.
+
+## Correction — 2026-12-12: "both paths" was one path for deal-size bands
+
+Task 4 reads "Deal-size band resolution (both paths DONE)", but only the CLI
+resolved bands from the document. The tab passed a custom playbook's positions
+to `evaluateNegotiationPosture` untouched, so `size_bands` were ignored there:
+the same draft and playbook graded "ideal" in the tab and "acceptable" from the
+CLI, and the tab's existing "Deal-size band" line was never filled. The
+labeled-total resolution now lives in ONE helper,
+`resolvePositionsFromDocument` (`src/playbooks/custom-interpreter.ts`), called by
+the CLI's `--posture` and by the tab's single-document and folder postures.
+Guarded by `tests/integration/pipeline-deal-band.test.ts`, which runs the
+playbook `tools/cli/api.test.ts` runs through the CLI. The tab still has no
+`--deal-value` input of its own; a labeled total in the document is the only
+way to select a band there.

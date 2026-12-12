@@ -139,7 +139,7 @@ import {
   type CoherenceTrajectory,
 } from "../report/coherence-trajectory.js";
 import { orderRounds } from "../report/round-order.js";
-import { ladderHash } from "../playbooks/custom-interpreter.js";
+import { ladderHash, resolvePositionsFromDocument } from "../playbooks/custom-interpreter.js";
 
 export type RoundTrend =
   | { ok: false; errors: string[] }
@@ -856,10 +856,14 @@ export async function runReport(
     // playbook defines positions. Additive (own posture_hash, outside the run).
     const positions = options.custom_playbook.negotiation_positions;
     if (positions && positions.length > 0) {
-      negotiationPosture = await evaluateNegotiationPosture(positions, {
-        tree: prepared.ingest.tree,
-        extracted: prepared.extracted,
-      });
+      // add-negotiation-ladder-playbooks — size bands from the labeled total, as the CLI does.
+      negotiationPosture = await evaluateNegotiationPosture(
+        resolvePositionsFromDocument(positions, prepared.ingest.tree),
+        {
+          tree: prepared.ingest.tree,
+          extracted: prepared.extracted,
+        },
+      );
     }
   } else {
     // add-filing-format-lint — activate the FILE pack when a court profile is
@@ -1774,10 +1778,14 @@ export async function prepareBundle(
     let negotiation_posture: NegotiationPosture | undefined;
     const bundlePositions = options.custom_playbook?.negotiation_positions;
     if (bundlePositions && bundlePositions.length > 0) {
-      negotiation_posture = await evaluateNegotiationPosture(bundlePositions, {
-        tree: ingest.tree,
-        extracted,
-      });
+      // add-negotiation-ladder-playbooks — each member's own labeled total picks its band.
+      negotiation_posture = await evaluateNegotiationPosture(
+        resolvePositionsFromDocument(bundlePositions, ingest.tree),
+        {
+          tree: ingest.tree,
+          extracted,
+        },
+      );
     }
 
     // No DOCX here: it carries the §59 appendix, which needs the consistency

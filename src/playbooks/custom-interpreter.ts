@@ -34,6 +34,7 @@ import type { SourceCitation } from "../dkb/types.js";
 import { sha256Hex } from "../ingest/hash.js";
 import { PERIOD_COUNT, countValue } from "../extract/counts.js";
 import { SELF_NAMED_NOUN_ALT } from "../extract/instrument-nouns.js";
+import { extractDealValue } from "../extract/deal-value.js";
 import { AMOUNT_IN_WORDS, CURRENCY_GLYPHS, wordAmountValue } from "../extract/amounts.js";
 import { stableStringify } from "../engine/runner.js";
 import type {
@@ -156,6 +157,28 @@ export function resolvePositionsForDealValue(
       _resolved_band: valueSource ? `${label} (${valueSource})` : label,
     };
   });
+}
+
+/**
+ * Resolve `size_bands` from the document itself when the caller gave no deal
+ * value (add-negotiation-ladder-playbooks): only an explicitly LABELED total
+ * ("total contract value: $X") counts, never a guess, and the resolved band
+ * names its source; an unlabeled document keeps each position's base ladder and
+ * the band note says so. The ONE implementation behind the CLI's `--posture`
+ * (without `--deal-value`) and the tab's single-document and folder postures —
+ * the tab once skipped this step, so the same draft and playbook graded
+ * differently there than from the CLI. A playbook with no bands is returned
+ * as-is, so its posture and `ladderHash` are unchanged.
+ */
+export function resolvePositionsFromDocument(
+  positions: readonly NegotiationPosition[],
+  tree: DocumentTree,
+): readonly NegotiationPosition[] {
+  if (!positions.some((p) => p.size_bands?.length)) return positions;
+  const dv = extractDealValue(tree);
+  // Plain, locale-independent formatting (deterministic; no Intl/ICU).
+  const source = dv ? `auto-detected from "${dv.label}": $${dv.value}` : undefined;
+  return resolvePositionsForDealValue(positions, dv?.value, source);
 }
 
 export type CustomPlaybookFinding = Finding & {

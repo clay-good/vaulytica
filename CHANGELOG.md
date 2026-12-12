@@ -59,6 +59,15 @@ All notable changes to this project will be documented in this file. Format adap
   folds move no finding.
 
 ### Fixed
+- **The tab ignored a playbook's deal-size bands.** With no explicit
+  `--deal-value`, the CLI selects a position's size band from the document's
+  labeled total ("total contract value is $5,000,000") and names the source;
+  an unlabeled document keeps the base ladder and says so. The tab skipped that
+  step, so the same draft and playbook graded "ideal" there and "acceptable"
+  from the CLI, and the posture card's "Deal-size band" line was never filled.
+  Both now call one helper, `resolvePositionsFromDocument`, for one document
+  and for each member of a dropped folder.
+
 - **A brief inside a dropped folder ran without the citation checks.** The
   citation-lint pack (CITE-###) needs no court and runs on every brief the CLI
   reads, alone or in a directory. The browser's folder path never activated
