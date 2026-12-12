@@ -75,6 +75,7 @@ import {
   buildDeadlinesIcs,
   buildCriticalDatesMarkdown,
   buildCriticalDatesIcs,
+  buildProductionQaCsv,
 } from "./exports.js";
 import type { CriticalDatesRegister } from "./critical-dates.js";
 import type { ExtractedData } from "../extract/types.js";
@@ -700,6 +701,12 @@ export async function buildBundleZip(input: BundleZipInput): Promise<Blob> {
 
   files["consolidated-report.docx"] = new Uint8Array(await consolidatedDocx.arrayBuffer());
   files["bundle.json"] = new Uint8Array(await bundleJsonBlob.arrayBuffer());
+  // The reconciliation a paralegal works through, when a privilege log rode in.
+  if (input.production_qa) {
+    files["production-qa.csv"] = new TextEncoder().encode(
+      buildProductionQaCsv(input.production_qa),
+    );
+  }
 
   if (input.per_document_artifacts) {
     for (const a of input.per_document_artifacts) {

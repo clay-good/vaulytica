@@ -28,6 +28,7 @@ import { scopeForPlaybook } from "../verticals/registry.js";
 import { buildRegimeCoverage } from "../privacy/coverage.js";
 import { estateFormalitiesForState } from "../dkb/estate-formalities.js";
 import type { RegimeId } from "../privacy/regime-data.js";
+import type { ProductionQaReport } from "../production/report.js";
 import { currencyLabel, type CitationCurrency } from "./citations.js";
 import type { DateReference, ExtractedData } from "../extract/types.js";
 import type { DocumentTree, IngestResult } from "../ingest/types.js";
@@ -399,6 +400,20 @@ export function buildFixListCsv(run: EngineRun, currency?: CitationCurrency): st
     );
   }
   // CRLF line endings — the de-facto interchange convention for CSV.
+  return rows.join("\r\n") + "\r\n";
+}
+
+/**
+ * The production-QA reconciliation as a CSV (add-production-qa-pack task 6):
+ * one row per Bates or privilege-log issue, in the report's order. A
+ * paralegal works the list in a spreadsheet; the cells hold privilege-log
+ * text, which is untrusted, so every one goes through the guarded encoder.
+ * A clean reconciliation is the header alone — an empty list, not a missing
+ * file.
+ */
+export function buildProductionQaCsv(report: ProductionQaReport): string {
+  const rows = [csvRow(["code", "severity", "title", "detail"])];
+  for (const f of report.findings) rows.push(csvRow([f.code, f.severity, f.title, f.detail]));
   return rows.join("\r\n") + "\r\n";
 }
 

@@ -19,7 +19,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
-import { zipSync, strToU8 } from "fflate";
+import { strFromU8, strToU8, unzipSync, zipSync } from "fflate";
 
 /**
  * Each of these cases runs the whole browser bundle pipeline over four
@@ -139,6 +139,14 @@ describe("browser bundle + privilege-log CSV → production_qa (add-production-q
       // ACME-000002 is withheld per the log but is a gap in the produced set —
       // the pack flags the produced-set gap (PROD-001).
       expect(pq!.findings.some((f) => f.code === "PROD-001")).toBe(true);
+
+      // The "everything" archive carries the reconciliation as rows to work
+      // through (task 6's CSV; it had been recorded done and was never built).
+      const archive = unzipSync(new Uint8Array(await result.bundle_zip_blob.arrayBuffer()));
+      const csv = strFromU8(archive["production-qa.csv"]!);
+      expect(csv.split("\r\n")[0]).toBe("code,severity,title,detail");
+      expect(csv).toContain("PROD-001,");
+      expect(csv.trimEnd().split("\r\n")).toHaveLength(pq!.findings.length + 1);
     },
     BUNDLE_TIMEOUT_MS,
   );

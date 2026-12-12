@@ -939,7 +939,17 @@ async function analyzeTarget(
   // and a pre-production sweep. Handled here before the document flow.
   if (args.productionQa) {
     const report = await runProductionQa(args.target);
-    process.stdout.write(JSON.stringify(report, null, 2) + "\n");
+    // JSON by default; `--format csv` is the reconciliation as rows a
+    // paralegal works through. The per-document formats mean nothing here.
+    const format = args.formatExplicit ? args.formats : ["json"];
+    if (format.length !== 1 || (format[0] !== "json" && format[0] !== "csv")) {
+      throw new Error("--production-qa writes one format: --format json (default) or --format csv");
+    }
+    process.stdout.write(
+      format[0] === "csv"
+        ? (await import("../../src/report/exports.js")).buildProductionQaCsv(report)
+        : JSON.stringify(report, null, 2) + "\n",
+    );
     const gapCount = report.findings.filter(
       (f) => f.code === "PROD-001" || f.code === "PROD-011",
     ).length;

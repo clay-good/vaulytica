@@ -193,6 +193,19 @@ describe("the Action can run production QA", () => {
     expect(argv({ FILES: "./production", PRODUCTION_QA: "true" })).toContain("--production-qa");
   });
 
+  it("leaves the SARIF default off, which the mode refuses, and passes csv when asked", () => {
+    const modes: Record<string, string>[] = [
+      { PRODUCTION_QA: "true" },
+      { FAIL_ON_PRODUCTION_GAP: "true" },
+    ];
+    for (const mode of modes) {
+      expect(argv({ FILES: "./production", ...mode })).not.toContain("--format");
+    }
+    expect(argv({ FILES: "./production", PRODUCTION_QA: "true", FORMAT: "csv" })).toContain(
+      "--format csv",
+    );
+  });
+
   it("passes the gate alone, since the flag implies the mode", () => {
     const args = argv({ FILES: "./production", FAIL_ON_PRODUCTION_GAP: "true" });
     expect(args).toContain("--production-qa");

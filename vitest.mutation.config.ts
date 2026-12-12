@@ -164,6 +164,9 @@ export default defineConfig({
       // Bates range check silently.
       "src/production/privilege-log.test.ts",
       "src/production/reconcile.test.ts",
+      // The production-QA report suite: it pins buildProductionQaCsv, which
+      // lives in the mutated src/report/exports.ts.
+      "src/production/report.test.ts",
     ],
     environment: "node",
     globals: false,

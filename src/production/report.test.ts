@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { buildProductionQaReport, hasProductionGap } from "./report.js";
 import type { DeliveryReport } from "../delivery/types.js";
+import { buildProductionQaCsv } from "../report/exports.js";
 
 describe("buildProductionQaReport", () => {
   it("reconciles a production set with a gap and an overlapping log entry", async () => {
@@ -68,5 +69,31 @@ describe("buildProductionQaReport", () => {
     expect(report.scope.not_reviewed_for.some((s) => /validity of any privilege/i.test(s))).toBe(
       true,
     );
+  });
+});
+
+describe("buildProductionQaCsv", () => {
+  it("writes one guarded row per finding, and the header alone when clean", async () => {
+    const report = await buildProductionQaReport({
+      filenames: ["ACME_000001.pdf", "ACME_000002.pdf", "ACME_000004.pdf", "privlog.csv"],
+      logCsv:
+        "BegBates,EndBates,Privilege,Description\nACME_000002,ACME_000002,Attorney-Client,Email\n",
+    });
+    const csv = buildProductionQaCsv(report);
+    const lines = csv.trimEnd().split("\r\n");
+    expect(lines[0]).toBe("code,severity,title,detail");
+    expect(lines).toHaveLength(report.findings.length + 1);
+    expect(lines.slice(1).map((l) => l.split(",")[0])).toEqual(report.findings.map((f) => f.code));
+    // Privilege-log text is untrusted: a formula-looking cell is defused.
+    const hostile = buildProductionQaCsv({
+      ...report,
+      findings: [{ code: "PROD-010", severity: "warning", title: "t", detail: "=HYPERLINK(1)" }],
+    } as typeof report);
+    expect(hostile).toContain(",'=HYPERLINK(1)");
+
+    const clean = await buildProductionQaReport({
+      filenames: ["ACME_000001.pdf", "ACME_000002.pdf"],
+    });
+    expect(buildProductionQaCsv(clean)).toBe("code,severity,title,detail\r\n");
   });
 });

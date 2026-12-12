@@ -120,9 +120,11 @@ describe("action.yml (GitHub composite Action)", () => {
     expect(action.inputs.format!.default).toBe("");
   });
 
-  it("applies the sarif default to analyze but never to compare", () => {
+  it("applies the sarif default to analyze but never to compare or production QA", () => {
     const runs = action.runs.steps.map((s) => s.run ?? "").join("\n");
-    expect(runs).toContain('if [ -z "$FORMAT" ] && [ "$CMD" != "compare" ]; then');
+    expect(runs).toContain('if [ -z "$FORMAT" ] && [ "$CMD" != "compare" ] &&');
+    // …nor to production QA, which writes JSON or its CSV and refuses the rest.
+    expect(runs).toContain('[ "${PRODUCTION_QA:-}" != "true" ]');
     expect(runs).toContain('FORMAT="sarif"');
     // An explicitly-supplied format is still forwarded for either command.
     expect(runs).toContain('[ -n "$FORMAT" ] && args+=(--format "$FORMAT")');

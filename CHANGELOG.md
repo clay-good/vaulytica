@@ -96,6 +96,15 @@ All notable changes to this project will be documented in this file. Format adap
   folds move no finding.
 
 ### Fixed
+- **Production QA writes its reconciliation CSV.** The spec recorded "DOCX/JSON
+  export + reconciliation CSV" as done; nothing wrote the CSV, and
+  `--production-qa` printed JSON whatever `--format` said. `--format csv` now
+  prints one row per Bates or privilege-log issue (cells through the
+  formula-guarded encoder), a per-document format is refused instead of being
+  answered with JSON, and a dropped folder's "everything" ZIP carries
+  `production-qa.csv`. The Action no longer passes its SARIF default in this
+  mode.
+
 - **`--service-method` without `--deadline-profile` is refused** by
   `analyze`, for the same reason: it only adds days under a deadline rule, so
   alone it changed nothing and the run exited 0.

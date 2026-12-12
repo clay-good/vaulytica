@@ -352,7 +352,11 @@ runs:
         # so passing the default through to compare failed every run. Leave the
         # flag off for compare unless the caller asked for a format explicitly,
         # letting each subcommand apply its own default.
-        if [ -z "$FORMAT" ] && [ "$CMD" != "compare" ]; then
+        # Production QA is a mode of its own that writes JSON (or, asked for,
+        # its reconciliation CSV) and refuses the per-document formats, so the
+        # SARIF default stays off there too.
+        if [ -z "$FORMAT" ] && [ "$CMD" != "compare" ] &&
+          [ "${PRODUCTION_QA:-}" != "true" ] && [ "${FAIL_ON_PRODUCTION_GAP:-}" != "true" ]; then
           FORMAT="sarif"
         fi
         [ -n "$FORMAT" ] && args+=(--format "$FORMAT")
