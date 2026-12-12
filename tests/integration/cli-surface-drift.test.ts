@@ -31,6 +31,14 @@ const runSource = read("tools", "cli", "run.ts");
 // The format tables live with the renderers (spec-v48 §4).
 const artifactsSource = read("tools", "cli", "artifacts.ts");
 const compareSource = read("tools", "cli", "compare.ts");
+/**
+ * The asserted-pack flags. `analyze` and `compare` both hand their argv to
+ * `parsePackFlag`, so these cases are part of each command's surface though
+ * neither command's own switch holds them.
+ */
+const packFlags = [
+  ...read("tools", "cli", "pack-flags.ts").matchAll(/case "(--[a-z0-9-]+)":/g),
+].map((m) => m[1]!);
 const readme = read("docs", "reference.md");
 const ciDoc = read("docs", "ci-integration.md");
 const actionYml = read("action.yml");
@@ -127,6 +135,9 @@ describe("CLI surface drift", () => {
     expect(flags.length, "no flags parsed out of parseArgs in tools/cli/run.ts").toBeGreaterThan(
       20,
     );
+    expect(runSource).toContain("parsePackFlag(");
+    expect(packFlags).toContain("--readability");
+    flags.push(...packFlags);
     const docs = `${readme}\n${ciDoc}`;
     for (const flag of flags) {
       expect(docs, `${flag} is parsed by analyze but documented nowhere`).toContain(flag);
@@ -193,6 +204,8 @@ describe("CLI surface drift", () => {
   it("documents every flag the compare command parses", () => {
     const flags = [...compareSource.matchAll(/case "(--[a-z-]+)":/g)].map((m) => m[1]!);
     expect(flags.length, "no flags parsed out of tools/cli/compare.ts").toBeGreaterThan(3);
+    expect(compareSource).toContain("parsePackFlag(");
+    flags.push(...packFlags);
     const docs = `${readme}\n${ciDoc}`;
     for (const flag of flags) {
       expect(docs, `${flag} is parsed by compare but documented nowhere`).toContain(flag);

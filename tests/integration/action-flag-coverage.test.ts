@@ -36,6 +36,8 @@ const read = (...p: string[]): string => readFileSync(join(root, ...p), "utf8");
 const action = read("action.yml");
 const runSource = read("tools", "cli", "run.ts");
 const compareSource = read("tools", "cli", "compare.ts");
+/** The asserted-pack flags, parsed once for both commands. */
+const packSource = read("tools", "cli", "pack-flags.ts");
 
 /**
  * Flags the Action deliberately does not expose, each with the reason.
@@ -58,8 +60,18 @@ function parsedFlags(source: string, from: string): string[] {
   return flags.sort();
 }
 
-const analyzeFlags = (): string[] => parsedFlags(runSource, "function parseArgs(");
-const compareFlags = (): string[] => parsedFlags(compareSource, "export");
+/**
+ * A command that hands its flags to `parsePackFlag` accepts every pack flag
+ * as well. Those cases live in `pack-flags.ts`, not in the command's own
+ * switch, so reading the switch alone would drop them from this guard.
+ */
+const withPacks = (source: string, flags: string[]): string[] =>
+  source.includes("parsePackFlag(")
+    ? [...new Set([...flags, ...parsedFlags(packSource, "export function parsePackFlag(")])].sort()
+    : flags;
+const analyzeFlags = (): string[] =>
+  withPacks(runSource, parsedFlags(runSource, "function parseArgs("));
+const compareFlags = (): string[] => withPacks(compareSource, parsedFlags(compareSource, "export"));
 
 /** Everything after `run: |` — the script that assembles the argument list. */
 const script = (): string => action.slice(action.lastIndexOf("run: |"));
@@ -81,6 +93,9 @@ describe("action.yml flag coverage", () => {
     expect(analyzeFlags().length).toBeGreaterThan(30);
     expect(compareFlags().length).toBeGreaterThan(10);
     expect(analyzeFlags()).toContain("--fail-on");
+    // The pack flags are parsed outside both switches; both commands take them.
+    expect(analyzeFlags()).toContain("--readability");
+    expect(compareFlags()).toContain("--court");
     expect(reachable("--fail-on")).toBe(true);
     // The whole-word rule is the point of the matcher, so pin it.
     expect(reachable("--consistency")).toBe(true);
