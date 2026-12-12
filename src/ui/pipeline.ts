@@ -38,6 +38,7 @@ import {
 } from "../playbooks/index.js";
 import type { Playbook } from "../playbooks/types.js";
 import { activateFiling } from "../filing/activate.js";
+import { filingChecksView, type FilingChecksView } from "../filing/checks-view.js";
 import type { CourtProfile } from "../filing/court-profile.js";
 import type { BriefKind } from "../filing/run-options.js";
 import { activatePrivacyNotice } from "../privacy/activate.js";
@@ -493,6 +494,12 @@ export type PipelineResult = {
    * asserted on the run.
    */
   regime_coverage?: RegimeCoverage[];
+  /**
+   * add-filing-format-lint — the tab's "Court filing rules" block: the FILE
+   * results when a chosen court's pack ran, or a note that it did not because
+   * the document was not read as a brief. `undefined` when no court was chosen.
+   */
+  filing_checks?: FilingChecksView;
 };
 
 /** One additional detected family's scan results (spec-v6 multi-family activation). */
@@ -1010,6 +1017,8 @@ export async function runReport(
     prepared.extracted.jurisdictions,
   );
 
+  // add-filing-format-lint — the chosen court's results, or why they did not run.
+  const filing_checks = filingChecksView(run, options.filing);
   // add-privacy-notice-pack — per-regime coverage table (found / not
   // detected), present only when the PNOT pack ran on this document. Same
   // projection the JSON/Markdown/DOCX exports render; outside result_hash.
@@ -1089,6 +1098,7 @@ export async function runReport(
       : {}),
     jurisdiction_overlays,
     ...(regime_coverage ? { regime_coverage } : {}),
+    ...(filing_checks ? { filing_checks } : {}),
     delivery: prepared.delivery,
     ...(negotiationPosture
       ? {
@@ -1140,6 +1150,10 @@ export function catalogRuleIds(): string[] {
 // picker. Re-exported through this (lazy) chunk, like the validator above, so
 // the eager UI bundle stays free of `zod`.
 export { resolvePositionsForRole } from "../playbooks/index.js";
+// add-filing-format-lint — court-profile resolution for the tab's court picker,
+// re-exported through this lazy chunk so the eager UI bundle stays free of the
+// profile data and `zod`.
+export { getCourtProfile } from "../filing/court-profile.js";
 
 export function validateAndPreviewPlaybook(
   text: string,
@@ -1654,10 +1668,20 @@ export async function prepareBundle(
     // onto this member, mirroring the single-document path. A no-op (member
     // run byte-identical) unless regimes are asserted AND this member matched
     // a privacy-notice playbook, so regime-free bundles keep their fingerprint.
+    // add-filing-format-lint — the filing packs reach each bundle member as
+    // they reach the single document (and every file of a CLI directory run):
+    // CITE-### on any member that matched a filing playbook, FILE-### too when
+    // a court is chosen. Every other member's rule set is returned untouched.
+    const filingWiring = activateFiling(
+      options.filing,
+      playbook.id,
+      ingest,
+      ruleSet as readonly Rule[],
+    );
     const privacyWiring = activatePrivacyNotice(
       options.regimes ?? [],
       playbook.id,
-      ruleSet as readonly Rule[],
+      filingWiring.rules,
     );
     // add-estate-planning-pack — the asserted checks / state reach each bundle
     // member the same way, dormant unless this member matched a will/trust/
@@ -1675,6 +1699,7 @@ export async function prepareBundle(
     // folder of them. No assertion, no change — the member run and its
     // `result_hash` are byte-identical to before this wiring.
     const readableWiring = activateReadability(options.readability, estateWiring.rules);
+    const ruleOptions = { ...(filingWiring.options ?? {}), ...(readableWiring.options ?? {}) };
     const run = await runEngine({
       rules: readableWiring.rules,
       ctx: {
@@ -1682,11 +1707,12 @@ export async function prepareBundle(
         extracted,
         dkb,
         playbook,
-        ...(readableWiring.options ? { options: readableWiring.options } : {}),
+        ...(Object.keys(ruleOptions).length > 0 ? { options: ruleOptions } : {}),
       },
       source_file: sourceFile,
       playbook_match_confidence: match.confidence,
       playbook_match_reasoning: match.reasoning,
+      ...(filingWiring.filing_profile ? { filing_profile: filingWiring.filing_profile } : {}),
       ...(privacyWiring.asserted_regimes
         ? { asserted_regimes: privacyWiring.asserted_regimes }
         : {}),

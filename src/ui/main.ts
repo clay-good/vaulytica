@@ -26,6 +26,7 @@ import { bindPlaybookPanel, type LoadedPlaybook } from "./playbook-panel.js";
 import { bindRegimePanel } from "./regime-panel.js";
 import { bindEstatePanel, type EstateAssertion } from "./estate-panel.js";
 import { bindReadabilityPanel } from "./readability-panel.js";
+import { bindCourtPanel, type CourtAssertion } from "./court-panel.js";
 import type { RegimeId } from "../privacy/regime-data.js";
 import {
   reportLinkForFinding,
@@ -53,6 +54,37 @@ let activeRegimes: readonly RegimeId[] = [];
 let activeEstate: EstateAssertion = { checks: false };
 /** add-readability-measure — the asserted readability statute, if any. */
 let activeReadability: string | undefined;
+/**
+ * add-filing-format-lint — the court chosen in the tab (the `--court` /
+ * `--reply` counterpart). Undefined = FILE pack dormant. Resolved to its
+ * profile inside the lazy pipeline chunk by {@link assertedPacks}.
+ */
+let activeCourt: CourtAssertion;
+
+/**
+ * The asserted-pack options every analysis takes — privacy regimes, estate
+ * checks, readability statute and court — read from the panels in ONE place.
+ * Each was once threaded by hand into four call sites (one document, its
+ * frame-toggle re-run, a dropped folder, a revised deal round), and the
+ * readability statute was forgotten at two of them; spreading this instead
+ * keeps every path on the same assertions. The court profile resolves in the
+ * lazy pipeline chunk, so `pipeline` is that module.
+ */
+function assertedPacks(
+  pipeline: Pick<typeof import("./pipeline.js"), "getCourtProfile">,
+): Pick<
+  import("./pipeline.js").PipelineOptions,
+  "regimes" | "estate_checks" | "estate_state" | "readability" | "filing"
+> {
+  const profile = activeCourt && pipeline.getCourtProfile(activeCourt.id);
+  return {
+    regimes: activeRegimes.length > 0 ? activeRegimes : undefined,
+    estate_checks: activeEstate.checks || undefined,
+    estate_state: activeEstate.state,
+    readability: activeReadability,
+    filing: profile ? { profile, brief_kind: activeCourt!.brief_kind } : undefined,
+  };
+}
 
 /**
  * Preload the analysis pipeline as a side-effect of user intent —
@@ -95,6 +127,8 @@ export async function bootUi(opts: {
   estatePanelContainer?: HTMLElement | null;
   /** Container for the readability-statute assertion (add-readability-measure). */
   readabilityPanelContainer?: HTMLElement | null;
+  /** Container for the court-profile picker (add-filing-format-lint). */
+  courtPanelContainer?: HTMLElement | null;
 }): Promise<void> {
   if (opts.playbookPanelContainer) {
     bindPlaybookPanel(opts.playbookPanelContainer, {
@@ -124,6 +158,14 @@ export async function bootUi(opts: {
     bindReadabilityPanel(opts.readabilityPanelContainer, {
       onChange: (standard) => {
         activeReadability = standard;
+      },
+    });
+  }
+
+  if (opts.courtPanelContainer) {
+    bindCourtPanel(opts.courtPanelContainer, {
+      onChange: (court) => {
+        activeCourt = court;
       },
     });
   }
@@ -219,12 +261,7 @@ async function runFile(dz: HTMLElement, file: File, kind: AcceptedKind): Promise
       {},
       {
         custom_playbook: activeCustomPlaybook ?? undefined,
-        regimes: activeRegimes.length > 0 ? activeRegimes : undefined,
-        // add-estate-planning-pack — the asserted checks / state, dormant
-        // unless the document matched a will/trust/codicil playbook.
-        estate_checks: activeEstate.checks || undefined,
-        estate_state: activeEstate.state,
-        readability: activeReadability,
+        ...assertedPacks(pipelineModule),
       },
     );
 
@@ -253,12 +290,8 @@ async function runFile(dz: HTMLElement, file: File, kind: AcceptedKind): Promise
           active_frames: frames as readonly never[],
           // Preserve the active playbook across frame-toggle re-runs.
           custom_playbook: activeCustomPlaybook ?? undefined,
-          // ...and the asserted privacy regimes (add-privacy-notice-pack).
-          regimes: activeRegimes.length > 0 ? activeRegimes : undefined,
-          // ...and the asserted estate checks / state (add-estate-planning-pack).
-          estate_checks: activeEstate.checks || undefined,
-          estate_state: activeEstate.state,
-          readability: activeReadability,
+          // ...and the asserted packs (regimes, estate, readability, court).
+          ...assertedPacks(pipelineModule),
         });
         renderCompleteState(dz, file.name, stem, fresh, countsBySeverity, frames, rerun, file);
       } catch (err) {
@@ -328,6 +361,7 @@ function renderCompleteState(
     clause_evidence?: string;
     jurisdiction_overlays?: import("./pipeline.js").PipelineResult["jurisdiction_overlays"];
     regime_coverage?: import("./pipeline.js").PipelineResult["regime_coverage"];
+    filing_checks?: import("./pipeline.js").PipelineResult["filing_checks"];
     delivery?: import("./pipeline.js").PipelineResult["delivery"];
     critical_dates?: import("./pipeline.js").PipelineResult["critical_dates"];
     critical_dates_md_blob?: Blob;
@@ -580,6 +614,8 @@ function renderCompleteState(
     // add-privacy-notice-pack — per-regime coverage table, computed in the
     // lazy pipeline chunk; undefined when no regimes were asserted.
     regime_coverage: result.regime_coverage,
+    // add-filing-format-lint — the chosen court's results, or why they did not run.
+    filing_checks: result.filing_checks,
     // v6 Part I comparison (Step 90). The base run is the one currently
     // rendered, so a frame-toggle re-run rebinds compare to the fresh run.
     on_compare: (revisedFile) => {
@@ -944,7 +980,8 @@ async function runBundle(
         ? files[0]!.name
         : `${files.length} files`;
     setState(dz, { kind: "analyzing", filename: summary });
-    const { runBundlePipeline } = await import("./pipeline.js");
+    const bundlePipeline = await import("./pipeline.js");
+    const { runBundlePipeline } = bundlePipeline;
     type PreparedBundle = import("./pipeline.js").PreparedBundle;
     const progress = createProgressBar(select(dz, "progress")!);
     const ticker = createRuleTicker(select(dz, "ticker")!);
@@ -966,15 +1003,9 @@ async function runBundle(
         // cross-document coherence card. The playbook drives only the posture
         // here (not the per-doc engine run); absent positions, no coherence.
         custom_playbook: activeCustomPlaybook ?? undefined,
-        // add-privacy-notice-pack — the asserted regimes reach each bundle
-        // member; dormant per member unless it matched a notice playbook.
-        regimes: activeRegimes.length > 0 ? activeRegimes : undefined,
-        // add-estate-planning-pack — likewise for the estate checks / state.
-        estate_checks: activeEstate.checks || undefined,
-        estate_state: activeEstate.state,
-        // add-readability-measure — and for the asserted readability statute, so
-        // a folder is held to the statute the panel names just as one document is.
-        readability: activeReadability,
+        // The asserted packs reach each bundle member; each is dormant per
+        // member unless that member matched the pack's playbook.
+        ...assertedPacks(bundlePipeline),
       },
     );
     // Retain the prepared bundle so a consistency toggle can re-run
@@ -1171,8 +1202,9 @@ async function runBundleComparison(
         ? files[0]!.name
         : `${files.length} files`;
     setState(dz, { kind: "analyzing", filename: summary });
+    const roundPipeline = await import("./pipeline.js");
     const { runBundlePipeline, runBundleReport, compareCoherence, buildCoherenceMovementJson } =
-      await import("./pipeline.js");
+      roundPipeline;
     const progress = createProgressBar(select(dz, "progress")!);
     const ticker = createRuleTicker(select(dz, "ticker")!);
     progress.reset();
@@ -1186,16 +1218,9 @@ async function runBundleComparison(
       {},
       {
         custom_playbook: activeCustomPlaybook ?? undefined,
-        // add-privacy-notice-pack — keep the revised round's member runs on the
-        // same asserted regimes as the baseline round.
-        regimes: activeRegimes.length > 0 ? activeRegimes : undefined,
-        // add-estate-planning-pack — likewise for the estate checks / state.
-        estate_checks: activeEstate.checks || undefined,
-        estate_state: activeEstate.state,
-        // add-readability-measure — keep the revised round on the same asserted
-        // statute as the baseline round, or its members would be scored against
-        // a different gate and the round comparison would move for that alone.
-        readability: activeReadability,
+        // Keep the revised round's member runs on the same asserted packs as
+        // the baseline round, or the comparison would move for that alone.
+        ...assertedPacks(roundPipeline),
       },
     );
 
@@ -1264,6 +1289,7 @@ if (typeof document !== "undefined") {
     const regimeHost = document.getElementById("regime-panel") ?? undefined;
     const estateHost = document.getElementById("estate-panel") ?? undefined;
     const readabilityHost = document.getElementById("readability-panel") ?? undefined;
+    const courtHost = document.getElementById("court-panel") ?? undefined;
     void bootUi({
       dropzone: dz,
       folderPickContainer: folderHost,
@@ -1272,6 +1298,7 @@ if (typeof document !== "undefined") {
       regimePanelContainer: regimeHost,
       estatePanelContainer: estateHost,
       readabilityPanelContainer: readabilityHost,
+      courtPanelContainer: courtHost,
     });
     void registerServiceWorker({ badge: document.getElementById("offline-badge") });
     void hydrateDkbValidation();

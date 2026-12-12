@@ -1105,7 +1105,8 @@ npm run cli -- coherence-matrix round1.coherence.json round2.coherence.json roun
 # vertical packs — opt-in, dormant by default (a document/bundle is byte-identical without the flag):
 
 # filing-format lint against a court's type-volume + structural limits (only when the doc is an
-# appellate brief / trial motion / petition); --reply applies the reply-brief limits
+# appellate brief / trial motion / petition); --reply applies the reply-brief limits. The tab's
+# "Checking a brief?" picker is the same choice, for one document or a dropped folder
 npm run cli -- analyze brief.docx --court frap-default --reply
 
 # resolve the critical-dates register's court-day / calendar-day deadlines under a cited rule

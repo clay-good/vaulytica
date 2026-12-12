@@ -33,11 +33,10 @@ import { describe, expect, it } from "vitest";
  * cannot mean anything for a folder.
  */
 const NOT_IN_BUNDLE: Readonly<Record<string, string>> = {
-  // add-filing-format-lint — the court profile and brief kind are CLI-only
-  // (`--court`): the tab ships no filing selector, so nothing in the browser
-  // can set it on either path. If a selector is ever added, the bundle path
-  // has to be wired at the same time and this entry removed.
-  filing: "CLI-only (--court); the tab has no filing selector on either path",
+  // Empty since `filing` was wired into prepareBundle along with the tab's
+  // court picker (tests/integration/bundle-filing.test.ts). It had been listed
+  // as "CLI-only" — and that exemption also hid that the citation pack, which
+  // needs no court at all, never ran on a brief inside a dropped folder.
 };
 
 const SOURCE = readFileSync(join(process.cwd(), "src", "ui", "pipeline.ts"), "utf8");

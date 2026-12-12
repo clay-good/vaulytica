@@ -2731,6 +2731,27 @@
         <div class="regime-panel dropzone-extras" id="regime-panel" role="group" aria-label="Assert privacy-notice regimes"></div>
         <div class="regime-panel dropzone-extras" id="estate-panel" role="group" aria-label="Assert estate checks"></div>
         <div class="regime-panel dropzone-extras" id="readability-panel" role="group" aria-label="Assert a readability statute"></div>
+        <!-- add-filing-format-lint — the court picker (the CLI's --court / --reply). Static
+             markup, bound by src/ui/court-panel.ts; court-panel.test.ts pins the options
+             to the shipped court profiles. -->
+        <div class="regime-panel dropzone-extras" id="court-panel" role="group" aria-label="Choose a court's filing rules">
+          <details class="regime-details">
+            <summary class="btn-link">Checking a brief? Hold it to a court's filing rules…</summary>
+            <fieldset class="regime-fieldset">
+              <legend>Court filing rules</legend>
+              <label for="court-profile">Court</label>
+                <select id="court-profile" data-role="court-profile">
+                  <option value="">None chosen</option>
+                  <option value="ca9-appellate">U.S. Court of Appeals for the Ninth Circuit (Circuit Rule 32-1)</option>
+                  <option value="cal-rules-8.204">California Courts of Appeal (Cal. Rules of Court, rule 8.204)</option>
+                  <option value="frap-default">U.S. Courts of Appeals (Federal Rules of Appellate Procedure)</option>
+                </select>
+              <input type="checkbox" id="court-reply" data-role="court-reply" />
+              <label for="court-reply">Reply brief (apply the reply limits)</label>
+              <div class="regime-hint">Checks the brief's length against the court's word or page limit and looks for the blocks the rules require (caption, tables, certificates, signature block). The limits are captured from the cited rules with a retrieval date; confirm them against the court's current rules before you file. Citation checks run on every brief whether or not a court is chosen.</div>
+            </fieldset>
+          </details>
+        </div>
 
         <ul class="facts" aria-label="At a glance">
           <li><strong data-rule-total>1,945</strong> deterministic rules</li>

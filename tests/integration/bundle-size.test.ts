@@ -102,8 +102,17 @@ const V3_BUDGET_GZIPPED_KB = V2_BASELINE_GZIPPED_KB + 705;
  * enough for ordinary growth and not enough to swallow a chunk that should
  * have been lazy. Raise it deliberately, with the measurement, when real eager
  * code is added — never to make a failing build pass.
+ *
+ * **Raised 30 → 32 on 2026-12-12, with the measurement.** The entry had grown
+ * to **29.96 KB** at `a4f4008275` (the results page, panels and download fold
+ * of waves 4–5), leaving 0.04 KB. The tab's court picker added real eager code
+ * — its listeners, the asserted-pack helper and the "Court filing rules"
+ * renderer — after its markup moved to `site/index.html` and its wording and
+ * profile data into the lazy pipeline chunk: **30.17 KB**. 32 leaves ~6%, and
+ * the regression this budget exists to catch (the engine pulled eager, +17 KB)
+ * still fails it by a wide margin.
  */
-const EAGER_ENTRY_GZIPPED_KB = 30;
+const EAGER_ENTRY_GZIPPED_KB = 32;
 
 describe.skipIf(!RUN)("v3 bundle-size guard", () => {
   beforeAll(() => {

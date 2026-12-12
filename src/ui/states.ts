@@ -381,6 +381,12 @@ export type DropzoneState =
         total: number;
         items: ReadonlyArray<{ rule_id: string; item: string; found: boolean }>;
       }>;
+      /**
+       * add-filing-format-lint — the court chosen in the tab's picker: the
+       * FILE-### results when the pack ran, or a note that it did not because
+       * the document was not read as a brief. Omitting hides the block.
+       */
+      filing_checks?: import("../filing/checks-view.js").FilingChecksView;
     }
   | {
       kind: "comparison-complete";
@@ -794,6 +800,7 @@ const TEMPLATES: Record<DropzoneState["kind"], string> = {
       <div class="counts" data-role="counts"></div>
       <div class="scope-of-review" data-role="scope-of-review" hidden></div>
       <div class="scope-of-review regime-coverage" data-role="regime-coverage" hidden></div>
+      <div class="scope-of-review regime-coverage" data-role="filing-checks" hidden></div>
       <div class="delivery-section" data-role="delivery" hidden></div>
       <div class="closing-checklist-section" data-role="closing-checklist" hidden></div>
       <div class="review-coverage" data-role="review-coverage" hidden></div>
@@ -1061,6 +1068,7 @@ export function renderState(dz: HTMLElement, state: DropzoneState): void {
     renderClassificationNotice(dz, state.classification_notice);
     renderScopeOfReview(dz, state.scope_of_review);
     renderRegimeCoverage(dz, state.regime_coverage);
+    renderFilingChecks(dz, state.filing_checks);
     renderV3FamilyChip(dz, state.v3_family);
     renderDelivery(dz, state.delivery);
     renderClosingChecklist(dz, state.closing_checklist);
@@ -2035,6 +2043,18 @@ function renderRegimeCoverage(
       )
       .join("")}
   `;
+}
+
+function renderFilingChecks(
+  dz: HTMLElement,
+  view: Extract<DropzoneState, { kind: "complete" }>["filing_checks"],
+): void {
+  const el = select<HTMLElement>(dz, "filing-checks");
+  if (!el) return;
+  el.hidden = !view;
+  el.innerHTML = view
+    ? `<div class="scope-head">${escapeHtml(view.heading)}</div><div class="scope-note">${escapeHtml(view.note)}</div>${view.items.length ? `<ul>${view.items.map((i) => `<li>${escapeHtml(i)}</li>`).join("")}</ul>` : ""}`
+    : "";
 }
 
 function renderDelivery(

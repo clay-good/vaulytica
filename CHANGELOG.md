@@ -5,6 +5,25 @@ All notable changes to this project will be documented in this file. Format adap
 ## [Unreleased]
 
 ### Added
+- **A court picker in the tab.** The filing-format pack (FILE-001…008: a
+  brief's word and page limits and required blocks against a court's cited
+  rules) could only be run from the CLI's `--court`; the browser pipeline
+  accepted a profile and nothing in the tab could set one. A new "Checking a
+  brief? Hold it to a court's filing rules…" panel beside the drop zone chooses
+  the Ninth Circuit, California Courts of Appeal or FRAP default profile and the
+  reply limits. The choice reaches one document, a frame-toggle re-run, a
+  dropped folder and a revised deal round. Results appear in a "Court filing
+  rules" block under "What this review covered", including the "within the
+  limit" and "found" results the results page folds away; if the document was
+  not read as a brief, the block says the checks did not run, as the CLI warns.
+  Nothing is chosen by default, and a run without a court is unchanged. The
+  picker's markup is static HTML and its wording is built in the lazy pipeline
+  chunk; the remaining eager code took the first-paint entry from 29.96 KB to
+  30.17 KB gzipped, so `bundle-size.test.ts`'s eager budget moves 30 → 32 KB
+  with that measurement recorded. The four places the tab starts an analysis
+  now read the asserted packs (regimes, estate, readability, court) from one
+  helper instead of each threading them by hand.
+
 - **A drift guard over the abbreviation-before-a-number list.** `walk.ts` owns
   `ABBREV_BEFORE_NUMBER` — the abbreviations ("No", "Sec", "Art", the months)
   whose trailing period precedes a number rather than ends a sentence — but
@@ -27,6 +46,14 @@ All notable changes to this project will be documented in this file. Format adap
   folds move no finding.
 
 ### Fixed
+- **A brief inside a dropped folder ran without the citation checks.** The
+  citation-lint pack (CITE-###) needs no court and runs on every brief the CLI
+  reads, alone or in a directory. The browser's folder path never activated
+  it, so the same brief drew citation findings on its own and none as a folder
+  member. `prepareBundle` now activates the filing packs per member exactly as
+  the single-document path does; `bundle-option-reach.test.ts` no longer lists
+  `filing` as a CLI-only exemption, and `bundle-filing.test.ts` pins it.
+
 - **A confidentiality term stated across an abbreviated section reference read
   as absent.** RISK-014 (confidentiality term length) ties the survival term to
   the word "confidential" within one sentence, using a `[^.;\n]{0,200}` span. A
