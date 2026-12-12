@@ -37,7 +37,8 @@ Measured: 83 of 91 identical, every one of 52 changed figures caught. The eight 
 ## Progress — 9.1002.0 (the Action reaches it)
 
 Part of task 5. `compare --executed` and `--executed-set` shipped at 9.968.0
-and 9.977.0 on the CLI, the MCP server and the tab, and had no CI path at all:
+and 9.977.0 on the CLI and the tab (not the MCP server, as this line first
+said — that came 2026-12-12: `compare_documents` with `executed: true`), and had no CI path at all:
 `action.yml` declared neither mode nor the `--fail-on-nonconformity` gate, so
 the check written for the closing table could not run in a workflow. Now four
 inputs — `executed`, `executed-set`, `fail-on-nonconformity`, and

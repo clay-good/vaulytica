@@ -259,6 +259,12 @@ async function main(): Promise<void> {
           revised_path: z.string().optional(),
           revised_text: z.string().optional(),
           document_type: z.string().optional().describe("Hold both versions to one type id."),
+          executed: z
+            .boolean()
+            .optional()
+            .describe(
+              "true: revised_path is the SIGNED copy of base_path; adds a conformity verdict.",
+            ),
           ...PACK_ARGS,
         }),
         annotations: READ_ONLY,

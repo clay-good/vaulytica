@@ -127,7 +127,7 @@ with `state`, `regime`, `court`, `deadline-profile`, `estate-checks` and the
 rest of the assertions — the Action had exposed no assertion-gated pack at all,
 and `tests/integration/action-flag-coverage.test.ts` now fails the build if a
 new assertion flag ships without an input. ~~The MCP server already had it.~~ (Corrected 2026-12-12: it did not; no MCP tool takes a `readability` argument. Since the same day the server applies `readability` from `vaulytica.config.json`, where it had been listed as `ignored`.) Still
-open on task 4: the browser's own selector.
+open on task 4: the browser's own selector (since built — 9.990.0's `readability-panel.ts`, above; this line predates the correction).
 
 ## Progress — 9.1003.0 (`READ-003`, and the blocker that was not one)
 

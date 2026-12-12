@@ -27,7 +27,11 @@ All notable changes to this project will be documented in this file. Format adap
   `analyze_folder` and `compare_documents` also take the packs as arguments
   (`court`, `reply`, `regime`, `state`, `estate_checks`, `readability`),
   which win over the file's; pasted text, which reads no file, could not be
-  held to any statute before.
+  held to any statute before. `compare_documents` also takes `executed: true`
+  to check a signed copy against its final, as `compare --executed` and the
+  tab do: the executed-copy spec recorded this as shipped on the MCP server,
+  and it had not been. The result gives the verdict, counts and hash, not the
+  differing clauses' text.
 
 - **A folder's archive carries each document's critical-dates register.** A
   single document downloads its computed deadlines as `critical-dates .md /

@@ -39,6 +39,7 @@ import {
   buildBrief,
   buildComparisonBrief,
   checkConsistency,
+  compareExecuted,
   compareFiles,
   compareRedline,
   describeDocumentType,
@@ -55,6 +56,7 @@ import {
   type Triage,
   type TriageRow,
 } from "../cli/api.js";
+import type { Conformity } from "../../src/report/conformity.js";
 import { ToolError, resolveInRoots, resolveNewInRoots, shownInRoots } from "./roots.js";
 
 export { ToolError };
@@ -776,6 +778,11 @@ async function crossDocument(
 /* ---------------- compare_documents ---------------- */
 
 export type CompareDocumentsArgs = PackToolArgs & {
+  /**
+   * The revised file is the SIGNED copy of the base, the final draft: the
+   * result adds a conformity verdict with execution's fills set aside.
+   */
+  executed?: boolean;
   /** A DOCX redline, compared rejected-against-accepted, in place of the two sides. */
   redline_path?: string;
   base_path?: string;
@@ -808,7 +815,21 @@ async function side(
 }
 
 export async function compareDocumentsTool(args: CompareDocumentsArgs, ctx: Context) {
-  if (args.redline_path !== undefined) return compareRedlineTool(args, args.redline_path, ctx);
+  if (args.redline_path !== undefined) {
+    if (args.executed) {
+      throw new ToolError(
+        "`executed` compares a final with its signed copy; it does not take `redline_path`.",
+      );
+    }
+    return compareRedlineTool(args, args.redline_path, ctx);
+  }
+  if (args.executed && (args.base_path === undefined || args.revised_path === undefined)) {
+    // A signed copy is a file — its signature lines, dates and stamps are
+    // what the check sets aside — so both sides are paths.
+    throw new ToolError(
+      "`executed` reads two files: pass `base_path` (the final) and `revised_path` (the signed copy).",
+    );
+  }
   const base = await side("base", args.base_path, args.base_text, ctx);
   const revised = await side("revised", args.revised_path, args.revised_text, ctx);
   if (args.document_type !== undefined && !(await isDocumentType(args.document_type))) {
@@ -827,23 +848,57 @@ export async function compareDocumentsTool(args: CompareDocumentsArgs, ctx: Cont
     // The two drafts are one document by construction, so the revision is held
     // to the base draft's type: a heavy rewrite must not turn every
     // type-specific check into "fixed".
+    const opts = {
+      deps: ctx.deps,
+      playbookId:
+        args.document_type ??
+        ("path" in base ? applied.playbookFor?.(base.path) : undefined) ??
+        applied.playbookId,
+      ...(applied.customPlaybook ? { customPlaybook: applied.customPlaybook } : {}),
+      ...packsFor(applied, explicitPacks),
+    };
+    const config = applied.config ? { config: applied.config } : {};
+    if (args.executed && "path" in base && "path" in revised) {
+      const checked = await compareExecuted(base.path, revised.path, opts);
+      return {
+        ...buildComparisonBrief(checked),
+        conformity: conformityBlock(checked.conformity),
+        ...config,
+      };
+    }
     const brief = buildComparisonBrief(
-      await compareFiles(base, revised, {
-        deps: ctx.deps,
-        playbookId:
-          args.document_type ??
-          ("path" in base ? applied.playbookFor?.(base.path) : undefined) ??
-          applied.playbookId,
-        ...(applied.customPlaybook ? { customPlaybook: applied.customPlaybook } : {}),
-        ...packsFor(applied, explicitPacks),
-        pinType: true,
-      }),
+      await compareFiles(base, revised, { ...opts, pinType: true }),
     );
-    return applied.config ? { ...brief, config: applied.config } : brief;
+    return { ...brief, ...config };
   } catch (e) {
     // A side that could not be read is the caller's to fix, and arrives as a sentence.
     throw new ToolError(e instanceof Error ? e.message : String(e));
   }
+}
+
+/**
+ * The conformity verdict as this server returns it: the verdict, the counts and
+ * the hash, and none of the differing clauses' text. Quoted document text
+ * travels only in the capped fields the instructions name; the clauses
+ * themselves are the CLI's `compare --executed` report.
+ */
+function conformityBlock(c: Conformity) {
+  return {
+    verdict: c.verdict,
+    ...(c.unverified_reason ? { unverified_reason: c.unverified_reason } : {}),
+    difference_count: c.difference_count,
+    differences: {
+      added: c.differences.added.length,
+      removed: c.differences.removed.length,
+      changed: c.differences.changed.length,
+    },
+    ...(c.unverified_differences
+      ? { unverified_differences: c.unverified_differences.length }
+      : {}),
+    signature_blocks: c.signature_blocks,
+    set_aside: c.set_aside.length,
+    conformity_hash: c.conformity_hash,
+  };
 }
 
 /** `compare_documents` over the two readings of one redline. */

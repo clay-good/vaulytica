@@ -14,9 +14,10 @@ import {
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { analyzeFile, loadAccuracyDeps } from "../cli/api.js";
+import { analyzeFile, compareExecuted, loadAccuracyDeps } from "../cli/api.js";
 import { parseRoots, resolveInRoots, resolveNewInRoots } from "./roots.js";
 import { redlineDocx } from "../../src/delivery/_fixtures.js";
+import { EXECUTED, FINAL } from "../../src/report/_conformity-fixtures.js";
 import {
   MAX_CONTAINER_BYTES,
   MAX_RESULT_CHARS,
@@ -629,6 +630,60 @@ describe('analyze_document include: ["delivery"]', () => {
     );
     if ("not_analyzed" in r) throw new Error(r.not_analyzed);
     expect(r.delivery).toBeUndefined();
+  });
+});
+
+/**
+ * The signed-copy check. The executed-copy spec recorded it as shipped "on the
+ * CLI, the MCP server and the tab"; the server had no such mode, so an agent
+ * closing a deal could not ask whether the signed copy matches the final.
+ */
+describe("compare_documents executed", () => {
+  const files = async (signed: string) => {
+    const dir = join(tmp, `executed-${signed.length}`);
+    await mkdir(dir, { recursive: true });
+    await writeFile(join(dir, "final.txt"), FINAL);
+    await writeFile(join(dir, "signed.txt"), signed);
+    return { roots: [dir], deps: ctx.deps };
+  };
+  type Checked = {
+    fixed: unknown[];
+    conformity: { verdict: string; difference_count: number; conformity_hash: string };
+  };
+
+  it("adds the conformity verdict, matching the CLI's hash, and quotes no clause", async () => {
+    const ectx = await files(EXECUTED);
+    const r = (await compareDocumentsTool(
+      { base_path: "final.txt", revised_path: "signed.txt", executed: true },
+      ectx,
+    )) as unknown as Checked;
+    expect(r.conformity.verdict).toBe("identical");
+    expect(Array.isArray(r.fixed)).toBe(true);
+    const cli = await compareExecuted(
+      join(ectx.roots[0]!, "final.txt"),
+      join(ectx.roots[0]!, "signed.txt"),
+      { deps: ctx.deps },
+    );
+    expect(r.conformity.conformity_hash).toBe(cli.conformity.conformity_hash);
+
+    const changed = (await compareDocumentsTool(
+      { base_path: "final.txt", revised_path: "signed.txt", executed: true },
+      await files(EXECUTED.replace("$12,500", "$21,500")),
+    )) as unknown as Checked;
+    expect(changed.conformity.verdict).toBe("differences");
+    expect(changed.conformity.difference_count).toBeGreaterThan(0);
+    // Counts, not clauses: the changed figure is not quoted back.
+    expect(JSON.stringify(changed.conformity)).not.toContain("21,500");
+  });
+
+  it("refuses pasted text and a redline, which have no signed copy to read", async () => {
+    const ectx = await files(EXECUTED);
+    await expect(
+      compareDocumentsTool({ base_text: FINAL, revised_path: "signed.txt", executed: true }, ectx),
+    ).rejects.toThrow(/`executed` reads two files/);
+    await expect(
+      compareDocumentsTool({ redline_path: "final.txt", executed: true }, ectx),
+    ).rejects.toThrow(/does not take `redline_path`/);
   });
 });
 
