@@ -1,5 +1,5 @@
 import type { DocumentTree } from "../ingest/types.js";
-import { DEFINITION_LEAD_WORD } from "./definition-lead.js";
+import { DEFINITION_LEAD_WORD, DEFINITION_VERB } from "./definition-lead.js";
 import type { DefinitionMap, DefinitionEntry, DocPosition } from "./types.js";
 import { forEachParagraph, forEachSection, posInParagraph, SENTENCE_END } from "./walk.js";
 
@@ -151,7 +151,10 @@ const DEFINITION_ALIASED =
   // is how every contributor license agreement defines its two pronouns — and
   // the unparenthesized form matched neither term, so the definition was lost
   // entirely and "Your Contributions" was reported as never defined.
-  /["“”']([A-Z][\w\s\-&/'’.]{1,80}?)["“”']\s*(?:\(\s*)?or\s+["“”']([A-Z][\w\s\-&/'’.]{1,60}?)["“”']\s*\)?\s*(?:(?:shall|will|must)\s+)?means?\b/gi;
+  new RegExp(
+    String.raw`["“”']([A-Z][\w\s\-&/'’.]{1,80}?)["“”']\s*(?:\(\s*)?or\s+["“”']([A-Z][\w\s\-&/'’.]{1,60}?)["“”']\s*\)?\s*(?:${DEFINITION_VERB})\b`,
+    "gi",
+  );
 
 /**
  * The other inline convention, and the dominant one in commercial drafting:
@@ -213,7 +216,7 @@ function namedPhraseBefore(text: string, index: number): string {
 }
 
 const DEFINITION_PARENTHETICAL = new RegExp(
-  String.raw`\((?:\s*(?:(?:each|collectively|together|individually)\s+(?:such\s+)?[a-z][a-z\s]{0,30}?,|the|this|these|each|an?|its|his|her|their|your|our|collectively|together|individually|${DEFINITION_LEAD_WORD}|THE|THIS|THESE|EACH|AN?|ITS|HIS|HER|THEIR|YOUR|OUR|COLLECTIVELY|TOGETHER|INDIVIDUALLY)[,]?\s+)*["\u201C](?:(?:[Tt]he|[Tt]his|[Aa]n?)\s+)?([A-Z][\w\s\-&/'’\u2019.]{1,60}?)["\u201D]\s*\)`,
+  String.raw`\((?:\s*(?:(?:each|collectively|together|individually)\s+(?:such\s+)?[a-z][a-z\s]{0,30}?,|the|this|these|each|an?|its|his|her|their|your|our|collectively|together|individually|${DEFINITION_LEAD_WORD}|THE|THIS|THESE|EACH|AN?|ITS|HIS|HER|THEIR|YOUR|OUR|COLLECTIVELY|TOGETHER|INDIVIDUALLY)[,]?\s+)*["'\u201C\u2018](?:(?:[Tt]he|[Tt]his|[Aa]n?)\s+)?([A-Z][\w\s\-&/'’\u2019.]{1,60}?)["'\u201D\u2019]\s*\)`,
   "g",
 );
 
@@ -234,7 +237,7 @@ const DEFINITION_PARENTHETICAL = new RegExp(
  * used-but-never-defined.
  */
 const DEFINITION_PAIR_PARENTHETICAL = new RegExp(
-  String.raw`\((?:\s*(?:the|this|these|each|an?|collectively|together|individually|severally|${DEFINITION_LEAD_WORD}|THE|THIS|THESE|EACH|AN?|COLLECTIVELY|TOGETHER|INDIVIDUALLY|SEVERALLY)[,]?\s+)*["\u201C]([A-Z][\w\s\-&/'’\u2019.]{1,60}?)["\u201D][\s,]+and\b[^)]*?\b(?:collectively|together|individually|each|severally)\b[^)]*?\bthe\s+["\u201C]([A-Z][\w\s\-&/'’\u2019.]{1,60}?)["\u201D]\s*\)`,
+  String.raw`\((?:\s*(?:the|this|these|each|an?|collectively|together|individually|severally|${DEFINITION_LEAD_WORD}|THE|THIS|THESE|EACH|AN?|COLLECTIVELY|TOGETHER|INDIVIDUALLY|SEVERALLY)[,]?\s+)*["'\u201C\u2018]([A-Z][\w\s\-&/'’\u2019.]{1,60}?)["'\u201D\u2019][\s,]+and\b[^)]*?\b(?:collectively|together|individually|each|severally)\b[^)]*?\bthe\s+["'\u201C\u2018]([A-Z][\w\s\-&/'’\u2019.]{1,60}?)["'\u201D\u2019]\s*\)`,
   "g",
 );
 
@@ -252,7 +255,7 @@ const DEFINITION_PAIR_PARENTHETICAL = new RegExp(
  * alternative names, not two different groups.
  */
 const DEFINITION_OR_ALIAS_PARENTHETICAL = new RegExp(
-  String.raw`\((?:\s*(?:the|this|these|each|an?|collectively|together|individually|${DEFINITION_LEAD_WORD})[,]?\s+)*["\u201C]([A-Z][\w\s\-&/'’\u2019.]{1,60}?)["\u201D]\s+or\s+(?:(?:the|an?)\s+)?["\u201C]([A-Z][\w\s\-&/'’\u2019.]{1,60}?)["\u201D]\s*\)`,
+  String.raw`\((?:\s*(?:the|this|these|each|an?|collectively|together|individually|${DEFINITION_LEAD_WORD})[,]?\s+)*["'\u201C\u2018]([A-Z][\w\s\-&/'’\u2019.]{1,60}?)["'\u201D\u2019]\s+or\s+(?:(?:the|an?)\s+)?["'\u201C\u2018]([A-Z][\w\s\-&/'’\u2019.]{1,60}?)["'\u201D\u2019]\s*\)`,
   "g",
 );
 
@@ -279,7 +282,7 @@ const DEFINITION_OR_ALIAS_PARENTHETICAL = new RegExp(
  * no serial comma, and requiring it lost both terms again.
  */
 const DEFINITION_APPOSITIVE_PAIR_PARENTHETICAL = new RegExp(
-  String.raw`\((?:\s*(?:the|this|these|each|an?|collectively|together|individually|severally|${DEFINITION_LEAD_WORD})[,]?\s+)*["\u201C]([A-Z][\w\s\-&/'’\u2019.]{1,60}?)["\u201D]\s*,?\s+and\b[^)"\u201C\u201D]{0,200},\s+(?:collectively\s+|together\s+|individually\s+)?the\s+["\u201C]([A-Z][\w\s\-&/'’\u2019.]{1,60}?)["\u201D]\s*\)`,
+  String.raw`\((?:\s*(?:the|this|these|each|an?|collectively|together|individually|severally|${DEFINITION_LEAD_WORD})[,]?\s+)*["'\u201C\u2018]([A-Z][\w\s\-&/'’\u2019.]{1,60}?)["'\u201D\u2019]\s*,?\s+and\b[^)"\u201C\u201D]{0,200},\s+(?:collectively\s+|together\s+|individually\s+)?the\s+["'\u201C\u2018]([A-Z][\w\s\-&/'’\u2019.]{1,60}?)["'\u201D\u2019]\s*\)`,
   "g",
 );
 
@@ -307,7 +310,7 @@ const DEFINITION_APPOSITIVE_PAIR_PARENTHETICAL = new RegExp(
 // defined-term parenthetical is a few words long; two hundred characters is
 // already generous.
 const DEFINITION_TRAILING_PARENTHETICAL =
-  /\([^)"\u201C\u201D]{0,200},\s+(?:collectively\s+|together\s+|individually\s+)?the\s+["\u201C]([A-Z][\w\s\-&/'’\u2019.]{1,60}?)["\u201D]\s*\)/g;
+  /\([^)"\u201C\u201D]{0,200},\s+(?:collectively\s+|together\s+|individually\s+)?the\s+["'\u201C\u2018]([A-Z][\w\s\-&/'’\u2019.]{1,60}?)["'\u201D\u2019]\s*\)/g;
 
 /**
  * Meaning-by-reference: a term (or a list of terms) is defined by pointing at
@@ -1554,7 +1557,7 @@ export function extractDefinitions(tree: DocumentTree): DefinitionMap {
       // not a separate undefined term.
       if (
         new RegExp(
-          String.raw`^[^().;]{0,40}\(\s*(?:(?:the|this|each|an?|collectively|together|individually|${DEFINITION_LEAD_WORD}),?\s+){0,6}["“]`,
+          String.raw`^[^().;]{0,40}\(\s*(?:(?:the|this|each|an?|collectively|together|individually|${DEFINITION_LEAD_WORD}),?\s+){0,6}["“'‘’]`,
         ).test(ctx.text.slice(m.index + phrase.length, m.index + phrase.length + 100))
       ) {
         continue;

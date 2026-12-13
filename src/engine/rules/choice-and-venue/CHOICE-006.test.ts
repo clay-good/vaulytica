@@ -111,3 +111,16 @@ describe("CHOICE-006 — a semicolon-separated definition of Claim", () => {
     ).not.toBeNull();
   });
 });
+
+describe("CHOICE-006 — a definition written with any definition verb", () => {
+  it.each(["means", "refers to", "is defined as"])(
+    'does not read "Proceeding" %s … arbitration … as a clause',
+    (verb) => {
+      expect(
+        fires(
+          `"Proceeding" ${verb} any threatened, pending, or completed action, suit, arbitration, alternative dispute resolution proceeding, or investigation.`,
+        ),
+      ).toBe(false);
+    },
+  );
+});

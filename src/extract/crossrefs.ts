@@ -355,7 +355,7 @@ const STATUTE_LABEL_DECLARATION_LEADING =
 // (the "ESA")" — and an Ontario employment agreement's "section 67.2 of the
 // ESA" was reported as a broken reference to its own outline.
 const STATUTE_ACRONYM_DEFINITION = new RegExp(
-  String.raw`\b[A-Z][A-Za-z]+(?:\s+(?:[A-Z][A-Za-z]+|of|and|the)){0,8}\s+(?:Code|Acts?|Laws?|Regulations?)\b(?:\s+of\s+\d{4}|,\s*\d{4})?(?:\s*\([A-Z][A-Za-z]+(?:\s+[A-Z][A-Za-z]+)?\))?\s*\(\s*(?:(?:${DEFINITION_LEAD_WORD}),?\s+){0,4}(?:the\s+)?["“]([A-Z][A-Za-z]{1,10})["”]\s*\)`,
+  String.raw`\b[A-Z][A-Za-z]+(?:\s+(?:[A-Z][A-Za-z]+|of|and|the)){0,8}\s+(?:Code|Acts?|Laws?|Regulations?)\b(?:\s+of\s+\d{4}|,\s*\d{4})?(?:\s*\([A-Z][A-Za-z]+(?:\s+[A-Z][A-Za-z]+)?\))?\s*\(\s*(?:(?:${DEFINITION_LEAD_WORD}),?\s+){0,4}(?:the\s+)?["“'‘]([A-Z][A-Za-z]{1,10})["”'’]\s*\)`,
   "g",
 );
 
@@ -384,7 +384,7 @@ const STATUTE_ACRONYM_DEFINITION = new RegExp(
  * admitted because Word inserts the curly one.
  */
 const INSTRUMENT_ACRONYM_DEFINITION = new RegExp(
-  String.raw`\b[A-Z][A-Za-z’']*(?:\s+(?:[A-Z][A-Za-z’']*|of|and|the)){0,8}\s+(?:Agreements?|Leases?|Notes?|Indentures?|Plans?|Polic(?:y|ies)|Contracts?|Charters?|By-?laws?|Declarations?|Orders?|Certificates?)\b(?:\s+of\s+even\s+date(?:\s+herewith)?)?\s*\(\s*(?:(?:${DEFINITION_LEAD_WORD}),?\s+){0,4}(?:the\s+)?["“]([A-Za-z][A-Za-z\s'’-]{1,40})["”]\s*\)`,
+  String.raw`\b[A-Z][A-Za-z’']*(?:\s+(?:[A-Z][A-Za-z’']*|of|and|the)){0,8}\s+(?:Agreements?|Leases?|Notes?|Indentures?|Plans?|Polic(?:y|ies)|Contracts?|Charters?|By-?laws?|Declarations?|Orders?|Certificates?)\b(?:\s+of\s+even\s+date(?:\s+herewith)?)?\s*\(\s*(?:(?:${DEFINITION_LEAD_WORD}),?\s+){0,4}(?:the\s+)?["“'‘]([A-Za-z][A-Za-z\s'’-]{1,40})["”'’]\s*\)`,
   "g",
 );
 

@@ -13,6 +13,7 @@
  * `src/engine/runner.ts`.
  */
 
+import { DEFINITION_VERB } from "../../../../extract/definition-lead.js";
 import { expressDenial } from "../../_helpers.js";
 import { PERIOD_COUNT } from "../../../../extract/counts.js";
 import type { Rule } from "../../../finding.js";
@@ -682,6 +683,7 @@ export const BAA_RULES: Rule[] = [
   // ────────────────────────────────────────────────────────────────
   presence({
     id: "BAA-028",
+    version: "1.1.0",
     name: "PHI / ePHI defined or cross-referenced",
     description: "BAA should define PHI/ePHI or cross-reference the HIPAA definition.",
     citation: "45 C.F.R. § 160.103 (Definitions)",
@@ -692,7 +694,10 @@ export const BAA_RULES: Rule[] = [
     recommendation:
       "Add a definitions clause that incorporates 'Protected Health Information' and 'electronic PHI' as defined at 45 CFR § 160.103.",
     present_patterns: [
-      /(protected\s+health\s+information.{0,80}(means|(?:shall|will|must)\s+have)|160\.103|PHI.*(?:shall|will|must)\s+have\s+the\s+meaning)/is,
+      new RegExp(
+        String.raw`(protected\s+health\s+information.{0,80}(?:${DEFINITION_VERB}|(?:shall|will|must)\s+have)|160\.103|PHI.*(?:shall|will|must)\s+have\s+the\s+meaning)`,
+        "is",
+      ),
     ],
     default_severity: "warning",
   }),
@@ -1031,6 +1036,7 @@ export const BAA_RULES: Rule[] = [
 
   presence({
     id: "BAA-044",
+    version: "1.1.0",
     name: "Definitions track current HIPAA terminology",
     description:
       "BAA should track current HIPAA / HITECH terminology (Breach, Unsecured PHI, Covered Entity, Business Associate).",
@@ -1042,7 +1048,10 @@ export const BAA_RULES: Rule[] = [
     recommendation:
       "Add definitions for 'Breach' and 'Unsecured PHI' that cross-reference 45 CFR § 164.402.",
     present_patterns: [
-      /(unsecured\s+PHI|unsecured\s+protected\s+health\s+information|164\.402|breach\s+(means|(?:shall|will|must)\s+have))/i,
+      new RegExp(
+        String.raw`(unsecured\s+PHI|unsecured\s+protected\s+health\s+information|164\.402|breach\s+(?:${DEFINITION_VERB}|(?:shall|will|must)\s+have))`,
+        "i",
+      ),
     ],
     default_severity: "warning",
   }),

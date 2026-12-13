@@ -158,6 +158,28 @@ const FOLDS: Array<[string, (t: string) => string, number, readonly string[]]> =
     200,
     [],
   ],
+  // Single-quoted terms — the UK and Commonwealth convention — moved 105
+  // specimens: the defining parentheticals in definitions.ts and the
+  // instrument aliases in crossrefs.ts read double quotes only. And the
+  // definition verbs other than "means" had six disagreeing copies.
+  [
+    "(the \"X\") → (the 'X')",
+    (t) => t.replace(/\((the |hereinafter )?"([A-Z][^"]{1,40})"\)/g, "($1'$2')"),
+    200,
+    [],
+  ],
+  [
+    '"X" means → "X" refers to',
+    (t) => t.replace(/("[A-Z][^"]{1,40}") means\b/g, "$1 refers to"),
+    80,
+    [],
+  ],
+  [
+    '"X" means → "X" is defined as',
+    (t) => t.replace(/("[A-Z][^"]{1,40}") means\b/g, "$1 is defined as"),
+    80,
+    [],
+  ],
 ];
 
 const findings = (r: Awaited<ReturnType<typeof analyzeText>>): string[] =>

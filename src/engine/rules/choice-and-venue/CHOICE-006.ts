@@ -1,4 +1,5 @@
 import type { Rule, RuleContext, Finding } from "../../finding.js";
+import { DEFINITION_VERB } from "../../../extract/definition-lead.js";
 import { emit, firstUnnegatedParagraphMatch, hitExcerpt } from "../_helpers.js";
 
 const DISPUTE_SIBLING = String.raw`(?:action|suit|proceeding|hearing|investigation|claim)s?`;
@@ -30,14 +31,14 @@ const INSTITUTION_NAME_TAIL =
 // contain. Still confined to a definitional sentence, so a real arbitration
 // clause that speaks of "the arbitral proceeding" is untouched.
 const ENUMERATED_IN_DEFINITION = new RegExp(
-  String.raw`\b(?:means|(?:shall|will|must)\s+mean)\b[^.]{0,300}?(?:${DISPUTE_SIBLING}\s*,\s*(?:or\s+)?arbitration\b|\barbitration\s*,\s*(?:or\s+)?${DISPUTE_SIBLING}|\barbitral\s+${DISPUTE_SIBLING})`,
+  String.raw`\b(?:${DEFINITION_VERB})\b[^.]{0,300}?(?:${DISPUTE_SIBLING}\s*,\s*(?:or\s+)?arbitration\b|\barbitration\s*,\s*(?:or\s+)?${DISPUTE_SIBLING}|\barbitral\s+${DISPUTE_SIBLING})`,
   "i",
 );
 
 /** CHOICE-006 — Arbitration clause present (info). */
 export const rule: Rule = {
   id: "CHOICE-006",
-  version: "1.4.0",
+  version: "1.5.0",
   name: "Arbitration clause present",
   category: "choice-and-venue",
   default_severity: "info",

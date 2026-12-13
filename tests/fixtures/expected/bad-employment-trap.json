@@ -44,7 +44,7 @@
       "fired": true,
       "ran": true,
       "rule_id": "CHOICE-006",
-      "rule_version": "1.4.0"
+      "rule_version": "1.5.0"
     },
     {
       "elapsed_ms": 0,
@@ -379,7 +379,7 @@
       "fired": false,
       "ran": true,
       "rule_id": "OBLI-008",
-      "rule_version": "1.3.0"
+      "rule_version": "1.4.0"
     },
     {
       "elapsed_ms": 0,
@@ -1142,7 +1142,7 @@
       "explanation": "Arbitration is binding under the Federal Arbitration Act (9 U.S.C. § 2). The seat, governing rules (AAA, JAMS, ICC), and language are the key parameters.",
       "id": "CHOICE-006-s5-1078",
       "rule_id": "CHOICE-006",
-      "rule_version": "1.4.0",
+      "rule_version": "1.5.0",
       "severity": "info",
       "source_citations": [
         {
@@ -1196,7 +1196,7 @@
   "playbook_id": "employment-at-will-us",
   "playbook_match_confidence": 1,
   "playbook_match_reasoning": "Selected employment-at-will-us (score 1). Title matched: \"employment agreement\". Distinguishing phrases: \"at-will\", \"salary\".",
-  "result_hash": "01ed56612ca9aa8709b03a4c5b5fd278702d4c7fafd76d35e6c5d68db2b8426e",
+  "result_hash": "78a154c3e8e127dc1a8c0c8d37fdaa425d87f9f0c7a62158472179424b177e8c",
   "source_file": {
     "name": "bad-employment-trap.docx",
     "sha256": "c0ef11cc8a800daead332bf1bc265f96d72af1c51953958734b1bf18c4058b2a",

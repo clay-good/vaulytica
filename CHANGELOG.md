@@ -110,6 +110,23 @@ All notable changes to this project will be documented in this file. Format adap
   folds move no finding.
 
 ### Fixed
+- **Single-quoted terms and every definition verb.** Two more drafting
+  conventions each moved findings across the corpus, and both now move none:
+  - `(the 'Company')`, the UK and Commonwealth convention, moved 105
+    specimens: the defining parentheticals and the instrument aliases read
+    double quotes only, so documents full of definitions reported "No
+    defined terms detected".
+  - `"X" refers to` and `"X" is defined as` moved 9. Six readers each kept
+    their own list of definition verbs and only one knew "refers to": a
+    mutual NDA was told it defines no Confidential Information (NDA-D-005
+    1.1.0), an indemnification agreement's `"Proceeding" refers to … suit,
+    arbitration …` was reported as an arbitration clause (CHOICE-006
+    1.5.0), and `"PHI" … refers to` was reported as undefined.
+    `DEFINITION_VERB` (`src/extract/definition-lead.ts`) is now the one list
+    (also OBLI-008 1.4.0, ADDENDA-010, BAA-028 and BAA-044 1.1.0), with a
+    guard against a new copy.
+  The unmodified corpus moved no finding.
+
 - **One list of the words a defining parenthetical may open with.** Fifteen
   recognizers each carried their own copy, and the copies disagreed: after
   "hereinafter" was taught to the party patterns, `(hereafter "Seller")`

@@ -15,6 +15,7 @@
  * (NIST AI RMF / EU AI Act / FTC enforcement actions).
  */
 
+import { DEFINITION_VERB } from "../../../../extract/definition-lead.js";
 import { expressDenial } from "../../_helpers.js";
 import type { Rule } from "../../../finding.js";
 import {
@@ -346,6 +347,7 @@ export const ADDENDA_RULES: Rule[] = [
   // ────────────────────────────────────────────────────────────────
   presenceAi({
     id: "ADDENDA-010",
+    version: "1.1.0",
     name: "AI definitions present",
     description:
       "AI Addendum must define the core terms (Generative AI, Foundation Model, Output, Training Data).",
@@ -359,7 +361,7 @@ export const ADDENDA_RULES: Rule[] = [
       "Define: Generative AI, Foundation Model (or Large Language Model), Output, and Training Data.",
     present_patterns: [
       /(generative\s+AI|foundation\s+model|large\s+language\s+model|\bLLM\b)/i,
-      /(\b)(Output|Outputs)\b.{0,40}(?:means|(?:shall|will|must)\s+mean)/i,
+      new RegExp(String.raw`(\b)(Output|Outputs)\b.{0,40}(?:${DEFINITION_VERB})`, "i"),
       /training\s+data/i,
     ],
     default_severity: "warning",

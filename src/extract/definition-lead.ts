@@ -16,3 +16,17 @@
  * the consumers that are case-sensitive.
  */
 export const DEFINITION_LEAD_WORD = String.raw`hereinafter|hereafter|herein|sometimes|also|referred\s+to|called|known|designated|as|HEREINAFTER|HEREAFTER|HEREIN|SOMETIMES|ALSO|REFERRED\s+TO|CALLED|KNOWN|DESIGNATED|AS`;
+
+/**
+ * The verbs that open a definition after its quoted term: `"Proceeding" means
+ * …`, `… refers to …`, `… is defined as …`, `… shall mean …`, `… denotes …`.
+ *
+ * ONE list, for the same reason as {@link DEFINITION_LEAD_WORD}: six readers
+ * each carried their own, and only one of them knew "refers to". A mutual NDA
+ * whose `"Confidential Information" refers to …` was told it defines no
+ * Confidential Information, and an indemnification agreement's `"Proceeding"
+ * refers to any … action, suit, arbitration …` was reported as an arbitration
+ * clause, because the guard that recognizes a definitional sentence knew only
+ * "means".
+ */
+export const DEFINITION_VERB = String.raw`means?|(?:shall|will|must)\s+mean|refers?\s+to|denotes?|(?:is|are)(?:\s+hereby)?\s+defined\s+as|(?:shall|will)\s+be\s+defined\s+as`;

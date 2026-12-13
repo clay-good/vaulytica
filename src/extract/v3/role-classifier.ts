@@ -6,6 +6,7 @@
  * position, then (party_id, role) lexicographic for ties.
  */
 
+import { DEFINITION_VERB } from "../definition-lead.js";
 import type { DocumentTree } from "../../ingest/types.js";
 import type { Party, DocPosition } from "../types.js";
 import type { Role, RoleAssignment, RoleEvidence } from "./types.js";
@@ -44,8 +45,10 @@ function escapeRx(s: string): string {
   return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
-const QUOTED_DEFINITION_RX =
-  /["“”'’]([A-Z][A-Za-z][A-Za-z\s/-]{2,40})["“”'’]\s+(?:means|(?:shall|will|must) mean|is defined as|refers to)/g;
+const QUOTED_DEFINITION_RX = new RegExp(
+  String.raw`["“”'’]([A-Z][A-Za-z][A-Za-z\s/-]{2,40})["“”'’]\s+(?:${DEFINITION_VERB})`,
+  "g",
+);
 
 const PARENS_ROLE_RX =
   /(?<!\b[A-Z][A-Za-z0-9&.,'’-]+\s+)\b([A-Z][A-Za-z0-9&.,'’-]+(?:\s+[A-Z][A-Za-z0-9&.,'’-]+)*)\s*\(\s*(?:hereinafter\s+)?(?:the\s+)?["“”']?\s*([A-Za-z][A-Za-z\s-]{2,40}?)["“”']?\s*\)/g;

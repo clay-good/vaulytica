@@ -3034,3 +3034,35 @@ describe("extractDefinitions — every lead word in DEFINITION_LEAD_WORD", () =>
     },
   );
 });
+
+describe("extractDefinitions — single quotes and every definition verb", () => {
+  it.each(["(the 'Company')", "(the ‘Company’)", "('Company')"])(
+    "defines the term in %s",
+    (paren) => {
+      const d = extractDefinitions(
+        buildTree([
+          "Agreement",
+          `This Agreement is made by Harrow Milling Limited ${paren} and its counterparty.`,
+          "The Company shall deliver the goods.",
+        ]),
+      );
+      expect(d.entries.map((e) => e.term)).toContain("Company");
+    },
+  );
+
+  it.each(["means", "refers to", "is defined as"])(
+    'defines both terms of "X" or "Y" %s',
+    (verb) => {
+      const d = extractDefinitions(
+        buildTree([
+          "Definitions",
+          `"Protected Health Information" or "PHI" ${verb} protected health information as 45 C.F.R. § 160.103 defines it.`,
+          "Subcontractor shall safeguard all Protected Health Information.",
+        ]),
+      );
+      expect(d.entries.map((e) => e.term)).toEqual(
+        expect.arrayContaining(["Protected Health Information", "PHI"]),
+      );
+    },
+  );
+});

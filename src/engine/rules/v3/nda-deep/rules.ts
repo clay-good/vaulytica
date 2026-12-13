@@ -9,6 +9,7 @@
  * the NDA-deep playbooks via `applies_to_playbooks`.
  */
 
+import { DEFINITION_VERB } from "../../../../extract/definition-lead.js";
 import { expressDenial, RESIDUALS_REJECTED } from "../../_helpers.js";
 import type { Rule } from "../../../finding.js";
 import {
@@ -169,6 +170,7 @@ export const NDA_DEEP_RULES: Rule[] = [
 
   presence({
     id: "NDA-D-005",
+    version: "1.1.0",
     name: "Confidential Information defined",
     description: "NDA must define 'Confidential Information' (or equivalent capitalized term).",
     citation: genericNdaCite(),
@@ -179,9 +181,15 @@ export const NDA_DEEP_RULES: Rule[] = [
     recommendation:
       "Add a 'Definitions' section defining 'Confidential Information' (or 'Proprietary Information') with the scope of marked, oral, and observable information.",
     present_patterns: [
-      /confidential\s+information["”’']?\s*(means|(?:shall|will|must)\s+(mean|have))/i,
+      new RegExp(
+        String.raw`confidential\s+information["”’']?\s*(?:${DEFINITION_VERB}|(?:shall|will|must)\s+have)`,
+        "i",
+      ),
       /["“]?confidential\s+information["”]?\s+is\s+defined/i,
-      /proprietary\s+information["”’']?\s*(means|(?:shall|will|must)\s+(mean|have))/i,
+      new RegExp(
+        String.raw`proprietary\s+information["”’']?\s*(?:${DEFINITION_VERB}|(?:shall|will|must)\s+have)`,
+        "i",
+      ),
     ],
   }),
 

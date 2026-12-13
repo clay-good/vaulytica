@@ -572,3 +572,20 @@ describe("NDA-D-003 — a term stated by cross-reference", () => {
     expect(r.check(doc("This agreement may be varied only in writing."))).not.toBeNull();
   });
 });
+
+describe("NDA-D-005 — every verb in DEFINITION_VERB opens the definition", () => {
+  const ruleById = (id: string) => NDA_DEEP_RULES.find((r) => r.id === id)!;
+  it.each(["means", "refers to", "is defined as", "shall mean"])(
+    'reads "Confidential Information" %s',
+    (verb) => {
+      const ctx = withPb(
+        buildContext([
+          "Definitions",
+          `"Confidential Information" ${verb} all non-public information a party discloses to the other.`,
+        ]),
+        MUTUAL,
+      );
+      expect(ruleById("NDA-D-005").check(ctx)).toBeNull();
+    },
+  );
+});

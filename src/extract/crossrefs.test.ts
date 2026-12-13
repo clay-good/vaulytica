@@ -1528,3 +1528,18 @@ describe('extractCrossRefs — an instrument alias given "hereinafter"', () => {
     },
   );
 });
+
+describe("extractCrossRefs — a single-quoted instrument alias", () => {
+  it.each(["(the 'IRA')", "(the ‘IRA’)"])(
+    "reads Section 3.1 of the IRA as external after %s",
+    (paren) => {
+      const t = buildTree([
+        "Side Letter",
+        `This letter supplements the Amended and Restated Investors' Rights Agreement ${paren}.`,
+        "The Company will deliver the financial statements described in Section 3.1 of the IRA.",
+      ]);
+      const refs = extractCrossRefs(t, extractSections(t));
+      expect(refs.filter((r) => r.unresolved && r.raw_text.includes("3.1"))).toEqual([]);
+    },
+  );
+});

@@ -1,4 +1,5 @@
 import type { Rule, RuleContext, Finding } from "../../finding.js";
+import { DEFINITION_VERB } from "../../../extract/definition-lead.js";
 import { emit, firstParagraphMatch, isPresenceDisclaimed, matchedSentence } from "../_helpers.js";
 import { forEachParagraph } from "../../../extract/walk.js";
 
@@ -22,7 +23,7 @@ import { forEachParagraph } from "../../../extract/walk.js";
  */
 export const rule: Rule = {
   id: "OBLI-008",
-  version: "1.3.0",
+  version: "1.4.0",
   name: "Efforts standard undefined",
   category: "obligations",
   default_severity: "info",
@@ -50,7 +51,7 @@ export const rule: Rule = {
     // Section 1.1" as undefined.
     let defined = false;
     const defPattern = new RegExp(
-      `["“”'’]?${phrase}["“”'’]?\\s+(?:means|(?:shall|will|must)\\s+mean|(?:(?:shall|will|must)\\s+have|has|have)\\s+the\\s+meaning|is\\s+defined\\s+as|refers?\\s+to)\\b`,
+      `["“”'’]?${phrase}["“”'’]?\\s+(?:${DEFINITION_VERB}|(?:(?:shall|will|must)\\s+have|has|have)\\s+the\\s+meaning)\\b`,
       "i",
     );
     forEachParagraph(ctx.tree, (p) => {
