@@ -147,11 +147,15 @@ const BIOMETRIC = pack("biometric-consent", C, [
 const COPPA = pack("childrens-privacy-notice", C, [
   {
     id: "PRV-107",
-    ver: "1.2.0",
+    // Both halves of its name: an operator AND how to reach it.
+    all: true,
+    ver: "1.3.0",
     name: "Operator identity and contact details",
     cite: cfr("16", "312.4(d)(1)", "COPPA Rule — online notice, operator contact information"),
     pat: [
-      /(operator|name\s+of\s+the\s+(company|operator|website))/i,
+      // ...or the operator named by its legal name, which is how a direct
+      // notice to parents opens: "Larkmoor Learning, Inc. — Sprout Reading Club".
+      /(operator|name\s+of\s+the\s+(company|operator|website)|\b(?:inc\b\.?|llc\b|l\.l\.c\.|corp\b\.?|corporation\b|ltd\b\.?))/i,
       /\b(address|telephone|email|contact\s+(information|us))/i,
     ],
     why: "§ 312.4(d)(1) requires the online notice to give the name, address, telephone number, and email of all operators collecting information through the service, or of one operator designated to respond. Direct notice to parents is governed by § 312.4(b)–(c).",

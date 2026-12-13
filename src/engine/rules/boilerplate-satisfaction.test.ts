@@ -164,6 +164,16 @@ describe("a column named for two things needs both", () => {
       "This Agreement is effective as of the Effective Date.",
       "Policy Period: July 1, 2026 to July 1, 2027",
     ],
+    [
+      "PRV-107",
+      "Write to us at the address below.",
+      "Larkmoor Learning, Inc. — email us, or write to our address in Providence.",
+    ],
+    [
+      "IPL-101",
+      "The terms set forth in this Assignment are listed below.",
+      "Assignor assigns the patents and applications identified on Schedule A.",
+    ],
   ])("%s is not satisfied by one half alone", (id, half, both) => {
     expect(probe(half, id)).toBe(false);
     expect(probe(both, id)).toBe(true);
@@ -187,12 +197,8 @@ describe("no two-pillar 'X and Y' check passes on a pillar boilerplate satisfies
   ].join("\n");
 
   // Left either-or, each for a stated reason.
-  const EITHER_OR: Record<string, string> = {
-    "PRV-107":
-      'names the operator; its specimen names it only by legal name ("Larkmoor Learning, Inc."), which the case-insensitive pillar cannot tell from prose',
-    "IPL-101":
-      "patents listed by number; its specimen lists them on a Schedule A the text does not include",
-  };
+  // Left either-or, each for a stated reason. (None at present.)
+  const EITHER_OR: Record<string, string> = {};
 
   it("every such check requires both pillars, or is listed with its reason", () => {
     const names = new Map([...V4_RULES, ...V5_RULES].map((r) => [r.id, r.name]));

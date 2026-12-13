@@ -15,12 +15,16 @@ const C = "ip-licensing";
 const PATENT_ASSIGNMENT = pack("patent-assignment", C, [
   {
     id: "IPL-101",
-    ver: "1.1.0",
+    // The numbers inline, OR a schedule that carries them — two forms of one
+    // thing, so either-or is right. But the schedule form was any "listed"
+    // or "set forth" in the document (1.2.0): it now has to be a schedule
+    // named beside the patents it lists.
+    ver: "1.2.0",
     name: "Patents and applications listed by number",
     cite: usc("35", "261", "Patents — ownership and assignment"),
     pat: [
       /(patent\s+(no|number)|application\s+(no|number|serial)|u\.?s\.?\s*\d{1,2},?\d{3},?\d{3})/i,
-      /\b(schedule|exhibit|annexure|annex|appendix|listed|set\s+forth)/i,
+      /\b(?:patents?|applications?)\b[^.]{0,80}\b(?:schedule|exhibit|annexure|annex|appendix)\s+[A-Z0-9]|\b(?:schedule|exhibit|annexure|annex|appendix)\s+[A-Z0-9][^.]{0,60}\b(?:patents?|applications?)\b/i,
     ],
     why: "The USPTO records assignments against identified property. An assignment of 'all patents' with no schedule cannot be recorded and leaves the chain of title broken for every later transaction.",
     fix: "Attach a schedule listing each patent and application by number, title, filing date, and country.",

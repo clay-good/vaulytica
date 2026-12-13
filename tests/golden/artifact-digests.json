@@ -1,24 +1,24 @@
 {
   "mutual-nda-letter.txt": {
-    "result_hash": "19facf15a20d5708c0e3c6b15340b40034a53db2546fcba9cfdd80b124a8167a",
-    "json": "5e50d7925bae827f413b1d53b0a9f1fdb3eefa810e17e6d85cda714aa40ac0fb",
-    "html": "b4547216e245a754b98138bce6754cdd31c1fd353e92db7acd4de16c6ca3b7a3",
-    "sarif": "dd1d2d2686a2c54844b69c3494c3b15d2302c3453ef5c3116edd8fc50c137616",
-    "fixlist_md": "b3e73d09d09fea8761be4cf4e572ba47904434f0a35ec0209f64f02612cbb39a",
+    "result_hash": "9b7284a28fda74d89b3bc47b11277d7e813e710bb86d5069cf59891aab4be8d4",
+    "json": "528048995f655211ae6fba709b8775651f318889573a66549c016b6c8bf6c547",
+    "html": "130077559a3f32d37699f6af930c900552335dabbbe76c69456d6a8c11629004",
+    "sarif": "c6911e8c951d62597e540d16abd08e7bc04d462664519fb13b0ce6136f86f443",
+    "fixlist_md": "2a2371626555c0aff59ca8f8ae5901f3df3544b6268ed44c0828dcc9f7a5d3ac",
     "fixlist_csv": "d9ff0b9a96f1e3c9b65a6f787518af6ba4f298639453f13cff57d5dc91572139",
     "obligations_csv": "5c1c1affaf1ece09667608d539cfe02289f4002c73f8292cf13636f0522aabf9",
     "deadlines_ics": "b2a113c497ad65bb95b7787bc7c0e02bfebddb980864fc007399c2379ed786a4",
-    "docx_document_xml": "4a5a01c165ab41249a0aec55b04047e35521a2ef7e8cfb30935fb9a1f304e8c4"
+    "docx_document_xml": "799f89fe7d98a701978beadd0c7c15c91710d26b9d5b51716064091771b46ea2"
   },
   "msa-customer-side.txt": {
-    "result_hash": "6b27d43fd46bf74724ff8005f324e4e16eb5853888c0bcca648dcba3cc989ac6",
-    "json": "5f328c395e4cbc6fe7520ce5c2a96d7d4bfc31bbfab56e3fffd1286874af440b",
-    "html": "d0afce97cc0c339d335985b9191bb5b29a6d257f2453ad3ee0d48441b40dfb9c",
-    "sarif": "8ef903e0d25546f90838627e05e9ade3b54737fca86fed8b715a03c0f8f654d3",
-    "fixlist_md": "6c6c86a5a63a0fe5d277708b4db0fe54aecb07a89ae585181369972845cea0a5",
+    "result_hash": "901de0c17a42bfada36c218ce19832e3bfe0b8f8ab4b68167d31a7814d5f8a95",
+    "json": "99ef85ab9ad289d7e9a7403b51cd5c34c39def92091f44eed8a5ffa518b27999",
+    "html": "66813f6bc05b7d48bdccf24abfcddffef2d1e9dbdacaca4b9e3a2282f9612918",
+    "sarif": "0af2554e2c26eb03628bd7a6d294c357469fac2613157580646dab7243a256f6",
+    "fixlist_md": "a69c13278a1da6bc9fa2e151ac7f8efa7527f04259e97be1356a87b5f29e2e64",
     "fixlist_csv": "4f6a85f16bd77eeb5bcd4f8d52cab61666987a048abf2bd70db70dc84a85f211",
     "obligations_csv": "1f1a7bb49d2e79d9bc13d8973033523664f56d199f88b0a5d2ac92c2cd76ee98",
     "deadlines_ics": "443d8cb6693127a807b004692f10ef10fb2aa866474c2b950b9ae0c769792aba",
-    "docx_document_xml": "acdee43ba57be4f9cea8518539bac57453129e46558a0eada54ae183a1194de5"
+    "docx_document_xml": "f767cba0ea110499bc02c52034fc6b995a741145662c10bbc8dace7c377aff11"
   }
 }

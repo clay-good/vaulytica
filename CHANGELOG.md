@@ -175,6 +175,13 @@ All notable changes to this project will be documented in this file. Format adap
   SET-022 an abbreviated month and CON-024 "90 (ninety) days"). INS-002 needs all three too, reading a
   declarations-page range ("Policy Period: July 1, 2026 to July 1, 2027",
   in any date notation) as the inception and expiration.
+- **No "X and Y" check is left either-or.** PRV-107 (children's privacy
+  notice: operator and contact details) needs both, and reads an operator
+  named by its legal name ("Larkmoor Learning, Inc."). IPL-101's two
+  patterns are two forms of one thing (numbers inline, or a schedule that
+  lists them), so it stays either-or, but its schedule form no longer
+  accepts any "listed" or "set forth": it has to be a schedule named beside
+  the patents. The ratchet's exemption list is empty.
 - **No pattern starts a match inside a word.** Running every letter-led
   pattern under `src/engine/rules` against the corpus found 459 that
   could, across 406 rules. Among them: "ucc" inside "successor" (a UCC
