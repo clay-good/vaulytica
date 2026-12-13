@@ -110,6 +110,16 @@ All notable changes to this project will be documented in this file. Format adap
   folds move no finding.
 
 ### Fixed
+- **"Reasonable endeavours" is an efforts standard.** Rewriting "efforts" as
+  "endeavours" across the corpus moved 34 specimens. OBLI-008 (1.5.0) read
+  "reasonable endeavours" as no standard at all and cut "reasonable best
+  endeavours" to "best endeavours"; COMM-007 (1.2.0) and MNA-058 (1.1.0)
+  reported a stated efforts clause missing; COMM-155 (1.1.0) missed "good
+  faith endeavours". Every efforts pattern now reads both nouns, and the
+  Commonwealth-spelling ratchet holds "efforts" to the same rule as
+  "licence" and "labour". The UK master services agreement now gets the
+  same undefined-standard note an American one does.
+
 - **OBLI-004 (1.3.0) quotes the phrase the document uses.** An English
   contract of employment that reads "best endeavours" was told it "uses
   'best efforts'", words it does not contain, with an explanation about US

@@ -73,6 +73,12 @@ const VARIANTS: [word: RegExp, tolerant: string][] = [
   [/(?<![a-zA-Z])enrollment(?![a-zA-Z])/, "enrol?lment"],
   [/(?<![a-zA-Z])acknowledgment(?![a-zA-Z])/, "acknowledge?ment"],
   [/(?<![a-zA-Z])program(?![a-zA-Z])/, "programme?"],
+  // Not a spelling but the same clause in the other drafting tradition: an
+  // English contract owes "reasonable endeavours" where an American one owes
+  // "reasonable efforts". Rewriting "efforts" as "endeavours" across the
+  // corpus moved 34 specimens: OBLI-008 read "reasonable endeavours" as no
+  // standard at all, and COMM-007 and MNA-058 reported the clause missing.
+  [/(?<![a-zA-Z])efforts(?![a-zA-Z])/, "endeavou?rs"],
 ];
 
 /**

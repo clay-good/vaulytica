@@ -4060,6 +4060,7 @@ export const EXPECTED: Record<string, Expectation> = {
       "MSA-025",
       "MSA-028",
       "OBLI-005",
+      "OBLI-008",
       "STRUCT-005",
       "TERM-007",
     ],

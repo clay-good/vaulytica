@@ -191,7 +191,7 @@ const MANUFACTURING_SUPPLY_RULES: Rule[] = [
   }),
   presence({
     id: "COMM-007",
-    version: "1.1.0",
+    version: "1.2.0",
     name: "Best-efforts obligation for a requirements / exclusive arrangement",
     description:
       "A requirements / output or exclusive-dealing supply arrangement should state the effort standard the parties owe.",
@@ -210,8 +210,8 @@ const MANUFACTURING_SUPPLY_RULES: Rule[] = [
       "Add a 'Best Efforts' clause stating the supply / promotion effort standard (best or commercially reasonable efforts) and any minimum purchase / stocking commitments.",
     present_patterns: [
       /best\s+efforts|best\s+endeavou?rs/i,
-      /commercially\s+reasonable\s+efforts/i,
-      /(diligent|reasonable)\s+efforts/i,
+      /commercially\s+reasonable\s+(?:efforts|endeavou?rs)/i,
+      /(diligent|reasonable)\s+(?:efforts|endeavou?rs)/i,
     ],
   }),
   presence({

@@ -23,7 +23,7 @@ import { forEachParagraph } from "../../../extract/walk.js";
  */
 export const rule: Rule = {
   id: "OBLI-008",
-  version: "1.4.0",
+  version: "1.5.0",
   name: "Efforts standard undefined",
   category: "obligations",
   default_severity: "info",
@@ -36,8 +36,10 @@ export const rule: Rule = {
       // The British "best endeavours" (also "endeavors") carries the identical
       // ambiguity and appears verbatim on English-law templates, and the middle
       // standard is written in either order — "commercially reasonable efforts"
-      // and "reasonable commercial efforts". All were missed.
-      /\b(best\s+efforts|best\s+endeavou?rs|reasonable\s+(?:best\s+)?efforts|reasonable\s+commercial\s+efforts|commercially\s+reasonable\s+(?:efforts|endeavou?rs)|good\s+faith\s+efforts|diligent\s+efforts)\b/i,
+      // and "reasonable commercial efforts". All were missed. Every standard
+      // takes either noun: "reasonable endeavours" and "reasonable best
+      // endeavours" were read as no standard at all, or as "best endeavours".
+      /\b(best\s+(?:efforts|endeavou?rs)|reasonable\s+(?:best\s+)?(?:efforts|endeavou?rs)|reasonable\s+commercial\s+(?:efforts|endeavou?rs)|commercially\s+reasonable\s+(?:efforts|endeavou?rs)|good\s+faith\s+(?:efforts|endeavou?rs)|diligent\s+(?:efforts|endeavou?rs))\b/i,
     );
     if (!hit) return null;
     if (isPresenceDisclaimed(hit.text, hit.match.index)) return null;

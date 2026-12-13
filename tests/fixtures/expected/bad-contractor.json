@@ -376,7 +376,7 @@
       "fired": false,
       "ran": true,
       "rule_id": "OBLI-008",
-      "rule_version": "1.4.0"
+      "rule_version": "1.5.0"
     },
     {
       "elapsed_ms": 0,
@@ -1285,7 +1285,7 @@
   "playbook_id": "independent-contractor",
   "playbook_match_confidence": 1,
   "playbook_match_reasoning": "Selected independent-contractor (score 1). Title matched: \"independent contractor\", \"contractor agreement\". Distinguishing phrases: \"independent contractor\", \"Contractor shall\".",
-  "result_hash": "52c774ee6840654a999d5a9184097f52e5805c7fbd60b62a6fe8ac8e5d62f086",
+  "result_hash": "533d055bb93a72a09789495d680fd5988859b2217baba2bb21523a94d1b9af76",
   "source_file": {
     "name": "bad-contractor.docx",
     "sha256": "7a40a2e53d068557d47cf7690838b907085994f596a0c6e2380b8ac2607543df",

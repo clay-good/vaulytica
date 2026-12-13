@@ -1462,6 +1462,7 @@ const TSA_RULES: Rule[] = [
   }),
   presence({
     id: "MNA-058",
+    version: "1.1.0",
     name: "Service-level / performance standards",
     description:
       "TSA should specify the performance standard (same as provided pre-closing; reasonable efforts).",
@@ -1478,7 +1479,7 @@ const TSA_RULES: Rule[] = [
     present_patterns: [
       /service\s+level/i,
       /(substantially\s+the\s+same|same\s+manner).{0,40}(prior|before)/is,
-      /reasonable\s+(commercial\s+)?efforts/i,
+      /reasonable\s+(commercial\s+)?(?:efforts|endeavou?rs)/i,
     ],
     default_severity: "warning",
   }),

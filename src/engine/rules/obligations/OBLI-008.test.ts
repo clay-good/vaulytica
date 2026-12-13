@@ -96,3 +96,17 @@ describe("OBLI-008 — efforts standard undefined", () => {
     expect(OBLI_008.check(ctx)).toBeNull();
   });
 });
+
+describe("OBLI-008 — the endeavours standards", () => {
+  it.each([
+    ["reasonable endeavours"],
+    ["all reasonable endeavours"],
+    ["reasonable best endeavours"],
+    ["commercially reasonable endeavours"],
+  ])("reads %s as an efforts standard and quotes it whole", (std) => {
+    const f = OBLI_008.check(
+      buildContext(["Obligations", `The Supplier shall use ${std} to deliver the Services.`]),
+    );
+    expect(f?.title).toBe(`Efforts standard "${std.replace(/^all /, "")}" undefined`);
+  });
+});

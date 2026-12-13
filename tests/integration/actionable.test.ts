@@ -104,8 +104,11 @@ describe("actionable", { timeout: 600_000 }, () => {
     // defines both.
     // 1596 → 1595 (949 → 948 actionable): TERM-005 reads "On termination you will be paid in lieu of
     // accrued untaken holiday" as the effect clause of the UK employment contract.
-    expect(all).toHaveLength(1595);
-    expect(tasks).toHaveLength(948);
+    // 1595 → 1596 (948 → 949 actionable): OBLI-008 reads "reasonable
+    // endeavours" on the UK master services agreement as the undefined
+    // standard it is.
+    expect(all).toHaveLength(1596);
+    expect(tasks).toHaveLength(949);
     const silent = all.filter((f) => !isActionable(f) && f.severity !== "info");
     // The one non-info observation is a clause being present, not a gap.
     expect([...new Set(silent.map((f) => `${f.rule_id} ${f.title}`))]).toEqual([

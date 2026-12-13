@@ -807,13 +807,14 @@ const TEAMING = pack("teaming-agreement", C, [
   },
   {
     id: "COMM-155",
+    ver: "1.1.0",
     name: "Enforceability recital and duty to negotiate",
     cite: practice(
       "teaming-enforceability",
       "the agreement-to-agree problem in teaming agreements",
     ),
     pat: [
-      /(good\s+faith\s+(negotiat|efforts)|negotiate\s+in\s+good\s+faith)/i,
+      /(good\s+faith\s+(negotiat|efforts|endeavou?rs)|negotiate\s+in\s+good\s+faith)/i,
       /(binding|not\s+binding|agreement\s+to\s+agree|unenforceable)/i,
     ],
     why: "Courts in Virginia and elsewhere have held teaming agreements unenforceable as agreements to agree where material subcontract terms were left open. Saying which obligations are binding now is the only cure available at signature.",
