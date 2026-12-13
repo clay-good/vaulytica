@@ -346,7 +346,7 @@
       "fired": true,
       "ran": true,
       "rule_id": "OBLI-004",
-      "rule_version": "1.2.0"
+      "rule_version": "1.3.0"
     },
     {
       "elapsed_ms": 0,
@@ -1165,7 +1165,7 @@
       "explanation": "Courts in different US jurisdictions interpret 'best efforts' differently — some treat it as an extraordinary standard, others as a synonym for reasonable efforts. 'Commercially reasonable efforts' is generally clearer.",
       "id": "OBLI-004-s4-618",
       "rule_id": "OBLI-004",
-      "rule_version": "1.2.0",
+      "rule_version": "1.3.0",
       "severity": "info",
       "source_citations": [],
       "title": "'Best efforts' standard used"
@@ -1238,7 +1238,7 @@
   "playbook_id": "consulting-agreement",
   "playbook_match_confidence": 1,
   "playbook_match_reasoning": "Selected consulting-agreement (score 1). Title matched: \"consulting agreement\". Distinguishing phrases: \"advisory services\", \"deliverables\", \"independent contractor\", \"the Consulting Services\", \"consulting services\", \"consultant\".",
-  "result_hash": "a73acf63ca086cf4e22024fca88592f6896c398bdc8bf557cedb76b13ce20c30",
+  "result_hash": "d906edecbadb253476e4b442d67fb621569a5c4d3eeecc29e41fc6ea387910e2",
   "source_file": {
     "name": "bad-consulting.docx",
     "sha256": "f66f070f4bb768dbc3f21ee6782418bca5ed64451d483dab533b345a8ddbe691",

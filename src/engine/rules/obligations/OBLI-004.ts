@@ -4,7 +4,7 @@ import { emit, firstParagraphMatch, matchedSentence } from "../_helpers.js";
 /** OBLI-004 — "Best efforts" vs. "reasonable efforts" (info). */
 export const rule: Rule = {
   id: "OBLI-004",
-  version: "1.2.0",
+  version: "1.3.0",
   name: "Best efforts standard ambiguity",
   category: "obligations",
   default_severity: "info",
@@ -40,13 +40,21 @@ export const rule: Rule = {
     // — the wider disclaimer class the 24-char window can't see (audit).
     const clause = hit.text.slice(Math.max(0, hit.match.index - 90), hit.match.index);
     if (/\bnothing\b[^.;]*\b(?:construed|require[sd]?)\b[^.;]*$/i.test(clause)) return null;
+    // The finding quotes what the document SAYS. An English contract of
+    // employment that reads "best endeavours" was told it "uses 'best
+    // efforts'" — words it does not contain — and given a US-courts
+    // explanation for an English-law standard.
+    const endeavours = /endeavou?rs/i.test(hit.match[0]);
+    const phrase = hit.match[0].toLowerCase().replace(/\s+/g, " ");
     return emit(ctx, rule, {
-      title: "'Best efforts' standard used",
-      description:
-        "The contract uses 'best efforts' rather than 'reasonable efforts' or 'commercially reasonable efforts'.",
+      title: endeavours ? "'Best endeavours' standard used" : "'Best efforts' standard used",
+      description: endeavours
+        ? `The contract uses '${phrase}' rather than 'reasonable endeavours' or 'all reasonable endeavours'.`
+        : "The contract uses 'best efforts' rather than 'reasonable efforts' or 'commercially reasonable efforts'.",
       excerpt: matchedSentence(hit.text, hit.match),
-      explanation:
-        "Courts in different US jurisdictions interpret 'best efforts' differently — some treat it as an extraordinary standard, others as a synonym for reasonable efforts. 'Commercially reasonable efforts' is generally clearer.",
+      explanation: endeavours
+        ? "English courts treat 'best endeavours' as the most onerous of the endeavours standards — it can require a party to act against its own commercial interests. 'Reasonable endeavours' or 'all reasonable endeavours' sets a lower, more predictable bar."
+        : "Courts in different US jurisdictions interpret 'best efforts' differently — some treat it as an extraordinary standard, others as a synonym for reasonable efforts. 'Commercially reasonable efforts' is generally clearer.",
       position: hit.position,
     });
   },

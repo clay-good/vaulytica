@@ -70,3 +70,26 @@ describe("OBLI-004 — 'reasonable best efforts' is a different standard", () =>
     expect(OBLI_004.check(buildContext(["Covenants", clause]))).not.toBeNull();
   });
 });
+
+describe("OBLI-004 — quotes the phrase the document uses", () => {
+  it("names 'best endeavours' as such, not as 'best efforts'", () => {
+    const f = OBLI_004.check(
+      buildContext([
+        "Duties",
+        "You shall use your best endeavours to promote the interests of the Company.",
+      ]),
+    );
+    expect(f?.title).toBe("'Best endeavours' standard used");
+    expect(f?.description).toContain("'best endeavours'");
+    expect(f?.description).not.toContain("efforts");
+    expect(f?.explanation).not.toMatch(/US jurisdictions/);
+  });
+
+  it("keeps the 'best efforts' wording for 'best efforts'", () => {
+    const f = OBLI_004.check(
+      buildContext(["Duties", "Supplier shall use its best efforts to deliver on time."]),
+    );
+    expect(f?.title).toBe("'Best efforts' standard used");
+    expect(f?.description).toContain("'best efforts'");
+  });
+});

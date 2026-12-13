@@ -110,6 +110,13 @@ All notable changes to this project will be documented in this file. Format adap
   folds move no finding.
 
 ### Fixed
+- **OBLI-004 (1.3.0) quotes the phrase the document uses.** An English
+  contract of employment that reads "best endeavours" was told it "uses
+  'best efforts'", words it does not contain, with an explanation about US
+  courts. A "best endeavours" finding is now titled and described in those
+  words, with the English-law reading (the most onerous of the endeavours
+  standards); "best efforts" findings are unchanged.
+
 - **TERM-005 (1.27.0) reads a final payment as the effect of termination.**
   "On termination you will be paid in lieu of accrued untaken holiday" is
   the effect clause of an English contract of employment, and the specimen
