@@ -1670,3 +1670,41 @@ describe("extractParties — the English-law preamble as precedents write it", (
     );
   });
 });
+
+describe("extractParties — Commonwealth party clauses", () => {
+  const second =
+    'and (2) TAMSIN FOODS LIMITED incorporated and registered in England and Wales with company number 07654321 whose registered office is at 9 Queen Street, Leeds (the "Customer").';
+  it.each([
+    [
+      "an LLP with an ampersand",
+      '(1) HARROW & PARTNERS LLP, a limited liability partnership incorporated in England and Wales with registered number OC123456 whose registered office is at 1 King Street, London (the "Supplier"); ',
+      "HARROW & PARTNERS LLP",
+    ],
+    [
+      "a New Zealand company by address",
+      '(1) HARROW MILLING LIMITED (company number 1234567) of 1 Queen Street, Auckland (the "Supplier"); ',
+      "HARROW MILLING LIMITED",
+    ],
+    [
+      "an Australian company with a bracketed ACN",
+      '(1) HARROW MILLING PTY LTD (ACN 123 456 789) of 1 George Street, Sydney NSW 2000 (the "Supplier"); ',
+      "HARROW MILLING PTY LTD",
+    ],
+    [
+      "an Australian company with an unbracketed ABN",
+      '(1) Harrow Milling Pty Ltd ABN 12 345 678 901 of 1 George Street, Sydney NSW 2000 ("Supplier"); ',
+      "Harrow Milling Pty Ltd",
+    ],
+  ])("reads %s", (_label, first, name) => {
+    const parties = extractParties(buildTree(["Supply Agreement", "PARTIES", first + second])).map(
+      (p) => [p.name, p.role ?? null],
+    );
+    expect(parties).toEqual(
+      expect.arrayContaining([
+        [name, "Supplier"],
+        ["TAMSIN FOODS LIMITED", "Customer"],
+      ]),
+    );
+    expect(parties).toHaveLength(2);
+  });
+});

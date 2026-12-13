@@ -729,9 +729,27 @@ const ADDRESSED_PERSON_ROLE_PARTY = new RegExp(
  * mutual NDA often names no role at all. The gap to the role may not cross a
  * ";" or the next numbered party, so a roleless first party cannot take the
  * second party's role.
+ *
+ * An LLP is "a limited liability partnership incorporated in …", not "a
+ * company", and a firm's name carries an ampersand ("HARROW & PARTNERS LLP").
  */
 const REGISTERED_COMPANY_PARTY = new RegExp(
-  String.raw`(?<![\w&.'’-])([A-Z][\w&.'’-]*(?:\s+[A-Z][\w&.'’-]*){0,6}\s+(?:Limited|LIMITED|Ltd\.?|LTD\.?|PLC|plc|LLP))\s*,?\s*(?:a\s+company\s+)?(?:incorporated|registered)\b(?:(?:(?!\s+and\s+\(\d)[^();]|\((?!\d{1,2}\))[^()]{0,60}\)){0,240}?\(\s*(?:(?:${DEFINITION_LEAD_WORD}),?\s+){0,4}(?:the\s+)?["“”'‘’]([^"“”'‘’)]{1,40})["“”'‘’]\s*\))?`,
+  String.raw`(?<![\w&.'’-])([A-Z][\w&.'’-]*(?:\s+(?:&\s+)?[A-Z][\w&.'’-]*){0,6}\s+(?:Limited|LIMITED|Ltd\.?|LTD\.?|PLC|plc|LLP))(?:\s*,?\s*(?:an?\s+(?:company|limited\s+liability\s+partnership|public\s+limited\s+company|private\s+company(?:\s+limited\s+by\s+shares)?)\s+)?(?:incorporated|registered)\b)(?:(?:(?!\s+and\s+\(\d)[^();]|\((?!\d{1,2}\))[^()]{0,60}\)){0,240}?\(\s*(?:(?:${DEFINITION_LEAD_WORD}),?\s+){0,4}(?:the\s+)?["“”'‘’]([^"“”'‘’)]{1,40})["“”'‘’]\s*\))?`,
+  "g",
+);
+
+/**
+ * A COMPANY described by its ADDRESS, the way a person is: "HARROW MILLING
+ * LIMITED (company number 1234567) of 1 Queen Street, Auckland (the
+ * 'Supplier')" — the New Zealand and Australian precedent, with no
+ * "incorporated". `REGISTRATION_NUMBER` blanks the bracketed number before
+ * any pattern runs, so what is left is a suffixed name, "of" and an address,
+ * and `ADDRESSED_PERSON_ROLE_PARTY` reads that shape only for a natural
+ * person's roles. The corporate suffix is what makes any role safe to take
+ * here; the party was reported missing altogether.
+ */
+const ADDRESSED_COMPANY_PARTY = new RegExp(
+  String.raw`(?<![\w&.'’-])([A-Z][\w&.'’-]*(?:\s+(?:&\s+)?[A-Z][\w&.'’-]*){0,6}\s+(?:Limited|LIMITED|Ltd\.?|LTD\.?|PLC|plc|LLP|Pty\.?\s+Ltd\.?|PTY\.?\s+LTD\.?))\s*,?\s+(?:of|whose\s+(?:registered\s+)?(?:office|address)\s+is\s+at|having\s+its\s+registered\s+office\s+at)\s+[^();]{0,160}?\(\s*(?:(?:${DEFINITION_LEAD_WORD}),?\s+){0,4}(?:the\s+)?["“”'‘’]([^"“”'‘’)]{1,40})["“”'‘’]\s*\)`,
   "g",
 );
 
@@ -1043,6 +1061,16 @@ export function extractParties(tree: DocumentTree): Party[] {
       registerParty(partyMap, name, {
         role: rc[2],
         position: pos(rc.index, rc.index + rc[0].length),
+      });
+    }
+    ADDRESSED_COMPANY_PARTY.lastIndex = 0;
+    let ac: RegExpExecArray | null;
+    while ((ac = ADDRESSED_COMPANY_PARTY.exec(text)) !== null) {
+      const name = cleanPartyName(ac[1] ?? "");
+      if (!name || isBoilerplateName(name)) continue;
+      registerParty(partyMap, name, {
+        role: ac[2],
+        position: pos(ac.index, ac.index + ac[0].length),
       });
     }
     ADDRESSED_PERSON_ROLE_PARTY.lastIndex = 0;
@@ -1784,8 +1812,10 @@ const FORMATION_LEAD =
   /\b(?:laws?\s+of(?:\s+the)?|(?:incorporated|organi[sz]ed|registered|formed|existing|domiciled)\s+(?:in|under)(?:\s+the\s+laws\s+of(?:\s+the)?)?)\s*$/i;
 
 /** "(ABN 12 345 678 901)", "(Company No. 11234567)" — a registration number. */
+// …or unbracketed, the way an Australian party line often sets it: "Harrow
+// Milling Pty Ltd ABN 12 345 678 901 of 1 George Street" lost "Pty Ltd".
 const REGISTRATION_NUMBER =
-  /\((?:ABN|ACN|ARBN|NZBN|CRN|UEN|EIN|[Cc]ompany\s+(?:[Nn]o\.?|[Nn]umber|[Rr]egistration)|[Rr]egistration\s+(?:[Nn]o\.?|[Nn]umber)|[Rr]egistered\s+(?:[Nn]o\.?|[Nn]umber))\b[^)]*\)/g;
+  /\((?:ABN|ACN|ARBN|NZBN|CRN|UEN|EIN|[Cc]ompany\s+(?:[Nn]o\.?|[Nn]umber|[Rr]egistration)|[Rr]egistration\s+(?:[Nn]o\.?|[Nn]umber)|[Rr]egistered\s+(?:[Nn]o\.?|[Nn]umber))\b[^)]*\)|\b(?:ABN|ACN|ARBN)\s+\d{2,3}(?:\s?\d{3}){2,3}\b/g;
 
 /**
  * A RECITAL LEAD IS NOT PART OF THE NAME THAT FOLLOWS IT. A note opens "FOR

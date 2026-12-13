@@ -110,6 +110,16 @@ All notable changes to this project will be documented in this file. Format adap
   folds move no finding.
 
 ### Fixed
+- **Commonwealth party clauses.** Four more forms lost a party or its role:
+  an LLP ("a limited liability partnership incorporated in …", and the
+  ampersand in "HARROW & PARTNERS LLP" split the name); a New Zealand or
+  Australian company described by its address with no "incorporated"
+  ("HARROW MILLING LIMITED (company number 1234567) of 1 Queen Street,
+  Auckland (the 'Supplier')"), which was reported missing altogether; and an
+  unbracketed Australian ABN, which cut "Pty Ltd" from the name. A suffixed
+  company "of" an address is now read like a person "of" one. The unmodified
+  corpus moved no finding.
+
 - **The English-law preamble as precedents write it.** `(1) HARROW MILLING
   LIMITED incorporated and registered in England and Wales with company
   number 01234567 whose registered office is at … (the "Supplier"); and (2)
