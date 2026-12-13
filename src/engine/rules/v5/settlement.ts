@@ -561,6 +561,11 @@ const STIP_DISMISSAL = pack("stipulation-of-dismissal", C, [
   },
   {
     id: "SET-135",
+    // BOTH halves of its name. Read as either-or, "each party shall bear its
+    // own costs" — in nearly every stipulation of dismissal — satisfied it
+    // with no claim named at all.
+    ver: "1.1.0",
+    all: true,
     name: "Scope — which claims and which parties",
     cite: frcp("41(a)", "voluntary dismissal — scope"),
     pat: [

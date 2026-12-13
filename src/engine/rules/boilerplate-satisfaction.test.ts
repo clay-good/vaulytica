@@ -42,6 +42,9 @@ const SKELETON = [
   "This Agreement is made as of January 5, 2026.",
   "Capitalized terms have the meanings given in Section 1.",
   "The parties intend to be bound by it.",
+  // Modal verbs and nothing else. EST-015 listed a bare "will", so "the
+  // Trustee will distribute" read as a reference to the settlor's will.
+  "Each of them will sign it, and either may keep a copy, which it shall hold.",
 ].join("\n");
 
 /** The columns a skeleton satisfies, by id, with the patterns that matched. */
@@ -76,5 +79,27 @@ describe("no check is satisfied by a contentless skeleton", () => {
     expect(PACK_SPECS.size).toBeGreaterThan(500);
     expect(V4_PRESENCE_SPECS.size).toBeGreaterThan(500);
     expect(V4_RULES.length).toBeGreaterThan(500);
+  });
+});
+
+describe("a column named for two things needs both", () => {
+  // SET-135, "which claims and which parties": read as either-or, the costs
+  // clause every stipulation of dismissal carries satisfied it.
+  const probe = (text: string) => {
+    const spec = PACK_SPECS.get("SET-135")!;
+    const hits = spec.pat.filter((p) => p.test(text));
+    return spec.all ? hits.length === spec.pat.length : hits.length > 0;
+  };
+
+  it("is not satisfied by the costs clause alone", () => {
+    expect(probe("Each party shall bear its own costs and attorneys' fees.")).toBe(false);
+  });
+
+  it("is satisfied when the claims and the parties are both named", () => {
+    expect(
+      probe(
+        "Plaintiff dismisses all claims against Defendant with prejudice. Each party shall bear its own costs.",
+      ),
+    ).toBe(true);
   });
 });

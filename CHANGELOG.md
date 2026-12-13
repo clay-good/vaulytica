@@ -138,6 +138,12 @@ All notable changes to this project will be documented in this file. Format adap
   with. It now reads the settlor's will, a will "of the Grantor", or an
   additions clause that receives property "by will". DPA-038 reads "Annex
   I", not "Annex Information" or "Schedule annually".
+- **SET-135 needs both halves of its name.** "Scope — which claims and which
+  parties" passed on either, so "each party shall bear its own costs",
+  which nearly every stipulation of dismissal carries, satisfied it with
+  no claim named. A modal-verb probe of every presence check (a sentence
+  of "will", "may" and "shall" with no content) found no other check
+  satisfied by function words alone.
 - **No pattern starts a match inside a word.** Running every letter-led
   pattern under `src/engine/rules` against the corpus found 459 that
   could, across 406 rules. Among them: "ucc" inside "successor" (a UCC
