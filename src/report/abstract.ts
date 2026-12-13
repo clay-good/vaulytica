@@ -58,6 +58,8 @@ export type DocumentAbstract = {
   /** `mentioned` when that sentence names a change of control, a merger or a sale of substantially all assets. */
   change_of_control?: AbstractCell;
   word_count: number;
+  /** Pages, where the source has fixed pages (a PDF); absent for Word and pasted text. */
+  page_count?: number;
   result_hash: string;
 };
 
@@ -89,6 +91,8 @@ export async function buildDocumentAbstract(input: {
   title?: string;
   /** The extraction already made for this tree, when the caller has it. */
   extracted?: ExtractedData;
+  /** The source's page count, which only a PDF ingest reports. */
+  pageCount?: number;
 }): Promise<DocumentAbstract> {
   const { tree, run } = input;
   const extracted =
@@ -180,6 +184,7 @@ export async function buildDocumentAbstract(input: {
     ...(assignment ? { assignment } : {}),
     ...(change_of_control ? { change_of_control } : {}),
     word_count: flattenText(tree).split(/\s+/).filter(Boolean).length,
+    ...(input.pageCount !== undefined ? { page_count: input.pageCount } : {}),
     result_hash: run.result_hash,
   };
 }
@@ -203,6 +208,7 @@ const COLUMNS: ReadonlyArray<[string, (a: DocumentAbstract) => string]> = [
   ["assignment_section", (a) => a.assignment?.section ?? ""],
   ["change_of_control", (a) => a.change_of_control?.value ?? ""],
   ["word_count", (a) => String(a.word_count)],
+  ["page_count", (a) => (a.page_count === undefined ? "" : String(a.page_count))],
   ["result_hash", (a) => a.result_hash],
 ];
 

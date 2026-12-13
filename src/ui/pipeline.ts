@@ -1076,6 +1076,7 @@ export async function runReport(
     run,
     playbookName: prepared.playbook.name,
     extracted: prepared.extracted,
+    pageCount: prepared.ingest.page_count,
   });
   const abstractInventory = await buildInventory([abstract]);
   const abstract_csv_blob = new Blob([buildInventoryCsv(abstractInventory)], { type: "text/csv" });
@@ -2045,6 +2046,7 @@ export async function runBundleReport(
         run: d.run,
         playbookName: d.playbook.name,
         extracted: d.extracted,
+        pageCount: d.ingest.page_count,
       }),
     ),
   );

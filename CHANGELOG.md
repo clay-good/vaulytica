@@ -5,6 +5,9 @@ All notable changes to this project will be documented in this file. Format adap
 ## [Unreleased]
 
 ### Added
+- **The contract abstract and inventory carry `page_count`.** A PDF's page
+  count, beside `word_count`; blank for Word and pasted text, which have
+  no fixed pages. The CLI, the tab and MCP's `abstract_document` all fill it.
 - **A bundle's "everything" ZIP carries the definitions report.**
   `definitions.json` holds each document's definitions report and the terms
   two documents define differently (the CROSS-DEFTERM-001 comparison), and

@@ -115,3 +115,26 @@ describe("the inventory", () => {
     expect(first.rows.map((r) => r.title)).toEqual(["PURCHASE AGREEMENT", "SUPPLY AGREEMENT"]);
   });
 });
+
+describe("page_count", () => {
+  // Only a PDF has fixed pages; the cell is blank for Word and pasted text,
+  // never a guessed number. `abstractOf` is the CLI's own builder, so this
+  // also asserts the ingest's count reaches the row there.
+  it("carries a PDF's page count and leaves it blank otherwise", async () => {
+    const { abstractOf: cliAbstractOf } = await import("../../tools/cli/artifacts.js");
+    const deps = await loadAccuracyDeps({});
+    const r = await analyzeText(SUPPLY, "supply.txt", { deps });
+    const pasted = await cliAbstractOf("supply.txt", r);
+    const pdf = await cliAbstractOf("supply.pdf", { ...r, ingest: { ...r.ingest, page_count: 7 } });
+    expect(pasted.page_count).toBeUndefined();
+    expect(pdf.page_count).toBe(7);
+    const inv = await buildInventory([pasted, pdf]);
+    expect(inv.coverage.page_count).toBe(1);
+    const lines = buildInventoryCsv(inv).trim().split(/\r?\n/);
+    // Second to last, before result_hash; quoted cells may hold commas, so
+    // read it from the end.
+    expect(lines[0]!.split(",").slice(-2)).toEqual(["page_count", "result_hash"]);
+    const cells = lines.slice(2).map((l) => l.split(",").at(-2));
+    expect(cells.sort()).toEqual(["", "7"]);
+  });
+});

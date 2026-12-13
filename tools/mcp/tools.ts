@@ -1008,6 +1008,7 @@ export async function abstractDocumentTool(
     tree: result.ingest.tree,
     run: result.run,
     playbookName: result.playbook.name,
+    pageCount: result.ingest.page_count,
     title: titleCorpus(result.ingest.tree, name).split("\n")[0]!.trim().slice(0, 160),
   });
   if (args.excerpts === false && abstract.assignment) {

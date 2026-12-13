@@ -241,6 +241,7 @@ export function abstractOf(file: string, r: AnalyzeResult) {
     tree: r.ingest.tree,
     run: r.run,
     playbookName: r.playbook.name,
+    pageCount: r.ingest.page_count,
   });
 }
 

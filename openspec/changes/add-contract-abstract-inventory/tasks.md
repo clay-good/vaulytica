@@ -17,10 +17,11 @@ Built: `src/report/abstract.ts` (projection, coverage, `inventory_hash` over row
 Census over the 363 specimens (task 1): parties 342, governing law 222, effective date 202, forum 159, liability cap 103, renewal 23 (honest silence: only auto-renewing documents). Measured and dropped: `term_end`, 4 of 363 resolved by the critical-dates register.
 
 Decided against the proposal, with reasons:
+
 - The statement is in the CSV's SECOND line, the first cell of the coverage row. The CLI's stream contract requires a machine CSV's first line to be its header (`cli-stream-contract.test.ts`), and a spreadsheet reads it that way. The JSON carries it as `statement`.
 - Provenance falls back to the paragraph's own clause number (`§ 12.1`) where the document has no section headings, which is every pasted document; the renewal cell has none on such a document, because a finding carries no paragraph id.
 
-Not yet built: the `indemnity_cap`, `notice_addresses`, `signatories` and `page_count` columns, task 5 (browser).
+Not yet built: the `indemnity_cap`, `notice_addresses`, `signatories` and `page_count` columns, task 5 (browser). _(Task 5 shipped in 9.972.0, below; `page_count` on 2026-12-13, below.)_
 
 ## Progress — 9.957.0
 
@@ -35,3 +36,7 @@ Task 6: the MCP server's `abstract_document` tool (read-only; same input rules a
 Task 5. A document's page offers **Key terms (CSV)** and **(JSON)** under Download → Other formats; a folder's offers **Contract inventory (.csv)** as its third up-front download, the JSON under Other formats. The tab had built every abstract with `title: ""`, so the row's title was blank; `title` is now optional in `buildDocumentAbstract` and defaults to the routing title, so the CLI and the tab compute it in one place. `abstract-cross-surface-parity.test.ts` runs the tab's pipeline and `analyze --out` on the same bytes and compares the four files as strings.
 
 One difference, kept: the tab drops a file of an unsupported type before planning, so its `not analyzed` rows hold only what it rejected after reading. The documents' rows are identical.
+
+## Progress — 2026-12-13
+
+`page_count`, after `word_count`: the ingest's own count, so a PDF has one and Word and pasted text are blank (they have no fixed pages; a number there would be a guess). All four surfaces pass it: the CLI's `abstractOf`, the tab's single-document and folder builds, and MCP's `abstract_document`. Still not built: `indemnity_cap`, `notice_addresses`, `signatories`.
