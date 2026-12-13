@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file. Format adap
 ## [Unreleased]
 
 ### Added
+- **STRUCT-020: notices sent to addresses the document does not state.** A
+  notices clause that sends notices "to the addresses stated beneath the
+  signatures", "on the signature page", "first written above" or "set out
+  below" now draws a warning when that part of the document states no
+  address (no street address, email, P.O. box, city and ZIP, or filled
+  "Address:" line). Internal consistency only, like STRUCT-019. 29 specimens
+  gain it, each read by hand; it joins the closing checklist as a blank to
+  fill. The abstract's `notice_addresses` cell and the rule share one reading
+  of the notices clause (`src/extract/notices.ts`). The notation folds caught
+  two narrow readings before it shipped: an address set in capitals, and an
+  "Art. 24" abbreviation inside the clause.
 - **The contract abstract and inventory carry `page_count`.** A PDF's page
   count, beside `word_count`; blank for Word and pasted text, which have
   no fixed pages. The CLI, the tab and MCP's `abstract_document` all fill it.

@@ -761,6 +761,13 @@
       "elapsed_ms": 0,
       "fired": false,
       "ran": true,
+      "rule_id": "STRUCT-020",
+      "rule_version": "1.0.0"
+    },
+    {
+      "elapsed_ms": 0,
+      "fired": false,
+      "ran": true,
       "rule_id": "TEMP-001",
       "rule_version": "1.0.0"
     },
@@ -1238,7 +1245,7 @@
   "playbook_id": "consulting-agreement",
   "playbook_match_confidence": 1,
   "playbook_match_reasoning": "Selected consulting-agreement (score 1). Title matched: \"consulting agreement\". Distinguishing phrases: \"advisory services\", \"deliverables\", \"independent contractor\", \"the Consulting Services\", \"consulting services\", \"consultant\".",
-  "result_hash": "be29be450775cbc9b6b54c103cabd826b45f82a1a363b1d205502697f55d59ec",
+  "result_hash": "53a26a7a623bb6a92e3f2d53ba5909b3aa4f088bc87bc7af516842088773f832",
   "source_file": {
     "name": "bad-consulting.docx",
     "sha256": "f66f070f4bb768dbc3f21ee6782418bca5ed64451d483dab533b345a8ddbe691",

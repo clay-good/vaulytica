@@ -753,6 +753,13 @@
       "elapsed_ms": 0,
       "fired": false,
       "ran": true,
+      "rule_id": "STRUCT-020",
+      "rule_version": "1.0.0"
+    },
+    {
+      "elapsed_ms": 0,
+      "fired": false,
+      "ran": true,
       "rule_id": "TEMP-001",
       "rule_version": "1.0.0"
     },
@@ -1071,7 +1078,7 @@
   "playbook_id": "employment-at-will-us",
   "playbook_match_confidence": 0.8,
   "playbook_match_reasoning": "Selected employment-at-will-us (score 0.8). Title matched: \"employment agreement\". Distinguishing phrases: \"at-will\".",
-  "result_hash": "c4669c1e6c8c9d8e454f8c282a4c7d334ed43f084172f5d78f97d28bd73731ba",
+  "result_hash": "63a1c551897b68bc0e0ffe252d8013c2873938c7d8b9c94d423657ed951a4066",
   "source_file": {
     "name": "bad-employment-choice-of-law.docx",
     "sha256": "432c209852332e09cdc68eec7a183f61c5da1fa8aafe36b92e3b8bf6fd2e6c26",

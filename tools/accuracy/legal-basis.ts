@@ -122,7 +122,7 @@ export async function loadLegalBasisLedger(path: string = LEDGER_PATH): Promise<
 /**
  * The authorities in `entry` that pin to nothing the engine carries, as
  * "RULE-ID → node". An authority pins to a DKB node, or to one of the signed
- * rule's OWN citation ids: 1,817 of 1,945 rules cite their source by an id
+ * rule's OWN citation ids: 1,817 of 1,946 rules cite their source by an id
  * derived from its citation text, which the DKB does not carry as a node, and
  * the reviewer is confirming exactly that source. Another rule's citation id
  * is not accepted — it would let one rule's sign-off borrow another's source.

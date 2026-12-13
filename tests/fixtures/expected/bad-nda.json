@@ -755,6 +755,13 @@
     },
     {
       "elapsed_ms": 0,
+      "fired": false,
+      "ran": true,
+      "rule_id": "STRUCT-020",
+      "rule_version": "1.0.0"
+    },
+    {
+      "elapsed_ms": 0,
       "finding_id": "TEMP-001-s1-91",
       "fired": true,
       "ran": true,
@@ -1184,7 +1191,7 @@
   "playbook_id": "mutual-nda",
   "playbook_match_confidence": 1,
   "playbook_match_reasoning": "Selected mutual-nda (score 1). Title matched: \"mutual non-disclosure\", \"mutual non-disclosure agreement\". Required clauses present: \"confidentiality-obligation\". Distinguishing phrases: \"Discloser\".",
-  "result_hash": "d39e0ba4026ab76422a425b47fc13a67ff5a6220bea7e5e3876bb3b1c8539dc8",
+  "result_hash": "3b689330556d436cbcd459c22084900f89bd78cd5fba810c3697d54e34cea685",
   "source_file": {
     "name": "bad-nda.docx",
     "sha256": "06ef03390c5dc6e696e8d41505220db6858f8f47c987bebe2b381f9f7d53a58b",

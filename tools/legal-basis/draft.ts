@@ -8,9 +8,9 @@
  * statute's standard citation where the node is a statute.
  *
  * A cited id the DKB does not carry is the rule's own citation id (1,817 of
- * 1,945 rules cite their source that way). The ledger check accepts it for
+ * 1,946 rules cite their source that way). The ledger check accepts it for
  * this rule (`danglingAuthorities`), but the DKB cannot name the authority, so
- * `notes` asks the reviewer to write it. A rule that cites nothing (96) can
+ * `notes` asks the reviewer to write it. A rule that cites nothing (97) can
  * only be signed against a DKB node, and `notes` says so.
  *
  * The draft is deliberately NOT a valid entry. The sign-off block (reviewer,

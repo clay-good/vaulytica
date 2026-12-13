@@ -100,15 +100,16 @@ export const EXPECTED: Record<string, Expectation> = {
   "design-build.txt": {
     playbook: "design-build-agreement",
     findings: [
-      "IPDATA-001",
-      "RISK-002",
-      "STRUCT-006",
-      "STRUCT-018",
       "FIN-006",
+      "IPDATA-001",
       "OBLI-002",
       "OBLI-005",
+      "RISK-002",
       "RISK-010",
       "RISK-011",
+      "STRUCT-006",
+      "STRUCT-018",
+      "STRUCT-020",
       "TERM-001",
     ],
   },
@@ -171,6 +172,7 @@ export const EXPECTED: Record<string, Expectation> = {
       "RISK-015",
       "RISK-016",
       "STRUCT-018",
+      "STRUCT-020",
       "TEMP-008",
       "TERM-001",
     ],
@@ -258,7 +260,15 @@ export const EXPECTED: Record<string, Expectation> = {
     // points at Section 5, which states $1,000,000 per occurrence and
     // $2,000,000 in the aggregate, so the minimum was one cross-reference
     // away and the finding asked for a figure the document already gives.
-    findings: ["RISK-015", "OBLI-005", "RISK-010", "RISK-011", "RISK-013", "TEMP-002"],
+    findings: [
+      "OBLI-005",
+      "RISK-010",
+      "RISK-011",
+      "RISK-013",
+      "RISK-015",
+      "STRUCT-020",
+      "TEMP-002",
+    ],
   },
   // An equipment finance agreement — a loan secured by the equipment, which
   // the document says in terms ("This Agreement is a loan secured by the
@@ -271,7 +281,15 @@ export const EXPECTED: Record<string, Expectation> = {
   // not terminate for cause — it accelerates — and allocates no IP.
   "equipment-finance.txt": {
     playbook: "equipment-finance-agreement",
-    findings: ["RISK-001", "RISK-005", "STRUCT-018", "FIN-009", "OBLI-005", "RISK-010"],
+    findings: [
+      "FIN-009",
+      "OBLI-005",
+      "RISK-001",
+      "RISK-005",
+      "RISK-010",
+      "STRUCT-018",
+      "STRUCT-020",
+    ],
   },
   // A title-sponsorship agreement for a road race. COMM-175 reported no
   // trademark licence or approval right on a document with a section headed
@@ -290,6 +308,7 @@ export const EXPECTED: Record<string, Expectation> = {
       "RISK-013",
       "RISK-015",
       "STRUCT-018",
+      "STRUCT-020",
       "TEMP-008",
     ],
   },
@@ -304,7 +323,15 @@ export const EXPECTED: Record<string, Expectation> = {
   // the brand to train and monitor.
   "influencer-agreement.txt": {
     playbook: "influencer-agreement",
-    findings: ["COMM-183", "OBLI-005", "RISK-007", "RISK-015", "STRUCT-018", "TEMP-008"],
+    findings: [
+      "COMM-183",
+      "OBLI-005",
+      "RISK-007",
+      "RISK-015",
+      "STRUCT-018",
+      "STRUCT-020",
+      "TEMP-008",
+    ],
   },
   // An OEM agreement — the OEM incorporates the components, it does not
   // resell them. It routed to `distribution-agreement` at 0.6 and drew five
@@ -326,6 +353,7 @@ export const EXPECTED: Record<string, Expectation> = {
       "RISK-006",
       "RISK-007",
       "STRUCT-018",
+      "STRUCT-020",
       "TEMP-008",
     ],
   },
@@ -363,7 +391,7 @@ export const EXPECTED: Record<string, Expectation> = {
   // reads "within thirty (30) days AFTER expiration or termination".
   "data-sharing.txt": {
     playbook: "data-sharing-agreement",
-    findings: ["STRUCT-018", "OBLI-005", "TERM-007"],
+    findings: ["OBLI-005", "STRUCT-018", "STRUCT-020", "TERM-007"],
   },
   // An NVCA Series B PREFERRED STOCK PURCHASE AGREEMENT — a primary venture
   // financing, in which the company ISSUES new shares.
@@ -416,6 +444,7 @@ export const EXPECTED: Record<string, Expectation> = {
       "RISK-010",
       "RISK-015",
       "STRUCT-006",
+      "STRUCT-020",
       "TEMP-006",
       "TEMP-008",
       "TERM-001",
@@ -469,6 +498,7 @@ export const EXPECTED: Record<string, Expectation> = {
       "RISK-015",
       "STRUCT-006",
       "STRUCT-018",
+      "STRUCT-020",
       "TEMP-008",
       "TERM-001",
       "TERM-003",
@@ -497,7 +527,7 @@ export const EXPECTED: Record<string, Expectation> = {
   // pack is silent on a well-drafted one.
   "subordination-agreement.txt": {
     playbook: "subordination-agreement",
-    findings: ["OBLI-005"],
+    findings: ["OBLI-005", "STRUCT-020"],
   },
 
   // An AAA demand for arbitration. Three names it INVOKES rather than defines
@@ -578,6 +608,7 @@ export const EXPECTED: Record<string, Expectation> = {
       "RISK-011",
       "RISK-015",
       "RISK-016",
+      "STRUCT-020",
       "TEMP-004",
       "TEMP-006",
       "TEMP-008",
@@ -596,12 +627,13 @@ export const EXPECTED: Record<string, Expectation> = {
   "ground-lease.txt": {
     playbook: "ground-lease",
     findings: [
-      "RISK-001",
-      "RISK-005",
-      "STRUCT-018",
       "CHOICE-006",
       "OBLI-005",
+      "RISK-001",
+      "RISK-005",
       "RISK-010",
+      "STRUCT-018",
+      "STRUCT-020",
       "TEMP-008",
     ],
   },
@@ -619,16 +651,17 @@ export const EXPECTED: Record<string, Expectation> = {
   "net-lease.txt": {
     playbook: "net-lease",
     findings: [
-      "RE-005",
-      "RISK-005",
-      "RISK-015",
-      "STRUCT-006",
-      "STRUCT-018",
       "OBLI-002",
       "OBLI-005",
       "OBLI-008",
+      "RE-005",
+      "RISK-005",
       "RISK-010",
       "RISK-011",
+      "RISK-015",
+      "STRUCT-006",
+      "STRUCT-018",
+      "STRUCT-020",
     ],
   },
   // A book publishing copyright license. It routed to `msa-general`: the
@@ -792,15 +825,16 @@ export const EXPECTED: Record<string, Expectation> = {
   "construction-contract.txt": {
     playbook: "construction-contract",
     findings: [
-      "RISK-002",
-      "RISK-015",
-      "STRUCT-006",
-      "STRUCT-018",
       "FIN-006",
       "OBLI-002",
       "OBLI-005",
+      "RISK-002",
       "RISK-010",
       "RISK-011",
+      "RISK-015",
+      "STRUCT-006",
+      "STRUCT-018",
+      "STRUCT-020",
       "TERM-001",
     ],
   },
@@ -838,6 +872,7 @@ export const EXPECTED: Record<string, Expectation> = {
       "RISK-010",
       "STRUCT-006",
       "STRUCT-018",
+      "STRUCT-020",
       "TEMP-004",
       "TEMP-007",
       "TEMP-008",
@@ -1225,6 +1260,7 @@ export const EXPECTED: Record<string, Expectation> = {
       "STRUCT-005",
       "STRUCT-006",
       "STRUCT-018",
+      "STRUCT-020",
       "TEMP-012",
       "TERM-005",
     ],
@@ -2066,7 +2102,15 @@ export const EXPECTED: Record<string, Expectation> = {
   "baa-subcontractor.txt": {
     playbook: "baa-subcontractor",
     // STRUCT-016 added in 9.820.0: the attachment's cover line is present with nothing beneath it; read as a paragraph, the cover line was invisible to this rule.
-    findings: ["STRUCT-016", "OBLI-005", "OBLI-008", "TEMP-006", "TEMP-008", "TERM-007"],
+    findings: [
+      "OBLI-005",
+      "OBLI-008",
+      "STRUCT-016",
+      "STRUCT-020",
+      "TEMP-006",
+      "TEMP-008",
+      "TERM-007",
+    ],
   },
 
   // A model CCPA service-provider addendum, the 241st specimen and the first
@@ -2444,6 +2488,7 @@ export const EXPECTED: Record<string, Expectation> = {
       "STRUCT-005",
       "STRUCT-006",
       "STRUCT-018",
+      "STRUCT-020",
       "TEMP-007",
       "TEMP-008",
     ],
@@ -2680,7 +2725,7 @@ export const EXPECTED: Record<string, Expectation> = {
   // profile, whose five skips are exactly those five accusations.
   "subscription-agreement.txt": {
     playbook: "subscription-agreement",
-    findings: ["RISK-015", "STRUCT-018", "OBLI-005", "OBLI-006"],
+    findings: ["OBLI-005", "OBLI-006", "RISK-015", "STRUCT-018", "STRUCT-020"],
   },
   // An FLSA primary-beneficiary internship agreement — the 220th specimen, and
   // the first for `internship-agreement`. Four defects at once:
@@ -2863,7 +2908,7 @@ export const EXPECTED: Record<string, Expectation> = {
   // lease and its amendment in one breath read as 828 days of back-dating.
   "lease-assignment.txt": {
     playbook: "lease-assignment",
-    findings: ["OBLI-005", "RE-060"],
+    findings: ["OBLI-005", "RE-060", "STRUCT-020"],
   },
 
   // The two-party posture of the same family: the landlord consents on a
@@ -2922,7 +2967,7 @@ export const EXPECTED: Record<string, Expectation> = {
   // family, because no bank's control agreement states a dollar cap.
   "daca.txt": {
     playbook: "deposit-account-control-agreement",
-    findings: ["RISK-015", "OBLI-005", "RISK-007", "STRUCT-006", "TEMP-007"],
+    findings: ["OBLI-005", "RISK-007", "RISK-015", "STRUCT-006", "STRUCT-020", "TEMP-007"],
   },
 
   // A venture-lender warrant behind the same restrictive-securities legend as
@@ -2946,7 +2991,7 @@ export const EXPECTED: Record<string, Expectation> = {
     playbook: "escrow-agreement",
     // STRUCT-005 added in 9.825.0: "Release Date" is defined in §5 and
     // appears nowhere else but that clause's own heading.
-    findings: ["STRUCT-005", "OBLI-005", "TEMP-007"],
+    findings: ["OBLI-005", "STRUCT-005", "STRUCT-020", "TEMP-007"],
   },
 
   // A second M&A escrow, drafted the way a bank's own form is: a "Tax
@@ -3416,7 +3461,7 @@ export const EXPECTED: Record<string, Expectation> = {
   // wanted the passive "shall not be disturbed". RE-051 missed the
   // no-prepayment covenant for the same reason, and again in the lender's
   // mirror of it ("bound by any rent … paid more than one month in advance").
-  "snda.txt": { playbook: "snda", findings: ["OBLI-005"] },
+  "snda.txt": { playbook: "snda", findings: ["OBLI-005", "STRUCT-020"] },
 
   // A DGCL § 145 director indemnification agreement — the document every
   // VC-backed company signs once per director, and the family the catalog
@@ -4827,7 +4872,7 @@ export const EXPECTED: Record<string, Expectation> = {
   // intercreditor agreement states no payment term of its own.
   "intercreditor.txt": {
     playbook: "intercreditor-agreement",
-    findings: ["FIN-005", "BNK-031", "CHOICE-008", "OBLI-005"],
+    findings: ["BNK-031", "CHOICE-008", "FIN-005", "OBLI-005", "STRUCT-020"],
   },
 
   // Colorado articles of organization, filed electronically. Its statutory
@@ -4998,14 +5043,15 @@ export const EXPECTED: Record<string, Expectation> = {
     // LIMITATION OF LIABILITY") is where the only indemnity mention is; only
     // the heading line used to be incorporated. The agreement has no indemnity.
     findings: [
-      "RISK-004",
-      "STRUCT-018",
-      "TEMP-006",
       "CHOICE-006",
       "OBLI-005",
       "OBLI-008",
+      "RISK-004",
       "RISK-006",
       "RISK-007",
+      "STRUCT-018",
+      "STRUCT-020",
+      "TEMP-006",
     ],
   },
   // A corporate acceptable-use policy. STRUCT-003 already knows a policy is
@@ -5090,6 +5136,7 @@ export const EXPECTED: Record<string, Expectation> = {
       "PERS-005",
       "STRUCT-006",
       "STRUCT-018",
+      "STRUCT-020",
       "TEMP-006",
       "TEMP-008",
       "TEMP-012",
@@ -5122,6 +5169,7 @@ export const EXPECTED: Record<string, Expectation> = {
       "RISK-013",
       "RISK-015",
       "STRUCT-018",
+      "STRUCT-020",
     ],
   },
   // A COMPLETE master services agreement — the fourth clean document (9.635.0):
@@ -5377,6 +5425,7 @@ export const EXPECTED: Record<string, Expectation> = {
       "OBLI-007",
       "RISK-011",
       "STRUCT-018",
+      "STRUCT-020",
       "TEMP-007",
       "TEMP-008",
     ],

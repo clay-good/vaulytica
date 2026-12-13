@@ -91,7 +91,7 @@ const OPT_IN_PACK_RULES: readonly Rule[] = [
   ...ESTATE_CHECK_RULES,
   ...READABILITY_RULES,
 ];
-const EXPECTED_BASE_RULES = 1945;
+const EXPECTED_BASE_RULES = 1946;
 const EXPECTED_PACK_RULES = 27;
 
 /**

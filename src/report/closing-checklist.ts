@@ -61,6 +61,7 @@ const READINESS_RULES: Record<string, { category: ChecklistCategory; order: numb
   "STRUCT-019": { category: "formality", order: 3 },
   "STRUCT-011": { category: "blank", order: 4 },
   "STRUCT-013": { category: "blank", order: 5 },
+  "STRUCT-020": { category: "blank", order: 6 },
 };
 
 /** A handoff finding shape (mirrors `src/delivery/types.ts` HandoffFinding). */

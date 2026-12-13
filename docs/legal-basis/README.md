@@ -45,7 +45,7 @@ One record per rule, validated by `LegalBasisEntrySchema`
 
 - **`legal_basis` is non-empty and pinned to what the engine carries.** Each
   authority's `dkb_node` is either a DKB node or one of the signed rule's own
-  citation ids (its `dkb_citations`): 1,817 of 1,945 rules cite their source
+  citation ids (its `dkb_citations`): 1,817 of 1,946 rules cite their source
   by an id derived from its citation text, and that source is what you are
   confirming. This extends the v1 invariant ("every rule cites ≥1 DKB entry")
   from _has a citation_ to _the citation actually supports the claim, confirmed
@@ -93,8 +93,8 @@ The queue is data, not a suggestion box. Here is the loop, start to finish:
    cited DKB nodes filled in and the sign-off blank; it fails validation until
    you complete it. Its `notes` names the rule's own citation ids the DKB does
    not carry as nodes: the ledger accepts them for that rule, but you write
-   the authority as the source states it. A rule that cites nothing (96 of
-   1,945) can be signed only against a DKB node. Check or complete
+   the authority as the source states it. A rule that cites nothing (97 of
+   1,946) can be signed only against a DKB node. Check or complete
    `rule_id`, `claim`, DKB-linked `legal_basis`, and a `review` block with your
    opaque `reviewer` id, redacted `credential`, a fixed ISO `date`, the
    `verdict`, and the `tier`. **You may not sign a rule you authored** (§13:

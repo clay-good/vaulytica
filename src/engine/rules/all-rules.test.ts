@@ -4,8 +4,8 @@ import { runEngine } from "../runner.js";
 import { buildContext } from "../_test-fixtures.js";
 
 describe("Launch rule registry", () => {
-  it("ships exactly 130 rules (80 launch + 38 post-1.0 + 3 v9 Thrust-B reconciliation + 7 proofreading + 3 mandated text, less CHOICE-009 retired)", () => {
-    expect(LAUNCH_RULES.length).toBe(130);
+  it("ships exactly 131 rules (80 launch + 38 post-1.0 + 3 v9 Thrust-B reconciliation + 7 proofreading + 3 mandated text + the notice-address reconciliation, less CHOICE-009 retired)", () => {
+    expect(LAUNCH_RULES.length).toBe(131);
   });
 
   it("has unique rule ids", () => {
@@ -33,7 +33,7 @@ describe("Launch rule registry", () => {
   // PERS-001..009 shipped). The counts must sum to LAUNCH_RULES.length.
   it("matches the documented per-category rule counts", () => {
     const expected: Record<string, number> = {
-      STRUCT: 19,
+      STRUCT: 20,
       FIN: 9,
       TEMP: 12,
       OBLI: 9,
@@ -57,7 +57,7 @@ describe("Launch rule registry", () => {
   });
 });
 
-describe("Engine + all 130 rules", () => {
+describe("Engine + all 131 rules", () => {
   it("runs end-to-end on a minimal context and is deterministic", async () => {
     const ctx = buildContext([
       "Agreement",
@@ -75,6 +75,6 @@ describe("Engine + all 130 rules", () => {
       source_file: { name: "demo.docx", sha256: "0".repeat(64), size_bytes: 100 },
     });
     expect(a.result_hash).toEqual(b.result_hash);
-    expect(a.execution_log.length).toBe(130);
+    expect(a.execution_log.length).toBe(131);
   });
 });

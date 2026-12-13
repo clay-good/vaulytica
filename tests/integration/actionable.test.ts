@@ -113,8 +113,11 @@ describe("actionable", { timeout: 600_000 }, () => {
     // 1598 → 1600 (951 → 953 actionable): MNA-104 and MNA-107 need both
     // halves of their names, and the MIPA states no condition to closing and
     // never mentions its operating agreement.
-    expect(all).toHaveLength(1600);
-    expect(tasks).toHaveLength(953);
+    // 1600 → 1629 (953 → 982 actionable): STRUCT-020, a notices clause that
+    // sends notices to addresses the document never states, on 29 specimens;
+    // each has a recommendation.
+    expect(all).toHaveLength(1629);
+    expect(tasks).toHaveLength(982);
     const silent = all.filter((f) => !isActionable(f) && f.severity !== "info");
     // The one non-info observation is a clause being present, not a gap.
     expect([...new Set(silent.map((f) => `${f.rule_id} ${f.title}`))]).toEqual([

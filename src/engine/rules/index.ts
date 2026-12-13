@@ -33,6 +33,7 @@ import { rule as STRUCT_016 } from "./structural/STRUCT-016.js";
 import { rule as STRUCT_017 } from "./structural/STRUCT-017.js";
 import { rule as STRUCT_018 } from "./structural/STRUCT-018.js";
 import { rule as STRUCT_019 } from "./structural/STRUCT-019.js";
+import { rule as STRUCT_020 } from "./structural/STRUCT-020.js";
 import { rule as PROOF_001 } from "./proofreading/PROOF-001.js";
 import { rule as PROOF_002 } from "./proofreading/PROOF-002.js";
 import { rule as PROOF_003 } from "./proofreading/PROOF-003.js";
@@ -184,6 +185,7 @@ export const LAUNCH_RULES: readonly Rule[] = [
   STRUCT_017,
   STRUCT_018,
   STRUCT_019,
+  STRUCT_020,
   // Financial — 9
   FIN_001,
   FIN_002,

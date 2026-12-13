@@ -27,6 +27,7 @@ import { resolveAnchors } from "./critical-dates.js";
 import { ABSTRACT_STATEMENT } from "./disclaimers.js";
 import { csvField } from "./exports.js";
 import { resolveJurisdictionId } from "../dkb/jurisdiction-ids.js";
+import { isNoticeSending } from "../extract/notices.js";
 import { isPersonalName, withoutFilledDate } from "../engine/rules/structural/_signature-name.js";
 
 /** One cell: the value as the document states it, and where it was read. */
@@ -216,7 +217,7 @@ export async function buildDocumentAbstract(input: {
   const assignment: AbstractCell | undefined = assigned
     ? { value: assigned.sentence, ...at({ paragraph_id: assigned.paragraphId }) }
     : undefined;
-  const noticed = firstSentence(tree, (s) => NOTICE_TO.test(s) && !NOT_A_SENDING.test(s));
+  const noticed = firstSentence(tree, isNoticeSending);
   const notice_addresses: AbstractCell | undefined = noticed
     ? { value: noticed.sentence, ...at({ paragraph_id: noticed.paragraphId }) }
     : undefined;
@@ -466,19 +467,6 @@ const CAPS =
   /\b(?:capped\s+at|(?<!\bnot\s)limited\s+to|not\s+to\s+exceed|(?:shall|will|must|may)\s+not\s+exceed|in\s+no\s+event\b[^.]{0,80}\bexceed|no\s+cap\b|(?:limit|limitation|cap)s?\s+(?:on\s+liability\s+)?(?:does|do|shall|will)\s+not\s+apply)/i;
 /** A definition, which may list indemnities among what a defined amount caps. */
 const DEFINES = /["“][^"”]{1,60}["”]\s+(?:means|shall\s+mean|has\s+the\s+meaning)\b/i;
-
-/**
- * A notice SENT somewhere: "notices ... to the address(es)", "at the address",
- * "addressed to". The notice must be the communication, so "privacy notice",
- * "with less notice" and the like are excluded below.
- */
-const NOTICE_TO =
-  /\bnotices?\b[^.]{0,200}?\b(?:(?:to|at)\s+(?:the|its|their|each\s+party['’]s|such)\s+(?:\w+\s+){0,2}?address(?:es)?\b|addressed\s+to\b)/i;
-// Not the notices clause: a notice the document is NAMED for or one the
-// party is excused from ("without notice"), and notice OF an event sent to
-// strangers to the instrument (a dissolution's creditors).
-const NOT_A_SENDING =
-  /\b(?:privacy|less|more|advance|prior|reasonable|without|preliminary)\s+notice\b|\bnotice\s+of\s+(?:the\s+)?[a-z]+\s+to\s+all\b/i;
 
 /** The first sentence, in document order, that `test` accepts. */
 function firstSentence(

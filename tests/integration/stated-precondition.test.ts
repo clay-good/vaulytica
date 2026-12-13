@@ -29,6 +29,8 @@ import { GATED_PACK_RULE_IDS } from "../../src/engine/rules/v5/_pack.js";
 
 /** Conditional rules that are correct without a gate, and why. */
 const REVIEWED: Record<string, string> = {
+  "STRUCT-020":
+    "custom reconciliation: fires only when the notices clause itself points to addresses stated elsewhere in the document",
   "STRUCT-019":
     "custom reconciliation: fires only when the document itself recites notarization or witnessing",
   "NDA-D-020": "a language rule: its match IS the non-solicitation clause the condition names",
