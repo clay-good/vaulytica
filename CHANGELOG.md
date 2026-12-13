@@ -122,6 +122,11 @@ All notable changes to this project will be documented in this file. Format adap
   folds move no finding.
 
 ### Fixed
+- **The abstract's `assignment` cell reads the instrument by the name it
+  calls itself**: "an Order", "this Subcontract", "this letter", and "its
+  rights or obligations under this Agreement" (4 more specimens filled).
+  "An" introduces only an order, so "assign an Assigned Contract" (the
+  deal's subject matter) stays blank.
 - **A document-type signal starts at a word.** The phrase matcher let a short
   signal begin inside a longer word, so "at will" (the at-will employment
   signal) was found in every "that will", and "side a" in "inside a". No

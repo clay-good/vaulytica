@@ -188,3 +188,26 @@ describe("indemnity_cap", () => {
     }
   });
 });
+
+describe("assignment reads the instrument by the name it calls itself", () => {
+  const read = async (clause: string) =>
+    (await abstractOf(`PURCHASE TERMS\n\n17. Assignment.\n\n${clause}\n`, "asg.txt")).assignment
+      ?.value;
+
+  it("quotes an order, a subcontract, a letter and the rights-under form", async () => {
+    for (const clause of [
+      "Seller shall not assign an Order or delegate its performance without Buyer's prior written consent.",
+      "Subcontractor may not assign this Subcontract without Contractor's prior written consent.",
+      "The Company may not assign this letter without the Investor's prior written consent.",
+      "Neither party may assign its rights or obligations under this Agreement without the other's consent.",
+    ]) {
+      expect(await read(clause), clause).toBe(clause);
+    }
+  });
+
+  it("does not read the deal's subject matter as the instrument", async () => {
+    expect(
+      await read("Schedule 6.1 lists each consent required to assign an Assigned Contract."),
+    ).toBeUndefined();
+  });
+});

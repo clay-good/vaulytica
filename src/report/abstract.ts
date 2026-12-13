@@ -390,9 +390,14 @@ function preambleDate(tree: DocumentTree, extracted: ExtractedData): string | un
 }
 
 /** The instrument itself — "this Agreement", "the Lease" — as the thing assigned. */
-const INSTRUMENT = String.raw`(?:this|the|these)\s+(?:\w+\s+){0,2}?(?:Agreement|Lease|Sublease|Contract|License|Licence|Terms|Note|Guaranty)`;
+// The instrument by the names a document calls itself. A purchase-order form
+// calls each contract "an Order"; a subcontract, a letter agreement and a set
+// of API terms are each "this" something the first list did not name. "An"
+// introduces only an order: "assign an Assigned Contract" is the deal's
+// subject matter, not the instrument.
+const INSTRUMENT = String.raw`(?:(?:this|the|these)\s+(?:\w+\s+){0,2}?(?:Agreement|Lease|Sublease|Contract|Subcontract|License|Licence|Terms|Note|Guaranty|Order|letter)|(?:an?|any|each)\s+(?:Order|Purchase\s+Order|Statement\s+of\s+Work|SOW))`;
 const ASSIGNS_INSTRUMENT = new RegExp(
-  String.raw`\bassign(?:\s+or\s+(?:transfer|delegate))?\s+(?:\w+\s+){0,3}?${INSTRUMENT}\b|\b${INSTRUMENT}[^.]{0,60}\b(?:may|shall|will)\s+not\s+be\s+assigned|\btransfer\s+${INSTRUMENT}\b`,
+  String.raw`\bassign(?:\s+or\s+(?:transfer|delegate))?\s+(?:\w+\s+){0,3}?${INSTRUMENT}\b|\bassign(?:\s+or\s+transfer)?\s+(?:any\s+of\s+)?(?:its|their|his|her|your|any)\s+rights(?:\s+(?:or|and)\s+(?:obligations|duties|interests?))?\s+(?:under|in)\s+${INSTRUMENT}\b|\b${INSTRUMENT}[^.]{0,60}\b(?:may|shall|will)\s+not\s+be\s+assigned|\btransfer\s+${INSTRUMENT}\b`,
   "i",
 );
 /** A sentence that RESTRICTS assignment — the general rule, not a one-sided permission. */
