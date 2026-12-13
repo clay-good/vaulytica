@@ -370,6 +370,12 @@ export async function analyzeFile(
       bytes: toArrayBuffer(bytes),
       source: containerSource(path),
       text: flattenText(ingest.tree),
+      // The document's own parties, as the tab passes them: without them
+      // HANDOFF-004 cannot tell a prior client's name in the metadata from
+      // one of this deal's parties, and never raises the cross-matter leak.
+      parties: extractAll(ingest.tree, { jurisdictionLookup: resolveJurisdictionId }).parties.map(
+        (p) => p.name,
+      ),
       playbookId: result.playbook_id,
       ...(opts.secExhibit ? { secExhibit: true } : {}),
     });

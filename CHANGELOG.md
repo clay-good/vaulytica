@@ -136,6 +136,13 @@ All notable changes to this project will be documented in this file. Format adap
   folds move no finding.
 
 ### Fixed
+- **`--delivery` on the command line and the API now catches a prior
+  client's name left in the file's metadata.** HANDOFF-004 raises a critical
+  when the Word "Company" or template field names an entity that is not one of
+  the document's parties. It needs the party list to tell the two apart, and
+  only the tab passed it, so on the command line the leak read as ordinary
+  metadata at `warning`. `analyzeFile` now passes the parties it extracts.
+  Guarded by `cli-delivery-cross-matter.test.ts`, which fails without the fix.
 - **A rule can be signed in the legal-basis ledger against its own
   citation.** The ledger check required every authority to pin to a DKB
   node, and only 32 of 1,945 rules cite one; it now also accepts the signed
