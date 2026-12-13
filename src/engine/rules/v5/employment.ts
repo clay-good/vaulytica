@@ -208,6 +208,7 @@ const COMMISSION = pack("commission-plan", C, [
   },
   {
     id: "EMP-113",
+    ver: "1.1.0",
     name: "Recoverable versus non-recoverable draw",
     cite: agency(
       "US Department of Labor",
@@ -215,7 +216,7 @@ const COMMISSION = pack("commission-plan", C, [
       "https://www.dol.gov/agencies/whd/field-operations-handbook",
     ),
     pat: [
-      /draw/i,
+      /\bdraw/i,
       /(recoverable|non-?recoverable|advance\s+against|repay|offset\s+against\s+future)/i,
     ],
     why: "A recoverable draw is an advance the employee may owe back; a non-recoverable draw is a guaranteed minimum. Recovering a draw cannot take pay below minimum wage for the workweek.",
@@ -321,10 +322,11 @@ const RELOCATION = pack("relocation-agreement", C, [
   },
   {
     id: "EMP-121",
+    ver: "1.1.0",
     name: "Repayment trigger and proration schedule",
     cite: practice("relocation-repayment", "repayment obligations in relocation agreements"),
     pat: [
-      /repay/i,
+      /\brepay/i,
       /(voluntar(y|ily)\s+(resign|terminate)|within\s+(twelve|12|24|twenty-?four)\s+months|prorat|declining\s+(balance|schedule))/i,
     ],
     all: true,

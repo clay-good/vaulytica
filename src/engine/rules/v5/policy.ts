@@ -275,13 +275,14 @@ const EXPORT = pack("export-control-policy", C, [
   },
   {
     id: "POL-118",
+    ver: "1.1.0",
     name: "Training and audit cadence",
     cite: agency(
       "Bureau of Industry and Security",
       "Export Compliance Program guidelines — training and audits",
       "https://www.bis.gov/",
     ),
-    pat: [/train/i, /(audit|assessment|annual|periodic|refresher)/i],
+    pat: [/\btrain/i, /(audit|assessment|annual|periodic|refresher)/i],
     why: "BIS and OFAC both weight training and periodic audits in their penalty guidelines. They are among the cheapest mitigating factors an organization can document.",
     fix: "State who receives training, its frequency and content, and the internal audit or assessment cadence with reporting to management.",
   },

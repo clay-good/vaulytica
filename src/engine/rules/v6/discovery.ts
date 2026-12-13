@@ -533,11 +533,11 @@ const PRIV_LOG = pack("privilege-log", C, [
     // dated none. The month-name forms ("March 3, 2025", "3 March 2025") are
     // added, anchored by the four-digit year so a bare "Exhibit 5" is not a
     // date.
-    ver: "1.0.1",
+    ver: "1.1.0",
     name: "Date of each document",
     cite: frcp("26(b)(5)(A)(ii)", "describing the documents"),
     pat: [
-      /date/i,
+      /\bdated?\b/i,
       /\d{4}-\d{2}-\d{2}|\d{1,2}\/\d{1,2}\/\d{2,4}|\b[A-Za-z]{3,}\.?\s+\d{1,2},?\s+\d{4}\b|\b\d{1,2}\s+[A-Za-z]{3,}\.?\s+\d{4}\b|document\s+date|created/i,
     ],
     all: true,

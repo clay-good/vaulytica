@@ -455,13 +455,14 @@ const DACA = pack("deposit-account-control-agreement", C, [
   },
   {
     id: "BNK-131",
+    ver: "1.1.0",
     name: "Termination and successor-bank provisions",
     cite: practice(
       "daca-termination",
       "termination and successor arrangements in control agreements",
     ),
     pat: [
-      /terminat/i,
+      /\bterminat/i,
       /((?<!\d)\d+\s*\)?\s*days['’]?\s+(prior\s+)?(written\s+)?notice|successor|transfer\s+the\s+account|closes?\s+the\s+account)/i,
     ],
     why: "If the bank can resign or close the account on short notice, the secured party can lose perfection between the notice and the replacement account's DACA.",

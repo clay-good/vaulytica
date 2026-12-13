@@ -340,6 +340,7 @@ const PSA_RULES: Rule[] = [
   }),
   presence({
     id: "RE-010",
+    version: "1.1.0",
     name: "Purchase price and earnest money",
     description: "PSA must state purchase price and earnest-money deposit.",
     citation: rePractice(
@@ -354,7 +355,7 @@ const PSA_RULES: Rule[] = [
       "Earnest-money structure (refundable vs non-refundable, escrow, hard / soft) is central to PSA economics.",
     recommendation:
       "Add 'Purchase Price' and 'Earnest Money' specifying amount, escrow, refundable / hard-money tiers.",
-    present_patterns: [/purchase\s+price/i, /earnest\s+money/i, /deposit/i],
+    present_patterns: [/purchase\s+price/i, /earnest\s+money/i, /\bdeposit(?!ion)/i],
   }),
   presence({
     id: "RE-011",
@@ -990,7 +991,7 @@ const CCR_RULES: Rule[] = [
   }),
   presence({
     id: "RE-039",
-    version: "1.2.0",
+    version: "1.3.0",
     name: "Dispute resolution / enforcement",
     description: "CC&Rs should specify dispute resolution / enforcement procedure.",
     citation: hoaStatutes(),
@@ -1004,7 +1005,7 @@ const CCR_RULES: Rule[] = [
     present_patterns: [
       /dispute\s+resolution/i,
       /(alternative\s+dispute\s+resolution|adr)/i,
-      /mediation/i,
+      /\bmediation/i,
       // The rule covers ENFORCEMENT too (per its title): a CC&R's "Enforcement"
       // section — "the Association or any owner may enforce these covenants by
       // any proceeding at law or in equity" — is the dispute mechanism here,

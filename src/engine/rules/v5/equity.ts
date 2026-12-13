@@ -241,9 +241,10 @@ const PROFITS_INTEREST = pack("profits-interest-award", C, [
   },
   {
     id: "EQT-117",
+    ver: "1.1.0",
     name: "Vesting, forfeiture, and repurchase",
     cite: practice("profits-interest-vesting", "vesting and forfeiture of profits interests"),
-    pat: [/vest/i, /(forfeit|repurchase|call\s+right|unvested\s+units)/i],
+    pat: [/\bvest/i, /(forfeit|repurchase|call\s+right|unvested\s+units)/i],
     why: "Forfeiture of a partnership interest raises allocation questions the operating agreement must handle (forfeiture allocations and capital-account restoration), which a bare stock-style vesting schedule does not address.",
     fix: "State the vesting schedule, what happens to unvested and vested units on termination, and the repurchase right with its price and payment terms.",
   },

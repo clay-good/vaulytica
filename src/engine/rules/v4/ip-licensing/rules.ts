@@ -500,6 +500,7 @@ const TM_LICENSE_RULES: Rule[] = [
   }),
   presence({
     id: "IPL-018",
+    version: "1.1.0",
     name: "Termination — quality / non-payment / change-of-control",
     description:
       "Trademark license must include termination rights tied to quality breach / non-payment / CoC.",
@@ -516,7 +517,7 @@ const TM_LICENSE_RULES: Rule[] = [
     recommendation:
       "Add 'Termination' covering quality breach (after cure), non-payment, change of control, and insolvency; include a 90-day sell-off period for existing inventory.",
     present_patterns: [
-      /termination/i,
+      /\btermination/i,
       /(non.?payment|change\s+of\s+control|insolvenc|sell.?off|phase.?out)/i,
     ],
     default_severity: "warning",

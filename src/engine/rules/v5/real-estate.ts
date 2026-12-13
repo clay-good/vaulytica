@@ -234,13 +234,14 @@ const PROPERTY_MGMT = pack("property-management-agreement", C, [
   },
   {
     id: "RE-117",
+    ver: "1.1.0",
     name: "Termination rights and transition of records",
     cite: practice(
       "pma-termination",
       "termination and transition obligations in property management",
     ),
     pat: [
-      /terminat/i,
+      /\bterminat/i,
       /(deliver|turn\s+over|transition|records|keys|tenant\s+files|final\s+accounting)/i,
     ],
     why: "The value in a management relationship is the records — leases, tenant ledgers, vendor contracts, deposits. A termination clause that does not compel their delivery leaves the owner unable to operate.",

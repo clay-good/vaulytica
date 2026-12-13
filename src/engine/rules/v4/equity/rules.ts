@@ -710,6 +710,7 @@ const RSU_RULES: Rule[] = [
   }),
   presence({
     id: "EQT-030",
+    version: "1.1.0",
     name: "Vesting schedule for RSUs",
     description: "Standard 4-year vesting / 1-year cliff or similar.",
     citation: eqtPractice(
@@ -722,7 +723,7 @@ const RSU_RULES: Rule[] = [
     missing_description: "No RSU vesting-schedule clause was found.",
     explanation: "RSU vesting controls when settlement (and taxation) occurs.",
     recommendation: "Add 'Vesting' with cliff and tail; reference the plan.",
-    present_patterns: [/vesting/i, /cliff/i],
+    present_patterns: [/\bvesting/i, /cliff/i],
   }),
   presence({
     id: "EQT-031",
@@ -847,6 +848,7 @@ const RSPA_RULES: Rule[] = [
   }),
   presence({
     id: "EQT-037",
+    version: "1.1.0",
     name: "Vesting / repurchase right",
     description: "RSPA must specify vesting schedule and corresponding repurchase right.",
     citation: dgcl("202"),
@@ -857,7 +859,7 @@ const RSPA_RULES: Rule[] = [
       "Standard pattern: 4-year vesting with 1-year cliff, and the company has the right to repurchase unvested shares at original cost on termination.",
     recommendation:
       "Add 'Vesting' and 'Repurchase Right' covering company's right to repurchase unvested shares on termination.",
-    present_patterns: [/vesting/i, /repurchase\s+right/i, /unvested\s+shares/i],
+    present_patterns: [/\bvesting/i, /repurchase\s+right/i, /unvested\s+shares/i],
   }),
   presence({
     id: "EQT-038",

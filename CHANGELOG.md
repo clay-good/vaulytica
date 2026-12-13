@@ -110,6 +110,20 @@ All notable changes to this project will be documented in this file. Format adap
   folds move no finding.
 
 ### Fixed
+- **A bare stem is no longer satisfied by a word that contains it.** After
+  RE-106's "attorn" was found inside "attorneys", a sweep of every bare-stem
+  presence pattern against the corpus vocabulary found twenty more that an
+  unrelated word could satisfy: "venue" in "revenue" (PLDG-003), "jury" in
+  "injury" (PLDG-008), "date" in "update" (DISC-027, HC-018, INS-024),
+  "reserve" in "preserve" (GOV-125), "terminat" in "determination" (RE-117,
+  HC-107, HC-126, BNK-131, IPL-018, CON-007), "draw" in "withdraw"
+  (EMP-113), "repay" in "prepayment" (EMP-121), "train" in "constraint"
+  (POL-118), "vest" in "investor" (EQT-117, EMP-012, EQT-030, EQT-037),
+  "mediation" in "remediation" (RE-039) and "deposit" in "deposition"
+  (RE-010). Each now starts at a word boundary. No specimen moved, so a new
+  guard, `stem-inside-word.test.ts`, holds the line statically; the prefix
+  compounds that remain ("unaudited", "subcontractor") are declared there.
+
 - **RE-106 (1.1.0): an attorney is not an attornment.** The sublease
   attornment check matched a bare "attorn" stem, so "reasonable attorneys'
   fees", which every sublease indemnity names, satisfied it, and both

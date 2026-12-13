@@ -101,13 +101,14 @@ const PHYSICIAN = pack("physician-employment-agreement", C, [
   },
   {
     id: "HC-107",
+    ver: "1.1.0",
     name: "Termination, cure, and licensure triggers",
     cite: practice(
       "physician-termination",
       "termination triggers in physician employment agreements",
     ),
     pat: [
-      /terminat/i,
+      /\bterminat/i,
       /(licen[cs](e|ure)|dea|exclusion|medicare|for\s+cause|cure\s+period|without\s+cause\s+upon)/i,
     ],
     why: "Exclusion from federal health care programs, license action, or DEA loss make continued employment unlawful, so immediate-termination triggers are necessary — but they must be distinguished from ordinary cause with a cure period.",
@@ -446,11 +447,11 @@ const PAYER = pack("payer-provider-agreement", C, [
   },
   {
     id: "HC-126",
-    ver: "1.1.0",
+    ver: "1.2.0",
     name: "Termination notice and continuity of care",
     cite: usc("42", "300gg-113", "No Surprises Act — continuity of care"),
     pat: [
-      /terminat/i,
+      /\bterminat/i,
       new RegExp(
         String.raw`(continuity\s+of\s+care|transition(al)?\s+care|continuing\s+care\s+patient|${PERIOD_COUNT}\s*(?:calendar\s+)?days['’]?\s+notice|90\s*\)?\s*days)`,
         "i",

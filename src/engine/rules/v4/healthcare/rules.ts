@@ -392,6 +392,7 @@ const PHI_AUTHORIZATION_RULES: Rule[] = [
   }),
   presence({
     id: "HC-018",
+    version: "1.1.0",
     name: "Signature + date + authority (if not the individual)",
     description:
       "Authorization must be signed and dated by the individual or by a personal representative with authority recital.",
@@ -405,7 +406,7 @@ const PHI_AUTHORIZATION_RULES: Rule[] = [
       "Add signature line, date line, and (if signed by a representative) a description of the representative's authority (parent, guardian, power of attorney).",
     present_patterns: [
       /(signature|signed\s+by)/i,
-      /(date)/i,
+      /(\bdated?\b)/i,
       /(personal\s+representative|parent|guardian|power\s+of\s+attorney|authority)/i,
     ],
   }),

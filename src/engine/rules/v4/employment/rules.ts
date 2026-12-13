@@ -294,6 +294,7 @@ const OFFER_LETTER_RULES: Rule[] = [
   }),
   presence({
     id: "EMP-012",
+    version: "1.1.0",
     name: "Equity grant outline (if offered)",
     description:
       "Offer letter offering equity should outline the grant (number / share class / vesting).",
@@ -311,7 +312,7 @@ const OFFER_LETTER_RULES: Rule[] = [
       "Add 'Equity Grant' outlining number of shares, class, and vesting subject to board approval and plan terms.",
     present_patterns: [
       /(stock\s+option|option\s+grant|rsu|restricted\s+stock\s+unit|equity\s+grant)/i,
-      /vesting/i,
+      /\bvesting/i,
     ],
     default_severity: "warning",
   }),

@@ -346,10 +346,10 @@ const DISSOLUTION = pack("dissolution-plan", C, [
     // Also accepts the HYPHENATED spelling of the compound this rule's own
     // name hyphenates — the ordinary spelling when it is used as an
     // adjective (`v5/title-vacuity.test.ts`).
-    ver: "1.1.0",
+    ver: "1.2.0",
     name: "Contingent-liability reserve",
     cite: practice("dissolution-reserve", "reserves for contingent liabilities in winding up"),
-    pat: [/reserve/i, /(contingent[-\s]+(liabilit|claim)|unknown\s+liabilit|holdback)/i],
+    pat: [/\breserve/i, /(contingent[-\s]+(liabilit|claim)|unknown\s+liabilit|holdback)/i],
     why: "Distributing without an adequate reserve exposes directors and receiving shareholders to clawback for the amount distributed. The reserve is the directors' principal protection.",
     fix: "State the amount and basis of the reserve for contingent and unknown liabilities and the conditions on which the remainder is released.",
   },

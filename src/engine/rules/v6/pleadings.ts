@@ -70,11 +70,11 @@ const COMPLAINT = pack("complaint", C, [
     // complaint pleads "Venue is proper in Cook County under 735 ILCS
     // 5/2-101 because the transaction … occurred in substantial part in this
     // county", which names neither § 1391 nor a "district".
-    ver: "1.0.1",
+    ver: "1.1.0",
     name: "Venue allegation",
     cite: frcp("12(b)(3)", "defenses — improper venue"),
     pat: [
-      /venue/i,
+      /\bvenue\b/i,
       /(28\s+u\.?s\.?c\.?\s*§?\s*1391|proper\s+in\s+this\s+district|venue\s+(?:is|lies|is\s+properly\s+laid)\s+(?:proper\s+)?in\s+\S|substantial\s+part\s+of\s+the\s+(?:events|transaction)|resides\s+in\s+this)/i,
     ],
     all: true,
@@ -153,9 +153,10 @@ const COMPLAINT = pack("complaint", C, [
   },
   {
     id: "PLDG-008",
+    ver: "1.1.0",
     name: "Jury demand where a jury is wanted",
     cite: frcp("38(b)", "right to a jury trial — demand"),
-    pat: [/jury/i, /(demand|trial\s+by\s+jury|hereby\s+demands?)/i],
+    pat: [/\bjury\b/i, /(demand|trial\s+by\s+jury|hereby\s+demands?)/i],
     all: true,
     why: "Rule 38(b) requires a written jury demand served no later than 14 days after the last pleading directed to the issue; failing to serve it waives the jury trial under Rule 38(d). It is the easiest right in civil procedure to lose by omission.",
     fix: "Add a jury demand on the face of the complaint (and note it in the caption where local rules require), or record the deliberate decision to try the case to the bench.",

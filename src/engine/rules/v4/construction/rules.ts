@@ -160,6 +160,7 @@ const CONSTRUCTION_CONTRACT_RULES: Rule[] = [
   }),
   presence({
     id: "CON-007",
+    version: "1.1.0",
     name: "Termination — convenience + cause",
     description: "Contract must include termination for cause AND termination for convenience.",
     citation: aia("A201", "Termination of the Contract"),
@@ -171,7 +172,7 @@ const CONSTRUCTION_CONTRACT_RULES: Rule[] = [
       "AIA A201 § 14 provides for termination by the owner for convenience and by either party for cause. Termination provisions drive both early-exit and dispute-resolution mechanics.",
     recommendation:
       "Add 'Termination for Cause' (with cure) and 'Termination for Convenience' (with overhead / profit on completed work).",
-    present_patterns: [/termination/i, /(for\s+cause|for\s+convenience|notice\s+to\s+cure)/i],
+    present_patterns: [/\btermination/i, /(for\s+cause|for\s+convenience|notice\s+to\s+cure)/i],
     default_severity: "warning",
   }),
 ];
