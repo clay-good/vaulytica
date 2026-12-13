@@ -195,7 +195,7 @@ describe.skipIf(!RUN)("v3 bundle-size guard", () => {
 /** v4 bundle-size guard (spec-v4 §17). */
 describe.skipIf(!RUN)("v4 bundle-size guard", () => {
   /** v4 incremental budget over v3: +300 KB compressed. */
-  // 1,195 KB ceiling = v2 baseline 165 + v3 705 + v4 300 + waves 4–5 20 + tab pickers 5. The comment used to
+  // 1,200 KB ceiling = v2 baseline 165 + v3 705 + v4 300 + waves 4–5 20 + tab pickers 5 + rule boundaries 5. The comment used to
   // say 1065, from back when the v3 budget was +600; the v3 raises to +705 left
   // it stale, and docs/bundle-splitting.md quoted the stale figure.
   //
@@ -214,8 +214,18 @@ describe.skipIf(!RUN)("v4 bundle-size guard", () => {
   // Their markup is static HTML and their data was already in the lazy chunks,
   // so what is left is listeners, re-exports and renderers.
   const TAB_PICKERS_GZIPPED_KB = 5;
+  // +5 KB (2026-12-13) for word boundaries on ~600 rule patterns, so "venue"
+  // stops matching inside "revenue" and "ucc" inside "successor"
+  // (`stem-inside-word.test.ts`). CI measured 1195.04 KB at `fbef4bf9cc`, the
+  // first of three such commits, against a 1195 KB ceiling. Every byte is in
+  // the lazily loaded rule chunks; the eager entry is unchanged.
+  const RULE_BOUNDARIES_GZIPPED_KB = 5;
   const V4_BUDGET_GZIPPED_KB =
-    V3_BUDGET_GZIPPED_KB + 300 + WAVE_4_5_GZIPPED_KB + TAB_PICKERS_GZIPPED_KB;
+    V3_BUDGET_GZIPPED_KB +
+    300 +
+    WAVE_4_5_GZIPPED_KB +
+    TAB_PICKERS_GZIPPED_KB +
+    RULE_BOUNDARIES_GZIPPED_KB;
 
   beforeAll(() => {
     // Wait for build artifacts. The v3 block's beforeAll (and the SRI test)
@@ -272,7 +282,7 @@ describe.skipIf(!RUN)("v4 bundle-size guard", () => {
     const breakdown = files.map((f) => `${f.name}: ${f.size.toFixed(2)} KB`).join("\n  ");
     expect(
       total,
-      `total gzipped JS ${total.toFixed(2)} KB exceeds the ${V4_BUDGET_GZIPPED_KB} KB ceiling (v2 ${V2_BASELINE_GZIPPED_KB} KB + v3 705 KB + v4 300 KB + waves 4–5 ${WAVE_4_5_GZIPPED_KB} KB + tab pickers ${TAB_PICKERS_GZIPPED_KB} KB). Breakdown:\n  ${breakdown}`,
+      `total gzipped JS ${total.toFixed(2)} KB exceeds the ${V4_BUDGET_GZIPPED_KB} KB ceiling (v2 ${V2_BASELINE_GZIPPED_KB} KB + v3 705 KB + v4 300 KB + waves 4–5 ${WAVE_4_5_GZIPPED_KB} KB + tab pickers ${TAB_PICKERS_GZIPPED_KB} KB + rule boundaries ${RULE_BOUNDARIES_GZIPPED_KB} KB). Breakdown:\n  ${breakdown}`,
     ).toBeLessThan(V4_BUDGET_GZIPPED_KB);
   });
 

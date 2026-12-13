@@ -42,7 +42,7 @@ Because nothing about execution changes, the `result_hash` of every report is by
 [`tests/integration/bundle-size.test.ts`](../tests/integration/bundle-size.test.ts) enforces the budgets a chunking change must respect:
 
 - The eager `main-*.js` entry stays under **32 KB gzipped** (first-paint cost; tightened from 50 to 30 in 9.569.0, raised to 32 with the measurement for the tab's court picker).
-- Total gzipped JS stays under the **1,195 KB** ceiling (v2 baseline 165 + v3 705 + v4 300 + waves 4–5 20 + the tab's court and deadline pickers 5, nearly all of it lazily loaded).
+- Total gzipped JS stays under the **1,200 KB** ceiling (v2 baseline 165 + v3 705 + v4 300 + waves 4–5 20 + the tab's court and deadline pickers 5 + word boundaries on ~600 rule patterns 5, nearly all of it lazily loaded).
 - Any chunk over **600 KB raw** must match the allow-list (`vendor-mammoth`, `vendor-pdfjs`, `vendor-docx`, `vendor-v4-*`, `pipeline-*`). After this split every chunk is under 600 KB, so the allow-list is currently slack — keep it rather than tighten it, so a future regression surfaces as an explicit decision.
 - v4 rule chunks (`v4-*` / `vendor-v4-*`) must be separate files, never inlined into the eager entry.
 
