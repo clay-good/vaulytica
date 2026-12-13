@@ -1373,6 +1373,32 @@ describe("extractObligations — a website development agreement", () => {
     );
   });
 
+  it("ends any trigger where a second duty begins, with or without a comma", () => {
+    // A "when" condition, not a deadline: without the comma before "and" the
+    // covenant was filed as part of the condition, and with it, as a duty.
+    for (const comma of [",", ""]) {
+      const [o] = rows(
+        `Supplier shall notify Client in writing when cumulative fees reach eighty percent (80%) of the not-to-exceed amount${comma} and shall not exceed it without Client's prior written approval.`,
+      );
+      expect(o!.trigger).toBe(
+        "when cumulative fees reach eighty percent (80%) of the not-to-exceed amount",
+      );
+      expect(o!.action).toContain("shall not exceed it without Client's prior written approval");
+    }
+  });
+
+  it("splits at a bare 'and' before a pronoun subject, as it does after a comma", () => {
+    for (const comma of [",", ""]) {
+      const found = rows(
+        `You may not give or accept cash or a cash equivalent${comma} and you may not give anything of value to a government official.`,
+      );
+      expect(found.map((o) => o.action)).toEqual([
+        "give or accept cash or a cash equivalent",
+        "give anything of value to a government official",
+      ]);
+    }
+  });
+
   it("keeps a modal inside a condition with the condition", () => {
     // Only a deadline is cut: "may" in a fronted condition states when the duty
     // arises, and stays there.

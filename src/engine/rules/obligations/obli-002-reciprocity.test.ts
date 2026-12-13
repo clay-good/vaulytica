@@ -157,6 +157,19 @@ describe("OBLI-002 — negated noun lists", () => {
     ).toBeNull();
   });
 
+  it("reads 'each' with its noun left out as mutual", () => {
+    // "Each party represents …, and each shall indemnify the other": the same
+    // reciprocal subject, elided. A purchase agreement with a mutual broker
+    // indemnity was told only Buyer bears indemnification.
+    const obligations = [
+      { obligor: "Customer", action: "indemnify Vendor against claims arising from its entry" },
+      { obligor: "each", action: "indemnify the other against claims by any other broker" },
+    ];
+    expect(obli002.check(ctxWith(PARTIES, obligations))).toBeNull();
+    // Without the mutual one, the one-sided indemnity is still reported.
+    expect(obli002.check(ctxWith(PARTIES, obligations.slice(0, 1)))).not.toBeNull();
+  });
+
   it("does not over-suppress: a warranty across a verb from a 'no' still counts", () => {
     // "…deliver the goods with no delay, AND warrant that they conform" — the
     // "no" governs "delay", not the later verb "warrant". The negated-list guard

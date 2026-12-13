@@ -167,14 +167,22 @@ function invertNegation(cl: { subject: string; predicate: string; modal: string 
  * action, where the second deliverable is named.
  */
 function endAtSecondDeadline(trigger: string | undefined): string | undefined {
-  if (!trigger || !/^within\b/i.test(trigger)) return trigger;
-  const m = /\s+and\s+(?=(?:a|an|the|each|all|any|its|their)\s[^,;.]*?\bwithin\b)/i.exec(trigger);
-  if (m) return trigger.slice(0, m.index);
+  if (!trigger) return trigger;
+  if (/^within\b/i.test(trigger)) {
+    const m = /\s+and\s+(?=(?:a|an|the|each|all|any|its|their)\s[^,;.]*?\bwithin\b)/i.exec(trigger);
+    if (m) return trigger.slice(0, m.index);
+  }
   // …and where a second DUTY begins, its subject left out because it is the
   // same party: "Licensee shall cure the defect within thirty (30) days and
   // shall not ship non-conforming Licensed Products". The deadline ran to the
   // end of the clause, so the second duty sat in the trigger column, and the
   // negative covenant it states was missing from the ledger and from OBLI-005.
+  //
+  // Every trigger, not only a deadline: "shall notify Client WHEN cumulative
+  // fees reach 80% of the not-to-exceed amount and shall not exceed it"
+  // filed the covenant as part of the condition. With a comma before "and"
+  // the same sentence kept it, so dropping a comma (a notation fold, found
+  // by rewriting the corpus) lost a negative covenant on 8 specimens.
   const duty = /\s+and\s+(?=(?:shall|will|must|may|agrees\s+to)\s+(?:not\s+)?[a-z])/i.exec(trigger);
   return duty ? trigger.slice(0, duty.index) : trigger;
 }
@@ -646,8 +654,14 @@ function protasisObligor(
 const PROTASIS =
   /^\s*(?:(?:\d+(?:\.\d+)+\.?|\d+\.|\([a-z0-9]{1,4}\))\s+)?(?:if|when|unless|should|in\s+the\s+event|where)\b[^.;]{3,200}?,\s/i;
 
+// A personal pronoun opens a clause as surely as a name: "You may not give or
+// accept cash or a cash equivalent and you may not give anything of value to
+// a government official" was one covenant, not two. With a comma before
+// "and" the same sentence split, so dropping a serial comma (a notation fold
+// over the corpus) merged a code of conduct's covenants. So does a possessive
+// before the name ("and its Affiliates shall").
 const BARE_AND_NAMED_SUBJECT =
-  /\s+and\s+(?=(?:the\s+|each\s+|either\s+)?[A-Z][\w'’-]*(?:\s+[A-Z][\w'’-]*){0,3}\s*$)/;
+  /\s+and\s+(?=(?:(?:(?:the|each|either|its|their|our|your|my)\s+)?[A-Z][\w'’-]*(?:\s+[A-Z][\w'’-]*){0,3}|(?:you|we|they|he|she|it))\s*$)/;
 
 function splitModalClauses(
   sentence: string,

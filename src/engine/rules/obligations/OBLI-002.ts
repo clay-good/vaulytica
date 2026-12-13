@@ -84,6 +84,14 @@ const RECIPROCAL_ROLES = new Set([
   "either party",
   "both parties",
   "the parties",
+  // The same subject with its noun left out, as a sentence that has just
+  // named the parties writes it: "Each party represents that it has dealt
+  // with no broker …, and EACH shall indemnify the other". Read as a stranger,
+  // the mutual broker indemnity did not count, and a purchase agreement was
+  // told only Buyer bears indemnification.
+  "each",
+  "either",
+  "both",
 ]);
 
 /**
@@ -112,7 +120,7 @@ function statedMutually(ctx: RuleContext, pattern: RegExp): boolean {
 /** OBLI-002 — Reciprocity asymmetry (info). */
 export const rule: Rule = {
   id: "OBLI-002",
-  version: "1.9.0",
+  version: "1.10.0",
   name: "Reciprocity asymmetry",
   category: "obligations",
   default_severity: "info",

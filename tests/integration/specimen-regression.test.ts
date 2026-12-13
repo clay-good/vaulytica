@@ -1898,13 +1898,14 @@ export const EXPECTED: Record<string, Expectation> = {
   // A commercial real estate purchase and sale agreement.
   "cre-psa.txt": {
     playbook: "real-estate-psa",
+    // OBLI-002 removed (1.10.0): "each shall indemnify the other" is the
+    // agreement's mutual broker indemnity, so indemnification is not Buyer's alone.
     findings: [
       "RE-013",
       "RE-016",
       "RISK-016",
       "STRUCT-018",
       "FIN-006",
-      "OBLI-002",
       "OBLI-005",
       "OBLI-006",
       "RISK-011",

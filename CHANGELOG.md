@@ -110,6 +110,18 @@ All notable changes to this project will be documented in this file. Format adap
   folds move no finding.
 
 ### Fixed
+- **A dropped comma no longer drops a covenant.** Rewriting the corpus with
+  ", and" → " and" (and ", or" → " or") moved findings on 10 specimens. Two
+  extractor seams, both fixed with no finding change on the unrewritten
+  corpus: a second duty after a "when"/"if" condition ("…when fees reach 80%
+  of the cap and shall not exceed it") was filed inside the condition, since
+  only a "within" deadline was cut at a second duty; and a bare "and" before
+  a pronoun ("…cash equivalent and you may not give…") did not start a new
+  clause. Also OBLI-002 (1.10.0): "each shall indemnify the other", the
+  elliptical "each party", now counts as mutual, which removes a false "only
+  Buyer bears indemnification" on a purchase agreement with a mutual broker
+  indemnity.
+
 - **The results page's dates fold reads "Dates to verify (N)"**, as the
   results-page spec named it; it had shipped as "Dates", which did not say the
   dates are the reader's to check.
