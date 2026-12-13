@@ -1080,6 +1080,8 @@ describe("renderState", () => {
     expect(card.textContent).toMatch(/nothing flagged for review/);
     // The honest scope disclaimer is always shown.
     expect(card.textContent).toMatch(/does not read in-page Bates stamps/);
+    // Where the issues are as rows: the archive's CSV.
+    expect(card.textContent).toMatch(/production-qa\.csv in the everything archive/);
     document.body.removeChild(dz);
   });
 
