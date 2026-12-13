@@ -116,6 +116,14 @@ const EFFECT_OF_TERMINATION = new RegExp(
     // it — "This Agreement ends upon expiration of the Initial Term" defines a
     // term, it does not state what termination does.
     `|\\b${TERMINATION_TRIGGER}\\b${SAME_SENTENCE}{0,220}\\b(?:ends?|ended|expires?|lapses?|resumes?|is\\s+released|are\\s+released|becomes?\\s+(?:void|null))\\b` +
+    // A final PAYMENT, trigger first: "On termination you will be paid in lieu
+    // of accrued untaken holiday" is the effect clause of every English
+    // contract of employment. "pay" stays out of CONSEQUENCE, which is read in
+    // both orders (a failure-to-pay TRIGGER would read as an effect), so it is
+    // admitted only after "on termination" itself: "If Tenant remains in
+    // possession after EXPIRATION, Tenant shall pay holdover rent" is a
+    // holdover clause, not what the end of the lease does.
+    `|\\b(?:up)?on\\s+(?:the\\s+)?(?:(?:effective\\s+)?date\\s+of\\s+)?termination\\b${SAME_SENTENCE}{0,160}?\\b(?:be\\s+paid|shall\\s+pay|will\\s+pay|must\\s+pay|is\\s+payable|are\\s+payable|becomes?\\s+(?:due\\s+and\\s+)?payable)\\b` +
     `|\\b(?:${CONSEQUENCE})\\b${SAME_SENTENCE}{0,200}\\b${TERMINATION_TRIGGER}\\b` +
     // "AT the end of the Term, Lessee shall return the Equipment" is how an
     // equipment lease, a rental and many licences state their wind-down, and
@@ -258,7 +266,7 @@ const EFFECT_OF_TERMINATION = new RegExp(
 /** TERM-005 — Effect of termination clause present (warning). */
 export const rule: Rule = {
   id: "TERM-005",
-  version: "1.26.0",
+  version: "1.27.0",
   name: "Effect of termination clause",
   category: "termination",
   default_severity: "warning",

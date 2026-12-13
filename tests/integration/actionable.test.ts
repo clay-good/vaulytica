@@ -102,8 +102,10 @@ describe("actionable", { timeout: 600_000 }, () => {
     // 1597 → 1596 (950 → 949 actionable): STRUCT-005 no longer reads YOUR
     // as never used on requests-for-admission — '"YOU" and "YOUR" mean' now
     // defines both.
-    expect(all).toHaveLength(1596);
-    expect(tasks).toHaveLength(949);
+    // 1596 → 1595 (949 → 948 actionable): TERM-005 reads "On termination you will be paid in lieu of
+    // accrued untaken holiday" as the effect clause of the UK employment contract.
+    expect(all).toHaveLength(1595);
+    expect(tasks).toHaveLength(948);
     const silent = all.filter((f) => !isActionable(f) && f.severity !== "info");
     // The one non-info observation is a clause being present, not a gap.
     expect([...new Set(silent.map((f) => `${f.rule_id} ${f.title}`))]).toEqual([

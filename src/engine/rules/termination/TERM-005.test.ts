@@ -544,3 +544,32 @@ describe("TERM-005 — sections that continue to apply (1.25.0)", () => {
     ).not.toBeNull();
   });
 });
+
+describe("TERM-005 — a final payment stated after the termination trigger", () => {
+  const check = (...paras: string[]) =>
+    TERM_005.check(buildContext(["Termination", ...paras] as [string, ...string[]]));
+  it("reads the English employment contract's effect clause", () => {
+    expect(
+      check(
+        "Either party may terminate on three months' notice.",
+        "On termination you will be paid in lieu of accrued untaken holiday, and the Company may deduct the value of any holiday taken in excess of entitlement.",
+      ),
+    ).toBeNull();
+  });
+
+  it("does not read a holdover payment after expiration as an effect clause", () => {
+    expect(
+      check(
+        "If Tenant remains in possession after expiration, Tenant shall pay holdover rent equal to two hundred percent of the Base Rent.",
+      ),
+    ).not.toBeNull();
+  });
+
+  it("still reports a failure-to-pay trigger with no consequence", () => {
+    expect(
+      check(
+        "Either party may terminate this Agreement if the other fails to pay any amount when due.",
+      ),
+    ).not.toBeNull();
+  });
+});

@@ -110,6 +110,15 @@ All notable changes to this project will be documented in this file. Format adap
   folds move no finding.
 
 ### Fixed
+- **TERM-005 (1.27.0) reads a final payment as the effect of termination.**
+  "On termination you will be paid in lieu of accrued untaken holiday" is
+  the effect clause of an English contract of employment, and the specimen
+  was told it states nothing about what termination does. A payment after
+  the termination trigger now counts; a failure-to-pay TRIGGER with no
+  consequence still reports. The UK specimens were also checked for
+  currency: rewriting every "$" as "£" or "€" (with the currency words)
+  moves no finding.
+
 - **STRUCT-017 (1.3.0) reads the English execution clause.** A three-party
   English agreement whose guarantor never signed drew no finding when the
   blocks read "Signed by JANE MORGAN, director, for and on behalf of …",

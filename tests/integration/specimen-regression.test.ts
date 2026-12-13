@@ -3928,15 +3928,7 @@ export const EXPECTED: Record<string, Expectation> = {
   // own change; see the note on `uk-master-services-agreement.txt`.
   "uk-contract-of-employment.txt": {
     playbook: "employment-at-will-us",
-    findings: [
-      "IPDATA-001",
-      "IPDATA-007",
-      "TERM-005",
-      "OBLI-004",
-      "OBLI-005",
-      "OBLI-008",
-      "PERS-002",
-    ],
+    findings: ["IPDATA-001", "IPDATA-007", "OBLI-004", "OBLI-005", "OBLI-008", "PERS-002"],
   },
 
   // An ENGLISH-law master services agreement, and the first document in the
