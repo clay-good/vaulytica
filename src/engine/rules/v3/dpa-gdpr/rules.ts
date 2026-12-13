@@ -1225,6 +1225,7 @@ export const DPA_GDPR_RULES: Rule[] = [
   }),
   presence({
     id: "DPA-045",
+    version: "1.1.0",
     name: "Term and termination clauses",
     description: "DPA should state its term and termination conditions.",
     citation: "GDPR Art. 28(3)(g)",
@@ -1247,7 +1248,7 @@ export const DPA_GDPR_RULES: Rule[] = [
     // `dpa-defined-term.txt`.
     present_patterns: [
       new RegExp(
-        `(term\\s+of\\s+(?:this\\s+)?(?:${INSTRUMENT_NOUN_I})|initial\\s+term|termination|terminate)`,
+        `\\b(term\\s+of\\s+(?:this\\s+)?(?:${INSTRUMENT_NOUN_I})|initial\\s+term|termination|terminate)`,
         "i",
       ),
     ],

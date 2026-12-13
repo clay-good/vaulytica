@@ -119,6 +119,12 @@ All notable changes to this project will be documented in this file. Format adap
   "pre-production"). INS-005, INS-007 and INS-011 read an
   edition from the date an ISO form number ends in ("CG 20 10 04 13"),
   rather than from "ed" inside "insured".
+- **A keyword inside an alternation starts at a word.** A runtime scan of
+  every pattern the analyzer executes (secondary readings included) found
+  two the source-level guard could not see: ADDENDA-006 read "SAST" inside
+  "disaster", so a disaster-recovery clause passed for secure-development
+  testing; DPA-045, built from a template string, read "termination"
+  inside "determination".
 - **No pattern starts a match inside a word.** Running every letter-led
   pattern under `src/engine/rules` against the corpus found 459 that
   could, across 406 rules. Among them: "ucc" inside "successor" (a UCC

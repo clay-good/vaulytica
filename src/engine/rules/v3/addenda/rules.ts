@@ -251,7 +251,7 @@ export const ADDENDA_RULES: Rule[] = [
   }),
   presenceSec({
     id: "ADDENDA-006",
-    version: "1.1.0",
+    version: "1.2.0",
     name: "Secure-development-lifecycle reference",
     description:
       "Vendor Security Addendum should reference a secure-development-lifecycle (SDLC) program.",
@@ -264,7 +264,7 @@ export const ADDENDA_RULES: Rule[] = [
     recommendation:
       "Reference: e.g., 'Vendor maintains a secure-development-lifecycle program including SAST, DAST, and peer code review prior to production deployment.'",
     present_patterns: [
-      /(secure[- ]development\s+lifecycle|\bSDLC\b|SAST|DAST|secure\s+coding\s+(?:standards|practices)|code\s+review)/i,
+      /(secure[- ]development\s+lifecycle|\bSDLC\b|\bSAST\b|\bDAST\b|secure\s+coding\s+(?:standards|practices)|code\s+review)/i,
       // SAST / DAST are routinely spelled out ("static / dynamic application
       // security testing"), and SDLC programs are described with adjacent
       // controls the abbreviation list missed: software composition analysis,

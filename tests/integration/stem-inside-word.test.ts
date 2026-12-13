@@ -32,6 +32,8 @@ import { readFileSync, readdirSync } from "node:fs";
 import { join, relative } from "node:path";
 import { describe, expect, it } from "vitest";
 import { recognizerSources, sourceFiles } from "./_recognizer-sources.js";
+import { buildContext } from "../../src/engine/_test-fixtures.js";
+import { V3_RULES } from "../../src/engine/rules/v3/index.js";
 
 const DIR = join(process.cwd(), "tests", "fixtures", "specimens");
 
@@ -174,3 +176,27 @@ function opensOnLetter(src: string): boolean {
     return false;
   });
 }
+
+describe("a keyword in the middle of an alternation starts at a word too", () => {
+  const run = (id: string, text: string) => {
+    const r = V3_RULES.find((x) => x.id === id);
+    if (!r) throw new Error(`no rule ${id}`);
+    const ctx = buildContext(["Addendum", text]);
+    const pb = r.applies_to_playbooks?.[0];
+    return r.check(pb ? { ...ctx, playbook: { id: pb, version: "1.0.0" } } : ctx);
+  };
+
+  it("ADDENDA-006 does not read SAST inside 'disaster'", () => {
+    expect(run("ADDENDA-006", "Vendor shall maintain a disaster recovery plan.")).not.toBeNull();
+    expect(run("ADDENDA-006", "Vendor shall run SAST scans on every release.")).toBeNull();
+  });
+
+  it("DPA-045 does not read 'termination' inside 'determination'", () => {
+    expect(
+      run("DPA-045", "Processor shall follow the Controller's determination of the purposes."),
+    ).not.toBeNull();
+    expect(
+      run("DPA-045", "Upon termination, Processor shall delete all Personal Data."),
+    ).toBeNull();
+  });
+});
