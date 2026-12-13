@@ -2988,3 +2988,17 @@ describe("extractDefinitions — a two-column signature row with different label
     expect(map.entries.map((e) => e.term)).not.toContain("Chief Executive Officer Date");
   });
 });
+
+describe("extractDefinitions — a legal name's suffix is not part of the label after it", () => {
+  it('reads "Plan Year:" after a company line with no closing period', () => {
+    const tree = buildTree([
+      "FY2027 Sales Commission Plan",
+      "Halbrook Robotics, Inc Plan Year: February 1, 2026 through January 31, 2027 Participant: Enterprise Account Executive",
+      "Only the first twelve months of contract value is commissionable in the Plan Year in which the order is booked.",
+      "The remaining years are credited in the Plan Year in which each anniversary invoice is paid.",
+    ]);
+    const d = extractDefinitions(tree);
+    expect(d.entries.map((e) => e.term)).toContain("Plan Year");
+    expect(d.entries.map((e) => e.term)).not.toContain("Inc Plan Year");
+  });
+});

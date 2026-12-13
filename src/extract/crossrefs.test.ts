@@ -1502,3 +1502,14 @@ describe("extractCrossRefs — a roman SECTION given as a heading", () => {
     expect(refs.filter((r) => /VI/.test(r.raw_text)).map((r) => r.unresolved)).toEqual([false]);
   });
 });
+
+describe("extractCrossRefs — a dotted initialism in another instrument's name", () => {
+  it.each(["LLC", "L.L.C."])("reads Section 5.4 of the %s Agreement as external", (name) => {
+    const t = buildTree([
+      "Award",
+      `Tax distributions are made in accordance with Section 5.4 of the ${name} Agreement.`,
+    ]);
+    const refs = extractCrossRefs(t, extractSections(t));
+    expect(refs.filter((r) => r.unresolved && r.raw_text.includes("5.4"))).toEqual([]);
+  });
+});

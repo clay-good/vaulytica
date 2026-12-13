@@ -2422,6 +2422,8 @@ export const EXPECTED: Record<string, Expectation> = {
   // buy-sell, and background AND foreground IP. All six COMM-146..151
   // checks are silent on it — which is what makes it the compliant
   // direction for the conjunctions they became.
+  // STRUCT-017 removed (1.2.0): the venture the Members "hereby form" cannot
+  // sign the agreement that creates it.
   "joint-venture.txt": {
     playbook: "joint-venture-agreement",
     findings: [
@@ -2435,7 +2437,6 @@ export const EXPECTED: Record<string, Expectation> = {
       "RISK-010",
       "STRUCT-005",
       "STRUCT-006",
-      "STRUCT-017",
       "STRUCT-018",
       "TEMP-007",
       "TEMP-008",
@@ -4794,7 +4795,10 @@ export const EXPECTED: Record<string, Expectation> = {
   // so a one-sided duty here is the instrument, not an asymmetry.
   "franchise.txt": {
     playbook: "franchise-agreement",
+    // RISK-015 added (1.13.0): the agreement states no cap, and the parties'
+    // "limited liability company" appositives no longer read as one.
     findings: [
+      "RISK-015",
       "OBLI-003",
       "OBLI-005",
       "PERS-001",

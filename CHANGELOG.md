@@ -110,6 +110,20 @@ All notable changes to this project will be documented in this file. Format adap
   folds move no finding.
 
 ### Fixed
+- **Entity suffixes, with or without periods, move no finding.** Rewriting
+  "LLC" as "L.L.C." and "Inc." as "Inc" found four seams, two of them wrong
+  answers on the original text:
+  - RISK-015 (1.13.0) read two parties' "limited liability company"
+    appositives as "liability … limited", a cap, so a franchise agreement's
+    uncapped indemnity went unreported. It now warns.
+  - STRUCT-017 (1.2.0) asked a joint venture's newly formed venture ("the
+    Members hereby form Lumen Diagnostics JV, LLC") to sign the agreement
+    that creates it; and a dotted "L.L.C" was not read as a party suffix.
+  - "Section 5.4 of the L.L.C. Agreement" read as an internal reference.
+  - A company line without its period ("Halbrook Robotics, Inc") joined the
+    label after it, so "Plan Year:" was read as "Inc Plan Year".
+  Both rewrites are now guards in `notation-invariance.test.ts`.
+
 - **The comma before "and" no longer moves any finding.** The last three
   seams: a repeated "and that my Agent may not …" and an inverted "and in no
   event shall the Claimant …" now open a clause without a comma, and a

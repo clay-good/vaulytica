@@ -133,6 +133,10 @@ export const LIVENESS_FIXTURES: readonly LivenessFixture[] = [
   // CHOICE-007 reads top-level headings, and ingest nests every later heading
   // under the first, so a consumer agreement needs its own title.
   { file: "defects-consumer-waiver.txt", note: "a class-action waiver in consumer terms" },
+  // A guarantor named in the preamble with no signature line. STRUCT-017's one
+  // specimen firing was a joint venture's newly formed entity, which cannot
+  // sign the agreement that creates it; this is the defect the rule is for.
+  { file: "defects-signature.txt", note: "a declared party with no signature line" },
   { file: "defects-short-forms.txt", note: "one authority cited by both party names" },
   { file: "defects-will-attestation.txt", note: "fewer witness blocks than the will recites" },
   {

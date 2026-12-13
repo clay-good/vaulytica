@@ -1053,8 +1053,19 @@ export function extractDefinitions(tree: DocumentTree): DefinitionMap {
     {
       let f: RegExpExecArray | null;
       while ((f = FIELD_LABEL.exec(ctx.text)) !== null) {
-        const term = f[1]!.trim();
+        let term = f[1]!.trim();
         if (SIGNATURE_FORM_LABEL.test(term)) continue;
+        let at = f.index;
+        // A legal name's suffix is not part of the label after it. A cover
+        // block whose company line has no closing period ("Halbrook Robotics,
+        // Inc" over "Plan Year: February 1, 2026 …", joined into one
+        // paragraph) read the label as "Inc Plan Year", and Plan Year was then
+        // reported as an undefined term; with "Inc." the period split them.
+        const suffix = /^(?:Inc|Corp|LLC|Ltd|LLP|LP|PLLC|PLC|Co)\s+/.exec(term);
+        if (suffix) {
+          term = term.slice(suffix[0].length);
+          at += f[0].indexOf(term);
+        }
         if (rowLabel && term.endsWith(` ${rowLabel}`)) continue;
         // …and in a SIGNATURE row any signature label ends the previous
         // column's value: "Title: Chief Executive Officer    Date: April 14,
@@ -1066,7 +1077,7 @@ export function extractDefinitions(tree: DocumentTree): DefinitionMap {
         )
           continue;
         if (isShoutedLabel(term) && FORM_INSTRUCTION_LABEL.test(term)) continue;
-        labels.push({ term, start: f.index, valueStart: f.index + f[0].length });
+        labels.push({ term, start: at, valueStart: f.index + f[0].length });
       }
     }
     // Length is a proxy for "this is a field sheet, not prose", and it is a

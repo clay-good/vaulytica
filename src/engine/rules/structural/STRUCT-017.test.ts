@@ -191,3 +191,38 @@ describe("STRUCT-017 — the counterparty to an assigned contract", () => {
     expect(STRUCT_017.check(ctx)).toBeNull();
   });
 });
+
+describe("STRUCT-017 — the entity the agreement forms, and a dotted L.L.C.", () => {
+  const JV = (venture: string, suffix: string) =>
+    buildContext(
+      [
+        "Joint Venture Agreement",
+        `This Joint Venture Agreement is entered into by and between Halloran Instruments, ${suffix}, a Delaware limited liability company ("Halloran"), and Meridian Optics Corp., a Delaware corporation ("Meridian").`,
+        `The Members hereby form Lumen Diagnostics JV, ${suffix}, a Delaware limited liability company (the "Venture"). ${venture}`,
+      ],
+      ["Halloran sig", `HALLORAN INSTRUMENTS, ${suffix.toUpperCase()}`],
+      ["Halloran line", "By: /s/ Dermot Halloran Name: Dermot Halloran Title: Manager"],
+      ["Meridian sig", "MERIDIAN OPTICS CORP."],
+      ["Meridian line", "By: /s/ Priya Raghunathan Name: Priya Raghunathan Title: CEO"],
+    );
+
+  it.each(["LLC", "L.L.C."])("does not ask the venture it forms to sign (%s)", (suffix) => {
+    expect(STRUCT_017.check(JV("", suffix))).toBeNull();
+  });
+
+  it("still counts a dotted L.L.C. as a declared party", () => {
+    const f = STRUCT_017.check(
+      buildContext(
+        [
+          "Agreement",
+          'This Agreement is among Acme Corp., a Delaware corporation ("Provider"), Globex Industries, Inc., a New York corporation ("Customer"), and Initech, L.L.C., a Texas limited liability company ("Guarantor").',
+        ],
+        ["Provider sig", "Provider"],
+        ["Provider line", "By: ____ Name: Jane Roe Title: CEO"],
+        ["Customer sig", "Customer"],
+        ["Customer line", "By: ____ Name: John Doe Title: COO"],
+      ),
+    );
+    expect(f?.description).toMatch(/Initech|Guarantor/);
+  });
+});

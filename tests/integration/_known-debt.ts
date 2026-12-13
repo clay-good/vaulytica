@@ -63,7 +63,7 @@ export const KNOWN_DEBT = {
       "do-liability-policy.txt [hard-wrapped] lost:Policy Period gained:-",
       "earnout.txt [smart quotes] lost:Sellers' Representative gained:Sellers’ Representative",
       "employment-arbitration.txt [blank lines stripped] lost:- gained:Chief People Officer EMPLOYEE",
-      "equipment-finance-lease.txt [blank lines stripped] lost:LLC LESSEE gained:-",
+      "equipment-finance-lease.txt [blank lines stripped] lost:LESSEE gained:-",
       "escrow-agreement-indemnity.txt [smart quotes] lost:Sellers' Representative gained:Sellers’ Representative",
       "fdd.txt [double-spaced] lost:- gained:TOTAL ESTIMATED INITIAL INVESTMENT",
       "information-security-policy.txt [double-spaced] lost:Thornapple Instruments Corporation Policy Owner gained:Policy Owner",
@@ -402,7 +402,8 @@ export const KNOWN_DEBT = {
       "fiscal-sponsorship.txt: lost STRUCT-006 gained -",
       "insurance-endorsement-additional-insured.txt: lost - gained STRUCT-007",
       "insurance-endorsement.txt: lost - gained STRUCT-007",
-      "joint-venture.txt: lost STRUCT-017 gained -",
+      // 9.x — `joint-venture.txt` LEFT this list: the STRUCT-017 that shouting
+      // erased was itself false (the venture the Members form cannot sign).
       "master-purchase-agreement.txt: lost - gained OBLI-002",
       "net-lease.txt: lost STRUCT-006 gained -",
       "ny-good-guy-guaranty.txt: lost STRUCT-006 gained -",

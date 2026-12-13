@@ -210,3 +210,16 @@ describe("RISK-015 — a statutory reliance indemnity needs no cap", () => {
     ).not.toBeNull();
   });
 });
+
+describe('RISK-015 — a party\'s "limited liability company" is not a cap', () => {
+  it("fires on an uncapped indemnity between two LLCs", () => {
+    const f = RISK_015.check(
+      buildContext([
+        "Franchise Agreement",
+        'This Agreement is made by and between Copperleaf Kitchens Franchising, LLC, a Delaware limited liability company ("Franchisor"), and Meridian Hospitality Group LLC, an Arizona limited liability company ("Franchisee").',
+        "Franchisor shall indemnify Franchisee against a claim that Franchisee's authorized use of the Marks infringes another party's trademark rights.",
+      ]),
+    );
+    expect(f).not.toBeNull();
+  });
+});

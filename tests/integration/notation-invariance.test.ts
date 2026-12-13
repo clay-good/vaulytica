@@ -120,6 +120,15 @@ const FOLDS: Array<[string, (t: string) => string, number, readonly string[]]> =
   // a listed agreement name split into "undefined terms", a two-term
   // definition lost.
   ["', and' → ' and'", (t) => t.replace(/,\s+(and|or)\s/g, " $1 "), 300, []],
+  // Entity suffixes, with and without their periods. "L.L.C." moved three
+  // specimens: a joint venture asked the venture it forms to sign (the
+  // dotted suffix had hidden it), a franchise agreement's uncapped indemnity
+  // went unreported because two parties' "limited liability company"
+  // appositives read as "liability … limited", and "Section 5.4 of the
+  // L.L.C. Agreement" read as an internal reference. "Inc" without its
+  // period joined the label after it ("Inc Plan Year:").
+  ["LLC → L.L.C.", (t) => t.replace(/\bLLC\b/g, "L.L.C."), 150, []],
+  ["Inc. → Inc", (t) => t.replace(/\bInc\./g, "Inc"), 200, []],
 ];
 
 const findings = (r: Awaited<ReturnType<typeof analyzeText>>): string[] =>

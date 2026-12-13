@@ -72,7 +72,7 @@ function labelLike(text: string): boolean {
 
 export const rule: Rule = {
   id: "STRUCT-017",
-  version: "1.1.0",
+  version: "1.2.0",
   name: "Signature-block completeness",
   category: "structural",
   default_severity: "warning",
@@ -83,7 +83,7 @@ export const rule: Rule = {
   check(ctx: RuleContext): Finding | null {
     const principals = ctx.extracted.parties
       .filter(isDeclaredParty)
-      .filter((p) => !isPartyToAnotherInstrument(p, ctx));
+      .filter((p) => !isPartyToAnotherInstrument(p, ctx) && !isFormedByThisInstrument(p, ctx));
     if (principals.length < 2) return null;
 
     // Collect paragraphs (skipping exhibits — a signature block does not
@@ -176,7 +176,7 @@ export const rule: Rule = {
 
 /** A corporate suffix at the END of the entity's own name. */
 const CORP_SUFFIX =
-  /\b(?:Corp|Corporation|Inc|LLC|L\.L\.C\.|Ltd|Limited|Co|Company|GmbH|AG|PLC|LP|LLP|PLLC|Trust)\.?,?$/i;
+  /\b(?:Corp|Corporation|Inc|LLC|L\.L\.C|Ltd|Limited|Co|Company|GmbH|AG|PLC|LP|LLP|PLLC|Trust)\.?,?$/i;
 
 /**
  * A declared contracting party: an entity whose own NAME ends in a corporate
@@ -235,6 +235,30 @@ function isPartyToAnotherInstrument(p: Party, ctx: RuleContext): boolean {
     if (found) return;
     if (at < para.start || at >= para.start + para.text.length) return;
     found = PARTY_TO_ANOTHER_INSTRUMENT.test(enclosingSentence(para.text, at - para.start));
+  });
+  return found;
+}
+
+/**
+ * An entity this instrument CREATES is not one of its signatories. A joint
+ * venture agreement's Members "hereby form Lumen Diagnostics JV, LLC … (the
+ * 'Venture')", and the venture was reported as a declared party with no
+ * signature line: it cannot sign the agreement that brings it into being.
+ * Tested only where the party is FIRST named, as above, so an operating
+ * agreement whose preamble names the Company as a party keeps it.
+ */
+function isFormedByThisInstrument(p: Party, ctx: RuleContext): boolean {
+  const at = p.positions?.[0]?.start;
+  if (at === undefined) return false;
+  const formed = new RegExp(
+    String.raw`\b(?:hereby\s+)?(?:form|organi[sz]e|establish|create)s?\s+(?:a\s+|the\s+)?${escapeRegExp(p.name)}`,
+    "i",
+  );
+  let found = false;
+  forEachParagraph(ctx.tree, (para) => {
+    if (found) return;
+    if (at < para.start || at >= para.start + para.text.length) return;
+    found = formed.test(enclosingSentence(para.text, at - para.start));
   });
   return found;
 }
