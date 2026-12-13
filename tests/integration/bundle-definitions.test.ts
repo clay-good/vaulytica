@@ -84,6 +84,14 @@ describe("browser bundle + the definitions report", () => {
     expect(redefined, JSON.stringify(report.cross_document_redefinitions)).toBeDefined();
     expect([redefined!.a.document, redefined!.b.document]).toEqual(["msa.txt", "sow.txt"]);
     expect(report.definitions_hash).toMatch(/^[0-9a-f]{64}$/);
+    // The same comparison as CROSS-DEFTERM-001, so the archive and the
+    // bundle's cross-document findings name the same terms.
+    const bundle = JSON.parse(await result.bundle_json_blob.text()) as {
+      cross_doc_findings: { rule_id: string }[];
+    };
+    expect(bundle.cross_doc_findings.filter((f) => f.rule_id === "CROSS-DEFTERM-001")).toHaveLength(
+      report.cross_document_redefinitions.length,
+    );
 
     for (const member of ["msa.txt", "sow.txt"]) {
       const csv = names.find((n) => n.includes(member) && n.endsWith(".definitions.csv"));
