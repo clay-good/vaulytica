@@ -111,6 +111,7 @@ const POLICY_SUMMARY_RULES: Rule[] = [
   }),
   presence({
     id: "INS-005",
+    version: "1.1.0",
     name: "Coverage parts / forms enumerated by form number + edition",
     description:
       "Declarations must list coverage parts / forms attached, identified by ISO / AAIS form number + edition.",
@@ -125,7 +126,10 @@ const POLICY_SUMMARY_RULES: Rule[] = [
       "Add 'Forms Schedule' listing each form and endorsement by form number, edition date, and title.",
     present_patterns: [
       /(form\s+(no\.?|number)|cg\s+\d|cp\s+\d|aaic|aais)/i,
-      /(edition|ed\.?|\(\d{2}\/\d{2}\))/i,
+      // An ISO form number carries its edition date as its last four digits:
+      // "CG 20 10 04 13" is the April 2013 edition. Before word boundaries,
+      // "ed" inside "insured" stood in for it.
+      /(\bedition\b|\bed(?:\.|\b)|\(\d{2}\/\d{2}\)|\b(?:cg|cp|cu|il)\s+\d{2}\s+\d{2}\s+\d{2}\s*\d{2}\b)/i,
     ],
     require_all_present: true,
     default_severity: "warning",
@@ -165,6 +169,7 @@ const POLICY_SUMMARY_RULES: Rule[] = [
 const ENDORSEMENT_RULES: Rule[] = [
   presence({
     id: "INS-007",
+    version: "1.1.0",
     name: "Form number + edition identification",
     description: "Endorsement must identify its form number and edition date.",
     citation: isoForm("various", "ISO endorsement library"),
@@ -177,7 +182,10 @@ const ENDORSEMENT_RULES: Rule[] = [
       "Add the form number, edition date, and ISO / AAIS / state-specific origin in the header (e.g., 'CG 20 10 04 13').",
     present_patterns: [
       /(cg\s+\d|cp\s+\d|cu\s+\d|aais|iso)\s*\d/i,
-      /(edition|ed\.?|\(\d{2}\/\d{2}\))/i,
+      // An ISO form number carries its edition date as its last four digits:
+      // "CG 20 10 04 13" is the April 2013 edition. Before word boundaries,
+      // "ed" inside "insured" stood in for it.
+      /(\bedition\b|\bed(?:\.|\b)|\(\d{2}\/\d{2}\)|\b(?:cg|cp|cu|il)\s+\d{2}\s+\d{2}\s+\d{2}\s*\d{2}\b)/i,
     ],
     require_all_present: true,
   }),
@@ -277,6 +285,7 @@ const ENDORSEMENT_RULES: Rule[] = [
   }),
   presence({
     id: "INS-011",
+    version: "1.1.0",
     name: "Additional Insured wording — privity / limitations (ISO CG 20 10 / CG 20 38)",
     description:
       "Additional-insured endorsements should be on a current ISO form (CG 20 10 04 13 or later, CG 20 38, CG 20 37) — older 1985 / 2001 forms grant broader coverage.",
@@ -291,7 +300,7 @@ const ENDORSEMENT_RULES: Rule[] = [
       "Identify the AI endorsement form + edition (e.g., 'CG 20 10 04 13 — Additional Insured — Owners, Lessees or Contractors — Scheduled Person Or Organization').",
     present_patterns: [
       /(additional\s+insured|cg\s+20\s+10|cg\s+20\s+37|cg\s+20\s+38)/i,
-      /(edition|ed\.?|04\s*13|11\s*85|10\s*01|04\s*13)/i,
+      /(\bedition\b|\bed(?:\.|\b)|04\s*13|11\s*85|10\s*01|04\s*13)/i,
     ],
     require_all_present: true,
     default_severity: "warning",

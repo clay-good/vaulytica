@@ -111,9 +111,11 @@ describe("analyze_document", () => {
   });
 
   it("carries secondary findings only when asked", async () => {
-    // A services addendum whose data terms are read under a second type: the
-    // second type comes from what the document says, not from its title.
-    const file = join(SPECIMENS, "ai-addendum.txt");
+    // An indemnity agreement whose hold-harmless terms are read under a second
+    // type: the second type comes from what the document says, not from its
+    // title. (The AI addendum used here once owed its second type, a DPA, to
+    // "processor" counted again inside its one "subprocessor".)
+    const file = join(SPECIMENS, "commercial-indemnity-agreement.txt");
     const plain = await analyzeDocumentTool({ path: file }, ctx);
     const more = await analyzeDocumentTool({ path: file, include: ["secondary_findings"] }, ctx);
     if ("not_analyzed" in plain || "not_analyzed" in more) throw new Error("not analyzed");

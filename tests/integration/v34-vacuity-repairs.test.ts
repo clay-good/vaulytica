@@ -58,6 +58,14 @@ const CASES: Array<{ id: string; title: string; compliant: string }> = [
       "The endorsement is ISO form CG 20 10, edition 04 13, attached to and forming part of the policy.",
   },
   {
+    // The edition as an ISO form number prints it: its last four digits, with
+    // no word "edition". "ed" inside "insured" used to stand in for it.
+    id: "INS-007",
+    title: "Insurance Endorsement Review",
+    compliant:
+      "Endorsement No. 7    Form CG 20 10 04 13. This endorsement changes the policy for the additional insured.",
+  },
+  {
     id: "INS-011",
     title: "Insurance Endorsement Review",
     compliant:

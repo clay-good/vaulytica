@@ -1005,12 +1005,16 @@ function matchesIn(corpus: Corpus, feature: string): boolean {
       // A short token still PLURALIZES, though — "hourly rate" has to find
       // "hourly rates" — so that one extension stays allowed. A roman numeral
       // and a digit are unaffected by it.
+      //
+      // A phrase still STARTS at a word. Neither branch said so, and "at will"
+      // — the at-will employment signal — was found in every "thAT WILL",
+      // "side a" in "inSIDE A", "s 1" in "tlS 1.2".
       const lastToken = pin.split(/\s+/).pop() ?? "";
       if (lastToken.length >= INFLECTABLE_TOKEN_MIN_LENGTH) {
-        if (hay.includes(pin)) return true;
+        if (cachedPattern(`(?<![a-z0-9])${escaped}`).test(hay)) return true;
         continue;
       }
-      if (cachedPattern(`${escaped}(?:es|s)?(?![a-z0-9])`).test(hay)) return true;
+      if (cachedPattern(`(?<![a-z0-9])${escaped}(?:es|s)?(?![a-z0-9])`).test(hay)) return true;
       continue;
     }
     if (cachedPattern(`(?:^|[^a-z0-9])${escaped}(?![a-z0-9])`).test(hay)) return true;

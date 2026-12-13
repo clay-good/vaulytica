@@ -110,6 +110,15 @@ All notable changes to this project will be documented in this file. Format adap
   folds move no finding.
 
 ### Fixed
+- **A document-type signal starts at a word.** The phrase matcher let a short
+  signal begin inside a longer word, so "at will" (the at-will employment
+  signal) was found in every "that will", and "side a" in "inside a". No
+  sample document changes its main type; four lose a second type that one
+  word, counted twice, had propped up ("processor" inside "subprocessor",
+  "conditional" inside "unconditional", "reproduction" inside
+  "pre-production"). INS-005, INS-007 and INS-011 read an
+  edition from the date an ISO form number ends in ("CG 20 10 04 13"),
+  rather than from "ed" inside "insured".
 - **No pattern starts a match inside a word.** Running every letter-led
   pattern under `src/engine/rules` against the corpus found 459 that
   could, across 406 rules. Among them: "ucc" inside "successor" (a UCC

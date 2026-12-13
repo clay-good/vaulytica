@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { matchPlaybook, titleCorpus } from "./matcher.js";
+import { matchesFeature, matchPlaybook, titleCorpus } from "./matcher.js";
 import { buildTree } from "../extract/_fixtures.js";
 import { parsePlaybook } from "./loader.js";
 import type { Playbook } from "./types.js";
@@ -308,5 +308,26 @@ describe("the first EDGAR routing sample's matcher findings", () => {
   it("reads a template's name past 'Form of'", () => {
     const voting = pb("voting-agreement", ["voting agreement"], []);
     expect(match([voting], "FORM OF VOTING AGREEMENT", "").playbook_id).toBe("voting-agreement");
+  });
+});
+
+describe("a feature phrase starts at a word", () => {
+  it("does not find 'at will' inside 'that will'", () => {
+    expect(matchesFeature("The Company agrees that will be paid monthly.", "at will")).toBe(false);
+    expect(matchesFeature("Employment is at will and may end at any time.", "at will")).toBe(true);
+  });
+
+  it("does not find 'side a' inside 'inside a'", () => {
+    expect(matchesFeature("Stored inside a locked cabinet.", "side a")).toBe(false);
+    expect(matchesFeature("Coverage under Side A applies.", "side a")).toBe(true);
+  });
+
+  it("still lets a long phrase extend inside its own last word", () => {
+    expect(matchesFeature("Read the stenographically recorded transcript.", "stenographic")).toBe(
+      true,
+    );
+    expect(
+      matchesFeature("The aforementioned stenographic record.", "mentioned stenographic"),
+    ).toBe(false);
   });
 });
