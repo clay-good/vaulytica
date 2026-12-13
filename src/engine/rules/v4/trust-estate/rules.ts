@@ -215,7 +215,7 @@ const WILL_RULES: Rule[] = [
   }),
   presence({
     id: "EST-008",
-    version: "1.1.0",
+    version: "1.2.0",
     name: "Execution block — testator + witnesses (2)",
     description:
       "Will should include an execution block for the testator's signature and either two witnesses or a notarial acknowledgment.",
@@ -230,7 +230,7 @@ const WILL_RULES: Rule[] = [
       "Add execution block with testator signature line + 2 witness signature lines + (recommended) notary block.",
     present_patterns: [
       /(testator.{0,10}signature|signed\s+by\s+the\s+testator)/i,
-      /(witness(es)?|attested)/i,
+      /(\bwitness(es|ed)?\b(?!\s+whereof)|attested)/i,
       /(notary|notar(y|ial))/i,
     ],
   }),
@@ -471,6 +471,7 @@ const ADVANCE_DIRECTIVE_RULES: Rule[] = [
   }),
   presence({
     id: "EST-021",
+    version: "1.1.0",
     name: "Witness requirements + notarial acknowledgment",
     description:
       "Advance directive must include execution block with witnesses (and notarization where required).",
@@ -482,7 +483,7 @@ const ADVANCE_DIRECTIVE_RULES: Rule[] = [
       "States vary: two witnesses common; some require notary; many disqualify health-care provider / agent / heir from witnessing. Execution formalities cannot be verified from text — see EST-060.",
     recommendation:
       "Add execution block with two witnesses (non-providers, non-agents, non-heirs) + notary block where required.",
-    present_patterns: [/(witness(es)?|attested)/i, /(notary|notar(y|ial))/i],
+    present_patterns: [/(\bwitness(es|ed)?\b(?!\s+whereof)|attested)/i, /(notary|notar(y|ial))/i],
   }),
   presence({
     id: "EST-022",
@@ -645,6 +646,7 @@ const HEALTHCARE_POA_RULES: Rule[] = [
   }),
   presence({
     id: "EST-030",
+    version: "1.1.0",
     name: "Witnesses / notary execution block",
     description:
       "Healthcare proxy execution must include witnesses and (where required) notary block.",
@@ -656,7 +658,10 @@ const HEALTHCARE_POA_RULES: Rule[] = [
       "States require witnesses (often two non-providers / non-agents) + notary in many states. Execution formalities cannot be verified from text — see EST-060.",
     recommendation:
       "Add execution block with required witnesses + notary acknowledgment where applicable.",
-    present_patterns: [/(witness(es)?|attested)/i, /(notary|notar(y|ial)|sworn)/i],
+    present_patterns: [
+      /(\bwitness(es|ed)?\b(?!\s+whereof)|attested)/i,
+      /(notary|notar(y|ial)|sworn)/i,
+    ],
   }),
 ];
 

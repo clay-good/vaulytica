@@ -144,6 +144,10 @@ All notable changes to this project will be documented in this file. Format adap
   no claim named. A modal-verb probe of every presence check (a sentence
   of "will", "may" and "shall" with no content) found no other check
   satisfied by function words alone.
+- **"IN WITNESS WHEREOF" is not a witness.** EST-008, EST-021 and EST-030
+  read the stock closing formula as an attestation by witnesses, so a will
+  that closes with it and has no attesting witnesses passed. SET-124 read a
+  demand's "counts" from "counterparts".
 - **No pattern starts a match inside a word.** Running every letter-led
   pattern under `src/engine/rules` against the corpus found 459 that
   could, across 406 rules. Among them: "ucc" inside "successor" (a UCC

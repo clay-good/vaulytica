@@ -33,8 +33,10 @@ import { join, relative } from "node:path";
 import { describe, expect, it } from "vitest";
 import { recognizerSources, sourceFiles } from "./_recognizer-sources.js";
 import { buildContext } from "../../src/engine/_test-fixtures.js";
+import type { Rule } from "../../src/engine/finding.js";
 import { V3_RULES } from "../../src/engine/rules/v3/index.js";
 import { V4_RULES } from "../../src/engine/rules/v4/index.js";
+import { V5_RULES } from "../../src/engine/rules/v5/index.js";
 
 const DIR = join(process.cwd(), "tests", "fixtures", "specimens");
 
@@ -237,7 +239,7 @@ describe("a short keyword ends where its word ends", () => {
 });
 
 describe("a keyword that is also a common word is read as the noun", () => {
-  const run = (rules: typeof V4_RULES, id: string, lines: [string, ...string[]]) => {
+  const run = (rules: readonly Rule[], id: string, lines: [string, ...string[]]) => {
     const r = rules.find((x) => x.id === id);
     if (!r) throw new Error(`no rule ${id}`);
     const ctx = buildContext(lines);
@@ -268,6 +270,29 @@ describe("a keyword that is also a common word is read as the noun", () => {
     ).not.toBeNull();
     expect(
       run(V3_RULES, "DPA-038", [head, "Annex I describes the processing operations."]),
+    ).toBeNull();
+  });
+
+  it("EST-008 does not read a witness from 'IN WITNESS WHEREOF'", () => {
+    const head = "Last Will and Testament";
+    expect(
+      run(V4_RULES, "EST-008", [
+        head,
+        "IN WITNESS WHEREOF, I have set my hand to this instrument.",
+      ]),
+    ).not.toBeNull();
+    expect(
+      run(V4_RULES, "EST-008", [head, "Signed in the presence of the undersigned witnesses."]),
+    ).toBeNull();
+  });
+
+  it("SET-124 does not read 'count' at the start of 'counterparts'", () => {
+    const head = "Demand for Arbitration";
+    expect(
+      run(V5_RULES, "SET-124", [head, "This Demand may be executed in counterparts."]),
+    ).not.toBeNull();
+    expect(
+      run(V5_RULES, "SET-124", [head, "Claimant asserts two counts against Respondent."]),
     ).toBeNull();
   });
 });

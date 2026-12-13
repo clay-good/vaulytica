@@ -394,7 +394,7 @@ const ARB_DEMAND = pack("arbitration-demand", C, [
   },
   {
     id: "SET-124",
-    ver: "1.1.0",
+    ver: "1.2.0",
     name: "Nature of the dispute and claims asserted",
     cite: standardForm(
       "AAA Commercial Arbitration Rules",
@@ -403,7 +403,7 @@ const ARB_DEMAND = pack("arbitration-demand", C, [
     ),
     pat: [
       /(nature\s+of\s+the\s+dispute|statement\s+of\s+(the\s+)?claim)/i,
-      /\b(breach|claim\s+for|alleges|counts?)/i,
+      /\b(breach|claim\s+for|alleges|counts?\b)/i,
     ],
     why: "The demand frames the scope of the arbitrator's authority. Claims omitted from it can require amendment and, after the panel is appointed, the arbitrator's consent.",
     fix: "State the facts and each legal claim asserted with enough specificity to define the scope of the proceeding.",
