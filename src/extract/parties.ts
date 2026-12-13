@@ -721,9 +721,17 @@ const ADDRESSED_PERSON_ROLE_PARTY = new RegExp(
  * (through "Ltd"), without its defined name, and STRUCT-006 reported the other
  * party's legal name as an undefined term. The registration clause is
  * required, which ordinary prose never carries.
+ *
+ * The comma before "incorporated", the capitals of "LIMITED", the company
+ * number set in its own parentheses, and the defined name itself are all
+ * optional: the standard precedent writes "HARROW MILLING LIMITED incorporated
+ * and registered in England and Wales with company number 01234567 …", and a
+ * mutual NDA often names no role at all. The gap to the role may not cross a
+ * ";" or the next numbered party, so a roleless first party cannot take the
+ * second party's role.
  */
 const REGISTERED_COMPANY_PARTY = new RegExp(
-  String.raw`(?<![\w&.'’-])([A-Z][\w&.'’-]*(?:\s+[A-Z][\w&.'’-]*){0,6}\s+(?:Limited|Ltd\.?|PLC|plc|LLP))\s*,\s*(?:a\s+company\s+)?(?:incorporated|registered)\b[^()]{0,240}?\(\s*(?:(?:${DEFINITION_LEAD_WORD}),?\s+){0,4}(?:the\s+)?["“”']([^"“”')]{1,40})["“”']\s*\)`,
+  String.raw`(?<![\w&.'’-])([A-Z][\w&.'’-]*(?:\s+[A-Z][\w&.'’-]*){0,6}\s+(?:Limited|LIMITED|Ltd\.?|LTD\.?|PLC|plc|LLP))\s*,?\s*(?:a\s+company\s+)?(?:incorporated|registered)\b(?:(?:(?!\s+and\s+\(\d)[^();]|\((?!\d{1,2}\))[^()]{0,60}\)){0,240}?\(\s*(?:(?:${DEFINITION_LEAD_WORD}),?\s+){0,4}(?:the\s+)?["“”'‘’]([^"“”'‘’)]{1,40})["“”'‘’]\s*\))?`,
   "g",
 );
 

@@ -198,6 +198,19 @@ const FOLDS: Array<[string, (t: string) => string, number, readonly string[]]> =
     [],
   ],
   ["every \"X\" → 'X'", (t) => t.replace(/"([A-Z][^"\n]{1,40})"/g, "'$1'"), 250, []],
+  // The English registration clause as the standard precedent writes it: no
+  // comma before "incorporated", which REGISTERED_COMPANY_PARTY required, so a
+  // mutual NDA whose parties name no role reported "No parties identified".
+  [
+    "', a company incorporated in' → ' incorporated and registered in'",
+    (t) =>
+      t.replace(
+        /(LIMITED|Limited|PLC|LLP),? a company incorporated (and registered )?in/g,
+        "$1 incorporated and registered in",
+      ),
+    1,
+    [],
+  ],
 ];
 
 const findings = (r: Awaited<ReturnType<typeof analyzeText>>): string[] =>

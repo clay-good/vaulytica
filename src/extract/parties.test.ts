@@ -1622,3 +1622,51 @@ describe("extractParties — every lead word in DEFINITION_LEAD_WORD", () => {
     expect(parties.map((p) => p.role)).toEqual(expect.arrayContaining(["Seller", "Buyer"]));
   });
 });
+
+describe("extractParties — the English-law preamble as precedents write it", () => {
+  const parties = (...paras: string[]) =>
+    extractParties(buildTree(["Services Agreement", ...paras] as [string, ...string[]])).map(
+      (p) => [p.name, p.role ?? null],
+    );
+
+  it("reads a numbered PARTIES list with no comma before 'incorporated'", () => {
+    expect(
+      parties(
+        "PARTIES",
+        '(1) HARROW MILLING LIMITED incorporated and registered in England and Wales with company number 01234567 whose registered office is at 1 King Street, London EC2V 8AU (the "Supplier"); and',
+        "(2) TAMSIN FOODS PLC incorporated and registered in England and Wales with company number 07654321 whose registered office is at 9 Queen Street, Leeds LS1 2TW (the ‘Customer’).",
+      ),
+    ).toEqual(
+      expect.arrayContaining([
+        ["HARROW MILLING LIMITED", "Supplier"],
+        ["TAMSIN FOODS PLC", "Customer"],
+      ]),
+    );
+  });
+
+  it("reads the company number set in its own parentheses", () => {
+    expect(
+      parties(
+        'This Agreement is made BETWEEN: (1) HARROW MILLING LIMITED, a company incorporated in England and Wales (company number 01234567) whose registered office is at 1 King Street, London ("Supplier"); and (2) TAMSIN FOODS PLC, a company incorporated in England and Wales (company number 07654321) whose registered office is at 9 Queen Street, Leeds ("Customer").',
+      ),
+    ).toEqual(
+      expect.arrayContaining([
+        ["HARROW MILLING LIMITED", "Supplier"],
+        ["TAMSIN FOODS PLC", "Customer"],
+      ]),
+    );
+  });
+
+  it("reads a party with no defined name, and does not hand it the next party's role", () => {
+    expect(
+      parties(
+        '(1) NORTHBRIDGE CLOUD LIMITED incorporated and registered in England and Wales (company number 09123456) whose registered office is at 88 Bishopsgate, London; and (2) HALBROOK DIAGNOSTICS LIMITED incorporated and registered in England and Wales (company number 08765432) whose registered office is at 40 Rosenthaler Street, Manchester (the "Recipient").',
+      ),
+    ).toEqual(
+      expect.arrayContaining([
+        ["NORTHBRIDGE CLOUD LIMITED", null],
+        ["HALBROOK DIAGNOSTICS LIMITED", "Recipient"],
+      ]),
+    );
+  });
+});

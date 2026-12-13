@@ -110,6 +110,18 @@ All notable changes to this project will be documented in this file. Format adap
   folds move no finding.
 
 ### Fixed
+- **The English-law preamble as precedents write it.** `(1) HARROW MILLING
+  LIMITED incorporated and registered in England and Wales with company
+  number 01234567 whose registered office is at … (the "Supplier"); and (2)
+  …` produced one party, truncated and roleless. The registration-clause
+  pattern required a comma before "incorporated", had no all-caps "LIMITED",
+  and could not cross the company number set in its own parentheses. All
+  three are read now, the defined name is optional (a mutual NDA often names
+  none), and the gap to a role cannot cross a ";" or the next numbered party,
+  so a roleless party never takes its neighbor's role. The unmodified corpus
+  moved no finding; the no-comma form is a guard in
+  `notation-invariance.test.ts`.
+
 - **A definitions section in single quotes.** `‘Good Reason’ means …`, the
   form a UK Word document carries, moved 59 specimens: the definition readers'
   quote classes had no curly single quotes. Three more seams sat behind it:
