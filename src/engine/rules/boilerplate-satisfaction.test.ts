@@ -78,7 +78,9 @@ describe("no check is satisfied by a contentless skeleton", () => {
   });
 
   it("the probe is load-bearing — both registries are populated", () => {
-    expect(PACK_SPECS.size).toBeGreaterThan(500);
+    // > 800: the v6 and v7 packs register here only when their index is
+    // imported, and for a while it was not (620 columns, not 817).
+    expect(PACK_SPECS.size).toBeGreaterThan(800);
     expect(V4_PRESENCE_SPECS.size).toBeGreaterThan(500);
     expect(V4_RULES.length).toBeGreaterThan(500);
   });
