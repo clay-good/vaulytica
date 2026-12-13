@@ -138,3 +138,26 @@ describe("page_count", () => {
     expect(cells.sort()).toEqual(["", "7"]);
   });
 });
+
+describe("signatories", () => {
+  it("counts conformed signatures and blank signature slots, and nothing else", async () => {
+    const page = [
+      SUPPLY,
+      "Approved by: the Board of Directors",
+      "ACME COMPONENTS, INC.\nBy: /s/ Dana Wu\nName: Dana Wu",
+      "/s/ Ana Petrosyan",
+      "WEXLEY FUND II, L.P.\nBy: Wexley GP II, LLC, its general partner\nBy: ______________________",
+      "______________________\nPriya Raman",
+      "_______________________________          ______________\nSignature                                Date",
+      "_______________________________\nPrinted name",
+      "______________________________          ______________________________\nWitness                                  Witness",
+    ].join("\n\n");
+    const a = await abstractOf(page, "signed.txt");
+    // Dana Wu and Ana Petrosyan signed; the fund's slot, Priya Raman's, the
+    // "Signature" over a date field, and two witnesses are blank. Not counted:
+    // "Approved by:", the general partner it signs through, "Printed name", "Date".
+    expect(a.signatories?.value).toBe("2 signed, 5 blank");
+    const none = await abstractOf(SUPPLY, "unsigned.txt");
+    expect(none.signatories).toBeUndefined();
+  });
+});

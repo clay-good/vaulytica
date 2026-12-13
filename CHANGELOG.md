@@ -8,6 +8,10 @@ All notable changes to this project will be documented in this file. Format adap
 - **The contract abstract and inventory carry `page_count`.** A PDF's page
   count, beside `word_count`; blank for Word and pasted text, which have
   no fixed pages. The CLI, the tab and MCP's `abstract_document` all fill it.
+- **The abstract and inventory carry `signatories`**: "4 signed" or "1
+  signed, 2 blank", counted from conformed `/s/` signatures and blank
+  signature slots (a rule over a signer's name, "Signature", "Witness" or
+  "Notary Public"); a rule over "Date" or "Printed name" is not one.
 - **A bundle's "everything" ZIP carries the definitions report.**
   `definitions.json` holds each document's definitions report and the terms
   two documents define differently (the CROSS-DEFTERM-001 comparison), and

@@ -27,6 +27,7 @@ import { resolveAnchors } from "./critical-dates.js";
 import { ABSTRACT_STATEMENT } from "./disclaimers.js";
 import { csvField } from "./exports.js";
 import { resolveJurisdictionId } from "../dkb/jurisdiction-ids.js";
+import { isPersonalName, withoutFilledDate } from "../engine/rules/structural/_signature-name.js";
 
 /** One cell: the value as the document states it, and where it was read. */
 export type AbstractCell = { value: string; section?: string };
@@ -57,6 +58,14 @@ export type DocumentAbstract = {
   assignment?: AbstractCell;
   /** `mentioned` when that sentence names a change of control, a merger or a sale of substantially all assets. */
   change_of_control?: AbstractCell;
+  /**
+   * Signature lines: each conformed signature ("/s/ Name", side by side or
+   * after a label) and each blank "By: ____" / "Signature: ____" slot.
+   * "4 signed" or "1 signed, 2 blank"; absent when there are none. A bare
+   * rule is not counted (it is as often a date field), nor a "By: X GP, its
+   * general partner" line, which is the entity a person below signs for.
+   */
+  signatories?: AbstractCell;
   word_count: number;
   /** Pages, where the source has fixed pages (a PDF); absent for Word and pasted text. */
   page_count?: number;
@@ -77,6 +86,39 @@ export type Inventory = {
 };
 
 const FALLBACK = "generic-fallback";
+
+const SIGNED = /(?:^|\s)\/s\//g;
+const BLANK_SLOT = /(?:^|\s)(?:by|signature)\s*:\s*_{4,}/gi;
+/** A line of bare rules, and what was printed under them (ingest joins the two). */
+const RULE_LINE = /^((?:_{4,}\s*)+)(.*)$/;
+const RULE_LABEL = /\b(?:signature|witness|notary\s+public)\b/gi;
+
+/**
+ * Blank slots on lines of bare rules. A rule is a signature slot when what is
+ * under it says so ("Signature", "Witness", "Notary Public") or is the
+ * signer's printed name; "Date" or "Printed name" under it is a field, not a
+ * signature. Never more slots than rules on the line.
+ */
+function ruleSlots(text: string): number {
+  let n = 0;
+  for (const line of text.split("\n")) {
+    const m = RULE_LINE.exec(line.trim());
+    if (!m) continue;
+    const rules = m[1]!.match(/_{4,}/g)!.length;
+    const under = m[2]!.trim();
+    const labels = under.match(RULE_LABEL)?.length ?? 0;
+    n += Math.min(rules, labels || (isPersonalName(withoutFilledDate(under)) ? 1 : 0));
+  }
+  return n;
+}
+
+function signatoriesOf(text: string): AbstractCell | undefined {
+  const signed = text.match(SIGNED)?.length ?? 0;
+  const blank = (text.match(BLANK_SLOT)?.length ?? 0) + ruleSlots(text);
+  if (signed + blank === 0) return undefined;
+  const parts = [...(signed ? [`${signed} signed`] : []), ...(blank ? [`${blank} blank`] : [])];
+  return { value: parts.join(", ") };
+}
 
 /** The abstract of one analyzed document. Pure in its inputs. */
 export async function buildDocumentAbstract(input: {
@@ -119,6 +161,9 @@ export async function buildDocumentAbstract(input: {
   // preamble says it is made, entered into or dated ("made as of June 3, 2026").
   const effective =
     resolveAnchors(extracted, tree).get("effective date") ?? preambleDate(tree, extracted);
+
+  const text = flattenText(tree);
+  const signatories = signatoriesOf(text);
 
   const finding = (id: string) => run.findings.find((f) => f.rule_id === id);
   const renewalFinding = finding("TEMP-004");
@@ -183,7 +228,8 @@ export async function buildDocumentAbstract(input: {
     ...(liability_cap ? { liability_cap } : {}),
     ...(assignment ? { assignment } : {}),
     ...(change_of_control ? { change_of_control } : {}),
-    word_count: flattenText(tree).split(/\s+/).filter(Boolean).length,
+    ...(signatories ? { signatories } : {}),
+    word_count: text.split(/\s+/).filter(Boolean).length,
     ...(input.pageCount !== undefined ? { page_count: input.pageCount } : {}),
     result_hash: run.result_hash,
   };
@@ -207,6 +253,7 @@ const COLUMNS: ReadonlyArray<[string, (a: DocumentAbstract) => string]> = [
   ["assignment", (a) => a.assignment?.value ?? ""],
   ["assignment_section", (a) => a.assignment?.section ?? ""],
   ["change_of_control", (a) => a.change_of_control?.value ?? ""],
+  ["signatories", (a) => a.signatories?.value ?? ""],
   ["word_count", (a) => String(a.word_count)],
   ["page_count", (a) => (a.page_count === undefined ? "" : String(a.page_count))],
   ["result_hash", (a) => a.result_hash],
