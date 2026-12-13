@@ -73,11 +73,12 @@ const ARBITRATION = pack("arbitration-agreement-employment", C, [
   },
   {
     id: "EMP-104",
+    ver: "1.1.0",
     name: "Adequate discovery",
     cite: practice("arbitration-discovery", "discovery adequacy in employment arbitration"),
     pat: [
       /discovery/i,
-      /(depositions?|document\s+requests?|interrogator|adequate|as\s+the\s+arbitrator\s+(deems|determines))/i,
+      /\b(depositions?|document\s+requests?|interrogator|adequate|as\s+the\s+arbitrator\s+(deems|determines))/i,
     ],
     why: "An employee cannot prove a discrimination case without documents and depositions. Discovery limits that make the claim unprovable are a substantive unconscionability finding.",
     fix: "Provide for discovery sufficient to vindicate statutory rights — a stated minimum of depositions and document requests, with arbitrator discretion to allow more.",
@@ -96,11 +97,12 @@ const ARBITRATION = pack("arbitration-agreement-employment", C, [
   },
   {
     id: "EMP-106",
+    ver: "1.1.0",
     name: "Class or collective waiver and PAGA severability",
     cite: usc("9", "2", "Federal Arbitration Act — validity of arbitration agreements"),
     pat: [
       /(class|collective)\s+(action\s+)?(waiver|basis)/i,
-      /(paga|representative\s+(action|claim)|sever|individual\s+basis)/i,
+      /\b(paga|representative\s+(action|claim)|sever|individual\s+basis)/i,
     ],
     why: "Class waivers are enforceable after Epic Systems, but California PAGA representative claims are not waivable wholesale. Without severability, an invalid PAGA waiver can take the whole agreement down.",
     fix: "State the class and collective waiver, add a savings clause for non-waivable representative claims, and make the waiver severable so invalidity does not void the agreement.",
@@ -142,6 +144,7 @@ const ARBITRATION = pack("arbitration-agreement-employment", C, [
 const COMMISSION = pack("commission-plan", C, [
   {
     id: "EMP-109",
+    ver: "1.1.0",
     name: "When a commission is earned versus paid",
     cite: stateLaw(
       "wage-payment",
@@ -149,8 +152,8 @@ const COMMISSION = pack("commission-plan", C, [
       "https://www.law.cornell.edu/wex/wages_and_hours",
     ),
     pat: [
-      /(earned|is\s+earned\s+(when|upon))/i,
-      /(booking|invoice|collection|payment\s+(is\s+)?received|shipment)/i,
+      /\b(earned|is\s+earned\s+(when|upon))/i,
+      /\b(booking|invoice|collection|payment\s+(is\s+)?received|shipment)/i,
     ],
     why: "Most state wage statutes make an earned commission a wage that cannot be forfeited. Whether it is earned at booking, invoicing, or collection is the term that decides the outcome of every termination dispute.",
     fix: "State precisely the event that causes a commission to be earned and the separate date on which earned commissions are paid.",
@@ -175,6 +178,7 @@ const COMMISSION = pack("commission-plan", C, [
   },
   {
     id: "EMP-111",
+    ver: "1.1.0",
     name: "Chargebacks and clawbacks",
     cite: stateLaw(
       "wage-deduction",
@@ -183,7 +187,7 @@ const COMMISSION = pack("commission-plan", C, [
     ),
     pat: [
       /(chargeback|clawback|recoup)/i,
-      /(cancel(l)?ation|refund|non-?payment\s+by\s+the\s+customer|returned)/i,
+      /\b(cancel(l)?ation|refund|non-?payment\s+by\s+the\s+customer|returned)/i,
     ],
     why: "Deducting a chargeback from a later paycheck is a wage deduction that many states permit only with written authorization, and some prohibit outright where the loss is a cost of doing business.",
     fix: "State the chargeback events and the recovery method, and obtain the written authorization the governing state requires for any deduction from wages.",
@@ -208,7 +212,7 @@ const COMMISSION = pack("commission-plan", C, [
   },
   {
     id: "EMP-113",
-    ver: "1.1.0",
+    ver: "1.2.0",
     name: "Recoverable versus non-recoverable draw",
     cite: agency(
       "US Department of Labor",
@@ -217,7 +221,7 @@ const COMMISSION = pack("commission-plan", C, [
     ),
     pat: [
       /\bdraw/i,
-      /(recoverable|non-?recoverable|advance\s+against|repay|offset\s+against\s+future)/i,
+      /\b(recoverable|non-?recoverable|advance\s+against|repay|offset\s+against\s+future)/i,
     ],
     why: "A recoverable draw is an advance the employee may owe back; a non-recoverable draw is a guaranteed minimum. Recovering a draw cannot take pay below minimum wage for the workweek.",
     fix: "State whether the draw is recoverable, how it is recovered, and that recovery will never reduce pay below the applicable minimum wage.",
@@ -296,10 +300,13 @@ const BONUS = pack("bonus-plan", C, [
   },
   {
     id: "EMP-119",
-    ver: "1.1.0",
+    ver: "1.2.0",
     name: "Proration on leave, hire, or termination",
     cite: practice("bonus-proration", "proration of annual incentives"),
-    pat: [/\bprorat/i, /(hired\s+(during|after)|leave\s+of\s+absence|partial\s+year|termination)/i],
+    pat: [
+      /\bprorat/i,
+      /\b(hired\s+(during|after)|leave\s+of\s+absence|partial\s+year|termination)/i,
+    ],
     why: "Mid-year hires, protected leaves, and terminations all need a rule. Failing to prorate for protected leave can itself be a discrimination claim.",
     fix: "State the proration method for mid-year hires and terminations, and confirm that protected leave is treated no less favorably than other paid time off.",
   },
@@ -323,12 +330,12 @@ const RELOCATION = pack("relocation-agreement", C, [
   },
   {
     id: "EMP-121",
-    ver: "1.1.0",
+    ver: "1.2.0",
     name: "Repayment trigger and proration schedule",
     cite: practice("relocation-repayment", "repayment obligations in relocation agreements"),
     pat: [
       /\brepay/i,
-      /(voluntar(y|ily)\s+(resign|terminate)|within\s+(twelve|12|24|twenty-?four)\s+months|prorat|declining\s+(balance|schedule))/i,
+      /\b(voluntar(y|ily)\s+(resign|terminate)|within\s+(twelve|12|24|twenty-?four)\s+months|prorat|declining\s+(balance|schedule))/i,
     ],
     all: true,
     why: "A cliff repayment — full amount if the employee leaves one day before the anniversary — reads as a penalty and is unenforceable in some states. A monthly proration is defensible.",
@@ -339,7 +346,7 @@ const RELOCATION = pack("relocation-agreement", C, [
     id: "EMP-122",
     // 1.0.1 — written as a synonym OR, but the deduction and the state-law limit are distinct pillars; `authoriz` alone is satisfied by "authorized representatives" in the signature block. The check could not
     // fire on any realistic document.
-    ver: "1.0.1",
+    ver: "1.1.0",
     name: "Wage-deduction authorization and state limits",
     cite: stateLaw(
       "final-pay-deduction",
@@ -348,7 +355,7 @@ const RELOCATION = pack("relocation-agreement", C, [
     ),
     pat: [
       /(deduct|withhold)/i,
-      /(final\s+(paycheck|pay|wages)|authori[sz]|to\s+the\s+extent\s+permitted\s+by\s+(applicable\s+)?law)/i,
+      /\b(final\s+(paycheck|pay|wages)|authori[sz]|to\s+the\s+extent\s+permitted\s+by\s+(applicable\s+)?law)/i,
     ],
     all: true,
     why: "Many states prohibit deducting a debt from final wages even with authorization, and California prohibits it outright. A clause that assumes the deduction is available creates a wage claim on the way out the door.",
@@ -403,6 +410,7 @@ const REMOTE = pack("remote-work-agreement", C, [
   },
   {
     id: "EMP-126",
+    ver: "1.1.0",
     name: "Business-expense reimbursement",
     cite: stateLaw(
       "expense-reimbursement",
@@ -411,7 +419,7 @@ const REMOTE = pack("remote-work-agreement", C, [
     ),
     pat: [
       /(expense\s+reimburse|reimburse\s+(the\s+)?(employee\s+)?for)/i,
-      /(internet|phone|home\s+office|equipment|stipend|necessary\s+(business\s+)?expenses)/i,
+      /\b(internet|phone|home\s+office|equipment|stipend|necessary\s+(business\s+)?expenses)/i,
     ],
     why: "California, Illinois, and several other states require reimbursement of necessary business expenses; a home-office stipend policy is the standard compliance mechanism and its absence is a class-action theory.",
     fix: "State which remote-work expenses are reimbursed, the stipend or reimbursement method, and the submission process.",
@@ -431,11 +439,12 @@ const REMOTE = pack("remote-work-agreement", C, [
   },
   {
     id: "EMP-128",
+    ver: "1.1.0",
     name: "Equipment, security, and data handling",
     cite: practice("remote-security", "equipment and information security in telework agreements"),
     pat: [
       /(company\s+(equipment|property)|laptop|device)/i,
-      /(security|confidential|vpn|encrypt|return\s+(of|all)\s+(company\s+)?(property|equipment))/i,
+      /\b((?:cyber)?security|confidential|vpn|encrypt|return\s+(of|all)\s+(company\s+)?(property|equipment))/i,
     ],
     why: "Company data on home networks and personal devices is the largest practical security exposure in remote work, and equipment return at separation is a recurring problem.",
     fix: "List the equipment provided, state the security requirements (device encryption, VPN, no shared accounts, secure disposal), and state the return obligation and deadline at separation.",
@@ -510,10 +519,11 @@ const INTERNSHIP = pack("internship-agreement", C, [
   },
   {
     id: "EMP-133",
+    ver: "1.1.0",
     name: "IP assignment and confidentiality",
     cite: practice("intern-ip", "IP assignment and confidentiality in internship agreements"),
     pat: [
-      /(assign|ownership\s+of\s+(any\s+)?(work|inventions))/i,
+      /\b(assign|ownership\s+of\s+(any\s+)?(work|inventions))/i,
       /(confidential|proprietary\s+information|non-?disclosure)/i,
     ],
     why: "Interns build real things. Without an assignment, the work belongs to the intern (the work-made-for-hire doctrine reaches employees, and an unpaid intern may not be one).",
@@ -522,6 +532,7 @@ const INTERNSHIP = pack("internship-agreement", C, [
   },
   {
     id: "EMP-134",
+    ver: "1.1.0",
     name: "Workers' compensation and insurance coverage",
     cite: stateLaw(
       "intern-coverage",
@@ -529,8 +540,8 @@ const INTERNSHIP = pack("internship-agreement", C, [
       "https://www.law.cornell.edu/wex/workers_compensation",
     ),
     pat: [
-      /(workers['’]?\s+compensation|insurance)/i,
-      /(covered|coverage|injur|intern\s+is\s+(not\s+)?(an\s+employee|covered))/i,
+      /\b(workers['’]?\s+compensation|insurance)/i,
+      /\b(covered|coverage|injur|intern\s+is\s+(not\s+)?(an\s+employee|covered))/i,
     ],
     why: "Unpaid interns are outside workers' compensation coverage in many states, which means an on-site injury is a negligence claim rather than a covered one.",
     fix: "State whether the intern is covered by workers' compensation and, if not, describe the insurance arranged (school policy, general liability, or voluntary coverage).",
@@ -599,13 +610,13 @@ const CBA = pack("union-cba", C, [
     // Also accepts the HYPHENATED spelling of the compound this rule's own
     // name hyphenates — the ordinary spelling when it is used as an
     // adjective (`v5/title-vacuity.test.ts`).
-    ver: "1.1.0",
+    ver: "1.2.0",
     name: "Management-rights reservation",
     cite: practice(
       "management-rights",
       "management rights clauses in collective bargaining agreements",
     ),
-    pat: [/management[-\s]+rights/i, /(retains?|reserves?|exclusive\s+right\s+to)/i],
+    pat: [/management[-\s]+rights/i, /\b(retains?|reserves?|exclusive\s+right\s+to)/i],
     why: "Every right not reserved is a mandatory subject the employer must bargain before changing. A thin management-rights clause turns routine operational decisions into unfair labor practice charges.",
     fix: "Enumerate the reserved rights (direction of the workforce, staffing levels, scheduling, technology, subcontracting, discipline) and state that the enumeration is not exhaustive.",
   },
@@ -650,15 +661,16 @@ const WARN = pack("warn-notice", C, [
   },
   {
     id: "EMP-144",
+    ver: "1.1.0",
     name: "Bumping-rights statement",
     cite: cfr("20", "639.7(d)(3)", "WARN regulations — bumping rights"),
-    pat: [/bumping/i, /(rights?|whether|do\s+not\s+exist|seniority)/i],
+    pat: [/bumping/i, /\b(rights?|whether|do\s+not\s+exist|seniority)/i],
     why: "§ 639.7(d)(3) requires an explicit statement of whether bumping rights exist. Its omission is a standard defect in WARN notices and is easy to correct.",
     fix: "State whether bumping rights exist and, if so, how they operate — including a plain statement that they do not exist if that is the case.",
   },
   {
     id: "EMP-145",
-    ver: "1.1.0",
+    ver: "1.2.0",
     name: "Job titles and number of affected employees",
     cite: cfr(
       "20",
@@ -666,8 +678,8 @@ const WARN = pack("warn-notice", C, [
       "WARN regulations — notice to the state dislocated worker unit and local government",
     ),
     pat: [
-      /(job\s+titles?|classifications?|positions?\s+affected)/i,
-      /(number\s+of\s+(affected\s+)?(employees|workers)|names\s+of|by\s+title)/i,
+      /\b(job\s+titles?|classifications?|positions?\s+affected)/i,
+      /\b(number\s+of\s+(affected\s+)?(employees|workers)|names\s+of|by\s+title)/i,
     ],
     why: "The notice to the state rapid-response unit and the chief elected local official must include job titles and the number of affected employees in each, which is what enables the state to deploy services.",
     fix: "List the affected job titles with the number of employees in each, and the name and address of the affected site.",
@@ -789,12 +801,12 @@ const FCRA = pack("background-check-disclosure", C, [
     id: "EMP-150",
     // 1.1.0 — an express disclaimer of this column is now reported as a
     // disclaimer rather than read as compliance (`v5/_pack.ts`, `denied`).
-    ver: "1.1.0",
+    ver: "1.2.0",
     name: "Clear written authorization",
     cite: usc("15", "1681b", "FCRA § 604(b)(2)(A)(ii) — written authorization"),
     pat: [
-      /authori[sz]/i,
-      /(i\s+(hereby\s+)?authori[sz]e|sign(ed|ature)?\s+(below|of\s+(the\s+)?(applicant|consumer|employee))|written\s+authori[sz]ation)/i,
+      /\bauthori[sz]/i,
+      /\b(i\s+(hereby\s+)?authori[sz]e|sign(ed|ature)?\s+(below|of\s+(the\s+)?(applicant|consumer|employee))|written\s+authori[sz]ation)/i,
     ],
     all: true,
     why: "The report may not be procured without the consumer's written authorization. A disclosure without a signature line is a compliance failure that also leaves the employer without evidence of consent.",
@@ -835,12 +847,12 @@ const FCRA = pack("background-check-disclosure", C, [
     id: "EMP-153",
     // 1.1.0 — an express disclaimer of this column is now reported as a
     // disclaimer rather than read as compliance (`v5/_pack.ts`, `denied`).
-    ver: "1.1.0",
+    ver: "1.2.0",
     name: "Pre-adverse and adverse action sequence",
     cite: usc("15", "1681m", "FCRA § 615 — requirements on users of consumer reports"),
     pat: [
       /(pre-?adverse\s+action|adverse\s+action)/i,
-      /(copy\s+of\s+the\s+report|reasonable\s+(time|period)|dispute|before\s+taking\s+(any\s+)?adverse\s+action)/i,
+      /\b(copy\s+of\s+the\s+report|reasonable\s+(time|period)|dispute|before\s+taking\s+(any\s+)?adverse\s+action)/i,
     ],
     why: "§ 1681b(b)(3) requires a pre-adverse notice with a copy of the report and the Summary of Rights, a reasonable interval to respond, then a separate adverse-action notice. Compressing the two steps is the classic violation, and several cities' fair-chance ordinances add more.",
     fix: "Describe the two-step sequence with the intervening waiting period, the documents delivered at each step, and the individualized-assessment requirement any applicable fair-chance ordinance imposes.",

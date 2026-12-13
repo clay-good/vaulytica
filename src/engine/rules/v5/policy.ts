@@ -19,6 +19,7 @@ const C = "policy";
 const INFOSEC = pack("information-security-policy", C, [
   {
     id: "POL-101",
+    ver: "1.1.0",
     name: "Scope, ownership, and review cadence",
     cite: agency(
       "NIST",
@@ -27,7 +28,7 @@ const INFOSEC = pack("information-security-policy", C, [
     ),
     pat: [
       /(scope|applies\s+to)/i,
-      /(policy\s+owner|reviewed\s+(annually|at\s+least)|approved\s+by|effective\s+date|version)/i,
+      /\b(policy\s+owner|reviewed\s+(annually|at\s+least)|approved\s+by|effective\s+date|version)/i,
     ],
     why: "CSF 2.0 added Govern as a function precisely because policies without an owner, a scope, and a review cycle decay silently. Auditors ask for the approval and review record before they read the content.",
     fix: "State the systems and people in scope, the named policy owner, the approving authority, the effective date, and the review cadence.",
@@ -51,6 +52,7 @@ const INFOSEC = pack("information-security-policy", C, [
   },
   {
     id: "POL-103",
+    ver: "1.1.0",
     name: "Data classification and encryption standards",
     cite: agency(
       "NIST",
@@ -58,8 +60,8 @@ const INFOSEC = pack("information-security-policy", C, [
       "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final",
     ),
     pat: [
-      /(data\s+classification|classification\s+(scheme|levels)|confidential|restricted)/i,
-      /(encrypt|at\s+rest|in\s+transit|tls|key\s+management)/i,
+      /\b(data\s+classification|classification\s+(scheme|levels)|confidential|restricted)/i,
+      /\b(encrypt|at\s+rest|in\s+transit|tls|key\s+management)/i,
     ],
     why: "Encryption obligations, retention rules, and breach-notification safe harbors all key off the classification of the data. A policy with encryption but no classification cannot say what must be encrypted.",
     fix: "Define the classification levels, the handling requirement at each, and the encryption standards for data at rest and in transit with key-management responsibility.",
@@ -115,11 +117,12 @@ const INFOSEC = pack("information-security-policy", C, [
   },
   {
     id: "POL-107",
+    ver: "1.1.0",
     name: "Exception process and enforcement",
     cite: practice("policy-exceptions", "exception handling and enforcement in security policies"),
     pat: [
       /(exception|waiver|deviation)/i,
-      /(approv|risk\s+accept|expiration|documented|disciplin|enforcement)/i,
+      /\b(approv|risk\s+accept|expiration|documented|disciplin|enforcement)/i,
     ],
     why: "Every organization grants exceptions. A policy without a documented, time-limited, risk-accepted exception path gets exceptions anyway — undocumented ones that nobody revisits.",
     fix: "State who may approve an exception, the documentation and risk-acceptance required, the maximum duration and renewal, and the consequences of non-compliance.",
@@ -197,10 +200,11 @@ const AUP = pack("acceptable-use-policy", C, [
 const EXPORT = pack("export-control-policy", C, [
   {
     id: "POL-113",
+    ver: "1.1.0",
     name: "Classification procedure",
     cite: cfr("15", "774", "Export Administration Regulations — the Commerce Control List"),
     pat: [
-      /(eccn|classification|usml|commerce\s+control\s+list)/i,
+      /\b(eccn|classification|usml|commerce\s+control\s+list)/i,
       /(classif(y|ication)\s+(procedure|process)|determine\s+the\s+(eccn|classification)|self-?classif|commodity\s+jurisdiction)/i,
     ],
     why: "Every export decision starts with classification. A program without a defined classification procedure and a record of the determinations cannot demonstrate that any license decision was made on a reasoned basis.",
@@ -214,12 +218,12 @@ const EXPORT = pack("export-control-policy", C, [
     // Also accepts the HYPHENATED spelling of the compound this rule's own
     // name hyphenates — the ordinary spelling when it is used as an
     // adjective (`v5/title-vacuity.test.ts`).
-    ver: "1.2.0",
+    ver: "1.3.0",
     name: "Restricted-party and SDN screening",
     cite: cfr("31", "501", "OFAC — Reporting, Procedures and Penalties Regulations"),
     pat: [
       /(restricted[-\s]+part(y|ies)|denied\s+persons|entity\s+list|specially\s+designated\s+nationals|sdn)/i,
-      /(screen|check\s+against|prior\s+to\s+(shipment|transaction|onboarding)|re-?screen)/i,
+      /\b(screen|check\s+against|prior\s+to\s+(shipment|transaction|onboarding)|re-?screen)/i,
     ],
     why: "OFAC liability is strict — no knowledge is required — and the 50 Percent Rule extends blocking to entities majority-owned by blocked persons. Screening at onboarding only misses designations that happen later.",
     fix: "State which lists are screened, when screening occurs (onboarding, before each transaction, and on list updates), the ownership analysis applied, and how hits are escalated.",
@@ -246,9 +250,13 @@ const EXPORT = pack("export-control-policy", C, [
   },
   {
     id: "POL-116",
+    ver: "1.1.0",
     name: "License determination and recordkeeping",
     cite: cfr("15", "762", "EAR — recordkeeping"),
-    pat: [/licen[cs]/i, /(exception|no\s+licen[cs]e\s+required|nlr|record|retain|five\s+years)/i],
+    pat: [
+      /\blicen[cs]/i,
+      /\b(exception|no\s+licen[cs]e\s+required|nlr|record|retain|five\s+years)/i,
+    ],
     why: "Part 762 requires five-year retention of export records. The license determination record is what turns a decision into a defensible one during an audit or a voluntary disclosure.",
     fix: "State how license requirements are determined and documented, which license exceptions are used and their conditions, and the five-year retention requirement.",
   },
@@ -257,7 +265,7 @@ const EXPORT = pack("export-control-policy", C, [
     // Also accepts the HYPHENATED spelling of the compound this rule's own
     // name hyphenates — the ordinary spelling when it is used as an
     // adjective (`v5/title-vacuity.test.ts`).
-    ver: "1.2.0",
+    ver: "1.3.0",
     name: "Red-flag escalation and voluntary disclosure",
     cite: cfr("15", "732 Supp. 3", "EAR — BIS 'Know Your Customer' guidance and red flags"),
     pat: [
@@ -268,7 +276,7 @@ const EXPORT = pack("export-control-policy", C, [
       // self-discloses was told it addressed neither escalation nor
       // disclosure — because it described the mechanism instead of naming it.
       /(red[-\s]+flags?|screening\s+(?:hit|match)|potential\s+violations?|suspected\s+violations?|indicat(?:or|ion)s?\s+of\s+diversion)/i,
-      /(escalat|inquire|resolve|voluntary\s+(self-?)?disclosure|voluntarily\s+self-?disclos|stop(?:s)?\s+the\s+transaction|report)/i,
+      /\b(escalat|inquire|resolve|voluntary\s+(self-?)?disclosure|voluntarily\s+self-?disclos|stop(?:s)?\s+the\s+transaction|report)/i,
     ],
     why: "BIS's Know Your Customer guidance requires that red flags be resolved, not ignored — self-blinding is itself a violation. Voluntary self-disclosure is the principal mitigation once something has gone wrong.",
     fix: "List the red flags, require escalation and resolution before proceeding, and describe the voluntary self-disclosure decision process with counsel.",
@@ -291,7 +299,7 @@ const EXPORT = pack("export-control-policy", C, [
     // Also accepts the HYPHENATED spelling of the compound this rule's own
     // name hyphenates — the ordinary spelling when it is used as an
     // adjective (`v5/title-vacuity.test.ts`).
-    ver: "1.1.0",
+    ver: "1.2.0",
     name: "Sanctioned-jurisdiction prohibitions",
     cite: cfr(
       "31",
@@ -300,7 +308,7 @@ const EXPORT = pack("export-control-policy", C, [
     ),
     pat: [
       /(embargo|comprehensive(ly)?\s+sanction|sanctioned[-\s]+(countr|jurisdiction|region))/i,
-      /(cuba|iran|north\s+korea|syria|crimea|donetsk|luhansk|prohibited)/i,
+      /\b(cuba|iran|north\s+korea|syria|crimea|donetsk|luhansk|prohibited)/i,
     ],
     why: "Comprehensive programs prohibit essentially all transactions with the jurisdiction, including services delivered online. Software and SaaS companies routinely discover users in embargoed regions only after the fact.",
     fix: "Name the comprehensively sanctioned jurisdictions, prohibit transactions with them, and describe the geolocation, IP-blocking, and offboarding controls used to enforce it.",
@@ -311,6 +319,7 @@ const EXPORT = pack("export-control-policy", C, [
 const BCP = pack("business-continuity-plan", C, [
   {
     id: "POL-120",
+    ver: "1.1.0",
     name: "Business impact analysis and critical functions",
     cite: agency(
       "ISO",
@@ -318,8 +327,8 @@ const BCP = pack("business-continuity-plan", C, [
       "https://www.iso.org/standard/75106.html",
     ),
     pat: [
-      /(business\s+impact\s+analysis|bia|critical\s+(business\s+)?(function|process))/i,
-      /(prioriti|dependenc|impact\s+over\s+time|tier)/i,
+      /\b(business\s+impact\s+analysis|bia|critical\s+(business\s+)?(function|process))/i,
+      /\b(prioriti|dependenc|impact\s+over\s+time|tier)/i,
     ],
     why: "The BIA is what turns a wish list into a plan: it establishes which functions must be recovered first and what they depend on. A plan without one recovers in whatever order the responders guess.",
     fix: "Identify the critical business functions, their upstream dependencies (systems, vendors, people, facilities), and their prioritized recovery order.",
@@ -327,6 +336,7 @@ const BCP = pack("business-continuity-plan", C, [
   },
   {
     id: "POL-121",
+    ver: "1.1.0",
     name: "RTO and RPO stated per function",
     cite: agency(
       "ISO",
@@ -334,8 +344,8 @@ const BCP = pack("business-continuity-plan", C, [
       "https://www.iso.org/standard/75106.html",
     ),
     pat: [
-      /(recovery\s+time\s+objective|rto)/i,
-      /(recovery\s+point\s+objective|rpo|maximum\s+tolerable|hours|data\s+loss)/i,
+      /\b(recovery\s+time\s+objective|rto)/i,
+      /\b(recovery\s+point\s+objective|rpo|maximum\s+tolerable|hours|data\s+loss)/i,
     ],
     why: "RTO and RPO are the two numbers that drive every architecture and vendor decision. A plan that states them only globally cannot tell an engineer what to build.",
     fix: "State the RTO and RPO for each critical function, and confirm the technical architecture and vendor commitments actually support them.",
@@ -387,7 +397,7 @@ const BCP = pack("business-continuity-plan", C, [
   },
   {
     id: "POL-125",
-    ver: "1.1.0",
+    ver: "1.2.0",
     name: "Testing cadence and plan maintenance",
     cite: agency(
       "ISO",
@@ -396,7 +406,7 @@ const BCP = pack("business-continuity-plan", C, [
     ),
     pat: [
       /\b(test|exercis|tabletop|drill)/i,
-      /(annual|cadence|after-?action|lessons\s+learned|update\s+the\s+plan|review)/i,
+      /\b(annual|cadence|after-?action|lessons\s+learned|update\s+the\s+plan|review)/i,
     ],
     why: "An untested plan is a document, not a capability. Regulators and cyber insurers increasingly ask for the exercise record specifically.",
     fix: "State the exercise types and cadence (tabletop, functional, full failover), the after-action review process, and the plan update and re-approval cycle.",
@@ -422,20 +432,24 @@ const IRP = pack("security-incident-response-plan", C, [
   },
   {
     id: "POL-127",
-    ver: "1.1.0",
+    ver: "1.2.0",
     name: "Severity classification and escalation matrix",
     cite: agency(
       "NIST",
       "SP 800-61r3 — incident prioritization",
       "https://csrc.nist.gov/pubs/sp/800/61/r3/final",
     ),
-    pat: [/\b(severity|priorit)/i, /(sev\s?[0-3]|p[0-3]|escalat|classification|criteria|matrix)/i],
+    pat: [
+      /\b(severity|priorit)/i,
+      /\b(sev\s?[0-3]|p[0-3]|escalat|classification|criteria|matrix)/i,
+    ],
     why: "Severity drives who is woken up and how fast. Without objective criteria, severity is set by whoever is on call and the executive notification arrives too late.",
     fix: "Define severity levels with objective criteria, and map each to notification targets and response time expectations.",
     sev: "critical",
   },
   {
     id: "POL-128",
+    ver: "1.1.0",
     name: "Roles — incident commander, legal, and communications",
     cite: agency(
       "NIST",
@@ -444,7 +458,7 @@ const IRP = pack("security-incident-response-plan", C, [
     ),
     pat: [
       /(incident\s+(commander|lead|manager)|roles\s+and\s+responsibilities)/i,
-      /(legal|counsel|communications|privacy|executive\s+sponsor)/i,
+      /\b(legal|counsel|communications|privacy|executive\s+sponsor)/i,
     ],
     why: "Involving counsel early is what supports a privilege claim over the investigation, and a single incident commander is what prevents parallel uncoordinated response.",
     fix: "Name the incident commander role and its alternates, and define the legal, privacy, communications, HR, and executive roles with their decision rights.",
@@ -453,7 +467,7 @@ const IRP = pack("security-incident-response-plan", C, [
     id: "POL-129",
     // 1.1.0 — an express disclaimer of this column is now reported as a
     // disclaimer rather than read as compliance (`v5/_pack.ts`, `denied`).
-    ver: "1.1.0",
+    ver: "1.2.0",
     name: "Evidence preservation and forensic chain of custody",
     cite: agency(
       "NIST",
@@ -462,7 +476,7 @@ const IRP = pack("security-incident-response-plan", C, [
     ),
     pat: [
       /(evidence|forensic)/i,
-      /(preserv|chain\s+of\s+custody|image|do\s+not\s+(wipe|reimage)|litigation\s+hold)/i,
+      /\b(preserv|chain\s+of\s+custody|image|do\s+not\s+(wipe|reimage)|litigation\s+hold)/i,
     ],
     why: "The reflex to reimage a compromised host destroys the evidence needed to scope the incident and to defend the litigation that follows. The plan has to say so before the incident.",
     fix: "Require memory and disk preservation before remediation on in-scope systems, describe chain-of-custody handling, and connect the plan to the litigation-hold process.",
@@ -497,10 +511,11 @@ const IRP = pack("security-incident-response-plan", C, [
   },
   {
     id: "POL-131",
+    ver: "1.1.0",
     name: "Third-party and vendor incident coordination",
     cite: practice("vendor-incident", "vendor incident coordination in response plans"),
     pat: [
-      /(third[- ]party|vendor|supplier|service\s+provider|processor)/i,
+      /\b(third[- ]party|vendor|supplier|service\s+provider|processor)/i,
       /(notify|coordinate|contractual\s+(notification|obligation)|sub-?processor|incident\s+at\s+a)/i,
     ],
     why: "An incident at a vendor triggers the organization's own notification duties, and its contracts may impose notification duties toward customers on a shorter clock than the law does.",

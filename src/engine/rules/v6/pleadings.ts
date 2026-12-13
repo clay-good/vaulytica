@@ -107,12 +107,12 @@ const COMPLAINT = pack("complaint", C, [
     // elements named ("the time, place, speaker, and content"). A complaint that
     // pleaded fraud with a specific date, speaker, content, and falsity — the
     // whole of Rule 9(b) — was told at `critical` that it had pleaded none of it.
-    ver: "1.1.0",
+    ver: "1.2.0",
     name: "Rule 9(b) particularity for fraud or mistake",
     cite: frcp("9(b)", "pleading special matters — fraud or mistake"),
     pat: [
       /(fraud|misrepresent|mistake|conceal)/i,
-      /(on\s+(?:or\s+about\s+)?\w+\s+\d{1,2},?\s+\d{4}|specifically\s+(?:stated|alleged)|who,?\s+what,?\s+when|the\s+following\s+statements?\s+(?:were|was)\s+made|with\s+particularity|particulars?\s+of\s+the\s+(?:fraud|misrepresentation))/i,
+      /\b(on\s+(?:or\s+about\s+)?\w+\s+\d{1,2},?\s+\d{4}|specifically\s+(?:stated|alleged)|who,?\s+what,?\s+when|the\s+following\s+statements?\s+(?:were|was)\s+made|with\s+particularity|particulars?\s+of\s+the\s+(?:fraud|misrepresentation))/i,
     ],
     all: true,
     why: "Rule 9(b) requires the circumstances of fraud or mistake to be stated with particularity — the who, what, when, where, and how. Generalized fraud allegations are the most commonly dismissed pleading defect in federal practice.",
@@ -140,11 +140,12 @@ const COMPLAINT = pack("complaint", C, [
   },
   {
     id: "PLDG-007",
+    ver: "1.1.0",
     name: "Rule 11 signature block",
     cite: frcp("11(a)", "signing pleadings, motions, and other papers"),
     pat: [
       /(\/s\/|respectfully\s+submitted|signature)/i,
-      /(attorney|counsel\s+for|bar\s+no|address|telephone|e-?mail)/i,
+      /\b(attorney|counsel\s+for|bar\s+no|address|telephone|e-?mail)/i,
     ],
     all: true,
     why: "Rule 11(a) requires every pleading to be signed by at least one attorney of record with the signer's address, email, and telephone number, and the court must strike an unsigned paper unless it is promptly corrected.",
@@ -228,11 +229,12 @@ const ANSWER = pack("answer", C, [
   },
   {
     id: "PLDG-013",
+    ver: "1.1.0",
     name: "Rule 12(b) defenses preserved",
     cite: frcp("12(h)(1)", "waiving and preserving certain defenses"),
     pat: [
       /(12\(b\)|personal\s+jurisdiction|improper\s+venue|insufficient\s+(process|service))/i,
-      /(reserve|preserve|does\s+not\s+waive|asserted\s+(herein|in\s+this\s+answer))/i,
+      /\b(reserve|preserve|does\s+not\s+waive|asserted\s+(herein|in\s+this\s+answer))/i,
     ],
     all: true,
     why: "Rule 12(h)(1) waives personal jurisdiction, venue, and process defenses if omitted from the first Rule 12 response. They cannot be raised later, whatever their merit.",
@@ -254,11 +256,12 @@ const ANSWER = pack("answer", C, [
   },
   {
     id: "PLDG-015",
+    ver: "1.1.0",
     name: "Rule 11 signature block",
     cite: frcp("11(a)", "signing pleadings, motions, and other papers"),
     pat: [
       /(\/s\/|respectfully\s+submitted|signature)/i,
-      /(attorney|counsel\s+for|bar\s+no|address|telephone|e-?mail)/i,
+      /\b(attorney|counsel\s+for|bar\s+no|address|telephone|e-?mail)/i,
     ],
     all: true,
     why: "Rule 11(a) applies to the answer exactly as to the complaint, and an unsigned answer must be struck unless promptly corrected.",
@@ -267,12 +270,12 @@ const ANSWER = pack("answer", C, [
   },
   {
     id: "PLDG-016",
-    ver: "1.1.0",
+    ver: "1.2.0",
     name: "Certificate of service",
     cite: frcp("5(d)(1)(B)", "serving and filing — certificate of service"),
     pat: [
       /certificate\s+of\s+service/i,
-      /(served|cm\/ecf|electronic\s+filing|e-?mail|method\s+of\s+service)/i,
+      /\b(served|cm\/ecf|electronic\s+filing|e-?mail|method\s+of\s+service)/i,
     ],
     all: true,
     why: "Under Rule 5(d)(1)(B), no certificate of service is required for a paper served through the court's electronic-filing system; one is required when a party is served by other means. Check local rules for any added requirement.",

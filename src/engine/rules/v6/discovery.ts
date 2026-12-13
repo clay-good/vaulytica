@@ -95,14 +95,14 @@ const RFP = pack("document-requests", C, [
   },
   {
     id: "DISC-004",
-    ver: "1.1.0",
+    ver: "1.2.0",
     name: "Form of production for electronically stored information",
     cite: frcp(
       "34(b)(1)(C)",
       "producing documents — specifying the form for electronically stored information",
     ),
     pat: [
-      /(electronically\s+stored\s+information|esi|native|tiff|pdf|load\s+file|metadata)/i,
+      /\b(electronically\s+stored\s+information|esi|native|tiff|pdf|load\s+file|metadata)/i,
       // The instruction is written in the imperative as often as the passive:
       // "Produce electronically stored information in single-page TIFF images
       // with a document-level load file" specifies the form completely and
@@ -119,12 +119,12 @@ const RFP = pack("document-requests", C, [
     // 1.0.1 — the `m` flag on the numbered-paragraph recognizer used to be
     // dropped when the pillars were conjoined, so this column read only the
     // very start of the document (`v5/_pack.ts`).
-    ver: "1.0.1",
+    ver: "1.1.0",
     name: "Numbered requests",
     cite: frcp("34(b)(1)(A)", "producing documents — each item or category must be described"),
     pat: [
       /(request\s+(for\s+production\s+)?no\.?\s*\d|^\s*\d+\.\s)/im,
-      /(all\s+documents|produce|documents\s+(concerning|relating|referring))/i,
+      /\b(all\s+documents|produce|documents\s+(concerning|relating|referring))/i,
     ],
     all: true,
     why: "Responses are keyed to request numbers; an unnumbered narrative cannot be answered request by request or ruled on request by request.",
@@ -132,7 +132,7 @@ const RFP = pack("document-requests", C, [
   },
   {
     id: "DISC-006",
-    ver: "1.1.0",
+    ver: "1.2.0",
     name: "Certificate of service",
     cite: frcp(
       "5(d)(1)(B)",
@@ -145,7 +145,7 @@ const RFP = pack("document-requests", C, [
       // and a served California set of requests was told at `critical` that
       // it had none.
       /(?:certificate|proof|declaration|affidavit)\s+of\s+service/i,
-      /(served|serve[d]?\s+(a\s+)?(copy|true\s+copy)|e-?mail|electronic\s+service)/i,
+      /\b(served|serve[d]?\s+(a\s+)?(copy|true\s+copy)|e-?mail|electronic\s+service)/i,
     ],
     all: true,
     why: "Discovery requests are served, not filed, so the certificate of service is the only record of the date the response clock started.",
@@ -157,11 +157,12 @@ const RFP = pack("document-requests", C, [
 const ROGS = pack("interrogatories", C, [
   {
     id: "DISC-007",
+    ver: "1.1.0",
     name: "Numerical limit respected or leave obtained",
     cite: frcp("33(a)(1)", "interrogatories — number"),
     pat: [
       /(25|twenty-?five|rule\s+33)/i,
-      /(discrete\s+subparts|limit|leave\s+of\s+court|stipulat|exceed)/i,
+      /\b(discrete\s+subparts|limit|leave\s+of\s+court|stipulat|exceed)/i,
     ],
     all: true,
     why: "Rule 33(a)(1) caps interrogatories at 25 including all discrete subparts, absent stipulation or leave. Serving over the limit invites a blanket objection that costs a motion to resolve.",
@@ -186,11 +187,12 @@ const ROGS = pack("interrogatories", C, [
   },
   {
     id: "DISC-009",
+    ver: "1.1.0",
     name: "Answers under oath required",
     cite: frcp("33(b)(3)", "interrogatories — answering party must answer under oath"),
     pat: [
-      /(under\s+oath|verif|sworn)/i,
-      /(answer|respond|signed\s+by\s+the\s+(party|person\s+(making|answering)))/i,
+      /\b(under\s+oath|verif|sworn)/i,
+      /\b(answer|respond|signed\s+by\s+the\s+(party|person\s+(making|answering)))/i,
     ],
     all: true,
     why: "Rule 33(b)(3) and (b)(5) require answers under oath signed by the person answering, with objections signed by counsel. Unsworn interrogatory answers are not evidence and cannot support summary judgment.",
@@ -220,7 +222,7 @@ const ROGS = pack("interrogatories", C, [
   },
   {
     id: "DISC-011",
-    ver: "1.1.0",
+    ver: "1.2.0",
     name: "Certificate of service",
     cite: frcp("5(d)(1)(B)", "certificate of service"),
     pat: [
@@ -230,7 +232,7 @@ const ROGS = pack("interrogatories", C, [
       // and a served California set of requests was told at `critical` that
       // it had none.
       /(?:certificate|proof|declaration|affidavit)\s+of\s+service/i,
-      /(served|e-?mail|electronic\s+service|method\s+of\s+service)/i,
+      /\b(served|e-?mail|electronic\s+service|method\s+of\s+service)/i,
     ],
     all: true,
     why: "Interrogatories are served rather than filed; the certificate is the only record of the service date.",
@@ -298,10 +300,10 @@ const RFA = pack("requests-for-admission", C, [
   },
   {
     id: "DISC-015",
-    ver: "1.1.0",
+    ver: "1.2.0",
     name: "Document authentication requests identified",
     cite: fre("901", "authenticating or identifying evidence"),
-    pat: [/(genuine|authentic)/i, /(document|exhibit|attached\s+as|bates|produced\s+at)/i],
+    pat: [/(genuine|authentic)/i, /\b(document|exhibit|attached\s+as|bates|produced\s+at)/i],
     all: true,
     why: "Rule 36(a)(1)(B) reaches the genuineness of described documents, which is the cheapest route to authentication under FRE 901. Requests that describe the document only loosely produce admissions that authenticate nothing.",
     fix: "Attach or Bates-identify each document whose genuineness is requested, and describe it precisely in the request.",
@@ -309,7 +311,7 @@ const RFA = pack("requests-for-admission", C, [
   },
   {
     id: "DISC-016",
-    ver: "1.1.0",
+    ver: "1.2.0",
     name: "Certificate of service",
     cite: frcp("5(d)(1)(B)", "certificate of service"),
     pat: [
@@ -319,7 +321,7 @@ const RFA = pack("requests-for-admission", C, [
       // and a served California set of requests was told at `critical` that
       // it had none.
       /(?:certificate|proof|declaration|affidavit)\s+of\s+service/i,
-      /(served|e-?mail|electronic\s+service|method\s+of\s+service)/i,
+      /\b(served|e-?mail|electronic\s+service|method\s+of\s+service)/i,
     ],
     all: true,
     why: "The deemed-admitted consequence runs from service, so the service record is doing more work here than anywhere else in discovery.",
@@ -406,11 +408,11 @@ const RESPONSES = pack("discovery-responses", C, [
     // created before January 1, 2026" is a relevant-period bound, not a
     // production date, and the first pillar is satisfied by every discovery
     // response ever written.
-    ver: "1.1.0",
+    ver: "1.2.0",
     name: "Production completion date",
     cite: frcp("34(b)(2)(B)", "responding to document requests — time for production"),
     pat: [
-      /(produc(e|tion))/i,
+      /\b(produc(e|tion))/i,
       new RegExp(
         `((?:by|on\\s+or\\s+before|no[t]?\\s+later\\s+than)\\s+${DATE_SHAPE}|on\\s+a\\s+rolling\\s+basis|complete[d]?\\s+by|within\\s+${PERIOD_COUNT}\\s*(?:calendar\\s+)?days\\s+of)`,
         "i",
@@ -441,11 +443,11 @@ const RESPONSES = pack("discovery-responses", C, [
     // missing, and a verified set of answers drew a `critical`. The verb now
     // attaches to "foregoing"/"answers" across a bounded window and must land
     // on "true / correct / accurate", which keeps it an attestation.
-    ver: "1.0.1",
+    ver: "1.1.0",
     name: "Verification for interrogatory answers",
     cite: frcp("33(b)(5)", "interrogatories — signature of the answering party"),
     pat: [
-      /(verif|under\s+oath|sworn|penalty\s+of\s+perjury)/i,
+      /\b(verif|under\s+oath|sworn|penalty\s+of\s+perjury)/i,
       /(the\s+(?:foregoing|above)\b[^.]{0,60}?\b(?:are|is)\s+(?:true|correct|accurate)|(?:answers?|responses?)\s+(?:are|is)\s+(?:true|correct|accurate)|signed\s+by\s+the\s+(?:party|answering))/i,
     ],
     all: true,
@@ -456,7 +458,7 @@ const RESPONSES = pack("discovery-responses", C, [
   },
   {
     id: "DISC-023",
-    ver: "1.1.0",
+    ver: "1.2.0",
     name: "Certificate of service",
     cite: frcp("5(d)(1)(B)", "certificate of service"),
     pat: [
@@ -466,7 +468,7 @@ const RESPONSES = pack("discovery-responses", C, [
       // and a served California set of requests was told at `critical` that
       // it had none.
       /(?:certificate|proof|declaration|affidavit)\s+of\s+service/i,
-      /(served|e-?mail|electronic\s+service|method\s+of\s+service)/i,
+      /\b(served|e-?mail|electronic\s+service|method\s+of\s+service)/i,
     ],
     all: true,
     why: "The service date fixes the meet-and-confer and motion-to-compel clock.",
@@ -477,6 +479,7 @@ const RESPONSES = pack("discovery-responses", C, [
 const PRIV_LOG = pack("privilege-log", C, [
   {
     id: "DISC-024",
+    ver: "1.1.0",
     name: "Express claim of privilege or protection",
     cite: frcp(
       "26(b)(5)(A)(i)",
@@ -484,7 +487,7 @@ const PRIV_LOG = pack("privilege-log", C, [
     ),
     pat: [
       /(privileg|work[-\s]+product|attorney-?client|common\s+interest)/i,
-      /(claim|assert|withheld\s+(on\s+the\s+basis|pursuant)|basis\s+for\s+(the\s+)?withholding)/i,
+      /\b(claim|assert|withheld\s+(on\s+the\s+basis|pursuant)|basis\s+for\s+(the\s+)?withholding)/i,
     ],
     all: true,
     why: "Rule 26(b)(5)(A)(i) requires the claim to be made expressly. A log that lists documents without naming the protection asserted for each cannot be assessed and is routinely ordered redone.",
@@ -493,6 +496,7 @@ const PRIV_LOG = pack("privilege-log", C, [
   },
   {
     id: "DISC-025",
+    ver: "1.1.0",
     name: "Description sufficient to assess the claim",
     cite: frcp(
       "26(b)(5)(A)(ii)",
@@ -500,7 +504,7 @@ const PRIV_LOG = pack("privilege-log", C, [
     ),
     pat: [
       /(description|subject\s+matter|nature\s+of\s+the\s+document)/i,
-      /(without\s+revealing|sufficient\s+to\s+(enable|assess)|general\s+(nature|subject))/i,
+      /\b(without\s+revealing|sufficient\s+to\s+(enable|assess)|general\s+(nature|subject))/i,
     ],
     all: true,
     why: "The rule requires a description that enables other parties to assess the claim without revealing the protected information itself. 'Email re: legal advice' does neither job.",
@@ -562,11 +566,11 @@ const PRIV_LOG = pack("privilege-log", C, [
     // only the spelled-out "control number" and the second wanted the literal
     // "each entry", so a log that assigned a control number to every row in the
     // standard form was told it had assigned none.
-    ver: "1.1.0",
+    ver: "1.2.0",
     name: "Bates or control number for each entry",
     cite: practice("privilege-log-identifiers", "unique identifiers on a privilege log"),
     pat: [
-      /(bates|control\s+(?:number|no\.?)|document\s+id|beg\s?bates)/i,
+      /\b(bates|control\s+(?:number|no\.?)|document\s+id|beg\s?bates)/i,
       /(each\s+(?:entry|document)|log\s+entry|\bentry\s+\d|\bno\.?\s*:|number)/i,
     ],
     all: true,
@@ -594,14 +598,15 @@ const RULE_26F = pack("rule-26f-report", C, [
   },
   {
     id: "DISC-031",
+    ver: "1.1.0",
     name: "ESI preservation and production form",
     cite: frcp(
       "26(f)(3)(C)",
       "discovery plan — issues about disclosure or discovery of electronically stored information",
     ),
     pat: [
-      /(electronically\s+stored\s+information|esi)/i,
-      /(preserv|form\s+of\s+production|native|tiff|metadata|search\s+terms|custodian)/i,
+      /\b(electronically\s+stored\s+information|esi)/i,
+      /\b(preserv|form\s+of\s+production|native|tiff|metadata|search\s+terms|custodian)/i,
     ],
     all: true,
     why: "ESI disputes are cheapest to resolve before collection. Rule 26(f)(3)(C) makes the parties address form of production and preservation at the outset for exactly that reason.",
@@ -610,12 +615,12 @@ const RULE_26F = pack("rule-26f-report", C, [
   },
   {
     id: "DISC-032",
-    ver: "1.1.0",
+    ver: "1.2.0",
     name: "FRE 502(d) order requested",
     cite: fre("502(d)", "controlling effect of a court order on privilege waiver"),
     pat: [
       /(502\(d\)|rule\s+502)/i,
-      /(order|clawback|non-?waiver|inadvertent\s+(production|disclosure))/i,
+      /\b(order|clawback|non-?waiver|inadvertent\s+(production|disclosure))/i,
     ],
     all: true,
     why: "Rule 502(b) also protects an inadvertent disclosure in a federal proceeding in later federal and state proceedings if reasonable steps were taken; a Rule 502(d) order gives that protection regardless of the care taken, and it costs nothing to request at the 26(f) stage. Relying on 502(b) alone leaves waiver to a reasonableness fight after the fact.",
@@ -656,18 +661,18 @@ const RULE_26F = pack("rule-26f-report", C, [
   },
   {
     id: "DISC-035",
-    ver: "1.1.0",
+    ver: "1.2.0",
     name: "Settlement and ADR posture",
     cite: frcp("26(f)(2)", "conference of the parties — discussing settlement"),
     pat: [
-      /(settle|settlement|mediat|adr|alternative\s+dispute)/i,
+      /\b(settle|settlement|mediat|adr|alternative\s+dispute)/i,
       // A report states its posture by what the parties DID and what they ask
       // the court for: "the parties exchanged settlement positions on April 28
       // and did not resolve the case … they request a settlement conference
       // before the assigned magistrate judge". None of the words below appears
       // in that, and the section is headed "SETTLEMENT AND ALTERNATIVE DISPUTE
       // RESOLUTION".
-      /(discussed|discussions?|prospects?|referral|refer(?:red)?\s+to|willing|premature|exchanged|conferred|request(?:s|ed)?\s+a[^.;]{0,40}?(?:conference|mediation)|(?:did\s+not|have\s+not)\s+(?:resolve|settle))/i,
+      /\b(discussed|discussions?|prospects?|referral|refer(?:red)?\s+to|willing|premature|exchanged|conferred|request(?:s|ed)?\s+a[^.;]{0,40}?(?:conference|mediation)|(?:did\s+not|have\s+not)\s+(?:resolve|settle))/i,
     ],
     all: true,
     why: "Rule 26(f)(2) requires the parties to discuss settlement prospects, and most districts require the report to state the ADR posture.",
@@ -736,10 +741,13 @@ const DEPO = pack("deposition-notice", C, [
   },
   {
     id: "DISC-039",
-    ver: "1.1.0",
+    ver: "1.2.0",
     name: "Method of recording",
     cite: frcp("30(b)(3)(A)", "depositions — method of recording"),
-    pat: [/(record(ed|ing)?|transcri)/i, /(stenograph|audio|video|audiovisual|by\s+means\s+of)/i],
+    pat: [
+      /\b(record(ed|ing)?|transcri)/i,
+      /\b(stenograph|audio|video|audiovisual|by\s+means\s+of)/i,
+    ],
     all: true,
     why: "Rule 30(b)(3)(A) requires the notice to state the method of recording, but under Rule 30(b)(3)(B) any party may give prior notice of an additional method at its own expense.",
     fix: "State the method or methods of recording, including video where it may be used at trial.",
@@ -752,17 +760,17 @@ const DEPO = pack("deposition-notice", C, [
     // commonest label of all, "Attachment A". A notice that asked a party
     // deponent to produce the documents listed in an attachment — ordinary
     // Rule 30(b)(2) drafting — was told it requested nothing.
-    ver: "1.3.0",
+    ver: "1.4.0",
     name: "Documents requested with the deposition",
     cite: frcp("30(b)(2)", "depositions — producing documents"),
     pat: [
       /\b(document|material|produce)/i,
-      /(rule\s+34|attached|(?:schedule|exhibit|annexure|annex|appendix|attachment)\s+[a-z]|request(?:ed|s)?\s+(?:to\s+)?(?:be\s+)?produce(?:d)?|subpoena\s+duces\s+tecum)/i,
+      /\b(rule\s+34|attached|(?:schedule|exhibit|annexure|annex|appendix|attachment)\s+[a-z]|request(?:ed|s)?\s+(?:to\s+)?(?:be\s+)?produce(?:d)?|subpoena\s+duces\s+tecum)/i,
     ],
     all: true,
     why: "Under Rule 30(b)(2), only a notice to a party deponent may carry a Rule 34 request, and that party gets the full Rule 34 response period, not until the deposition date. A nonparty's documents require a Rule 45 subpoena.",
     fix: "For a party deponent, attach the Rule 34 request as a schedule and set the production date accounting for the full response period; for a nonparty, serve a Rule 45 subpoena.",
-    when: [/(document|produce|duces\s+tecum|bring\s+with\s+you)/i],
+    when: [/\b(document|produce|duces\s+tecum|bring\s+with\s+you)/i],
   },
 ]);
 

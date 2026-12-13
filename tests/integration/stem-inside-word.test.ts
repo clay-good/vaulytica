@@ -29,7 +29,7 @@
  * of them, no corpus word may contain a stem anywhere but at its start.
  */
 import { readFileSync, readdirSync } from "node:fs";
-import { join } from "node:path";
+import { join, relative } from "node:path";
 import { describe, expect, it } from "vitest";
 import { recognizerSources, sourceFiles } from "./_recognizer-sources.js";
 
@@ -75,4 +75,102 @@ describe("a bare stem is not satisfied by a word that contains it", () => {
     // A declared pair that no longer occurs is stale: drop it.
     expect([...DECLARED].filter((k) => !found.has(k)).sort()).toEqual([]);
   });
+
+  /**
+   * The same promise for a pattern of ANY shape whose every alternative opens
+   * on a letter — `/(regulation\s+z|tila|truth\s+in\s+lending)/i` — checked
+   * by running it: none may start a match inside a word of the corpus. The
+   * sweep that wrote this found 459 such patterns, among them "ucc" inside
+   * sUCCessor (a UCC Article 9 disposition check every assignment satisfied),
+   * "sar" inside necesSARy, "cip" inside prinCIPal, "ctr" inside eleCTRonic,
+   * "mit" inside liMITed, "rsu" inside puRSUe and "at.will" inside "thAT WILL".
+   */
+  it("finds no letter-led pattern starting a match inside a word", () => {
+    const corpus = readdirSync(DIR)
+      .filter((f) => f.endsWith(".txt"))
+      .map((f) => readFileSync(join(DIR, f), "utf8"))
+      .join("\n");
+    const offenders: string[] = [];
+    for (const file of sourceFiles(join(process.cwd(), "src", "engine", "rules"))) {
+      if (file.endsWith(".test.ts") || file.endsWith("cite-rules.ts")) continue;
+      for (const r of recognizerSources(file)) {
+        const lit = /^\/([\s\S]+)\/([a-z]*)$/.exec(r.text);
+        if (!lit || lit[1]!.startsWith("\\b") || lit[1]!.startsWith("^") || !opensOnLetter(lit[1]!))
+          continue;
+        let re: RegExp;
+        try {
+          re = new RegExp(lit[1]!, lit[2]!.replace(/[gy]/g, "") + "g");
+        } catch {
+          continue;
+        }
+        for (const m of corpus.matchAll(re)) {
+          if (m[0] && /[A-Za-z]/.test(corpus[m.index! - 1] ?? " ")) {
+            offenders.push(`${relative(process.cwd(), file)}:${r.line}`);
+            break;
+          }
+        }
+      }
+    }
+    expect(offenders).toEqual([]);
+  });
 });
+
+/** Split a pattern source into its top-level alternatives, or null if unbalanced. */
+function alternatives(src: string): string[] | null {
+  const out: string[] = [];
+  let depth = 0;
+  let cls = false;
+  let start = 0;
+  for (let i = 0; i < src.length; i++) {
+    const c = src[i]!;
+    if (c === "\\") {
+      i++;
+      continue;
+    }
+    if (cls) {
+      if (c === "]") cls = false;
+      continue;
+    }
+    if (c === "[") cls = true;
+    else if (c === "(") depth++;
+    else if (c === ")") depth--;
+    else if (c === "|" && depth === 0) {
+      out.push(src.slice(start, i));
+      start = i + 1;
+    }
+    if (depth < 0) return null;
+  }
+  out.push(src.slice(start));
+  return depth === 0 ? out : null;
+}
+
+/** Every alternative's first atom is a literal letter (through plain groups). */
+function opensOnLetter(src: string): boolean {
+  const alts = alternatives(src);
+  if (!alts) return false;
+  return alts.every((x) => {
+    if (/^[A-Za-z]/.test(x)) return true;
+    const g = /^\((?:\?:)?/.exec(x);
+    if (!g || /^\(\?[=!<]/.test(x)) return false;
+    let depth = 0;
+    let cls = false;
+    for (let i = 0; i < x.length; i++) {
+      const c = x[i]!;
+      if (c === "\\") {
+        i++;
+        continue;
+      }
+      if (cls) {
+        if (c === "]") cls = false;
+        continue;
+      }
+      if (c === "[") cls = true;
+      else if (c === "(") depth++;
+      else if (c === ")" && --depth === 0) {
+        if (x[i + 1] === "?" || x[i + 1] === "*") return false;
+        return opensOnLetter(x.slice(g[0].length, i));
+      }
+    }
+    return false;
+  });
+}

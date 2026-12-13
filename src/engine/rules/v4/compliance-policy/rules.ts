@@ -73,6 +73,7 @@ const CODE_OF_CONDUCT_RULES: Rule[] = [
   }),
   presence({
     id: "POL-002",
+    version: "1.1.0",
     name: "SOX § 406 financial-officer ethics elements",
     description:
       "Code must address SOX § 406 elements for senior financial officers — honest / ethical conduct, accurate disclosures, compliance with law.",
@@ -86,13 +87,14 @@ const CODE_OF_CONDUCT_RULES: Rule[] = [
     recommendation:
       "Add 'Senior Financial Officers' covering honest / ethical conduct, accurate SEC disclosures, compliance with applicable law, prompt reporting, and accountability.",
     present_patterns: [
-      /(honest|ethical\s+conduct|integrity)/i,
-      /(full|fair|accurate).{0,40}disclos/is,
+      /\b(honest|ethical\s+conduct|integrity)/i,
+      /\b(full|fair|accurate).{0,40}disclos/is,
       /(compliance\s+with\s+law|laws,?\s+rules)/i,
     ],
   }),
   presence({
     id: "POL-003",
+    version: "1.1.0",
     name: "Waiver disclosure mechanism",
     description: "Code must address how waivers are granted and disclosed (NYSE / Nasdaq + SOX).",
     citation: nasdaq5610(),
@@ -105,7 +107,7 @@ const CODE_OF_CONDUCT_RULES: Rule[] = [
       "Add 'Waivers' clause permitting waivers only by the board (or designated committee) and requiring 8-K disclosure within 4 business days for executive officers / directors.",
     present_patterns: [
       /waiver/i,
-      /(board|audit\s+committee|nominating)/i,
+      /\b(board|audit\s+committee|nominating)/i,
       /(disclos|8.?k|form\s+8.?k|4\s*\)?\s*business\s+days?)/i,
     ],
   }),
@@ -186,6 +188,7 @@ const FCPA_RULES: Rule[] = [
   }),
   presence({
     id: "POL-007",
+    version: "1.1.0",
     name: "Third-party / agent / intermediary due diligence",
     description: "Policy must require due diligence on third parties / agents / intermediaries.",
     citation: polPractice(
@@ -202,8 +205,8 @@ const FCPA_RULES: Rule[] = [
     recommendation:
       "Add 'Third-Party Due Diligence' requiring risk-based screening, anti-corruption reps and warranties, and audit rights for high-risk intermediaries.",
     present_patterns: [
-      /(third.?part(y|ies)|agents?|intermediar(y|ies)|distributor)/i,
-      /(due\s+diligence|screening|background)/i,
+      /\b(third.?part(y|ies)|agents?|intermediar(y|ies)|distributor)/i,
+      /\b(due\s+diligence|screening|background)/i,
     ],
   }),
   presence({
@@ -306,7 +309,7 @@ const FCPA_RULES: Rule[] = [
 const AML_RULES: Rule[] = [
   presence({
     id: "POL-012",
-    version: "1.2.0",
+    version: "1.3.0",
     name: "AML program — BSA five pillars",
     description:
       "AML policy must establish the five-pillar AML program (BSA + FinCEN CDD final rule, 81 Fed. Reg. 29398 (May 11, 2016)).",
@@ -327,7 +330,7 @@ const AML_RULES: Rule[] = [
       // direct Board reporting, and forbids removal without Board action was
       // told at CRITICAL that it has no five-pillar program.
       /(compliance\s+officer|aml\s+officer|bsa\s*\/?\s*(?:aml\s+)?officer|designated\s+(?:individual|officer|person)\s+responsible)/i,
-      /(training|testing|cdd|customer\s+due\s+diligence)/i,
+      /\b(training|testing|cdd|customer\s+due\s+diligence)/i,
     ],
     require_all_present: true,
     denied_if: expressDenial(String.raw`aml\s+program|anti.?money.?laundering\s+program`),
@@ -337,7 +340,7 @@ const AML_RULES: Rule[] = [
   }),
   presence({
     id: "POL-013",
-    version: "1.1.0",
+    version: "1.2.0",
     name: "OFAC sanctions screening",
     description: "Policy must require OFAC sanctions screening (SDN + sectoral lists).",
     citation: ofac(),
@@ -351,7 +354,7 @@ const AML_RULES: Rule[] = [
     present_patterns: [
       /(ofac|office\s+of\s+foreign\s+assets\s+control)/i,
       /(sdn|specially\s+designated\s+nationals|sanctions\s+list)/i,
-      /(screen(ing)?|block(ing)?|report)/i,
+      /\b(screen(ing)?|block(ing)?|report)/i,
     ],
     denied_if: expressDenial(
       String.raw`ofac|office\s+of\s+foreign\s+assets\s+control|sanctions\s+screening|sdn\s+(?:list|screening)`,
@@ -362,7 +365,7 @@ const AML_RULES: Rule[] = [
   }),
   presence({
     id: "POL-014",
-    version: "1.1.0",
+    version: "1.2.0",
     name: "Suspicious activity reporting (SAR) procedures",
     description:
       "Policy must establish SAR procedures (FinCEN 31 C.F.R. § 1010.320 thresholds + 30-day deadline).",
@@ -375,7 +378,7 @@ const AML_RULES: Rule[] = [
     recommendation:
       "Add 'Suspicious Activity Reports' specifying detection / escalation / filing within 30 days + SAR confidentiality.",
     present_patterns: [
-      /(suspicious\s+activity\s+report|sar)/i,
+      /\b(suspicious\s+activity\s+report|sar)/i,
       /(30\s*\)?\s*days?|thirty\s+days?|fincen)/i,
       /(confidential|tipping.?off)/i,
     ],
@@ -386,7 +389,7 @@ const AML_RULES: Rule[] = [
   }),
   presence({
     id: "POL-015",
-    version: "1.2.0",
+    version: "1.3.0",
     name: "Customer identification program (CIP) + beneficial ownership",
     description: "Policy must establish CIP and FinCEN beneficial-ownership identification rule.",
     citation: polPractice(
@@ -402,7 +405,7 @@ const AML_RULES: Rule[] = [
     recommendation:
       "Add a Customer Identification Program (name, date of birth, address, identification number) and a beneficial-ownership procedure that identifies each 25% owner and one control person of every legal-entity customer.",
     present_patterns: [
-      /(cip|customer\s+identification\s+programme?)/i,
+      /\b(cip|customer\s+identification\s+programme?)/i,
       /(beneficial\s+ownership|beneficial\s+owners?)/i,
       /(25%|twenty.five\s+percent|cta|corporate\s+transparency)/i,
     ],
@@ -415,7 +418,7 @@ const AML_RULES: Rule[] = [
   }),
   presence({
     id: "POL-016",
-    version: "1.1.0",
+    version: "1.2.0",
     name: "Currency Transaction Reports (CTR) ≥ $10,000",
     description:
       "Covered businesses must file CTRs for currency transactions exceeding $10,000 (31 C.F.R. § 1010.311).",
@@ -428,7 +431,7 @@ const AML_RULES: Rule[] = [
     recommendation:
       "Add 'Currency Transaction Reports' covering $10,000 aggregation rule, structuring prohibition, and CTR filing procedure.",
     present_patterns: [
-      /(ctr|currency\s+transaction\s+report)/i,
+      /\b(ctr|currency\s+transaction\s+report)/i,
       /(\$10,?000|ten\s+thousand)/i,
       /(structuring|aggregation|aggregate)/i,
     ],
@@ -694,6 +697,7 @@ const WHISTLEBLOWER_RULES: Rule[] = [
 const DOC_RETENTION_RULES: Rule[] = [
   presence({
     id: "POL-028",
+    version: "1.1.0",
     name: "Retention schedule — record types + periods",
     description: "Policy must include a retention schedule (record types + retention periods).",
     citation: polPractice(
@@ -711,7 +715,7 @@ const DOC_RETENTION_RULES: Rule[] = [
     present_patterns: [
       /(retention\s+schedule|retention\s+period)/i,
       /(years?|months?)/i,
-      /(tax|hr|contracts?|corporate|financial)/i,
+      /\b(tax|hr|contracts?|corporate|financial)/i,
     ],
   }),
   presence({
@@ -738,6 +742,7 @@ const DOC_RETENTION_RULES: Rule[] = [
   }),
   presence({
     id: "POL-030",
+    version: "1.1.0",
     name: "ESI / electronic records treatment",
     description:
       "Policy must address ESI (email, IM, cloud, mobile) and how it is retained / destroyed.",
@@ -750,7 +755,7 @@ const DOC_RETENTION_RULES: Rule[] = [
     recommendation:
       "Add 'ESI' covering email, IM, cloud, mobile, voicemail, and treatment of ephemeral messaging.",
     present_patterns: [
-      /(esi|electronically\s+stored\s+information|email|cloud|mobile)/i,
+      /\b(esi|electronically\s+stored\s+information|email|cloud|mobile)/i,
       /(retention|destruction|deletion)/i,
     ],
     require_all_present: true,
@@ -781,6 +786,7 @@ const DOC_RETENTION_RULES: Rule[] = [
   }),
   presence({
     id: "POL-032",
+    version: "1.1.0",
     name: "Final disposition — secure destruction",
     description:
       "Policy must require secure destruction at end of retention period (shredding / certificate of destruction).",
@@ -797,7 +803,7 @@ const DOC_RETENTION_RULES: Rule[] = [
     recommendation:
       "Add 'Destruction' specifying secure destruction (paper: NAID-AAA shred; electronic: NIST 800-88 sanitization) + certificate of destruction.",
     present_patterns: [
-      /(secure\s+destruction|shred|naid|saniti[sz]ation)/i,
+      /\b(secure\s+destruction|shred|naid|saniti[sz]ation)/i,
       /(certificate\s+of\s+destruction)/i,
     ],
     default_severity: "warning",
@@ -882,7 +888,7 @@ const COI_POLICY_RULES: Rule[] = [
   }),
   presence({
     id: "POL-036",
-    version: "1.1.0",
+    version: "1.2.0",
     name: "Sanctions for violations",
     description: "Policy must address sanctions for violations (board removal, employment action).",
     citation: polPractice(
@@ -898,7 +904,7 @@ const COI_POLICY_RULES: Rule[] = [
     recommendation:
       "Add 'Sanctions' specifying consequences for non-disclosure / violation (board removal, discipline up to termination).",
     present_patterns: [
-      /(sanctions?|discipline|consequences|violation)/i,
+      /\b(sanctions?|discipline|consequences|violation)/i,
       /\b(remove|termination|disciplinary)/i,
     ],
     default_severity: "warning",
@@ -912,6 +918,7 @@ const COI_POLICY_RULES: Rule[] = [
 const AI_AUP_RULES: Rule[] = [
   presence({
     id: "POL-037",
+    version: "1.1.0",
     name: "Approved AI tools list + procurement gate",
     description:
       "AI AUP must specify approved AI tools and procurement / approval gate for new tools.",
@@ -925,11 +932,12 @@ const AI_AUP_RULES: Rule[] = [
       "Add 'Approved Tools' listing approved AI tools + 'Procurement Gate' for new tools (security + privacy + IP review).",
     present_patterns: [
       /(approved\s+(ai\s+)?tools?|allowlist|authori[sz]ed\s+tools?)/i,
-      /(procurement|approval|review|security\s+review)/i,
+      /\b(procurement|approval|review|security\s+review)/i,
     ],
   }),
   presence({
     id: "POL-038",
+    version: "1.1.0",
     name: "Prohibited inputs — PHI / PII / trade-secret / privileged",
     description:
       "AI AUP must prohibit inputting sensitive data (PHI / PII / trade secrets / privileged material) into unapproved AI tools.",
@@ -946,13 +954,13 @@ const AI_AUP_RULES: Rule[] = [
     recommendation:
       "Add 'Prohibited Inputs' enumerating PHI, PII, trade secrets, privileged communications, source code (where applicable), and confidential client data.",
     present_patterns: [
-      /(phi|protected\s+health|pii|personally\s+identifiable|trade\s+secret|privileged|confidential)/i,
+      /\b(phi|protected\s+health|pii|personally\s+identifiable|trade\s+secret|privileged|confidential)/i,
       /(prohibit|do\s+not\s+(input|submit|paste)|may\s+not)/i,
     ],
   }),
   presence({
     id: "POL-039",
-    version: "1.1.0",
+    version: "1.2.0",
     name: "Human-in-the-loop review for high-impact outputs",
     description:
       "AI AUP must require human review of AI outputs in high-impact contexts (hiring, lending, legal, medical).",
@@ -966,7 +974,7 @@ const AI_AUP_RULES: Rule[] = [
       "Add 'Human Review' requiring meaningful human review of AI outputs in high-impact contexts (hiring, credit, legal, medical, customer-facing).",
     present_patterns: [
       /(human.?in.?the.?loop|human\s+review|human\s+oversight)/i,
-      /(high.?(risk|impact)|hiring|lending|legal|medical|adverse)/i,
+      /\b(high.?(risk|impact)|hiring|lending|legal|medical|adverse)/i,
     ],
     denied_if: expressDenial(String.raw`human.?in.?the.?loop|human\s+review|human\s+oversight`),
     denied_title: "Human review of AI output expressly disclaimed",
@@ -975,6 +983,7 @@ const AI_AUP_RULES: Rule[] = [
   }),
   presence({
     id: "POL-040",
+    version: "1.1.0",
     name: "IP / attribution / hallucination disclaimer",
     description:
       "AI AUP must address IP ownership of AI outputs, attribution, and hallucination / accuracy review.",
@@ -991,8 +1000,8 @@ const AI_AUP_RULES: Rule[] = [
     recommendation:
       "Add 'Output Quality and IP' addressing IP ownership ambiguity, attribution / disclosure expectations, and verification of AI outputs.",
     present_patterns: [
-      /(hallucinat|accuracy|verif|fact.?check)/i,
-      /(intellectual\s+property|copyright|attribution|disclos)/i,
+      /\b(hallucinat|accuracy|verif|fact.?check)/i,
+      /\b(intellectual\s+property|copyright|attribution|disclos)/i,
     ],
     default_severity: "warning",
   }),
@@ -1142,7 +1151,7 @@ const SOCIAL_MEDIA_POLICY_RULES: Rule[] = [
 const LOBBYING_POLICY_RULES: Rule[] = [
   presence({
     id: "POL-046",
-    version: "1.1.0",
+    version: "1.2.0",
     name: "LDA registration + quarterly reporting",
     description: "Policy must address LDA registration thresholds + quarterly LD-2 reporting.",
     citation: lda(),
@@ -1154,7 +1163,7 @@ const LOBBYING_POLICY_RULES: Rule[] = [
     recommendation:
       "Add 'LDA Compliance' addressing registration thresholds, lobbyist designation, LD-2 quarterly reports, and LD-203 semiannual reports.",
     present_patterns: [
-      /(lda|lobbying\s+disclosure\s+act)/i,
+      /\b(lda|lobbying\s+disclosure\s+act)/i,
       /(ld.?2|quarterly\s+(report|filing))/i,
       /(registration|registered\s+lobbyist)/i,
     ],
@@ -1189,6 +1198,7 @@ const LOBBYING_POLICY_RULES: Rule[] = [
   }),
   presence({
     id: "POL-048",
+    version: "1.1.0",
     name: "Political contributions — corporate + individual + PAC",
     description:
       "Policy must address corporate political contributions (banned federally per FECA) + individual contributions + PAC procedures.",
@@ -1206,7 +1216,7 @@ const LOBBYING_POLICY_RULES: Rule[] = [
       "Add 'Political Contributions' addressing the FECA corporate ban, state-by-state limits, PAC procedures, and individual contributions (not reimbursable).",
     present_patterns: [
       /(political\s+contributions?|campaign\s+contributions?)/i,
-      /(corporate|pac|individual)/i,
+      /\b(corporate|pac|individual)/i,
       // The statute is as often cited by its SECTION as by its name. A policy
       // that states the ban and cites "52 U.S.C. § 30118" for it has addressed
       // FECA more precisely than one that names the Act, and the acronym-only

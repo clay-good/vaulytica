@@ -18,10 +18,11 @@ const C = "insurance";
 const DO = pack("do-policy", C, [
   {
     id: "INS-101",
+    ver: "1.1.0",
     name: "Side A / B / C structure and limits",
     cite: practice("do-sides", "Side A, B, and C coverage structure in D&O policies"),
     pat: [
-      /(side\s+[abc]\b|insuring\s+(agreement|clause)\s+[abc])/i,
+      /\b(side\s+[abc]\b|insuring\s+(agreement|clause)\s+[abc])/i,
       /(limit\s+of\s+liability|aggregate\s+limit|separate\s+(limit|excess)|dedicated)/i,
     ],
     why: "Side A protects individuals where the company cannot indemnify — the coverage that matters in insolvency or a derivative settlement. Whether it shares the aggregate limit with Side B and C decides whether directors are protected when the company has exhausted it.",
@@ -221,6 +222,7 @@ const CYBER = pack("cyber-insurance-policy", C, [
 const ROR = pack("reservation-of-rights-letter", C, [
   {
     id: "INS-114",
+    ver: "1.1.0",
     name: "Specific policy provisions cited",
     cite: stateLaw(
       "reservation-specificity",
@@ -229,7 +231,7 @@ const ROR = pack("reservation-of-rights-letter", C, [
     ),
     pat: [
       /(policy\s+(provision|section|exclusion)|exclusion\s+[a-z0-9]|endorsement)/i,
-      /(provides|states|quoted|reserves?\s+(its|all)\s+rights\s+under)/i,
+      /\b(provides|states|quoted|reserves?\s+(its|all)\s+rights\s+under)/i,
     ],
     why: "A general reservation that cites no provision is ineffective in many states and can waive the defense entirely. The letter must tell the insured what the carrier might later rely on and why.",
     fix: "Quote each policy provision, exclusion, and condition relied on, and connect each to the facts that make it potentially applicable.",
@@ -263,7 +265,7 @@ const ROR = pack("reservation-of-rights-letter", C, [
     // Also accepts the HYPHENATED spelling of the compound this rule's own
     // name hyphenates — the ordinary spelling when it is used as an
     // adjective (`v5/title-vacuity.test.ts`).
-    ver: "1.1.0",
+    ver: "1.2.0",
     name: "Independent-counsel trigger",
     cite: stateLaw(
       "independent-counsel",
@@ -272,18 +274,19 @@ const ROR = pack("reservation-of-rights-letter", C, [
     ),
     pat: [
       /(independent[-\s]+counsel|cumis)/i,
-      /(conflict\s+of\s+interest|entitled\s+to\s+(select|retain)|rate|civil\s+code\s+§?\s*2860)/i,
+      /\b(conflict\s+of\s+interest|entitled\s+to\s+(select|retain)|rate|civil\s+code\s+§?\s*2860)/i,
     ],
     why: "In California and several other states, a reservation that creates a conflict entitles the insured to independent counsel at the insurer's expense, subject to rate limits. Carriers that do not address it invite a demand and a fee fight.",
     fix: "State the insurer's position on independent counsel, whether a conflict is acknowledged, and the applicable rate and qualification standards.",
   },
   {
     id: "INS-118",
+    ver: "1.1.0",
     name: "Right to seek declaratory relief reserved",
     cite: practice("ror-dj", "reservation of the right to seek a declaratory judgment"),
     pat: [
       /declaratory/i,
-      /(reserves?\s+the\s+right|may\s+(seek|file|commence)|judicial\s+determination|action\s+to\s+determine)/i,
+      /\b(reserves?\s+the\s+right|may\s+(seek|file|commence)|judicial\s+determination|action\s+to\s+determine)/i,
     ],
     why: "If the carrier intends to litigate coverage while defending, reserving the right in the letter is what preserves it and puts the insured on notice.",
     fix: "Reserve the right to seek a declaratory judgment on coverage and to withdraw from the defense on stated conditions and notice.",

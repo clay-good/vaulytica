@@ -26,7 +26,7 @@ const TYPICAL = [
   // the literal noun phrase "payment obligations" is the rarer of the two. A
   // complete patent licence carving out the obligation to pay was told the
   // category was missing.
-  ["payment obligations", /payment\s+obligations?|obligations?\s+to\s+pay\b/i],
+  ["payment obligations", /\b(?:payment\s+obligations?|obligations?\s+to\s+pay\b)/i],
 ] as const;
 
 /**
@@ -125,7 +125,7 @@ function sectionMatch(
 /** RISK-006 — LoL exceptions list (info). */
 export const rule: Rule = {
   id: "RISK-006",
-  version: "1.7.0",
+  version: "1.8.0",
   name: "LoL exceptions list",
   category: "risk-allocation",
   default_severity: "info",

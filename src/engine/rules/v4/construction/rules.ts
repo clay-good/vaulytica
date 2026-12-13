@@ -73,6 +73,7 @@ const CONSTRUCTION_CONTRACT_RULES: Rule[] = [
   }),
   presence({
     id: "CON-003",
+    version: "1.1.0",
     name: "Contract sum + price / payment terms",
     description:
       "Contract must state contract sum (stipulated sum / GMP / cost-plus) and progress payments.",
@@ -85,8 +86,8 @@ const CONSTRUCTION_CONTRACT_RULES: Rule[] = [
     recommendation:
       "Add 'Contract Sum' (stipulated / GMP / cost-plus) and 'Progress Payments' with retainage and timing.",
     present_patterns: [
-      /(contract\s+sum|stipulated\s+sum|guaranteed\s+maximum\s+price|gmp|cost.plus)/i,
-      /(progress\s+payments?|payment\s+(schedule|terms))/i,
+      /\b(contract\s+sum|stipulated\s+sum|guaranteed\s+maximum\s+price|gmp|cost.plus)/i,
+      /\b(progress\s+payments?|payment\s+(schedule|terms))/i,
     ],
   }),
   presence({
@@ -137,7 +138,7 @@ const CONSTRUCTION_CONTRACT_RULES: Rule[] = [
   }),
   presence({
     id: "CON-006",
-    version: "1.1.0",
+    version: "1.2.0",
     name: "Indemnification + insurance + waiver of subrogation",
     description:
       "Contract must include indemnification, insurance requirements, and waiver-of-subrogation provisions consistent with state anti-indemnity statutes.",
@@ -151,7 +152,7 @@ const CONSTRUCTION_CONTRACT_RULES: Rule[] = [
       "Add 'Indemnification' carving out indemnitee's sole / active negligence, 'Insurance' with limits + AI endorsement, and 'Waiver of Subrogation'.",
     present_patterns: [
       /(indemnif(y|ies|ied|ication))/i,
-      /(insurance|cgl|workers?\s+compensation)/i,
+      /\b(insurance|cgl|workers?\s+compensation)/i,
       /(waiver\s+of\s+subrogation)/i,
     ],
     denied_if: expressDenial(String.raw`indemnif(?:y|ies|ication)|indemnity`),
@@ -185,7 +186,7 @@ const CONSTRUCTION_CONTRACT_RULES: Rule[] = [
 const SUBCONTRACTOR_RULES: Rule[] = [
   presence({
     id: "CON-008",
-    version: "1.1.0",
+    version: "1.2.0",
     name: "General contractor / subcontractor / project identified",
     description:
       "Subcontractor agreement must identify the general contractor, subcontractor, and underlying project.",
@@ -202,7 +203,7 @@ const SUBCONTRACTOR_RULES: Rule[] = [
     recommendation:
       "Add 'Parties' identifying general contractor, subcontractor, and the prime / underlying project.",
     present_patterns: [
-      /(general\s+contractor|contractor)/i,
+      /\b(general\s+contractor|contractor)/i,
       /(sub-?contractor)/i,
       /(project|prime\s+contract|underlying)/i,
     ],
@@ -300,7 +301,7 @@ const SUBCONTRACTOR_RULES: Rule[] = [
   }),
   presence({
     id: "CON-013",
-    version: "1.1.0",
+    version: "1.2.0",
     name: "Dispute resolution + venue + governing law",
     description:
       "Subcontract must include dispute-resolution, venue, and governing-law provisions.",
@@ -317,7 +318,7 @@ const SUBCONTRACTOR_RULES: Rule[] = [
     recommendation:
       "Add 'Dispute Resolution' (mediation → arbitration / litigation), 'Venue', and 'Governing Law' clauses; consider conditioning on prime-contract election.",
     present_patterns: [
-      /(dispute\s+resolution|mediation|arbitration|litigation)/i,
+      /\b(dispute\s+resolution|mediation|arbitration|litigation)/i,
       /\b(venue|jurisdiction)/i,
       /(governing\s+law|choice\s+of\s+law)/i,
     ],
@@ -398,6 +399,7 @@ const LIEN_WAIVER_RULES: Rule[] = [
   }),
   presence({
     id: "CON-017",
+    version: "1.1.0",
     name: "Conditional waiver — payment condition",
     description: "Conditional waivers must condition effectiveness on actual receipt of payment.",
     citation: caLienWaiver("8132"),
@@ -410,8 +412,8 @@ const LIEN_WAIVER_RULES: Rule[] = [
     recommendation:
       "Add 'Condition' language stating the waiver is effective only upon claimant's receipt of payment (and identify the form of payment — joint check, bank wire, etc.).",
     present_patterns: [
-      /(condition(al)?|upon\s+(actual\s+)?receipt)/i,
-      /(payment|joint\s+check|wire)/i,
+      /\b(condition(al)?|upon\s+(actual\s+)?receipt)/i,
+      /\b(payment|joint\s+check|wire)/i,
     ],
     default_severity: "warning",
   }),
@@ -551,7 +553,7 @@ const BOND_RULES: Rule[] = [
   }),
   presence({
     id: "CON-023",
-    version: "1.1.0",
+    version: "1.2.0",
     name: "Underlying contract incorporation",
     description: "Bond must reference and incorporate the underlying construction contract.",
     citation: millerAct(),
@@ -564,7 +566,7 @@ const BOND_RULES: Rule[] = [
       "Add 'Underlying Contract' identifying the construction contract by date / parties / project and incorporating it by reference.",
     present_patterns: [
       /(underlying\s+contract|construction\s+contract|incorporated\s+by\s+reference|made\s+a\s+part\s+(?:of|hereof))/i,
-      /(dated|date\s+of|project)/i,
+      /\b(dated|date\s+of|project)/i,
     ],
     // A bond incorporates its contract in the WHEREAS clause and nowhere
     // else, and the shared text helper strips recitals — so this check
@@ -595,7 +597,7 @@ const BOND_RULES: Rule[] = [
   }),
   presence({
     id: "CON-025",
-    version: "1.1.0",
+    version: "1.2.0",
     name: "Performance-bond default + remedies",
     description:
       "Performance bond must specify default mechanics — declaration of default, surety options (complete / pay / tender).",
@@ -609,7 +611,7 @@ const BOND_RULES: Rule[] = [
       "Add 'Default and Surety Options' covering notice + declaration + surety's election among complete / tender / pay / deny.",
     present_patterns: [
       /(declaration\s+of\s+default|default)/i,
-      /(complete|tender|surety\s+options)/i,
+      /\b(complete|tender|surety\s+options)/i,
       /\b(notice|cure)/i,
     ],
     default_severity: "warning",
@@ -643,6 +645,7 @@ const CHANGE_ORDER_RULES: Rule[] = [
   }),
   presence({
     id: "CON-027",
+    version: "1.1.0",
     name: "Description of change in work",
     description:
       "Change order must describe the change in work (added, deleted, or modified items).",
@@ -656,7 +659,7 @@ const CHANGE_ORDER_RULES: Rule[] = [
       "Add 'Description of Change' enumerating added / deleted / modified scope items.",
     present_patterns: [
       /(description\s+of\s+(the\s+)?change|change\s+in\s+(the\s+)?work)/i,
-      /(add(ed|ition)|delete(d)?|modif(y|ies|ied))/i,
+      /\b(add(ed|ition)|delete(d)?|modif(y|ies|ied))/i,
     ],
   }),
   presence({

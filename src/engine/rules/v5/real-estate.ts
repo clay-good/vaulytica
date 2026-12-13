@@ -59,10 +59,11 @@ const SUBLEASE = pack("sublease-agreement", C, [
   },
   {
     id: "RE-104",
+    ver: "1.1.0",
     name: "Rent, escalations, and pass-throughs",
     cite: practice("sublease-rent", "rent and operating-expense pass-throughs in subleases"),
     pat: [
-      /(rent|base\s+rent)/i,
+      /\b(rent|base\s+rent)/i,
       /(escalat|operating\s+expenses|additional\s+rent|pass-?through|proportionate\s+share)/i,
     ],
     why: "A subtenant paying a fixed rent while the sublandlord absorbs escalations is a different economic deal from one that takes a proportionate share. The pass-through mechanics must match the prime lease's own.",
@@ -137,10 +138,11 @@ const LEASE_LOI = pack("letter-of-intent-lease", C, [
   },
   {
     id: "RE-110",
+    ver: "1.1.0",
     name: "Exclusivity or no-shop period",
     cite: practice("loi-exclusivity", "exclusivity provisions in letters of intent"),
     pat: [
-      /(exclusiv|no-?shop)/i,
+      /\b(exclusiv|no-?shop)/i,
       /((?:shall|will|must)\s+not\s+(negotiate|market|offer)|until\s+the\s+(expiration|earlier))/i,
     ],
     why: "Exclusivity is one of the few genuinely binding LOI terms and the reason a tenant is willing to spend on space planning and legal fees.",
@@ -148,10 +150,11 @@ const LEASE_LOI = pack("letter-of-intent-lease", C, [
   },
   {
     id: "RE-111",
+    ver: "1.1.0",
     name: "Expiration of the letter of intent",
     cite: practice("loi-expiration", "expiration of letters of intent"),
     pat: [
-      /(expire|terminate|of\s+no\s+further\s+force)/i,
+      /\b(expire|terminate|of\s+no\s+further\s+force)/i,
       /(if\s+not\s+(executed|signed|accepted)\s+by|on\s+or\s+before|outside\s+date)/i,
     ],
     why: "An LOI with no expiration lives forever in a file and gets produced years later as evidence of terms. A stated expiry closes it.",
@@ -210,23 +213,24 @@ const PROPERTY_MGMT = pack("property-management-agreement", C, [
   },
   {
     id: "RE-115",
+    ver: "1.1.0",
     name: "Real estate broker licensing recital",
     cite: stateLaw(
       "broker-licensing",
       "real estate broker licensing requirements for property management and leasing activity",
       "https://www.law.cornell.edu/wex/real_estate_broker",
     ),
-    pat: [/licen[cs](e|ed|ing)/i, /(real\s+estate\s+broker|brokerage|in\s+the\s+state\s+of)/i],
+    pat: [/\blicen[cs](e|ed|ing)/i, /(real\s+estate\s+broker|brokerage|in\s+the\s+state\s+of)/i],
     why: "Leasing and management for compensation requires a broker's license in most states, and an unlicensed manager may be unable to sue for its fee.",
     fix: "Recite the manager's broker license number and state of licensure, and require it to remain licensed throughout the term.",
   },
   {
     id: "RE-116",
-    ver: "1.1.0",
+    ver: "1.2.0",
     name: "Insurance, indemnity, and standard of care",
     cite: practice("pma-insurance", "insurance and indemnity allocation in property management"),
     pat: [
-      /insur(e|ance)/i,
+      /\binsur(e|ance)/i,
       /(indemnif|standard\s+of\s+care|gross\s+negligence|wil{1,2}ful\s+misconduct)/i,
     ],
     why: "Managers seek indemnity for acts within the scope of the agreement; owners resist covering the manager's own negligence. Where that line falls is the agreement's main risk term.",
@@ -234,7 +238,7 @@ const PROPERTY_MGMT = pack("property-management-agreement", C, [
   },
   {
     id: "RE-117",
-    ver: "1.1.0",
+    ver: "1.2.0",
     name: "Termination rights and transition of records",
     cite: practice(
       "pma-termination",
@@ -242,7 +246,7 @@ const PROPERTY_MGMT = pack("property-management-agreement", C, [
     ),
     pat: [
       /\bterminat/i,
-      /(deliver|turn\s+over|transition|records|keys|tenant\s+files|final\s+accounting)/i,
+      /\b(deliver|turn\s+over|transition|records|keys|tenant\s+files|final\s+accounting)/i,
     ],
     why: "The value in a management relationship is the records — leases, tenant ledgers, vendor contracts, deposits. A termination clause that does not compel their delivery leaves the owner unable to operate.",
     fix: "State the termination rights and notice, and require delivery of all records, funds, deposits, keys, and a final accounting within a stated number of days.",
@@ -252,11 +256,12 @@ const PROPERTY_MGMT = pack("property-management-agreement", C, [
 const LISTING = pack("listing-agreement", C, [
   {
     id: "RE-118",
+    ver: "1.1.0",
     name: "Listing type and exclusivity",
     cite: practice("listing-type", "exclusive right to sell versus exclusive agency listings"),
     pat: [
       /(exclusive\s+right\s+to\s+sell|exclusive\s+agency|open\s+listing)/i,
-      /(listing\s+period|term\s+of\s+this\s+(listing|agreement)|expires?)/i,
+      /\b(listing\s+period|term\s+of\s+this\s+(listing|agreement)|expires?)/i,
     ],
     why: "Under an exclusive right to sell, the broker is paid even if the owner finds the buyer; under exclusive agency it is not. Owners frequently sign the first believing they signed the second.",
     fix: "State the listing type in plain terms, explain the commission consequence of an owner-procured buyer, and state the listing period with its expiration date.",
@@ -310,11 +315,12 @@ const LISTING = pack("listing-agreement", C, [
   },
   {
     id: "RE-122",
+    ver: "1.1.0",
     name: "MLS and marketing authorizations",
     cite: practice("listing-mls", "MLS submission and marketing authorizations"),
     pat: [
       /(multiple\s+listing\s+service|mls)/i,
-      /(authori[sz]|photograph|lockbox|signage|yard\s+sign|internet\s+display|market\s+the\s+property)/i,
+      /\b(authori[sz]|photograph|lockbox|signage|yard\s+sign|internet\s+display|market\s+the\s+property)/i,
     ],
     all: true,
     why: "MLS submission, photography, lockbox use, signage, and internet display each need the owner's authorization, and owners increasingly want opt-outs for privacy or off-market strategy.",
@@ -365,6 +371,7 @@ const OPTION = pack("option-to-purchase-real-estate", C, [
   },
   {
     id: "RE-126",
+    ver: "1.1.0",
     name: "Memorandum of option and recordation",
     cite: stateLaw(
       "recording",
@@ -373,7 +380,7 @@ const OPTION = pack("option-to-purchase-real-estate", C, [
     ),
     pat: [
       /(memorandum\s+of\s+option|short\s+form)/i,
-      /(record|county\s+recorder|register\s+of\s+deeds)/i,
+      /\b(record|county\s+recorder|register\s+of\s+deeds)/i,
     ],
     why: "An unrecorded option is defeated by a bona fide purchaser. Recording a memorandum gives constructive notice without publishing the commercial terms.",
     fix: "Authorize recording a memorandum of option, and provide for a recordable release if the option expires unexercised.",
@@ -438,6 +445,7 @@ const QUITCLAIM = pack("quitclaim-deed", C, [
   },
   {
     id: "RE-130",
+    ver: "1.1.0",
     name: "No-warranty recital",
     cite: stateLaw(
       "quitclaim-effect",
@@ -446,7 +454,7 @@ const QUITCLAIM = pack("quitclaim-deed", C, [
     ),
     pat: [
       /(without\s+(any\s+)?(covenant|warrant)|no\s+(covenants?|warrant)|whatever\s+(right|interest).{0,40}(if\s+any))/i,
-      /(as\s+is|grantor\s+makes\s+no)/i,
+      /\b(as\s+is|grantor\s+makes\s+no)/i,
     ],
     why: "The defining feature of a quitclaim is that it conveys only what the grantor has, with no covenants. Saying so in the instrument prevents a later argument that warranties were intended.",
     fix: "State that the conveyance is without any covenant or warranty of title, express or implied, and conveys only the grantor's interest, if any.",
@@ -650,7 +658,7 @@ const RESIDENTIAL_PSA = pack("residential-purchase-agreement", C, [
     id: "RE-142",
     // 1.1.0 — an express disclaimer of this column is now reported as a
     // disclaimer rather than read as compliance (`v5/_pack.ts`, `denied`).
-    ver: "1.1.0",
+    ver: "1.2.0",
     name: "Seller property-condition disclosure",
     cite: stateLaw(
       "seller-disclosure",
@@ -659,7 +667,7 @@ const RESIDENTIAL_PSA = pack("residential-purchase-agreement", C, [
     ),
     pat: [
       /(seller['’]?s?\s+disclosure|property\s+condition\s+(disclosure|statement)|disclosure\s+statement)/i,
-      /(known\s+(defects|material\s+facts)|material\s+defect|as\s+is)/i,
+      /\b(known\s+(defects|material\s+facts)|material\s+defect|as\s+is)/i,
     ],
     why: "Nearly every state mandates a seller disclosure form for residential sales, and an omitted or false disclosure survives closing as a fraud claim regardless of an as-is clause.",
     fix: "Attach the state-mandated disclosure statement, confirm its delivery date, and state the buyer's rights if it is delivered late.",
@@ -670,22 +678,24 @@ const RESIDENTIAL_PSA = pack("residential-purchase-agreement", C, [
   },
   {
     id: "RE-143",
+    ver: "1.1.0",
     name: "Title, survey, and permitted exceptions",
     cite: practice("title-review", "title and survey review in residential purchases"),
     pat: [
       /(title\s+(commitment|insurance|report)|preliminary\s+report)/i,
-      /(survey|objection|permitted\s+exceptions|cure\s+the\s+title)/i,
+      /\b(survey|objection|permitted\s+exceptions|cure\s+the\s+title)/i,
     ],
     why: "The title objection process is the buyer's mechanism to force cure of a defect before closing. Without a deadline and a cure procedure, a title problem discovered late becomes a closing failure.",
     fix: "State who orders and pays for title and survey, the objection deadline, the seller's cure period, and the buyer's remedy if the defect is not cured.",
   },
   {
     id: "RE-144",
+    ver: "1.1.0",
     name: "Closing date, possession, and prorations",
     cite: practice("closing-prorations", "closing, possession, and proration terms"),
     pat: [
       /(closing\s+date|settlement\s+date)/i,
-      /(possession|prorat|taxes\s+((?:shall|will|must)\s+be\s+)?prorated|occupancy)/i,
+      /\b(possession|prorat|taxes\s+((?:shall|will|must)\s+be\s+)?prorated|occupancy)/i,
     ],
     why: "Possession delivered other than at closing needs its own agreement and insurance; prorations of taxes, HOA dues, and utilities decide who pays for the period straddling the closing.",
     fix: "State the closing date, when possession transfers, the proration method and date, and any post-closing occupancy agreement.",
@@ -710,11 +720,12 @@ const RESIDENTIAL_PSA = pack("residential-purchase-agreement", C, [
 const WORK_LETTER = pack("tenant-improvement-work-letter", C, [
   {
     id: "RE-146",
+    ver: "1.1.0",
     name: "Allowance amount, draw process, and deadline",
     cite: practice("ti-allowance", "tenant improvement allowances and draw procedures"),
     pat: [
       /(tenant\s+improvement\s+allowance|ti\s+allowance|improvement\s+allowance)/i,
-      /(draw|disburs|invoice|lien\s+waiver|deadline|forfeit)/i,
+      /\b(draw|disburs|invoice|lien\s+waiver|deadline|forfeit)/i,
     ],
     why: "Allowances routinely expire unused because the draw conditions and deadline were never read. Unused allowance is landlord money the tenant paid for in rent.",
     fix: "State the allowance amount, the documentation each draw requires, the disbursement timing, the deadline to use it, and whether unused amounts convert to rent credit.",
@@ -733,11 +744,12 @@ const WORK_LETTER = pack("tenant-improvement-work-letter", C, [
   },
   {
     id: "RE-148",
+    ver: "1.1.0",
     name: "Plan approval timeline and deemed approval",
     cite: practice("plan-approval", "plan submission and approval deadlines in work letters"),
     pat: [
       /(space\s+plan|construction\s+drawings|working\s+drawings|plans\s+and\s+specifications)/i,
-      /(approv|deemed\s+approved|business\s+days|(?:shall|will|must)\s+respond\s+within)/i,
+      /\b(approv|deemed\s+approved|business\s+days|(?:shall|will|must)\s+respond\s+within)/i,
     ],
     why: "Landlord review with no deadline is the most common cause of delivery delay, and delay without a deemed-approval backstop pushes rent commencement onto the tenant.",
     fix: "Set submission and response deadlines with a deemed-approval consequence, and limit the grounds on which the landlord may disapprove.",
@@ -760,11 +772,12 @@ const WORK_LETTER = pack("tenant-improvement-work-letter", C, [
   },
   {
     id: "RE-150",
+    ver: "1.1.0",
     name: "Change orders and cost overruns",
     cite: practice("work-letter-change", "change order procedure and overrun responsibility"),
     pat: [
       /change\s+order/i,
-      /(cost\s+overrun|excess\s+cost|in\s+excess\s+of\s+the\s+allowance|tenant\s+(?:shall|will|must)\s+pay)/i,
+      /\b(cost\s+overrun|excess\s+cost|in\s+excess\s+of\s+the\s+allowance|tenant\s+(?:shall|will|must)\s+pay)/i,
     ],
     why: "Overruns are the tenant's, and the payment timing (before the landlord funds, or on completion) is a working-capital term the tenant needs to know before construction starts.",
     fix: "State the change-order procedure with pricing and approval deadlines, and when the tenant must deposit or pay costs exceeding the allowance.",

@@ -400,7 +400,7 @@ export const ADDENDA_RULES: Rule[] = [
   }),
   presenceAi({
     id: "ADDENDA-012",
-    version: "1.2.0",
+    version: "1.3.0",
     name: "AI transparency: features + default state + hosting",
     description:
       "AI Addendum should disclose which features use AI, whether on by default or opt-in, and whether the model is on-prem or third-party-hosted.",
@@ -415,7 +415,7 @@ export const ADDENDA_RULES: Rule[] = [
     present_patterns: [
       /(AI\s+features?|AI\s+functions?|generative\s+features?)/i,
       /(on\s+by\s+default|opt[- ]in|opt[- ]out|enabled\s+by\s+default)/i,
-      /(third[- ]party\s+(?:provider|model|host)|on[- ]prem|on[- ]premises|self[- ]hosted)/i,
+      /\b(third[- ]party\s+(?:provider|model|host)|on[- ]prem|on[- ]premises|self[- ]hosted)/i,
     ],
     default_severity: "warning",
   }),
@@ -524,7 +524,7 @@ export const ADDENDA_RULES: Rule[] = [
   // ────────────────────────────────────────────────────────────────
   presenceEula({
     id: "ADDENDA-017",
-    version: "1.2.0",
+    version: "1.3.0",
     name: "License grant scope + prohibited uses",
     description: "EULA must include an explicit license grant scope and prohibited-uses clause.",
     citation: "EU Digital Content Directive 2019/770",
@@ -535,7 +535,7 @@ export const ADDENDA_RULES: Rule[] = [
     recommendation:
       "State the grant ('non-exclusive, non-transferable, revocable license to use the Software'); enumerate prohibited uses (reverse engineer, sublicense, competitive benchmarking).",
     present_patterns: [
-      /(non[- ]?exclusive|non[- ]?transferable|revocable)\s+licen[cs]e/i,
+      /\b(non[- ]?exclusive|non[- ]?transferable|(?:ir)?revocable)\s+licen[cs]e/i,
       /(?:may\s+not|(?:shall|will|must)\s+not|prohibited\s+from)\s+(?:reverse\s+engineer|decompile|disassemble|sub-?licen[cs]e)/i,
     ],
     default_severity: "warning",

@@ -33,7 +33,7 @@ const IRREVOCABLE = pack("irrevocable-trust", C, [
     id: "EST-402",
     // 1.1.0 — an express disclaimer of this column is now reported as a
     // disclaimer rather than read as compliance (`v5/_pack.ts`, `denied`).
-    ver: "1.2.0",
+    ver: "1.3.0",
     name: "Spendthrift clause",
     cite: uniformAct("Uniform Trust Code § 502", "spendthrift provision"),
     pat: [
@@ -49,8 +49,8 @@ const IRREVOCABLE = pack("irrevocable-trust", C, [
       // The word itself, then the beneficiary-side restraint, then the
       // creditor-side restraint.
       /spendthrift/i,
-      /(voluntar\w+|assign\w*|alienat\w+|anticipat\w+|encumber\w*|pledge\w*|hypothecat\w+)/i,
-      /(involuntar\w+|creditors?|attach(?:ment|ed)?|garnish\w+|execution|legal\s+process|bankrupt\w+|claims?\s+of\s+(?:any\s+)?credit)/i,
+      /\b(voluntar\w+|assign\w*|alienat\w+|anticipat\w+|encumber\w*|pledge\w*|hypothecat\w+)/i,
+      /\b(involuntar\w+|creditors?|attach(?:ment|ed)?|garnish\w+|execution|legal\s+process|bankrupt\w+|claims?\s+of\s+(?:any\s+)?credit)/i,
     ],
     all: true,
     why: "UTC § 502 makes a spendthrift provision valid only if it restrains both voluntary and involuntary transfer. A clause restraining only one is ineffective as a spendthrift provision.",
@@ -60,11 +60,12 @@ const IRREVOCABLE = pack("irrevocable-trust", C, [
   },
   {
     id: "EST-403",
+    ver: "1.1.0",
     name: "Distribution standard",
     cite: irs("26 U.S.C. § 2041", "powers of appointment — ascertainable standard"),
     pat: [
-      /(health,?\s+education,?\s+maintenance|hems|ascertainable\s+standard)/i,
-      /(support|comfort|welfare|absolute\s+discretion|sole\s+discretion)/i,
+      /\b(health,?\s+education,?\s+maintenance|hems|ascertainable\s+standard)/i,
+      /\b(support|comfort|welfare|absolute\s+discretion|sole\s+discretion)/i,
     ],
     why: "A beneficiary-trustee's power limited by an ascertainable standard under §§ 2041 and 2514 avoids a general power of appointment and estate inclusion. 'Comfort' and 'welfare' without qualification are not ascertainable.",
     fix: "State the distribution standard, and where a beneficiary serves as trustee, limit that trustee's discretion to health, education, maintenance, and support.",
@@ -83,6 +84,7 @@ const IRREVOCABLE = pack("irrevocable-trust", C, [
   },
   {
     id: "EST-405",
+    ver: "1.1.0",
     name: "Crummey withdrawal rights where applicable",
     cite: irs("26 U.S.C. § 2503(b)", "gift tax — annual exclusion for present-interest gifts"),
     pat: [
@@ -92,7 +94,7 @@ const IRREVOCABLE = pack("irrevocable-trust", C, [
     why: "The annual exclusion requires a present interest, which a Crummey withdrawal right supplies — but only with real notice and a real window. Lapses above the 5-or-5 amount are themselves taxable gifts by the beneficiary.",
     fix: "Grant withdrawal rights with a stated notice procedure and window, and address the lapse using a 5-or-5 limit or a hanging power.",
     when: [
-      /(crummey|withdrawal\s+right|annual\s+exclusion|life[-\s]+insurance\s+trust|ilit|gift\s+to\s+the\s+trust)/i,
+      /\b(crummey|withdrawal\s+right|annual\s+exclusion|life[-\s]+insurance\s+trust|ilit|gift\s+to\s+the\s+trust)/i,
     ],
   },
   {
@@ -100,12 +102,12 @@ const IRREVOCABLE = pack("irrevocable-trust", C, [
     // Also accepts the HYPHENATED spelling of the compound this rule's own
     // name hyphenates — the ordinary spelling when it is used as an
     // adjective (`v5/title-vacuity.test.ts`).
-    ver: "1.2.0",
+    ver: "1.3.0",
     name: "Grantor-trust powers and tax reimbursement",
     cite: irs("26 U.S.C. §§ 671-679", "grantor trust rules"),
     pat: [
       /(grantor[-\s]+trust|(?:section|sec\.)\s+67[1-9]|substitut(e|ion)\s+of\s+(assets|property)|non-?adverse\s+party)/i,
-      /(reimburse|pay\s+the\s+income\s+tax|discretion\s+of\s+(an\s+)?independent\s+trustee)/i,
+      /\b(reimburse|pay\s+the\s+income\s+tax|discretion\s+of\s+(an\s+)?independent\s+trustee)/i,
     ],
     why: "Intentional grantor-trust status lets the settlor pay the trust's income tax as an additional tax-free gift, but a mandatory reimbursement right causes estate inclusion. Discretionary reimbursement by an independent trustee is the safe form.",
     fix: "State the grantor-trust power relied on (typically a § 675(4)(C) substitution power) and make any tax reimbursement discretionary with an independent trustee, never mandatory.",
@@ -136,7 +138,7 @@ const SNT = pack("special-needs-trust", C, [
     // fire on any realistic document.
     // 1.2.0 — the comma in "supplement, and not supplant" defeated the
     // adjacency; see pat[0] below.
-    ver: "1.2.0",
+    ver: "1.3.0",
     name: "Supplemental, not supplanting, benefits language",
     cite: agency_ssa(),
     pat: [
@@ -156,7 +158,7 @@ const SNT = pack("special-needs-trust", C, [
       // the form that passed; the drafted one was not. Tolerate the comma and
       // read `reduce` as a leading verb, which it often is.
       /(supplement(al)?\s*,?\s*and\s+not\s+(supplant|replace|impair|diminish|reduce)|supplement(al)?\s+to\s+and\s+not\s+in\s+place\s+of|shall\s+not\s+(supplant|replace|substitute\s+for)|(?:shall|will|must)\s+not\b[^.]{0,80}?\b(?:supplant|replace|substitute\s+for|impair|diminish|reduce)\b[^.]{0,60}?\b(?:benefit|assistance|eligibilit))/i,
-      /(public\s+benefits|government\s+(assistance|benefits)|ssi|medicaid)/i,
+      /\b(public\s+benefits|government\s+(assistance|benefits)|ssi|medicaid)/i,
     ],
     all: true,
     why: "The trust's whole purpose is to add to, not replace, means-tested benefits. Without the supplemental-needs language the trust reads as available support and can disqualify the beneficiary from SSI and Medicaid.",
@@ -227,11 +229,11 @@ const SNT = pack("special-needs-trust", C, [
   },
   {
     id: "EST-413",
-    ver: "1.1.0",
+    ver: "1.2.0",
     name: "Distribution limits on cash and in-kind support",
     cite: agency_ssa(),
     pat: [
-      /(cash|in-?kind\s+support\s+and\s+maintenance|ISM)/i,
+      /\b(cash|in-?kind\s+support\s+and\s+maintenance|ISM)/i,
       /((?:shall|will|must)\s+not\s+(distribute|pay)\s+(cash\s+)?directly|food\s+(and|or)\s+shelter|reduce\s+(the\s+)?(ssi|benefit))/i,
     ],
     why: "Cash to the beneficiary reduces SSI dollar for dollar. Since September 30, 2024, SSA no longer counts food as in-kind support and maintenance; only shelter payments reduce SSI, capped at the presumed maximum value. Trustees need the rule in the document, not only in a memo.",
@@ -267,12 +269,12 @@ const TRUST_AMENDMENT = pack("trust-amendment", C, [
   },
   {
     id: "EST-416",
-    ver: "1.3.0",
+    ver: "1.4.0",
     name: "Amended provisions restated in full",
     cite: practice("restatement", "restating amended provisions in full"),
     pat: [
-      /(is\s+(hereby\s+)?(amended|deleted|restated)|(?:shall|will|must)\s+read\s+as\s+follows)/i,
-      /(in\s+its\s+entirety|(?:article|art\.)\s+\w+|(?:(?:section|sec\.)|clause)\s+\d)/i,
+      /\b(is\s+(hereby\s+)?(amended|deleted|restated)|(?:shall|will|must)\s+read\s+as\s+follows)/i,
+      /\b(in\s+its\s+entirety|(?:article|art\.)\s+\w+|(?:(?:section|sec\.)|clause)\s+\d)/i,
     ],
     // `all: true`. The locator pillar is `section \d`, which every instrument
     // satisfies, so an amendment that restates nothing passed the column
@@ -495,14 +497,15 @@ const COHABITATION = pack("cohabitation-agreement", C, [
   },
   {
     id: "EST-430",
+    ver: "1.1.0",
     name: "Termination on marriage or separation",
     cite: practice(
       "cohabitation-termination",
       "termination and marriage triggers in cohabitation agreements",
     ),
     pat: [
-      /(terminat|ends?\s+(upon|on)|separation\s+of\s+the\s+parties)/i,
-      /(marriage|marry|if\s+the\s+parties\s+(later\s+)?marry|(?:shall|will|must)\s+(become|be)\s+(void|of\s+no\s+effect))/i,
+      /\b(terminat|ends?\s+(upon|on)|separation\s+of\s+the\s+parties)/i,
+      /\b(marriage|marry|if\s+the\s+parties\s+(later\s+)?marry|(?:shall|will|must)\s+(become|be)\s+(void|of\s+no\s+effect))/i,
     ],
     why: "If the parties later marry, a cohabitation agreement is not a premarital agreement and generally does not survive as one. Saying what happens avoids a couple believing they are protected when they are not.",
     fix: "State the events that terminate the agreement, and state expressly whether it survives marriage or must be replaced by a premarital or postnuptial agreement.",

@@ -83,6 +83,7 @@ const IP_ASSIGNMENT_RULES: Rule[] = [
   }),
   presence({
     id: "IPL-002",
+    version: "1.1.0",
     name: "Assigned IP described with specificity",
     description:
       "IP assignment must describe the assigned IP with sufficient specificity (patent / app numbers, registration numbers, work titles).",
@@ -100,7 +101,7 @@ const IP_ASSIGNMENT_RULES: Rule[] = [
     recommendation:
       "Add 'Assigned IP' enumerating patent / application numbers, registration numbers, copyrighted work titles, and any common-law rights.",
     present_patterns: [
-      /(patent\s+no|application\s+no|reg\.?\s*no|registration\s+number|schedule\s+a)/i,
+      /\b(patent\s+no|application\s+no|reg\.?\s*no|registration\s+number|schedule\s+a)/i,
       /(patent|trademark|copyright|trade\s+secret)/i,
     ],
   }),
@@ -126,7 +127,7 @@ const IP_ASSIGNMENT_RULES: Rule[] = [
   }),
   presence({
     id: "IPL-004",
-    version: "1.1.0",
+    version: "1.2.0",
     name: "Recordation cooperation — 35 U.S.C. § 261 / 17 U.S.C. § 205",
     description:
       "Assignment should require assignor to cooperate with recordation at the USPTO / Copyright Office.",
@@ -140,7 +141,7 @@ const IP_ASSIGNMENT_RULES: Rule[] = [
       "Add 'Further Assurances' / 'Recordation' requiring assignor to execute documents and provide reasonable cooperation to record the assignment.",
     present_patterns: [
       /(further\s+assurances?|cooperat)/i,
-      /(record(ation|ing)?|uspto|copyright\s+office)/i,
+      /\b(record(ation|ing)?|uspto|copyright\s+office)/i,
     ],
     default_severity: "warning",
   }),
@@ -185,6 +186,7 @@ const IP_ASSIGNMENT_RULES: Rule[] = [
   }),
   presence({
     id: "IPL-006",
+    version: "1.1.0",
     name: "Assignor reps — ownership, no encumbrances, no prior conveyance",
     description:
       "Assignment must include assignor reps as to ownership and absence of encumbrances.",
@@ -204,7 +206,7 @@ const IP_ASSIGNMENT_RULES: Rule[] = [
     present_patterns: [
       /(representations?\s+(and|&)\s+warranties|reps?\s+and\s+warranties)/i,
       /(own(s|ership)|no\s+prior\s+(conveyance|assignment))/i,
-      /(encumbrance|lien|security\s+interest)/i,
+      /\b(encumbrance|lien|security\s+interest)/i,
     ],
   }),
 ];
@@ -216,6 +218,7 @@ const IP_ASSIGNMENT_RULES: Rule[] = [
 const PATENT_LICENSE_RULES: Rule[] = [
   presence({
     id: "IPL-007",
+    version: "1.1.0",
     name: "Licensed patents identified by number",
     description: "Patent license must identify Licensed Patents by patent / application number.",
     citation: patentAct("261", "Patent license"),
@@ -228,12 +231,13 @@ const PATENT_LICENSE_RULES: Rule[] = [
     recommendation:
       "Add 'Licensed Patents' (or Schedule A) listing patent / application numbers, jurisdictions, and any continuations / divisionals.",
     present_patterns: [
-      /(licensed\s+patents?|schedule\s+a)/i,
+      /\b(licensed\s+patents?|schedule\s+a)/i,
       /(patent\s+no|u\.?s\.?\s+pat|application\s+no)/i,
     ],
   }),
   presence({
     id: "IPL-008",
+    version: "1.1.0",
     name: "License grant scope — exclusivity, field, territory, sublicensing",
     description:
       "Patent license grant must specify exclusivity, field of use, territory, and sublicensing rights.",
@@ -247,7 +251,7 @@ const PATENT_LICENSE_RULES: Rule[] = [
     recommendation:
       "Add 'License Grant' specifying exclusive vs non-exclusive, field of use, territory (e.g., worldwide / US), and sublicensing right (with or without consent).",
     present_patterns: [
-      /(exclusive|non.?exclusive|sole)/i,
+      /\b(exclusive|non.?exclusive|sole)/i,
       /(field\s+of\s+use|territor)/i,
       /sub.?licen[cs]/i,
     ],
@@ -299,7 +303,7 @@ const PATENT_LICENSE_RULES: Rule[] = [
   }),
   presence({
     id: "IPL-010",
-    version: "1.1.0",
+    version: "1.2.0",
     name: "Royalty rate, base, audit",
     description: "Patent license must state royalty rate, base, payment timing, and audit right.",
     citation: iplPractice(
@@ -315,7 +319,7 @@ const PATENT_LICENSE_RULES: Rule[] = [
     recommendation:
       "Add 'Royalties' specifying rate (e.g., X% of Net Sales), Net Sales definition, payment schedule (quarterly), reporting (royalty statement), and audit right (annual, kept-records retention).",
     present_patterns: [
-      /(royalt(y|ies)|payment)/i,
+      /\b(royalt(y|ies)|payment)/i,
       /(net\s+sales|gross\s+sales|revenue)/i,
       /\baudit/i,
     ],
@@ -395,6 +399,7 @@ const PATENT_LICENSE_RULES: Rule[] = [
 const TM_LICENSE_RULES: Rule[] = [
   presence({
     id: "IPL-013",
+    version: "1.1.0",
     name: "Licensed marks identified",
     description: "Trademark license must identify Licensed Marks (with registration numbers).",
     citation: lanham("5", "Trademark license"),
@@ -406,7 +411,7 @@ const TM_LICENSE_RULES: Rule[] = [
     recommendation:
       "Add 'Licensed Marks' or Schedule A listing each mark, its registration number (or pending application), and the goods / services covered.",
     present_patterns: [
-      /(licensed\s+marks?|schedule\s+a|the\s+marks?)/i,
+      /\b(licensed\s+marks?|schedule\s+a|the\s+marks?)/i,
       /(reg\.?\s*no|registration\s+number|u\.?s\.?\s+ser\.?\s+no)/i,
     ],
   }),
@@ -555,6 +560,7 @@ const COPYRIGHT_LICENSE_RULES: Rule[] = [
   }),
   presence({
     id: "IPL-020",
+    version: "1.1.0",
     name: "Exclusive vs non-exclusive + signed writing for exclusive grants",
     description:
       "Copyright license must state exclusivity; exclusive grants must satisfy 17 U.S.C. § 204(a) (signed writing).",
@@ -566,7 +572,7 @@ const COPYRIGHT_LICENSE_RULES: Rule[] = [
       "Under 17 U.S.C. § 204(a), exclusive copyright transfers must be in writing signed by the owner; non-exclusive licenses can be oral or implied. Clarity prevents Effects Associates v. Cohen-style disputes.",
     recommendation:
       "Add 'Grant of Rights' stating exclusive vs non-exclusive; for exclusive grants, ensure a signed writing per § 204(a).",
-    present_patterns: [/(exclusive|non.?exclusive|sole)/i, /(in\s+writing|signed|executed)/i],
+    present_patterns: [/\b(exclusive|non.?exclusive|sole)/i, /\b(in\s+writing|signed|executed)/i],
   }),
   presence({
     id: "IPL-021",
@@ -603,7 +609,7 @@ const COPYRIGHT_LICENSE_RULES: Rule[] = [
   }),
   presence({
     id: "IPL-022",
-    version: "1.1.0",
+    version: "1.2.0",
     name: "Term, territory, media / channels",
     description: "Copyright license must specify term, territory, and media / channels of use.",
     citation: iplPractice(
@@ -620,14 +626,14 @@ const COPYRIGHT_LICENSE_RULES: Rule[] = [
       "Add 'License Scope' specifying Term, Territory, and Media (with explicit treatment of 'now known or hereafter developed').",
     present_patterns: [
       /\bterm\b|\bterritor\w*\b/i,
-      /(media|channels?|format)/i,
+      /\b(media|channels?|format)/i,
       /(now\s+known|hereafter\s+developed)/i,
     ],
     default_severity: "warning",
   }),
   presence({
     id: "IPL-023",
-    version: "1.1.0",
+    version: "1.2.0",
     name: "Attribution / credit / moral rights",
     description: "Copyright license should address attribution and moral-rights treatment.",
     citation: copyrightAct("106A", "VARA moral rights"),
@@ -638,7 +644,7 @@ const COPYRIGHT_LICENSE_RULES: Rule[] = [
       "17 U.S.C. § 106A (VARA) grants moral rights for visual works; many foreign jurisdictions recognize broader moral rights. Attribution requirements and moral-rights waivers (where waivable) should be addressed explicitly.",
     recommendation:
       "Add 'Attribution' specifying credit / byline conventions and addressing moral rights (waiver / non-assertion where waivable).",
-    present_patterns: [/\b(attribution|credit|byline)/i, /(moral\s+rights?|droit\s+moral|vara)/i],
+    present_patterns: [/\b(attribution|credit|byline)/i, /\b(moral\s+rights?|droit\s+moral|vara)/i],
     default_severity: "warning",
   }),
   presence({
@@ -670,6 +676,7 @@ const COPYRIGHT_LICENSE_RULES: Rule[] = [
 const CLA_RULES: Rule[] = [
   presence({
     id: "IPL-025",
+    version: "1.1.0",
     name: "Contributor identification + entity / individual disambiguation",
     description:
       "CLA must identify the contributor and disambiguate individual vs entity contribution.",
@@ -682,7 +689,10 @@ const CLA_RULES: Rule[] = [
       "ASF ICLA / corporate CLA distinguish individuals from corporate contributors because corporations need authority recitals and employer carve-outs.",
     recommendation:
       "Add 'Contributor' / 'You' definition with disambiguation between individual ICLA and corporate CCLA.",
-    present_patterns: [/(contributor|you|i\b)/i, /(individual|corporat(e|ion)|entity|employer)/i],
+    present_patterns: [
+      /\b(contributor|you|i\b)/i,
+      /\b(individual|corporat(e|ion)|entity|employer)/i,
+    ],
     require_all_present: true,
   }),
   presence({
@@ -783,6 +793,7 @@ const CLA_RULES: Rule[] = [
   }),
   presence({
     id: "IPL-029",
+    version: "1.1.0",
     name: "DCO alternative path (sign-off)",
     description:
       "Projects following the DCO model should accept signed-off-by per the Developer Certificate of Origin 1.1.",
@@ -795,7 +806,7 @@ const CLA_RULES: Rule[] = [
     recommendation:
       "Add 'DCO Alternative' (if applicable) referencing the Developer Certificate of Origin 1.1 sign-off mechanism, or clarify that only the CLA applies.",
     present_patterns: [
-      /(dco|developer\s+certificate\s+of\s+origin)/i,
+      /\b(dco|developer\s+certificate\s+of\s+origin)/i,
       /(signed.?off.?by|sign.?off)/i,
     ],
     default_severity: "warning",
@@ -826,6 +837,7 @@ const OSS_COMPLIANCE_RULES: Rule[] = [
   }),
   presence({
     id: "IPL-031",
+    version: "1.1.0",
     name: "License enumeration per component",
     description:
       "Each component must have its license enumerated (e.g., MIT, Apache-2.0, GPL-3.0).",
@@ -837,7 +849,10 @@ const OSS_COMPLIANCE_RULES: Rule[] = [
       "Compliance obligations differ per license family. Without per-component license identification, downstream notices and source-availability obligations cannot be determined.",
     recommendation:
       "Add a 'Licenses' column / sub-section using SPDX identifiers (e.g., MIT, Apache-2.0, GPL-3.0-only, AGPL-3.0-only, BSD-3-Clause).",
-    present_patterns: [/(mit|apache.?2|bsd|gpl|agpl|lgpl|mpl|isc|cc.?by)/i, /(licen[cs]e|spdx)/i],
+    present_patterns: [
+      /\b(mit|apache.?2|bsd|gpl|agpl|lgpl|mpl|isc|cc.?by)/i,
+      /\b(licen[cs]e|spdx)/i,
+    ],
     require_all_present: true,
   }),
   presence({
@@ -939,7 +954,7 @@ const OSS_COMPLIANCE_RULES: Rule[] = [
 const WFH_RULES: Rule[] = [
   presence({
     id: "IPL-036",
-    version: "1.2.0",
+    version: "1.3.0",
     name: "§ 101 specially-commissioned-category recital",
     description:
       "Work-for-hire agreement must fall within one of the nine 17 U.S.C. § 101 categories for specially commissioned works.",
@@ -953,7 +968,7 @@ const WFH_RULES: Rule[] = [
       "Recite the § 101 category (or, if none applies, restructure as an assignment) and include both a work-for-hire recital and a backup assignment.",
     present_patterns: [
       /(work\s+made\s+for\s+hire|work.?for.?hire|17\s+u\.?s\.?c\.?\s+§?\s*101|(?:section|sec\.)\s+101)/i,
-      /(motion\s+picture|audiovisual|collective\s+work|translation|supplementary|compilation|instructional\s+text|test|atlas)/i,
+      /\b(motion\s+picture|audiovisual|collective\s+work|translation|supplementary|compilation|instructional\s+text|test|atlas)/i,
     ],
     require_all_present: true,
   }),
@@ -1014,6 +1029,7 @@ const WFH_RULES: Rule[] = [
   }),
   presence({
     id: "IPL-039",
+    version: "1.1.0",
     name: "Moral-rights waiver (where waivable)",
     description:
       "Work-for-hire agreement should address moral rights for works subject to VARA / foreign moral-rights regimes.",
@@ -1026,7 +1042,7 @@ const WFH_RULES: Rule[] = [
     recommendation:
       "Add 'Moral Rights' waiving (where waivable) any moral / droit moral rights or covenant-not-to-assert.",
     present_patterns: [
-      /(moral\s+rights?|droit\s+moral|vara)/i,
+      /\b(moral\s+rights?|droit\s+moral|vara)/i,
       /(waiv(e|er|ing|ed)|covenant\s+not\s+to\s+(assert|sue))/i,
     ],
     default_severity: "warning",

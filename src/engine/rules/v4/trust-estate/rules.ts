@@ -52,7 +52,7 @@ const WILL_RULES: Rule[] = [
     // ("and"), but the patterns were a synonym OR: the testator's identity and the domicile are distinct pillars, and `state\s+of` alone is satisfied by any governing-law clause.
     // The check could not fire on a document that carried nothing but
     // execution boilerplate.
-    version: "1.0.1",
+    version: "1.1.0",
     name: "Testator identification + domicile",
     description: "Will must identify the testator and the testator's domicile.",
     citation: upc("2-501", "Who may make a will"),
@@ -68,7 +68,7 @@ const WILL_RULES: Rule[] = [
       // "testator" about its own maker — it opens "I, Dermot Halloran, a
       // resident of Franklin County, Ohio, declare this to be my Last Will".
       /(testator|i,\s+the\s+undersigned|my\s+name\s+is|\bI,\s+[A-Z][A-Za-z.'’-]+)/,
-      /(domicile|reside|resident|state\s+of)/i,
+      /\b(domicile|reside|resident|state\s+of)/i,
     ],
     require_all_present: true,
   }),
@@ -287,7 +287,7 @@ const REVOCABLE_TRUST_RULES: Rule[] = [
   }),
   presence({
     id: "EST-012",
-    version: "1.1.0",
+    version: "1.2.0",
     name: "Funding — initial trust property identified",
     description: "Trust should identify initial trust property (often Schedule A).",
     citation: utc("401", "Methods of creating trust"),
@@ -298,8 +298,8 @@ const REVOCABLE_TRUST_RULES: Rule[] = [
       "UTC § 401 requires property for trust formation. A revocable trust is often created with nominal property and funded later; under UPC § 2-511 a pour-over to it is valid whatever the size of its corpus. Identifying the initial trust property documents the funding.",
     recommendation: "Add 'Trust Property' (or Schedule A) describing the initial trust corpus.",
     present_patterns: [
-      /(trust\s+property|trust\s+corpus|schedule\s+a|initial\s+funding)/i,
-      /(transfer(s|red)?|conveyed?|assign(s|ed)?)/i,
+      /\b(trust\s+property|trust\s+corpus|schedule\s+a|initial\s+funding)/i,
+      /\b(transfer(s|red)?|conveyed?|assign(s|ed)?)/i,
     ],
   }),
   presence({
@@ -342,6 +342,7 @@ const REVOCABLE_TRUST_RULES: Rule[] = [
   }),
   presence({
     id: "EST-015",
+    version: "1.1.0",
     name: "Pour-over reference (to coordinate with will)",
     description:
       "Revocable trust + pour-over will is a common pattern; trust should reference the pour-over will.",
@@ -357,12 +358,12 @@ const REVOCABLE_TRUST_RULES: Rule[] = [
       "Pour-over wills devise residuary to the trust. Coordination prevents probate of trust-funded property — but unfunded property must be addressed.",
     recommendation:
       "Add 'Pour-Over' clause referencing the testator's pour-over will (or noting absence).",
-    present_patterns: [/(pour.?over|pourover)/i, /(will|last\s+will)/i],
+    present_patterns: [/(pour.?over|pourover)/i, /\b(will|last\s+will)/i],
     default_severity: "warning",
   }),
   presence({
     id: "EST-016",
-    version: "1.1.0",
+    version: "1.2.0",
     name: "Spendthrift + creditor-protection clause",
     description:
       "Trust should include a spendthrift clause restraining beneficiaries' creditors (UTC § 502).",
@@ -374,7 +375,7 @@ const REVOCABLE_TRUST_RULES: Rule[] = [
       "UTC § 502 enforces spendthrift provisions restricting both voluntary and involuntary transfers of beneficial interests. During the settlor's life, a revocable trust's property is reachable by the settlor's creditors whatever the spendthrift clause says (UTC § 505(a)(1)); the clause protects other beneficiaries, subject to the § 503 exceptions.",
     recommendation:
       "Add 'Spendthrift Provision' restraining voluntary and involuntary transfers of beneficial interests.",
-    present_patterns: [/spendthrift/i, /(creditor|involuntary\s+transfer|attachment)/i],
+    present_patterns: [/spendthrift/i, /\b(creditor|involuntary\s+transfer|attachment)/i],
     default_severity: "warning",
   }),
 ];
@@ -386,6 +387,7 @@ const REVOCABLE_TRUST_RULES: Rule[] = [
 const ADVANCE_DIRECTIVE_RULES: Rule[] = [
   presence({
     id: "EST-017",
+    version: "1.1.0",
     name: "Declarant identification + capacity recital",
     description:
       "Advance directive must identify the declarant and recite competence at execution.",
@@ -401,7 +403,7 @@ const ADVANCE_DIRECTIVE_RULES: Rule[] = [
     recommendation:
       "Add 'Declarant' clause identifying the declarant and reciting capacity at execution.",
     present_patterns: [
-      /(declarant|principal|patient|i,\s+the\s+undersigned)/i,
+      /\b(declarant|principal|patient|i,\s+the\s+undersigned)/i,
       /(competent|sound\s+mind|of\s+legal\s+age|18\s*\)?\s*years)/i,
     ],
   }),
@@ -476,6 +478,7 @@ const ADVANCE_DIRECTIVE_RULES: Rule[] = [
   }),
   presence({
     id: "EST-022",
+    version: "1.1.0",
     name: "Effective-date / triggering condition",
     description:
       "Advance directive must state when it becomes effective (incapacity / terminal condition).",
@@ -489,11 +492,12 @@ const ADVANCE_DIRECTIVE_RULES: Rule[] = [
       "Add 'Effective When' specifying the triggering condition(s) and who makes the determination (typically two physicians).",
     present_patterns: [
       /(terminal|irreversible|persistent\s+vegetative|end.stage)/i,
-      /(effective|applies?|takes\s+effect)/i,
+      /\b(effective|applies?|takes\s+effect)/i,
     ],
   }),
   presence({
     id: "EST-023",
+    version: "1.1.0",
     name: "Revocation method",
     description:
       "Advance directive should describe how it may be revoked (writing / oral statement / destruction).",
@@ -505,7 +509,7 @@ const ADVANCE_DIRECTIVE_RULES: Rule[] = [
       "Most states allow oral revocation by competent declarant. Clear revocation language reduces ambiguity.",
     recommendation:
       "Add 'Revocation' describing the methods (oral, written, physical destruction, contrary directive).",
-    present_patterns: [/(revoke|revocation|revoking)/i, /(oral|written|destroy(ed)?|contrary)/i],
+    present_patterns: [/(revoke|revocation|revoking)/i, /\b(oral|written|destroy(ed)?|contrary)/i],
     default_severity: "warning",
   }),
 ];
@@ -517,6 +521,7 @@ const ADVANCE_DIRECTIVE_RULES: Rule[] = [
 const HEALTHCARE_POA_RULES: Rule[] = [
   presence({
     id: "EST-024",
+    version: "1.1.0",
     name: "Principal + agent identification",
     description: "Healthcare proxy must identify principal and agent (and successor agent).",
     citation: stateAdv("hcp", "State healthcare-proxy / POA statutes"),
@@ -529,12 +534,13 @@ const HEALTHCARE_POA_RULES: Rule[] = [
       "Add 'Principal and Agent' identifying the principal and the primary + successor agents.",
     present_patterns: [
       /(principal|grantor|i,\s+the\s+undersigned)/i,
-      /(agent|attorney.in.fact|proxy|surrogate)/i,
+      /\b(agent|attorney.in.fact|proxy|surrogate)/i,
     ],
     require_all_present: true,
   }),
   presence({
     id: "EST-025",
+    version: "1.1.0",
     name: "Scope of agent's healthcare authority",
     description:
       "Proxy must define the scope of agent's authority (treatment decisions, access to records, etc.).",
@@ -547,12 +553,13 @@ const HEALTHCARE_POA_RULES: Rule[] = [
     recommendation:
       "Add 'Scope of Authority' enumerating treatment decisions, records access (HIPAA), placement decisions, end-of-life decisions.",
     present_patterns: [
-      /(authority|authori[sz]e|empower)/i,
-      /(treatment|medical\s+decisions?|records?|placement)/i,
+      /\b(authority|authori[sz]e|empower)/i,
+      /\b(treatment|medical\s+decisions?|records?|placement)/i,
     ],
   }),
   presence({
     id: "EST-026",
+    version: "1.1.0",
     name: "HIPAA authorization for agent",
     description: "Healthcare proxy should include HIPAA authorization for agent to access PHI.",
     citation: stateAdv("hipaa-agent", "45 C.F.R. § 164.502(g) — personal representative"),
@@ -564,8 +571,8 @@ const HEALTHCARE_POA_RULES: Rule[] = [
     recommendation:
       "Add 'HIPAA Authorization' authorizing agent as personal representative for HIPAA + state confidentiality purposes.",
     present_patterns: [
-      /(hipaa|protected\s+health\s+information|phi)/i,
-      /(authori[sz]|personal\s+representative)/i,
+      /\b(hipaa|protected\s+health\s+information|phi)/i,
+      /\b(authori[sz]|personal\s+representative)/i,
     ],
     default_severity: "warning",
   }),
@@ -652,7 +659,7 @@ const HEALTHCARE_POA_RULES: Rule[] = [
 const DURABLE_POA_RULES: Rule[] = [
   presence({
     id: "EST-031",
-    version: "1.1.0",
+    version: "1.2.0",
     name: "Principal + agent identification (financial)",
     description: "Durable POA must identify principal and agent (and successor agent).",
     citation: upoaa("111", "Coagents and successor agents"),
@@ -663,7 +670,7 @@ const DURABLE_POA_RULES: Rule[] = [
       "UPOAA § 111 contemplates co-agents and successor agents. Identification is the operative core.",
     recommendation:
       "Add 'Principal and Agent' identifying the principal and primary / successor agents.",
-    present_patterns: [/(principal|grantor)/i, /(agent|attorney.in.fact)/i],
+    present_patterns: [/(principal|grantor)/i, /\b(agent|attorney.in.fact)/i],
   }),
   presence({
     id: "EST-032",
@@ -741,7 +748,7 @@ const DURABLE_POA_RULES: Rule[] = [
   }),
   presence({
     id: "EST-035",
-    version: "1.1.0",
+    version: "1.2.0",
     name: "Agent's duties — fiduciary obligations",
     description:
       "POA should address the agent's fiduciary duties (UPOAA § 114): loyalty, good faith, recordkeeping.",
@@ -754,7 +761,7 @@ const DURABLE_POA_RULES: Rule[] = [
     recommendation:
       "Add 'Agent's Duties' reciting loyalty, good faith, and recordkeeping obligations, plus any additional duties (such as keeping the principal's property separate) the principal wants.",
     present_patterns: [
-      /(agent.?s\s+duties|fiduciary|loyalty)/i,
+      /\b(agent.?s\s+duties|fiduciary|loyalty)/i,
       /(good\s+faith|records|commingl)/i,
     ],
     default_severity: "warning",
@@ -777,7 +784,7 @@ const DURABLE_POA_RULES: Rule[] = [
   }),
   presence({
     id: "EST-037",
-    version: "1.1.0",
+    version: "1.2.0",
     name: "Notarial acknowledgment + recording (for real property)",
     description:
       "Durable POA should carry a notarial acknowledgment; recording is needed where real property is involved.",
@@ -791,7 +798,7 @@ const DURABLE_POA_RULES: Rule[] = [
       "Add notarial acknowledgment block and (if real property) recording instructions.",
     present_patterns: [
       /(notary|notar(y|ial)|acknowledg(ment|ed))/i,
-      /(record|recording|county\s+recorder)/i,
+      /\b(record|recording|county\s+recorder)/i,
     ],
   }),
 ];
@@ -831,7 +838,7 @@ const PRENUP_RULES: Rule[] = [
   }),
   presence({
     id: "EST-039",
-    version: "1.2.0",
+    version: "1.3.0",
     name: "Financial disclosure schedules + adequacy recital",
     description:
       "Prenup should include financial disclosure schedules and a recital that disclosure was adequate or expressly waived.",
@@ -844,8 +851,8 @@ const PRENUP_RULES: Rule[] = [
     recommendation:
       "Attach Schedule A (party 1 assets / debts) and Schedule B (party 2 assets / debts) with good-faith value estimates, an adequacy recital, and any express waiver in a separate signed record.",
     present_patterns: [
-      /(disclosure|schedule\s+a|schedule\s+b|assets\s+and\s+liabilities)/i,
-      /(fair\s+and\s+reasonable|adequate|knowing\s+waiver)/i,
+      /\b(disclosure|schedule\s+a|schedule\s+b|assets\s+and\s+liabilities)/i,
+      /\b(fair\s+and\s+reasonable|adequate|knowing\s+waiver)/i,
     ],
     denied_if: expressDenial(
       String.raw`financial\s+disclosure|disclosure\s+of\s+(?:assets|liabilities|debts)`,
@@ -875,7 +882,7 @@ const PRENUP_RULES: Rule[] = [
   }),
   presence({
     id: "EST-041",
-    version: "1.1.0",
+    version: "1.2.0",
     name: "Alimony / spousal-support waiver or terms",
     description:
       "Prenup should address alimony / spousal support (waiver, formula, or cross-reference to state default).",
@@ -888,13 +895,13 @@ const PRENUP_RULES: Rule[] = [
     recommendation:
       "Add 'Spousal Support' addressing alimony — waiver, formula, or default — with attention to state-specific enforceability (e.g., CA Fam. § 1612(c) counsel requirement).",
     present_patterns: [
-      /(alimony|spousal\s+support|maintenance)/i,
+      /\b(alimony|spousal\s+support|maintenance)/i,
       /(waive(s|d|r)?|formula|amount|duration)/i,
     ],
   }),
   presence({
     id: "EST-042",
-    version: "1.1.0",
+    version: "1.2.0",
     name: "Estate / inheritance rights",
     description:
       "Prenup may waive elective-share / homestead / exempt-property / family-allowance / intestate rights (and should address probate coordination).",
@@ -908,7 +915,7 @@ const PRENUP_RULES: Rule[] = [
       "Add 'Estate Rights' addressing elective share, homestead allowance, family allowance, intestate share, and beneficiary designations.",
     present_patterns: [
       /(elective\s+share|homestead\s+allowance|family\s+allowance|intestate)/i,
-      /(waive(s|d|r)?|estate|inheritance)/i,
+      /\b(waive(s|d|r)?|estate|inheritance)/i,
     ],
     default_severity: "warning",
   }),
@@ -949,7 +956,7 @@ const PRENUP_RULES: Rule[] = [
   }),
   presence({
     id: "EST-045",
-    version: "1.2.0",
+    version: "1.3.0",
     name: "Execution — signatures + notarial acknowledgment + time-before-marriage",
     description:
       "Prenup must be in a record signed by both parties; notarization is customary but not required by the UPMAA; should be signed adequately before the wedding.",
@@ -964,7 +971,7 @@ const PRENUP_RULES: Rule[] = [
     present_patterns: [
       /\b(signature|signed)/i,
       /(notary|notar(y|ial)|acknowledg(ment|ed))/i,
-      /(date|prior\s+to\s+marriage|before\s+the\s+wedding)/i,
+      /\b(date|prior\s+to\s+marriage|before\s+the\s+wedding)/i,
     ],
   }),
 ];
@@ -980,7 +987,7 @@ const POSTNUP_RULES: Rule[] = [
     // ("and"), but the patterns were a synonym OR: the spouses and the during-marriage recital are distinct pillars, and `(spouses|husband\s+and\s+wife|married\s+couple|parties)` alone is satisfied by the word "parties".
     // The check could not fire on a document that carried nothing but
     // execution boilerplate.
-    version: "1.1.0",
+    version: "1.2.0",
     name: "Parties + during-marriage recital",
     description:
       "Postnup should identify the spouses and recite the agreement is made during the marriage.",
@@ -993,7 +1000,7 @@ const POSTNUP_RULES: Rule[] = [
     recommendation:
       "Add 'Parties' identifying the spouses and reciting that the parties are married and entering this agreement during the marriage.",
     present_patterns: [
-      /(spouses|husband\s+and\s+wife|married\s+couple|parties)/i,
+      /\b(spouses|husband\s+and\s+wife|married\s+couple|parties)/i,
       /(during\s+the\s+marriage|during\s+our\s+marriage)/i,
     ],
     require_all_present: true,
@@ -1023,7 +1030,7 @@ const POSTNUP_RULES: Rule[] = [
   }),
   presence({
     id: "EST-048",
-    version: "1.1.0",
+    version: "1.2.0",
     name: "Heightened fiduciary disclosure",
     description:
       "Postnup must include full financial disclosure — heightened standard given spouses' fiduciary duties.",
@@ -1036,7 +1043,7 @@ const POSTNUP_RULES: Rule[] = [
     recommendation:
       "Attach Schedule A / B with full assets / debts / income and recite the disclosure was complete and adequate.",
     present_patterns: [
-      /(disclosure|schedule\s+a|schedule\s+b|fiduciary\s+(duty|duties)|fully\s+disclos)/i,
+      /\b(disclosure|schedule\s+a|schedule\s+b|fiduciary\s+(duty|duties)|fully\s+disclos)/i,
       /(assets\s+and\s+(debts|liabilities)|income|fair\s+and\s+reasonable)/i,
     ],
   }),
@@ -1061,7 +1068,7 @@ const POSTNUP_RULES: Rule[] = [
   }),
   presence({
     id: "EST-050",
-    version: "1.1.0",
+    version: "1.2.0",
     name: "Spousal support / waiver",
     description: "Postnup should address spousal support — waiver, formula, or state-default.",
     citation: upmaa("10", "Limitations"),
@@ -1073,14 +1080,14 @@ const POSTNUP_RULES: Rule[] = [
     recommendation:
       "Add 'Spousal Support' addressing waiver / formula / default with attention to state-specific enforceability.",
     present_patterns: [
-      /(alimony|spousal\s+support|maintenance)/i,
+      /\b(alimony|spousal\s+support|maintenance)/i,
       /(waive(s|d|r)?|formula|amount|duration)/i,
     ],
     default_severity: "warning",
   }),
   presence({
     id: "EST-051",
-    version: "1.1.0",
+    version: "1.2.0",
     name: "Independent counsel + voluntary execution",
     description:
       "Postnup should recite each party had independent counsel and executed voluntarily.",
@@ -1098,7 +1105,7 @@ const POSTNUP_RULES: Rule[] = [
       "Add 'Independent Counsel and Voluntariness' reciting representation + voluntary execution + adequate time to review.",
     present_patterns: [
       /(independent\s+counsel|separate\s+counsel|own\s+attorney)/i,
-      /(voluntar(y|ily)|no\s+(duress|coercion))/i,
+      /\b(voluntar(y|ily)|no\s+(duress|coercion))/i,
     ],
   }),
   presence({
@@ -1146,6 +1153,7 @@ const FAMILY_MSA_RULES: Rule[] = [
   }),
   presence({
     id: "EST-054",
+    version: "1.1.0",
     name: "Division of marital / community property + debts",
     description: "MSA must allocate property and debts between the parties.",
     citation: stateAdv("property-div", "State property-division statutes"),
@@ -1158,12 +1166,12 @@ const FAMILY_MSA_RULES: Rule[] = [
       "Add 'Division of Property and Debts' allocating real property, financial accounts, retirement, vehicles, personal property, business interests, and debts.",
     present_patterns: [
       /(division\s+of\s+(property|assets)|allocation\s+of\s+(property|assets))/i,
-      /(real\s+property|retirement|accounts?|debts?|liabilities)/i,
+      /\b(real\s+property|retirement|accounts?|debts?|liabilities)/i,
     ],
   }),
   presence({
     id: "EST-055",
-    version: "1.1.0",
+    version: "1.2.0",
     name: "Spousal support / alimony — amount + duration",
     description: "MSA must address spousal support / alimony or expressly waive.",
     citation: stateAdv("alimony", "State alimony / spousal-support statutes"),
@@ -1175,7 +1183,7 @@ const FAMILY_MSA_RULES: Rule[] = [
     recommendation:
       "Add 'Spousal Support' specifying amount, duration, modifiability, and termination triggers (or expressly waive).",
     present_patterns: [
-      /(spousal\s+support|alimony|maintenance)/i,
+      /\b(spousal\s+support|alimony|maintenance)/i,
       /\b(amount|duration|modifiable|terminat)/i,
     ],
   }),
@@ -1256,7 +1264,7 @@ const FAMILY_MSA_RULES: Rule[] = [
   }),
   presence({
     id: "EST-059",
-    version: "1.1.0",
+    version: "1.2.0",
     name: "Incorporation / merger into judgment + execution",
     description:
       "MSA must address whether it will be incorporated / merged into the divorce judgment and include execution block.",
@@ -1269,7 +1277,7 @@ const FAMILY_MSA_RULES: Rule[] = [
     recommendation:
       "Add 'Incorporation' specifying incorporation / merger and a notarized execution block. Execution formalities cannot be verified from text — see EST-060.",
     present_patterns: [
-      /(incorporat(ion|ed)|merg(e|er|ed)|surviv)/i,
+      /\b(incorporat(ion|ed)|merg(e|er|ed)|surviv)/i,
       /\b(judgment|decree|notar|signed|execution)/i,
     ],
   }),

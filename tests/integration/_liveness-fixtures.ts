@@ -137,6 +137,17 @@ export const LIVENESS_FIXTURES: readonly LivenessFixture[] = [
   // specimen firing was a joint venture's newly formed entity, which cannot
   // sign the agreement that creates it; this is the defect the rule is for.
   { file: "defects-signature.txt", note: "a declared party with no signature line" },
+  // COMM-246 and EST-405 fired only on specimens they did not apply to, when
+  // their applicability test read "ilit" inside "faciLITate" and a drink word
+  // inside a longer word. Each needs a document it does apply to.
+  {
+    file: "defects-event-alcohol.txt",
+    note: "an open bar at an event with no alcohol-service terms",
+  },
+  {
+    file: "defects-crummey.txt",
+    note: "a life-insurance trust funded by gifts with no withdrawal right",
+  },
   { file: "defects-short-forms.txt", note: "one authority cited by both party names" },
   { file: "defects-will-attestation.txt", note: "fewer witness blocks than the will recites" },
   {

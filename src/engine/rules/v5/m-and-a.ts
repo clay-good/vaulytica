@@ -13,6 +13,7 @@ const C = "m-and-a";
 const MIPA = pack("membership-interest-purchase-agreement", C, [
   {
     id: "MNA-101",
+    ver: "1.1.0",
     name: "Interests conveyed and capitalization representation",
     cite: practice(
       "mipa-capitalization",
@@ -20,7 +21,7 @@ const MIPA = pack("membership-interest-purchase-agreement", C, [
     ),
     pat: [
       /(membership\s+interests?|units?)\s+(being\s+)?(sold|purchased|conveyed|transferred)/i,
-      /(capitali[sz]ation|all\s+of\s+the\s+(issued\s+and\s+)?outstanding|percentage\s+interest)/i,
+      /\b(capitali[sz]ation|all\s+of\s+the\s+(issued\s+and\s+)?outstanding|percentage\s+interest)/i,
     ],
     why: "An LLC has no stock ledger a buyer can rely on. The capitalization representation — that the listed interests are all of them, fully paid, and free of options — is the buyer's only assurance it is buying the whole company.",
     fix: "Describe the interests conveyed and take a capitalization representation covering all outstanding interests, options, and rights to acquire them.",
@@ -113,11 +114,12 @@ const MIPA = pack("membership-interest-purchase-agreement", C, [
   },
   {
     id: "MNA-107",
+    ver: "1.1.0",
     name: "Closing conditions and deliverables",
     cite: practice("closing-conditions", "conditions precedent and closing deliverables"),
     pat: [
       /(conditions?\s+(precedent|to\s+(the\s+)?(obligation|closing))|closing\s+conditions)/i,
-      /(deliver|certificate|resolutions|good\s+standing|lien\s+releases)/i,
+      /\b(deliver|certificate|resolutions|good\s+standing|lien\s+releases)/i,
     ],
     why: "The deliverables list is the closing checklist. Omissions — lien releases, payoff letters, resignations, consents — are discovered on closing day and delay the wire.",
     fix: "Enumerate the conditions precedent and the closing deliverables for each party, including certificates, resignations, payoff letters, lien releases, and third-party consents.",
@@ -127,7 +129,7 @@ const MIPA = pack("membership-interest-purchase-agreement", C, [
 const ASSIGNMENT = pack("assignment-and-assumption-agreement", C, [
   {
     id: "MNA-108",
-    ver: "1.2.0",
+    ver: "1.3.0",
     name: "Schedule of assigned contracts",
     cite: practice("assigned-contracts", "identification of assigned contracts at closing"),
     pat: [
@@ -136,7 +138,7 @@ const ASSIGNMENT = pack("assignment-and-assumption-agreement", C, [
       // ... (the 'Assigned Contract')" — identifies exactly what moved, which
       // is what this rule exists to require, and the plural-only pattern
       // reported it at `critical` as having no schedule of assigned contracts.
-      /(assigned\s+contracts?|(?:schedule|exhibit|annexure|annex|appendix)\s+[a-z0-9]|set\s+forth\s+(on|in)\s+(exhibit|schedule|annexure|annex|appendix))/i,
+      /\b(assigned\s+contracts?|(?:schedule|exhibit|annexure|annex|appendix)\s+[a-z0-9]|set\s+forth\s+(on|in)\s+(exhibit|schedule|annexure|annex|appendix))/i,
       // The second pillar keeps the OR — a singly-named "Assigned Contract"
       // identifies what moved just as a schedule does, which is why the first
       // pillar reads the singular — but it may not be satisfied by an ordinary
@@ -225,10 +227,11 @@ const BILL_OF_SALE = pack("bill-of-sale", C, [
   },
   {
     id: "MNA-115",
+    ver: "1.1.0",
     name: "As-is disclaimer consistent with the purchase agreement",
     cite: ucc("2-316", "Exclusion or modification of warranties"),
     pat: [
-      /(as\s+is|where\s+is|without\s+(any\s+)?(other\s+)?warrant)/i,
+      /\b(as\s+is|where\s+is|without\s+(any\s+)?(other\s+)?warrant)/i,
       /(disclaim|except\s+as\s+(expressly\s+)?(set\s+forth|provided)\s+in\s+the\s+purchase\s+agreement)/i,
     ],
     why: "A bill of sale that disclaims all warranties can be read to supersede the representations in the purchase agreement. The cross-reference is what keeps the buyer's bargain intact.",
@@ -237,7 +240,7 @@ const BILL_OF_SALE = pack("bill-of-sale", C, [
   },
   {
     id: "MNA-116",
-    ver: "1.2.0",
+    ver: "1.3.0",
     name: "Effective time and further assurances",
     cite: practice("bos-effective", "effective time and further assurances in a bill of sale"),
     pat: [
@@ -246,7 +249,7 @@ const BILL_OF_SALE = pack("bill-of-sale", C, [
       // adjacent "effective as of" / "as of the closing" forms could not
       // read. Conjoining the two pillars without this would have reported a
       // dated instrument as undated.
-      /(effective\s+(as\s+of|time)|as\s+of\s+(?:the\s+closing|[A-Z][a-z]+\.?\s+\d|\d)|dated)/i,
+      /\b(effective\s+(as\s+of|time)|as\s+of\s+(?:the\s+closing|[A-Z][a-z]+\.?\s+\d|\d)|dated)/i,
       /(further\s+assurances?|execute\s+(and\s+deliver\s+)?such)/i,
     ],
     // Both halves, as the rationale requires: certain assets "need SEPARATE
@@ -265,12 +268,12 @@ const SUBSCRIPTION = pack("subscription-agreement", C, [
     // Also accepts the HYPHENATED spelling of the compound this rule's own
     // name hyphenates — the ordinary spelling when it is used as an
     // adjective (`v5/title-vacuity.test.ts`).
-    ver: "1.1.0",
+    ver: "1.2.0",
     name: "Accredited-investor status and verification",
     cite: cfr("17", "230.501", "Regulation D — Rule 501 definitions, accredited investor"),
     pat: [
       /accredited[-\s]+investor/i,
-      /(rule\s+501|net\s+worth|income\s+in\s+each\s+of\s+the\s+two\s+most\s+recent|verif)/i,
+      /\b(rule\s+501|net\s+worth|income\s+in\s+each\s+of\s+the\s+two\s+most\s+recent|verif)/i,
     ],
     why: "Rule 506(b) permits up to 35 non-accredited purchasers with full disclosure; 506(c) permits general solicitation only if the issuer takes reasonable steps to verify accreditation. The representation alone is not verification under 506(c).",
     fix: "Take an accredited-investor representation with the qualifying category checked, and describe the verification steps if the offering relies on Rule 506(c).",
@@ -348,7 +351,7 @@ const SUBSCRIPTION = pack("subscription-agreement", C, [
     id: "MNA-123",
     // 1.0.1 — written as a synonym OR, but the acceptance/rejection right and the escrow of funds are distinct pillars. The check could not
     // fire on any realistic document.
-    ver: "1.0.1",
+    ver: "1.1.0",
     name: "Acceptance, rejection, and escrow of funds",
     cite: practice(
       "subscription-acceptance",
@@ -356,7 +359,7 @@ const SUBSCRIPTION = pack("subscription-agreement", C, [
     ),
     pat: [
       /(accept(ance)?\s+(of\s+)?(this\s+)?subscription|reject\s+(any\s+)?subscription|in\s+whole\s+or\s+in\s+part)/i,
-      /(escrow|held\s+(in|until)|returned\s+without\s+interest|minimum\s+offering)/i,
+      /\b(escrow|held\s+(in|until)|returned\s+without\s+interest|minimum\s+offering)/i,
     ],
     all: true,
     why: "A subscription is an offer until the issuer accepts. Without an acceptance mechanic and a treatment of funds pending acceptance, the issuer holds money on unclear terms.",
@@ -429,10 +432,11 @@ const SIDE_LETTER = pack("side-letter", C, [
   },
   {
     id: "MNA-127",
+    ver: "1.1.0",
     name: "Termination on IPO, transfer, or threshold drop",
     cite: practice("side-letter-termination", "termination triggers for side-letter rights"),
     pat: [
-      /(terminat|(?:shall|will|must)\s+(cease|expire)|no\s+longer\s+(apply|be\s+in\s+effect))/i,
+      /\b(terminat|(?:shall|will|must)\s+(cease|expire)|no\s+longer\s+(apply|be\s+in\s+effect))/i,
       /(initial\s+public\s+offering|ipo|transfers?\s+(all|its)|falls?\s+below|ceases?\s+to\s+hold)/i,
     ],
     why: "Side-letter rights that survive an IPO or follow a transferee create Regulation FD and governance problems for a public company, and give a departed investor rights it no longer pays for.",

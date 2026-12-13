@@ -15,6 +15,7 @@ const C = "governance";
 const ARTICLES = pack("articles-of-organization", C, [
   {
     id: "GOV-101",
+    ver: "1.1.0",
     name: "Entity name with the required designator",
     cite: uniformAct(
       "Revised Uniform Limited Liability Company Act (RULLCA) § 201",
@@ -22,7 +23,7 @@ const ARTICLES = pack("articles-of-organization", C, [
     ),
     pat: [
       /(the\s+name\s+of\s+the\s+(limited\s+liability\s+)?company\s+is|name\s+of\s+the\s+llc\s+is|company\s+name\s*:)/i,
-      /(l\.?l\.?c\.?|limited\s+liability\s+company|limited\s+company)/i,
+      /\b(l\.?l\.?c\.?|limited\s+liability\s+company|limited\s+company)/i,
     ],
     all: true,
     why: "Every state requires an LLC's name to include a designator and to be distinguishable on the records of the filing office. A certificate without a conforming name is rejected at filing.",
@@ -65,7 +66,7 @@ const ARTICLES = pack("articles-of-organization", C, [
   },
   {
     id: "GOV-105",
-    ver: "1.1.0",
+    ver: "1.2.0",
     name: "Organizer signature and effective date",
     cite: uniformAct("RULLCA § 201", "signing of the certificate of organization"),
     pat: [
@@ -75,7 +76,7 @@ const ARTICLES = pack("articles-of-organization", C, [
       // perjury notice names "the INDIVIDUAL CAUSING this document to be
       // delivered". A correctly prepared certificate carried neither of the
       // two spellings this pillar knew.
-      /(organizer|authori[sz]ed\s+(person|representative|signator\w*)|person\s+forming\s+the\s+(limited\s+liability\s+)?company|individual\s+causing\s+(this\s+)?(document|record))/i,
+      /\b(organizer|authori[sz]ed\s+(person|representative|signator\w*)|person\s+forming\s+the\s+(limited\s+liability\s+)?company|individual\s+causing\s+(this\s+)?(document|record))/i,
       /(effective\s+(date|upon\s+filing)|effective\s+on\s+(the\s+date\s+of\s+)?filing)/i,
     ],
     all: true,
@@ -107,11 +108,12 @@ const BOARD_RESOLUTION = pack("board-resolution", C, [
   },
   {
     id: "GOV-107",
+    ver: "1.1.0",
     name: "Quorum or adoption recital",
     cite: uniformAct("Model Business Corporation Act § 8.24", "quorum and voting"),
     pat: [
       /(quorum|duly\s+(adopted|called)|unanimous)/i,
-      /(majority\s+of\s+the\s+directors|all\s+of\s+the\s+directors|vote)/i,
+      /\b(majority\s+of\s+the\s+directors|all\s+of\s+the\s+directors|vote)/i,
     ],
     why: "A resolution adopted without a quorum is void. The recital is the corporate record of validity and is what a bank, transfer agent, or counterparty relies on.",
     fix: "Recite that a quorum was present and that the resolution was duly adopted by the required vote, or that it was adopted by unanimous written consent.",
@@ -119,11 +121,12 @@ const BOARD_RESOLUTION = pack("board-resolution", C, [
   },
   {
     id: "GOV-108",
+    ver: "1.1.0",
     name: "Specific authorization granted",
     cite: practice("board-authorization", "specificity of board authorizations"),
     pat: [
       /resolved,?\s+that/i,
-      /(authori[sz]ed\s+to|approved|hereby\s+(adopts|approves|authori[sz]es))/i,
+      /\b(authori[sz]ed\s+to|approved|hereby\s+(adopts|approves|authori[sz]es))/i,
     ],
     why: "An authorization phrased at a level of generality no counterparty can rely on is worse than none: the bank asks for a new one and the closing slips.",
     fix: "State the specific action authorized — the counterparty, the amount, the instrument — precisely enough for a third party to rely on it.",
@@ -146,10 +149,10 @@ const BOARD_RESOLUTION = pack("board-resolution", C, [
   },
   {
     id: "GOV-110",
-    ver: "1.1.0",
+    ver: "1.2.0",
     name: "Date, secretary certification, and effectiveness",
     cite: practice("secretary-certificate", "secretary's certification of board resolutions"),
-    pat: [/(dated|as\s+of\s+the\s+\w+\s+day|adopted\s+on)/i, /\b(secretary|certif|attest)/i],
+    pat: [/\b(dated|as\s+of\s+the\s+\w+\s+day|adopted\s+on)/i, /\b(secretary|certif|attest)/i],
     why: "A resolution without a date and a secretary's certification is not usable as evidence of corporate action; every institutional counterparty asks for the certificate.",
     fix: "Date the resolution and add the secretary's certification that it was duly adopted and remains in full force and effect.",
   },
@@ -171,10 +174,10 @@ const MINUTES = pack("meeting-minutes", C, [
     id: "GOV-112",
     // 1.0.1 — written as a synonym OR, but the quorum and the recital that it was present are distinct pillars; `present` alone matches inside "representatives". The check could not
     // fire on any realistic document.
-    ver: "1.0.1",
+    ver: "1.1.0",
     name: "Quorum recited",
     cite: uniformAct("Model Business Corporation Act § 8.24", "quorum and voting"),
-    pat: [/quorum/i, /(present|constituting|was\s+present\s+throughout)/i],
+    pat: [/quorum/i, /\b(present|constituting|was\s+present\s+throughout)/i],
     all: true,
     why: "Quorum must exist when the vote is taken, not only at the start. Minutes that record quorum once and then a mid-meeting departure leave later actions open to challenge.",
     fix: "Recite that a quorum was present and, where directors left, note whether a quorum remained for subsequent actions.",
@@ -193,11 +196,11 @@ const MINUTES = pack("meeting-minutes", C, [
   },
   {
     id: "GOV-114",
-    ver: "1.1.0",
+    ver: "1.2.0",
     name: "Motions, votes, and abstentions",
     cite: uniformAct("Model Business Corporation Act § 8.24(d)", "director assent and dissent"),
     pat: [
-      /(motion|resolved|moved\s+and\s+seconded)/i,
+      /\b(motion|resolved|moved\s+and\s+seconded)/i,
       /\b(vote|unanimous|abstain|dissent|carried)/i,
     ],
     why: "§ 8.24(d) deems a director to have assented unless dissent is entered in the minutes. A director who opposed an action and did not have it recorded is treated as having voted for it.",
@@ -208,7 +211,7 @@ const MINUTES = pack("meeting-minutes", C, [
     id: "GOV-115",
     // 1.1.0: naming the conflict satisfied the check that asks how it was
     // handled. A bare "abstain" is not accepted: every vote tally has one.
-    ver: "1.1.0",
+    ver: "1.2.0",
     name: "Conflict-of-interest recusals",
     cite: uniformAct(
       "Model Business Corporation Act § 8.61",
@@ -221,7 +224,7 @@ const MINUTES = pack("meeting-minutes", C, [
     why: "Safe-harbor approval of a conflicting-interest transaction requires disclosure and approval by disinterested directors. The minutes are the record that both happened.",
     fix: "Record the disclosure of the interest, the recusal, and that the transaction was approved by a majority of the disinterested directors.",
     when: [
-      /(conflict\s+of\s+interest|interested\s+director|related\s+party|affiliate\s+transaction)/i,
+      /\b(conflict\s+of\s+interest|interested\s+director|related\s+party|affiliate\s+transaction)/i,
     ],
   },
   {
@@ -334,6 +337,7 @@ const DISSOLUTION = pack("dissolution-plan", C, [
   },
   {
     id: "GOV-124",
+    ver: "1.1.0",
     name: "Notice to known and unknown claimants",
     cite: uniformAct(
       "Model Business Corporation Act § 14.06",
@@ -341,7 +345,7 @@ const DISSOLUTION = pack("dissolution-plan", C, [
     ),
     pat: [
       /(known\s+claimants?|notice\s+to\s+creditors)/i,
-      /(publication|unknown\s+claim|bar\s+date|deadline\s+for\s+claims)/i,
+      /\b(publication|unknown\s+claim|bar\s+date|deadline\s+for\s+claims)/i,
     ],
     why: "§§ 14.06 and 14.07 give a dissolved corporation a claims-bar procedure only if it gives the statutory notices. Skipping them leaves directors and shareholders exposed to claims for years.",
     fix: "Describe the written notice to known claimants with the deadline (not less than the statutory minimum), and the newspaper publication for unknown claims.",
@@ -360,11 +364,12 @@ const DISSOLUTION = pack("dissolution-plan", C, [
   },
   {
     id: "GOV-126",
+    ver: "1.1.0",
     name: "Distribution priority",
     cite: uniformAct("Model Business Corporation Act § 14.09", "director duties in dissolution"),
     pat: [
       /(priority|first,?\s+to|order\s+of\s+(payment|distribution))/i,
-      /(creditors?|liabilities|then\s+to\s+(the\s+)?(shareholders|members|stockholders))/i,
+      /\b(creditors?|liabilities|then\s+to\s+(the\s+)?(shareholders|members|stockholders))/i,
     ],
     why: "Creditors must be paid or provided for before any owner distribution. Reversing the order is the classic fiduciary breach in a wind-up.",
     fix: "State the waterfall: expenses of dissolution, then creditors, then preferred, then common or member interests.",
@@ -464,12 +469,12 @@ const FISCAL_SPONSORSHIP = pack("fiscal-sponsorship-agreement", C, [
 const GRANT = pack("grant-agreement", C, [
   {
     id: "GOV-133",
-    ver: "1.1.0",
+    ver: "1.2.0",
     name: "Grant amount, period, and payment schedule",
     cite: cfr("2", "200.211", "Uniform Guidance — information contained in a federal award"),
     pat: [
       new RegExp(String.raw`(grant\s+(amount|award)|award\s+amount|${CURRENCY_MARK})`, "i"),
-      /(grant\s+period|period\s+of\s+performance|payment\s+schedule|disburse)/i,
+      /\b(grant\s+period|period\s+of\s+performance|payment\s+schedule|disburse)/i,
     ],
     why: "The period of performance bounds which costs are allowable. Costs incurred outside it are unallowable even when the work was necessary.",
     fix: "State the award amount, the period of performance with start and end dates, and the disbursement schedule or reimbursement basis.",
@@ -492,12 +497,12 @@ const GRANT = pack("grant-agreement", C, [
   },
   {
     id: "GOV-135",
-    ver: "1.1.0",
+    ver: "1.2.0",
     name: "Narrative and financial reporting deadlines",
     cite: cfr("2", "200.329", "Uniform Guidance — monitoring and reporting program performance"),
     pat: [
-      /report(ing|s)?/i,
-      /(due\s+(not?\s+later\s+than|within)|annual|interim|final\s+report|days\s+after)/i,
+      /\breport(ing|s)?/i,
+      /\b(due\s+(not?\s+later\s+than|within)|annual|interim|final\s+report|days\s+after)/i,
     ],
     why: "Late or missing reports are the most common cause of suspension and of ineligibility for future awards. The deadlines and the content have to be in the agreement, not only in a portal.",
     fix: "State the narrative and financial report deadlines, their required content, and the consequence of late submission.",

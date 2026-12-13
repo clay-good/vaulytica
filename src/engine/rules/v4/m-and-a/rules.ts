@@ -61,7 +61,7 @@ const compound = (s: Omit<V4CompoundSpec, "category">): Rule =>
 const LOI_TERM_SHEET_RULES: Rule[] = [
   compound({
     id: "MNA-001",
-    version: "1.3.0",
+    version: "1.4.0",
     name: "Binding vs non-binding clause clearly demarcated",
     description:
       "LOIs must clearly demarcate binding (confidentiality, exclusivity, expenses, governing law) from non-binding (price, structure) provisions.",
@@ -74,7 +74,7 @@ const LOI_TERM_SHEET_RULES: Rule[] = [
       // binding obligation", "shall not be binding" — alongside the compact
       // "non-binding" and the "except as/for" carve-out.
       /(non.?binding|not\s+(?:[a-z]+\s+){0,3}binding|no\s+binding|except\s+(?:as|for))/i,
-      /(binding|legally\s+binding)/i,
+      /\b(binding|legally\s+binding)/i,
       /(confidentiality|exclusivity|expenses)/i,
     ],
     min_match: 3,
@@ -113,6 +113,7 @@ const LOI_TERM_SHEET_RULES: Rule[] = [
   }),
   presence({
     id: "MNA-003",
+    version: "1.1.0",
     name: "Confidentiality obligation",
     description: "Binding confidentiality clause is the universal binding LOI provision.",
     citation: dealPoints("loi-confidentiality", "LOI confidentiality"),
@@ -122,7 +123,7 @@ const LOI_TERM_SHEET_RULES: Rule[] = [
     explanation:
       "Even when commercial terms are non-binding, the confidentiality obligation should be binding.",
     recommendation: "Either incorporate the existing NDA or add a binding confidentiality clause.",
-    present_patterns: [/confidential(ity)?/i, /(non.disclosure|nda)/i],
+    present_patterns: [/confidential(ity)?/i, /\b(non.disclosure|nda)/i],
   }),
   presence({
     id: "MNA-004",
@@ -239,7 +240,7 @@ const LOI_TERM_SHEET_RULES: Rule[] = [
   }),
   presence({
     id: "MNA-008",
-    version: "1.1.0",
+    version: "1.2.0",
     name: "Termination / expiration date",
     description: "LOI should have an expiration date (drop-dead date).",
     citation: dealPoints("loi-termination", "LOI termination date"),
@@ -257,7 +258,7 @@ const LOI_TERM_SHEET_RULES: Rule[] = [
     // this letter, the Company shall not solicit …"). An acquisition LOI with
     // both was told at CRITICAL that its exclusivity could run forever.
     present_patterns: [
-      /termin(ate|ation|ates)/i,
+      /\btermin(ate|ation|ates)/i,
       /expir(es|ation)/i,
       /drop.dead\s+date/i,
       /\b(?:end|discontinue|cease|break\s+off)\s+(?:the\s+|all\s+)?(?:negotiations|discussions)\b/i,
@@ -1442,6 +1443,7 @@ const TSA_RULES: Rule[] = [
   }),
   presence({
     id: "MNA-057",
+    version: "1.1.0",
     name: "Fees and pricing — cost-plus, fixed-fee, or hybrid",
     description: "TSA must specify fee structure.",
     citation: maPractice(
@@ -1455,7 +1457,7 @@ const TSA_RULES: Rule[] = [
     explanation: "Cost-plus (~5–10% markup) is typical for affiliate services post-closing.",
     recommendation: "Add 'Fees' specifying cost basis + markup or fixed fee per service.",
     present_patterns: [
-      /(fees?|fee\s+schedule)/i,
+      /\b(fees?|fee\s+schedule)/i,
       /(cost.plus|fully.loaded\s+cost|markup)/i,
       /monthly\s+fee/i,
     ],
@@ -1526,6 +1528,7 @@ const TSA_RULES: Rule[] = [
   }),
   presence({
     id: "MNA-061",
+    version: "1.1.0",
     name: "Termination of services",
     description:
       "TSA should specify per-service termination (buyer can early-terminate individual services).",
@@ -1542,7 +1545,7 @@ const TSA_RULES: Rule[] = [
     recommendation:
       "Add 'Termination' allowing buyer-initiated per-service termination on 30 days' notice and termination for material breach.",
     present_patterns: [
-      /termin(ate|ation)/i,
+      /\btermin(ate|ation)/i,
       /(thirty|30)\s+days?\s+(prior\s+)?(written\s+)?notice/i,
     ],
   }),

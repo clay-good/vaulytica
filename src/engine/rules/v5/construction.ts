@@ -30,6 +30,7 @@ const DESIGN_BUILD = pack("design-build-agreement", C, [
   },
   {
     id: "CON-102",
+    ver: "1.1.0",
     name: "Owner's program and basis-of-design documents",
     cite: standardForm(
       "DBIA",
@@ -38,7 +39,7 @@ const DESIGN_BUILD = pack("design-build-agreement", C, [
     ),
     pat: [
       /(owner['’]?s?\s+programme?|owner['’]?s?\s+criteria|basis\s+of\s+design)/i,
-      /(attached|exhibit|incorporated|performance\s+(criteria|specification))/i,
+      /\b(attached|exhibit|incorporated|performance\s+(criteria|specification))/i,
     ],
     why: "Everything the owner did not put in the program is a change order. The line between prescriptive criteria (which the owner warrants under Spearin) and performance criteria (which the design-builder owns) is the contract's central risk allocation.",
     fix: "Attach the owner's program and basis-of-design documents, and state which criteria are prescriptive and which are performance-based.",
@@ -60,10 +61,11 @@ const DESIGN_BUILD = pack("design-build-agreement", C, [
   },
   {
     id: "CON-104",
+    ver: "1.1.0",
     name: "Pricing model and contingency",
     cite: practice("gmp-contingency", "GMP and contingency mechanics in design-build"),
     pat: [
-      /(guaranteed\s+maximum\s+price|gmp|lump\s+sum|cost\s+of\s+the\s+work)/i,
+      /\b(guaranteed\s+maximum\s+price|gmp|lump\s+sum|cost\s+of\s+the\s+work)/i,
       /(contingency|savings|shared\s+savings|allowance)/i,
     ],
     why: "Design-build GMPs are set before the design is complete, so the contingency is doing real work. Who controls it, what it may be spent on, and who keeps the savings is a frequent late dispute.",
@@ -88,11 +90,11 @@ const DESIGN_BUILD = pack("design-build-agreement", C, [
     id: "CON-106",
     // 1.1.0 — an express disclaimer of this column is now reported as a
     // disclaimer rather than read as compliance (`v5/_pack.ts`, `denied`).
-    ver: "1.1.0",
+    ver: "1.2.0",
     name: "Insurance including professional liability",
     cite: practice("db-insurance", "professional liability insurance in design-build"),
     pat: [
-      /insur(e|ance)/i,
+      /\binsur(e|ance)/i,
       /(professional\s+liability|errors\s+and\s+omissions|e&o|contractors?\s+professional|builder['’]?s\s+risk)/i,
     ],
     why: "A CGL policy excludes professional services. A design-builder carrying only CGL and builder's risk has no coverage for the design half of its own single-point obligation.",
@@ -136,6 +138,7 @@ const ARCHITECT = pack("architect-agreement", C, [
   },
   {
     id: "CON-109",
+    ver: "1.1.0",
     name: "Instruments of service license and termination effect",
     cite: standardForm(
       "AIA Document B101",
@@ -144,7 +147,7 @@ const ARCHITECT = pack("architect-agreement", C, [
     ),
     pat: [
       /instruments\s+of\s+service/i,
-      /(licen[cs]e|copyright|terminat|nonexclusive\s+licen[cs]e|(?:shall|will|must)\s+not\s+use)/i,
+      /\b(licen[cs]e|copyright|terminat|nonexclusive\s+licen[cs]e|(?:shall|will|must)\s+not\s+use)/i,
     ],
     why: "Under the AIA form the architect retains copyright and the owner gets a license conditioned on payment, which terminates if the architect's services are terminated for the owner's breach. An owner that plans to use the drawings elsewhere needs a different bargain.",
     fix: "State who owns the instruments of service, the scope of the owner's license, whether it survives termination, and the indemnity for use without the architect involved.",
@@ -171,6 +174,7 @@ const ARCHITECT = pack("architect-agreement", C, [
   },
   {
     id: "CON-111",
+    ver: "1.1.0",
     name: "Compensation, reimbursables, and phase caps",
     cite: standardForm(
       "AIA Document B101",
@@ -178,7 +182,7 @@ const ARCHITECT = pack("architect-agreement", C, [
       "https://www.aiacontracts.com/",
     ),
     pat: [
-      /(compensation|fee)/i,
+      /\b(compensation|fee)/i,
       /(percentage\s+of\s+the\s+cost\s+of\s+the\s+work|stipulated\s+sum|hourly|reimbursable\s+expenses|not\s+to\s+exceed)/i,
     ],
     why: "A fee as a percentage of the cost of the work moves with scope, which is either the right alignment or an unbudgeted escalation depending on which side you are on.",
@@ -186,14 +190,14 @@ const ARCHITECT = pack("architect-agreement", C, [
   },
   {
     id: "CON-112",
-    ver: "1.1.0",
+    ver: "1.2.0",
     name: "Professional liability insurance limits",
     cite: practice(
       "architect-insurance",
       "professional liability insurance in owner-architect agreements",
     ),
     pat: [
-      /insur(e|ance)/i,
+      /\binsur(e|ance)/i,
       new RegExp(
         String.raw`(professional\s+liability|errors\s+and\s+omissions|per\s+claim|aggregate|(?:${CURRENCY_MARK}\d|${AMOUNT_IN_WORDS}))`,
         "i",
@@ -207,6 +211,7 @@ const ARCHITECT = pack("architect-agreement", C, [
 const PRELIEN = pack("preliminary-lien-notice", C, [
   {
     id: "CON-113",
+    ver: "1.1.0",
     name: "Claimant, hiring party, and owner identified",
     cite: stateLaw(
       "preliminary-notice",
@@ -215,7 +220,7 @@ const PRELIEN = pack("preliminary-lien-notice", C, [
     ),
     pat: [
       /(claimant|the\s+undersigned|person\s+furnishing)/i,
-      /(owner|reputed\s+owner|original\s+contractor|the\s+person\s+(who|with\s+whom))/i,
+      /\b((?:home|land)?owner|reputed\s+owner|original\s+contractor|the\s+person\s+(who|with\s+whom))/i,
     ],
     why: "Preliminary notices are strictly construed. Failing to name the owner, the hiring party, and the claimant in the form the statute prescribes forfeits lien rights entirely, regardless of the merits.",
     fix: "Name the claimant, the party that hired the claimant, the owner or reputed owner, and the original contractor, with addresses, in the statutory form.",
@@ -223,6 +228,7 @@ const PRELIEN = pack("preliminary-lien-notice", C, [
   },
   {
     id: "CON-114",
+    ver: "1.1.0",
     name: "Property description sufficient to identify",
     cite: stateLaw(
       "lien-property-description",
@@ -231,7 +237,7 @@ const PRELIEN = pack("preliminary-lien-notice", C, [
     ),
     pat: [
       /(description\s+of\s+the\s+(site|property|project)|legal\s+description|job\s+(site|address))/i,
-      /(address|lot|parcel|sufficient\s+for\s+identification)/i,
+      /\b(address|lot|parcel|sufficient\s+for\s+identification)/i,
     ],
     why: "Most statutes require a description sufficient for identification, and a project address alone is sometimes held insufficient where multiple parcels are involved.",
     fix: "Give the project address and a legal description or parcel number sufficient to identify the property.",
@@ -274,7 +280,7 @@ const PRELIEN = pack("preliminary-lien-notice", C, [
   },
   {
     id: "CON-117",
-    ver: "1.1.0",
+    ver: "1.2.0",
     name: "Service method and deadline recital",
     cite: stateLaw(
       "lien-notice-service",
@@ -282,7 +288,7 @@ const PRELIEN = pack("preliminary-lien-notice", C, [
       "https://www.law.cornell.edu/wex/mechanic%27s_lien",
     ),
     pat: [
-      /(serv(e|ed|ice)|mail(ed)?|deliver)/i,
+      /\b(serv(e|ed|ice)|mail(ed)?|deliver)/i,
       new RegExp(
         String.raw`(certified\s+mail|return\s+receipt|within\s+${PERIOD_COUNT}\s*(?:calendar\s+)?days|20\s*\)?\s*days|proof\s+of\s+service)`,
         "i",

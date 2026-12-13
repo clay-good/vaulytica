@@ -96,6 +96,7 @@ const INFORMED_CONSENT_RULES: Rule[] = [
   }),
   presence({
     id: "HC-004",
+    version: "1.1.0",
     name: "Alternative procedures / treatments",
     description: "Informed consent must disclose appropriate alternatives.",
     citation: commonRule("116(b)(4)", "Alternatives"),
@@ -106,11 +107,11 @@ const INFORMED_CONSENT_RULES: Rule[] = [
       "§ 46.116(b)(4) requires disclosure of appropriate alternative procedures or courses of treatment, if any, that might be advantageous to the subject.",
     recommendation:
       "Add 'Alternatives' describing available alternative procedures or treatments and any decision to forgo treatment.",
-    present_patterns: [/alternative/i, /(procedures?|treatments?|courses?\s+of\s+treatment)/i],
+    present_patterns: [/alternative/i, /\b(procedures?|treatments?|courses?\s+of\s+treatment)/i],
   }),
   presence({
     id: "HC-005",
-    version: "1.1.0",
+    version: "1.2.0",
     name: "Confidentiality of records",
     description: "Informed consent must describe how confidentiality of records is maintained.",
     citation: commonRule("116(b)(5)", "Confidentiality"),
@@ -124,7 +125,7 @@ const INFORMED_CONSENT_RULES: Rule[] = [
     present_patterns: [
       /confidential/i,
       /(records|information)/i,
-      /(fda|sponsor|monitor|irb|institutional\s+review\s+board)/i,
+      /\b(fda|sponsor|monitor|irb|institutional\s+review\s+board)/i,
     ],
   }),
   presence({
@@ -150,7 +151,7 @@ const INFORMED_CONSENT_RULES: Rule[] = [
   }),
   presence({
     id: "HC-007",
-    version: "1.1.0",
+    version: "1.2.0",
     name: "Contact persons — research questions + research-related injury + subject rights",
     description:
       "Informed consent must identify contacts for research questions, research-related injuries, and subject rights.",
@@ -166,7 +167,7 @@ const INFORMED_CONSENT_RULES: Rule[] = [
     present_patterns: [
       /\b(?:contact|principal\s+investigator|PI)\b/,
       /(injury|research.related)/i,
-      /(irb|subjects?\s+rights?)/i,
+      /\b(irb|subjects?\s+rights?)/i,
     ],
   }),
   presence({
@@ -228,6 +229,7 @@ const INFORMED_CONSENT_RULES: Rule[] = [
 const PHI_AUTHORIZATION_RULES: Rule[] = [
   presence({
     id: "HC-010",
+    version: "1.1.0",
     name: "Specific description of information to be used / disclosed",
     description:
       "Authorization must contain a specific and meaningful description of the information to be used or disclosed.",
@@ -241,13 +243,14 @@ const PHI_AUTHORIZATION_RULES: Rule[] = [
       "Add 'Information to be Disclosed' with specific records (e.g., 'medical records dated [range]', 'lab results', 'imaging reports').",
     present_patterns: [
       /(specific|specifically)/i,
-      /(information|records|phi|protected\s+health\s+information)/i,
-      /(use|disclos)/i,
+      /\b(information|records|phi|protected\s+health\s+information)/i,
+      /\b(use|disclos)/i,
     ],
     require_all_present: true,
   }),
   presence({
     id: "HC-011",
+    version: "1.1.0",
     name: "Name of person / class authorized to make the use / disclosure",
     description:
       "Authorization must identify the person(s) or class authorized to make the use or disclosure.",
@@ -261,12 +264,13 @@ const PHI_AUTHORIZATION_RULES: Rule[] = [
     recommendation:
       "Add a line identifying the discloser by name or class (e.g., 'Dr. Jane Smith', 'all treating providers at Acme Hospital').",
     present_patterns: [
-      /(authori[sz](e|ed)|permission).{0,40}(use|disclos)/is,
-      /(provider|physician|hospital|covered\s+entity|name)/i,
+      /\b(authori[sz](e|ed)|permission).{0,40}(use|disclos)/is,
+      /\b(provider|physician|hospital|covered\s+entity|name)/i,
     ],
   }),
   presence({
     id: "HC-012",
+    version: "1.1.0",
     name: "Name of person / class to whom the disclosure is made",
     description:
       "Authorization must identify the person(s) or class to whom the use or disclosure may be made.",
@@ -278,8 +282,8 @@ const PHI_AUTHORIZATION_RULES: Rule[] = [
     recommendation:
       "Add a line identifying the recipient (e.g., 'attorney John Doe', 'Acme Life Insurance underwriting department').",
     present_patterns: [
-      /(recipient|to\s+whom|disclos.{0,40}to)/i,
-      /(name|firm|insurance|attorney|family\s+member)/i,
+      /\b(recipient|to\s+whom|disclos.{0,40}to)/i,
+      /\b(name|firm|insurance|attorney|family\s+member)/i,
     ],
   }),
   presence({
@@ -301,7 +305,7 @@ const PHI_AUTHORIZATION_RULES: Rule[] = [
   }),
   presence({
     id: "HC-014",
-    version: "1.2.0",
+    version: "1.3.0",
     name: "Expiration date or event",
     description: "Authorization must include an expiration date or expiration event.",
     citation: hipaa("508(c)(1)(v)", "Expiration"),
@@ -317,7 +321,7 @@ const PHI_AUTHORIZATION_RULES: Rule[] = [
       // followed by a vowel ("expires"/"expiration"/"expiry"), so the word
       // boundary never held. Fold the inflections into one branch and add the
       // British "expiry", which neither branch previously caught.
-      /expir(?:es?|ation|ing|y)/i,
+      /\bexpir(?:es?|ation|ing|y)/i,
       /\b(?:on|by)\s+\d|\byears?\s+from\b|\bend\s+of\b|\bconclusion\s+of\b/i,
     ],
   }),
@@ -357,6 +361,7 @@ const PHI_AUTHORIZATION_RULES: Rule[] = [
   }),
   presence({
     id: "HC-016",
+    version: "1.1.0",
     name: "No conditioning on treatment / payment / enrollment / benefits",
     description:
       "Authorization must state whether treatment / payment / enrollment / benefits are conditioned on the authorization.",
@@ -370,12 +375,13 @@ const PHI_AUTHORIZATION_RULES: Rule[] = [
     recommendation:
       "Add 'No Conditioning' stating that treatment, payment, enrollment, or eligibility for benefits is not conditioned on signing the authorization (or recite the limited exception).",
     present_patterns: [
-      /(treatment|payment|enrol?lment|eligibility|benefits)/i,
+      /\b(treatment|payment|enrol?lment|eligibility|benefits)/i,
       /(not\s+conditioned|cannot\s+(refuse|condition)|will\s+not\s+(affect|condition))/i,
     ],
   }),
   presence({
     id: "HC-017",
+    version: "1.1.0",
     name: "Risk of re-disclosure by recipient",
     description:
       "Authorization must state that information disclosed may be re-disclosed by the recipient and no longer protected by HIPAA.",
@@ -388,13 +394,13 @@ const PHI_AUTHORIZATION_RULES: Rule[] = [
     recommendation:
       "Add 'Re-disclosure' stating that information disclosed may be re-disclosed by the recipient and no longer protected by federal privacy rules.",
     present_patterns: [
-      /(re.?disclos|further\s+disclos)/i,
+      /\b(re.?disclos|further\s+disclos)/i,
       /(no\s+longer\s+protected|not\s+protected\s+by\s+(federal|hipaa))/i,
     ],
   }),
   presence({
     id: "HC-018",
-    version: "1.1.0",
+    version: "1.2.0",
     name: "Signature + date + authority (if not the individual)",
     description:
       "Authorization must be signed and dated by the individual or by a personal representative with authority recital.",
@@ -407,9 +413,9 @@ const PHI_AUTHORIZATION_RULES: Rule[] = [
     recommendation:
       "Add signature line, date line, and (if signed by a representative) a description of the representative's authority (parent, guardian, power of attorney).",
     present_patterns: [
-      /(signature|signed\s+by)/i,
+      /\b(signature|signed\s+by)/i,
       /(\bdated?\b)/i,
-      /(personal\s+representative|parent|guardian|power\s+of\s+attorney|authority)/i,
+      /\b(personal\s+representative|parent|guardian|power\s+of\s+attorney|authority)/i,
     ],
   }),
 ];
@@ -461,7 +467,7 @@ const NPP_ACK_RULES: Rule[] = [
   }),
   presence({
     id: "HC-021",
-    version: "1.2.0",
+    version: "1.3.0",
     name: "Signature of individual / personal representative",
     description:
       "Acknowledgment should be signed by the individual or a personal representative with authority recital.",
@@ -474,7 +480,7 @@ const NPP_ACK_RULES: Rule[] = [
     recommendation:
       "Add 'Signature' and (if signed by a representative) a description of authority (parent, guardian, POA).",
     present_patterns: [
-      /(signature|signed|sign\s+here)/i,
+      /\b(signature|signed|sign\s+here)/i,
       /\b(individual|patient|representative|guardian)/i,
     ],
   }),
@@ -520,7 +526,7 @@ const NPP_ACK_RULES: Rule[] = [
   }),
   presence({
     id: "HC-024",
-    version: "1.1.0",
+    version: "1.2.0",
     name: "Covered entity identification",
     description: "Acknowledgment must identify the covered entity.",
     citation: hipaa("520(c)(2)(ii)", "Covered entity"),
@@ -531,7 +537,7 @@ const NPP_ACK_RULES: Rule[] = [
       "The acknowledgment should identify the covered entity (provider / health plan) so individuals can later request a copy or file a complaint.",
     recommendation:
       "Add identification of the covered entity (name and any DBA) at the top of the acknowledgment.",
-    present_patterns: [/(covered\s+entity|provider|hospital|clinic|health\s+plan)/i, /\b(name)/i],
+    present_patterns: [/\b(covered\s+entity|provider|hospital|clinic|health\s+plan)/i, /\b(name)/i],
     default_severity: "warning",
   }),
   presence({

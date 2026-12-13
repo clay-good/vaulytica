@@ -38,6 +38,7 @@ const PHYSICIAN = pack("physician-employment-agreement", C, [
   },
   {
     id: "HC-103",
+    ver: "1.1.0",
     name: "Productivity formula",
     cite: agency(
       "CMS",
@@ -46,7 +47,7 @@ const PHYSICIAN = pack("physician-employment-agreement", C, [
     ),
     pat: [
       /(wrvu|work\s+rvu|relative\s+value\s+unit|productivity)/i,
-      /(rate\s+per|conversion\s+factor|base\s+salary|threshold)/i,
+      /\b(rate\s+per|conversion\s+factor|base\s+salary|threshold)/i,
     ],
     why: "Productivity compensation is permitted for a physician's personally performed services, but the conversion factor and thresholds need to be stated to demonstrate they were set in advance at fair market value.",
     fix: "State the base salary, the wRVU conversion factor and threshold, the measurement period, and confirm the formula covers only personally performed services.",
@@ -55,7 +56,7 @@ const PHYSICIAN = pack("physician-employment-agreement", C, [
     id: "HC-104",
     // 1.1.0 — an express disclaimer of this column is now reported as a
     // disclaimer rather than read as compliance (`v5/_pack.ts`, `denied`).
-    ver: "1.1.0",
+    ver: "1.2.0",
     name: "Malpractice coverage and tail responsibility",
     cite: practice(
       "malpractice-tail",
@@ -63,7 +64,7 @@ const PHYSICIAN = pack("physician-employment-agreement", C, [
     ),
     pat: [
       /(professional\s+liability|malpractice)\s+(insurance|coverage)/i,
-      /(tail|extended\s+reporting|nose|claims-?made|occurrence)/i,
+      /\b(tail|extended\s+reporting|nose|claims-?made|occurrence)/i,
     ],
     why: "A claims-made policy leaves no coverage for claims reported after the physician leaves. Tail premiums run into six figures, and who buys the tail is the single most valuable term after compensation.",
     fix: "State the policy type and limits, and state expressly who purchases and pays for tail coverage on each type of termination.",
@@ -74,11 +75,12 @@ const PHYSICIAN = pack("physician-employment-agreement", C, [
   },
   {
     id: "HC-105",
+    ver: "1.1.0",
     name: "Medical staff privileges condition",
     cite: practice("privileges", "medical staff privileges as a condition of physician employment"),
     pat: [
-      /(medical\s+staff|privileges|credential)/i,
-      /(obtain|maintain|condition|loss\s+of\s+privileges|termination)/i,
+      /\b(medical\s+staff|privileges|credential)/i,
+      /\b(obtain|maintain|condition|loss\s+of\s+privileges|termination)/i,
     ],
     why: "Employment usually depends on privileges the physician does not control. Automatic termination on any privileges action can end a career over a temporary suspension, and the peer-review interaction needs care.",
     fix: "State the privileges required, the obligation to maintain them, and the consequence of suspension versus revocation, distinguishing summary from final action.",
@@ -101,7 +103,7 @@ const PHYSICIAN = pack("physician-employment-agreement", C, [
   },
   {
     id: "HC-107",
-    ver: "1.1.0",
+    ver: "1.2.0",
     name: "Termination, cure, and licensure triggers",
     cite: practice(
       "physician-termination",
@@ -109,7 +111,7 @@ const PHYSICIAN = pack("physician-employment-agreement", C, [
     ),
     pat: [
       /\bterminat/i,
-      /(licen[cs](e|ure)|dea|exclusion|medicare|for\s+cause|cure\s+period|without\s+cause\s+upon)/i,
+      /\b(licen[cs](e|ure)|dea|exclusion|medicare|for\s+cause|cure\s+period|without\s+cause\s+upon)/i,
     ],
     why: "Exclusion from federal health care programs, license action, or DEA loss make continued employment unlawful, so immediate-termination triggers are necessary — but they must be distinguished from ordinary cause with a cure period.",
     fix: "Separate immediate triggers (exclusion, license revocation, DEA loss, loss of insurability) from curable cause, and state the without-cause notice period for each party.",
@@ -175,6 +177,7 @@ const MEDICAL_DIRECTOR = pack("medical-director-agreement", C, [
   },
   {
     id: "HC-110",
+    ver: "1.1.0",
     name: "Compensation set in advance at fair market value",
     cite: usc(
       "42",
@@ -182,7 +185,7 @@ const MEDICAL_DIRECTOR = pack("medical-director-agreement", C, [
       "Anti-Kickback Statute — criminal penalties for acts involving federal health care programs",
     ),
     pat: [
-      /(compensation|fee|hourly\s+rate)/i,
+      /\b(compensation|fee|hourly\s+rate)/i,
       /(set\s+in\s+advance|fair\s+market\s+value|does\s+not\s+exceed|fixed)/i,
     ],
     why: "Compensation must be set in advance, consistent with fair market value, and not determined in a manner that takes into account the volume or value of referrals. Directorships are the classic vehicle for disguised referral payments.",
@@ -208,7 +211,7 @@ const MEDICAL_DIRECTOR = pack("medical-director-agreement", C, [
     // Also accepts the HYPHENATED spelling of the compound this rule's own
     // name hyphenates — the ordinary spelling when it is used as an
     // adjective (`v5/title-vacuity.test.ts`).
-    ver: "1.2.0",
+    ver: "1.3.0",
     name: "Time-record substantiation requirement",
     cite: practice(
       "directorship-time-records",
@@ -216,7 +219,7 @@ const MEDICAL_DIRECTOR = pack("medical-director-agreement", C, [
     ),
     pat: [
       /(time[-\s]+(record|log|sheet)|document\s+the\s+(hours|services))/i,
-      /(submit|maintain|as\s+a\s+condition\s+of\s+payment|monthly)/i,
+      /\b(submit|maintain|as\s+a\s+condition\s+of\s+payment|monthly)/i,
     ],
     why: "Enforcement actions against medical directorships almost always rest on the absence of any evidence the services were performed. Contemporaneous time records are the single most valuable defensive control.",
     fix: "Require contemporaneous time records describing the services performed, submitted as a condition of payment and retained for the record-retention period.",
@@ -243,11 +246,12 @@ const MEDICAL_DIRECTOR = pack("medical-director-agreement", C, [
 const CTA = pack("clinical-trial-agreement", C, [
   {
     id: "HC-114",
+    ver: "1.1.0",
     name: "Protocol incorporation and amendment control",
     cite: cfr("21", "312.23", "FDA — IND content and format, protocols"),
     pat: [
       /protocol/i,
-      /(incorporated|attached|amendment|(?:shall|will|must)\s+conduct\s+the\s+study\s+in\s+accordance)/i,
+      /\b(incorporated|attached|amendment|(?:shall|will|must)\s+conduct\s+the\s+study\s+in\s+accordance)/i,
     ],
     why: "The protocol is the operative document; the CTA is the contract wrapper. Protocol amendments change the site's obligations and budget, so the amendment and re-budgeting process has to be in the agreement.",
     fix: "Incorporate the protocol by reference, and state the process and budget consequence for protocol amendments.",
@@ -257,12 +261,12 @@ const CTA = pack("clinical-trial-agreement", C, [
     id: "HC-115",
     // 1.1.0 — an express disclaimer of this column is now reported as a
     // disclaimer rather than read as compliance (`v5/_pack.ts`, `denied`).
-    ver: "1.1.0",
+    ver: "1.2.0",
     name: "IRB approval as a condition precedent",
     cite: cfr("21", "56.103", "FDA — circumstances in which IRB review is required"),
     pat: [
-      /(institutional\s+review\s+board|irb|ethics\s+committee)/i,
-      /(approval|prior\s+to\s+(enrolling|the\s+start)|condition|continuing\s+review)/i,
+      /\b(institutional\s+review\s+board|irb|ethics\s+committee)/i,
+      /\b(approval|prior\s+to\s+(enrolling|the\s+start)|condition|continuing\s+review)/i,
     ],
     why: "21 C.F.R. Part 56 requires IRB review and approval before the study begins and continuing review at least annually. Enrollment before approval is a serious finding.",
     fix: "Condition the start of study activities on documented IRB approval, and require notice of any suspension, termination, or condition imposed on continuing review.",
@@ -274,12 +278,12 @@ const CTA = pack("clinical-trial-agreement", C, [
     // Also accepts the HYPHENATED spelling of the compound this rule's own
     // name hyphenates — the ordinary spelling when it is used as an
     // adjective (`v5/title-vacuity.test.ts`).
-    ver: "1.1.0",
+    ver: "1.2.0",
     name: "Subject-injury cost responsibility",
     cite: cfr("21", "50.25", "FDA — elements of informed consent, compensation for injury"),
     pat: [
       /(subject[-\s]+injury|research-?related\s+injur|study-?related\s+injur)/i,
-      /(sponsor\s+(shall|will|must)\s+(pay|reimburse|be\s+responsible)|cost\s+of\s+(treatment|medical\s+care)|insurance)/i,
+      /\b(sponsor\s+(shall|will|must)\s+(pay|reimburse|be\s+responsible)|cost\s+of\s+(treatment|medical\s+care)|insurance)/i,
     ],
     why: "§ 50.25(a)(6) requires the consent form to explain whether compensation and medical treatment are available for injury. The CTA has to fund whatever the consent form promises — a mismatch between the two is a routine and serious defect.",
     fix: "State the sponsor's responsibility for the reasonable costs of treating research-related injury, its exclusions, and confirm the consent form language matches.",
@@ -287,11 +291,12 @@ const CTA = pack("clinical-trial-agreement", C, [
   },
   {
     id: "HC-117",
+    ver: "1.1.0",
     name: "Informed-consent form control and language",
     cite: cfr("21", "50.20", "FDA — general requirements for informed consent"),
     pat: [
       /informed\s+consent\s+(form|document)/i,
-      /(approv|template|site\s+may\s+(not\s+)?modify|language\s+(understandable|comprehensible)|translation)/i,
+      /\b(approv|template|site\s+may\s+(not\s+)?modify|language\s+(understandable|comprehensible)|translation)/i,
     ],
     why: "The site's IRB will require changes to the sponsor's template; who controls the final language, and whether the site may add local requirements, is a recurring startup delay.",
     fix: "State who provides the template, that IRB-required changes are permitted, which sections may not be changed without sponsor approval, and the translation responsibility.",
@@ -300,7 +305,7 @@ const CTA = pack("clinical-trial-agreement", C, [
     id: "HC-118",
     // 1.1.0 — an express disclaimer of this column is now reported as a
     // disclaimer rather than read as compliance (`v5/_pack.ts`, `denied`).
-    ver: "1.2.0",
+    ver: "1.3.0",
     name: "Publication rights and sponsor review window",
     cite: agency(
       "ICMJE",
@@ -308,7 +313,7 @@ const CTA = pack("clinical-trial-agreement", C, [
       "https://www.icmje.org/recommendations/",
     ),
     pat: [
-      /publi(sh|cation)/i,
+      /\bpubli(sh|cation)/i,
       new RegExp(
         String.raw`(review|${PERIOD_COUNT}\s*(?:calendar\s+)?days\s+(prior|before)|delay|multicenter|primary\s+publication|(?:shall|will|must)\s+not\s+(prohibit|prevent))`,
         "i",
@@ -466,6 +471,7 @@ const PAYER = pack("payer-provider-agreement", C, [
 const TELEHEALTH = pack("telehealth-consent", C, [
   {
     id: "HC-127",
+    ver: "1.1.0",
     name: "Description of the telehealth modality",
     cite: stateLaw(
       "telehealth-consent",
@@ -474,7 +480,7 @@ const TELEHEALTH = pack("telehealth-consent", C, [
     ),
     pat: [
       /telehealth|telemedicine/i,
-      /(video|audio|store-?and-?forward|asynchronous|real-?time|remote\s+patient\s+monitoring)/i,
+      /\b(video|audio|store-?and-?forward|asynchronous|real-?time|remote\s+patient\s+monitoring)/i,
     ],
     all: true,
     why: "Most states require telehealth-specific consent, and several require it in writing. The consent must describe what the modality actually is so the patient can weigh the limits.",
@@ -524,11 +530,12 @@ const TELEHEALTH = pack("telehealth-consent", C, [
   },
   {
     id: "HC-131",
+    ver: "1.1.0",
     name: "Privacy, recording, and who may be present",
     cite: cfr("45", "164.530", "HIPAA Privacy Rule — administrative requirements"),
     pat: [
       /(privacy|confidential|hipaa)/i,
-      /(record(ing|ed)?|who\s+(is|may\s+be)\s+present|third\s+part(y|ies)\s+in\s+the\s+room|secure\s+(platform|connection))/i,
+      /\b(record(ing|ed)?|who\s+(is|may\s+be)\s+present|third\s+part(y|ies)\s+in\s+the\s+room|secure\s+(platform|connection))/i,
     ],
     why: "Telehealth introduces recording, bystanders, and consumer platforms that the in-person privacy notice never contemplated. Patients should be told what is recorded and who else can hear.",
     fix: "State whether the encounter is recorded and why, who may be present on each side, and that a HIPAA-compliant platform is used.",
@@ -543,7 +550,7 @@ const TELEHEALTH = pack("telehealth-consent", C, [
     // patient's location are distinct pillars, and `state\s+of\s+\w+` alone is
     // satisfied by any governing-law clause. The check could not fire on any
     // realistic document.
-    ver: "1.3.0",
+    ver: "1.4.0",
     name: "Licensure and patient-location recital",
     cite: stateLaw(
       "telehealth-licensure",
@@ -551,7 +558,7 @@ const TELEHEALTH = pack("telehealth-consent", C, [
       "https://www.cchpca.org/",
     ),
     pat: [
-      /(licen[cs](e|ed|ure))/i,
+      /\b(licen[cs](e|ed|ure))/i,
       // A patient-facing consent addresses the patient as YOU and names the
       // state with the indefinite article: "your provider may treat you by
       // telehealth only when you are physically located in A state where the

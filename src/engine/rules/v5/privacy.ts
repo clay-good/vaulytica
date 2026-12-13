@@ -128,6 +128,7 @@ const BIOMETRIC = pack("biometric-consent", C, [
   },
   {
     id: "PRV-106",
+    ver: "1.1.0",
     name: "Reasonable standard of care recital",
     cite: stateLaw(
       "biometric-security",
@@ -136,7 +137,7 @@ const BIOMETRIC = pack("biometric-consent", C, [
     ),
     pat: [
       /(reasonable\s+(standard\s+of\s+care|care)|safeguard|protect)/i,
-      /(store|transmit|same\s+manner\s+as.{0,40}confidential|other\s+confidential\s+and\s+sensitive)/i,
+      /\b(store|transmit|same\s+manner\s+as.{0,40}confidential|other\s+confidential\s+and\s+sensitive)/i,
     ],
     why: "§ 15(e) requires storage and transmission using the reasonable standard of care in the industry and in a manner at least as protective as the entity uses for other confidential information.",
     fix: "Recite the standard of care and the security measures applied to biometric data in storage and transmission.",
@@ -146,12 +147,12 @@ const BIOMETRIC = pack("biometric-consent", C, [
 const COPPA = pack("childrens-privacy-notice", C, [
   {
     id: "PRV-107",
-    ver: "1.1.0",
+    ver: "1.2.0",
     name: "Operator identity and contact details",
     cite: cfr("16", "312.4(d)(1)", "COPPA Rule — online notice, operator contact information"),
     pat: [
       /(operator|name\s+of\s+the\s+(company|operator|website))/i,
-      /(address|telephone|email|contact\s+(information|us))/i,
+      /\b(address|telephone|email|contact\s+(information|us))/i,
     ],
     why: "§ 312.4(d)(1) requires the online notice to give the name, address, telephone number, and email of all operators collecting information through the service, or of one operator designated to respond. Direct notice to parents is governed by § 312.4(b)–(c).",
     fix: "List each operator's name, physical address, telephone number, and email, or designate one operator to respond on behalf of all.",
@@ -159,14 +160,14 @@ const COPPA = pack("childrens-privacy-notice", C, [
   },
   {
     id: "PRV-108",
-    ver: "1.1.0",
+    ver: "1.2.0",
     name: "Categories collected and how used",
     cite: cfr(
       "16",
       "312.4(d)(2)",
       "COPPA Rule — online notice, what information is collected and how it is used",
     ),
-    pat: [/(collect|information\s+we\s+collect)/i, /(how\s+(we\s+)?use|purpose|disclos)/i],
+    pat: [/(collect|information\s+we\s+collect)/i, /\b(how\s+(we\s+)?use|purpose|disclos)/i],
     why: "The online notice (§ 312.4(d)) must state what personal information is collected, how it is used, and the operator's disclosure practices. Under the amended COPPA Rule (compliance date April 22, 2026), it must also identify third-party recipients or their categories and the operator's written data-retention policy. Direct notice to parents is governed by § 312.4(b)–(c).",
     fix: "Describe each category collected, how it is used, whether it is disclosed and to whom, and whether collection is passive or user-initiated.",
   },
@@ -264,11 +265,12 @@ const SMS = pack("sms-consent-disclosure", C, [
   },
   {
     id: "PRV-114",
+    ver: "1.1.0",
     name: "Consent-not-a-condition-of-purchase statement",
     cite: cfr("47", "64.1200(f)(9)(i)(B)", "TCPA rules — consent not a condition of purchase"),
     pat: [
       /(not\s+(a\s+)?condition\s+(of|to)\s+(any\s+)?purchase|consent\s+is\s+not\s+required)/i,
-      /(purchase|buy|goods\s+or\s+services)/i,
+      /\b(purchase|buy|goods\s+or\s+services)/i,
     ],
     why: "The rule requires a clear and conspicuous disclosure that the consumer is not required to sign the agreement or agree to receive the messages as a condition of purchasing any goods or services.",
     fix: 'Add: "Consent is not a condition of purchase." adjacent to the consent control.',
@@ -341,6 +343,7 @@ const DATA_SHARING = pack("data-sharing-agreement", C, [
   },
   {
     id: "PRV-119",
+    ver: "1.1.0",
     name: "De-identification standard applied",
     cite: cfr(
       "45",
@@ -353,7 +356,7 @@ const DATA_SHARING = pack("data-sharing-agreement", C, [
     ],
     why: "De-identification means something specific under HIPAA (safe harbor or expert determination) and something looser under state privacy laws. Naming the standard is what makes the claim checkable.",
     fix: "Name the de-identification standard applied and, for health data, whether safe harbor or expert determination was used and by whom.",
-    when: [/(de-?identif|limited\s+data\s+set|anonymi|protected\s+health\s+information|phi)/i],
+    when: [/\b(de-?identif|limited\s+data\s+set|anonymi|protected\s+health\s+information|phi)/i],
   },
   {
     id: "PRV-120",
@@ -372,7 +375,7 @@ const DATA_SHARING = pack("data-sharing-agreement", C, [
     // Also accepts the HYPHENATED spelling of the compound this rule's own
     // name hyphenates — the ordinary spelling when it is used as an
     // adjective (`v5/title-vacuity.test.ts`).
-    ver: "1.1.0",
+    ver: "1.2.0",
     name: "Onward-transfer and publication limits",
     cite: practice(
       "dsa-onward",
@@ -380,17 +383,18 @@ const DATA_SHARING = pack("data-sharing-agreement", C, [
     ),
     pat: [
       /(onward[-\s]+transfer|further\s+disclos|redisclos|share\s+(the\s+data\s+)?with\s+(any\s+)?third)/i,
-      /(publication|publish|aggregate|cell\s+size|small\s+cell)/i,
+      /\b(publication|publish|aggregate|cell\s+size|small\s+cell)/i,
     ],
     why: "Publication from a shared dataset can re-identify individuals through small cells even when the underlying data is de-identified. Onward transfers move the data outside the agreement entirely.",
     fix: "Prohibit onward transfer without written consent, and set publication rules including minimum cell sizes and a pre-publication review.",
   },
   {
     id: "PRV-122",
+    ver: "1.1.0",
     name: "Security safeguards and breach notice",
     cite: practice("dsa-security", "security and incident notification in data sharing agreements"),
     pat: [
-      /(safeguard|security\s+(measures|controls)|encrypt)/i,
+      /\b(safeguard|security\s+(measures|controls)|encrypt)/i,
       new RegExp(
         String.raw`(breach|incident|notif(y|ication)|within\s+${PERIOD_COUNT}\s+(hours|days))`,
         "i",

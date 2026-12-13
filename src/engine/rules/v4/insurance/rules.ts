@@ -77,6 +77,7 @@ const POLICY_SUMMARY_RULES: Rule[] = [
   }),
   presence({
     id: "INS-003",
+    version: "1.1.0",
     name: "Limits of liability — each occurrence + aggregate",
     description: "Declarations must state limits (each occurrence + aggregate / per-claim).",
     citation: stateInsCode(),
@@ -88,13 +89,14 @@ const POLICY_SUMMARY_RULES: Rule[] = [
     recommendation:
       "Add 'Limits of Liability' for each coverage part — Each Occurrence / Per-Claim, General Aggregate, Products-Completed Operations Aggregate, etc.",
     present_patterns: [
-      /(limits?\s+of\s+(liability|insurance)|limit)/i,
-      /(each\s+occurrence|per\s+claim)/i,
+      /\b(limits?\s+of\s+(liability|insurance)|limit)/i,
+      /\b(each\s+occurrence|per\s+claim)/i,
       /(aggregate|general\s+aggregate)/i,
     ],
   }),
   presence({
     id: "INS-004",
+    version: "1.1.0",
     name: "Premium + deductibles / SIR",
     description: "Declarations must state the premium and any deductible / self-insured retention.",
     citation: stateInsCode(),
@@ -105,7 +107,7 @@ const POLICY_SUMMARY_RULES: Rule[] = [
       "Premium + deductible / SIR are the economic core of the policy and must appear on the declarations.",
     recommendation:
       "Add 'Premium' (total + by coverage part) and 'Deductible / SIR' applicable to each coverage.",
-    present_patterns: [/premium/i, /(deductible|self.?insured\s+retention|sir)/i],
+    present_patterns: [/premium/i, /\b(deductible|self.?insured\s+retention|sir)/i],
   }),
   presence({
     id: "INS-005",
@@ -130,6 +132,7 @@ const POLICY_SUMMARY_RULES: Rule[] = [
   }),
   presence({
     id: "INS-006",
+    version: "1.1.0",
     name: "Claims-made vs occurrence + retroactive date (claims-made)",
     description:
       "Declarations should specify claims-made or occurrence trigger; claims-made policies must state retroactive date and ERP.",
@@ -149,7 +152,7 @@ const POLICY_SUMMARY_RULES: Rule[] = [
     present_patterns: [
       /(claims.made|occurrence)/i,
       /(retroactive\s+date|prior\s+acts)/i,
-      /(extended\s+reporting\s+period|erp|tail)/i,
+      /\b(extended\s+reporting\s+period|erp|tail)/i,
     ],
     default_severity: "warning",
   }),
@@ -468,7 +471,7 @@ const INDEMNIFICATION_AGREEMENT_RULES: Rule[] = [
     // ("and"), but the patterns were a synonym OR: notice, tender, and cooperation are distinct pillars, and `(notice|tender)` alone is satisfied by any notices clause.
     // The check could not fire on a document that carried nothing but
     // execution boilerplate.
-    version: "1.0.2",
+    version: "1.1.0",
     name: "Notice + tender + cooperation procedure",
     description:
       "Agreement must establish notice, tender, and cooperation procedure for indemnification claims.",
@@ -489,7 +492,7 @@ const INDEMNIFICATION_AGREEMENT_RULES: Rule[] = [
       // The first pillar wanted the NOUN too: an indemnity procedure that says
       // "Indemnitee shall NOTIFY the Company in writing" never prints the word
       // "notice".
-      /notice|tender|notif(?:y|ies|ied|ication)/i,
+      /\b(?:notice|tender|notif(?:y|ies|ied|ication))/i,
       /cooperat/i,
       // 1.0.2 — the third pillar wanted the NOUN PHRASE "consent to settle" or
       // "right to control", and no drafter writes either. The clause is written
@@ -579,7 +582,7 @@ const HOLD_HARMLESS_RULES: Rule[] = [
   }),
   presence({
     id: "INS-021",
-    version: "1.1.0",
+    version: "1.2.0",
     name: "Activity / scope of risk identified",
     description: "Hold-harmless agreement must identify the activity or scope of risk covered.",
     citation: insPractice(
@@ -597,7 +600,7 @@ const HOLD_HARMLESS_RULES: Rule[] = [
     // "Activities" is the plural the patterns missed, and a release states its
     // scope as the claims "arising out of my participation in the Activities".
     present_patterns: [
-      /(activit(?:y|ies)|event|premises|location)/i,
+      /\b(activit(?:y|ies)|event|premises|location)/i,
       /(scope|period|while|during|participat\w*|arising\s+(?:out\s+of|from))/i,
     ],
   }),
@@ -669,7 +672,7 @@ const HOLD_HARMLESS_RULES: Rule[] = [
   }),
   presence({
     id: "INS-024",
-    version: "1.3.0",
+    version: "1.4.0",
     name: "Signature + date + minor / guardian recital (when applicable)",
     description:
       "Hold-harmless must be signed and dated; minor-participant forms need a guardian signature recital.",
@@ -686,7 +689,7 @@ const HOLD_HARMLESS_RULES: Rule[] = [
     recommendation:
       "Add signature + date lines; for minor participants, add 'Parent / Guardian Signature' with a recital acknowledging the parent / guardian has authority.",
     present_patterns: [
-      /(signature|signed|sign\s+here)/i,
+      /\b(signature|signed|sign\s+here)/i,
       /(\bdated?\b)/i,
       /\b(?:grand)?(parent|guardian|minor)/i,
     ],

@@ -15,11 +15,12 @@ const C = "ip-licensing";
 const PATENT_ASSIGNMENT = pack("patent-assignment", C, [
   {
     id: "IPL-101",
+    ver: "1.1.0",
     name: "Patents and applications listed by number",
     cite: usc("35", "261", "Patents — ownership and assignment"),
     pat: [
       /(patent\s+(no|number)|application\s+(no|number|serial)|u\.?s\.?\s*\d{1,2},?\d{3},?\d{3})/i,
-      /(schedule|exhibit|annexure|annex|appendix|listed|set\s+forth)/i,
+      /\b(schedule|exhibit|annexure|annex|appendix|listed|set\s+forth)/i,
     ],
     why: "The USPTO records assignments against identified property. An assignment of 'all patents' with no schedule cannot be recorded and leaves the chain of title broken for every later transaction.",
     fix: "Attach a schedule listing each patent and application by number, title, filing date, and country.",
@@ -27,10 +28,11 @@ const PATENT_ASSIGNMENT = pack("patent-assignment", C, [
   },
   {
     id: "IPL-102",
+    ver: "1.1.0",
     name: "Continuations, divisionals, and foreign counterparts",
     cite: usc("35", "120", "Benefit of earlier filing date in the United States"),
     pat: [
-      /(continuation|divisional|continuation-?in-?part|cip)/i,
+      /\b(continuation|divisional|continuation-?in-?part|cip)/i,
       /(reissue|reexamination|foreign\s+counterpart|pct|any\s+patents?\s+claiming\s+priority)/i,
     ],
     why: "A bare assignment of an issued patent does not carry the pending continuation or the foreign family. Buyers discover the gap when they try to enforce the child patent.",
@@ -41,12 +43,12 @@ const PATENT_ASSIGNMENT = pack("patent-assignment", C, [
     id: "IPL-103",
     // 1.0.1 — written as a synonym OR, but the USPTO addressee and the recordation authorization are distinct pillars; `authoriz` alone is satisfied by "authorized representatives". The check could not
     // fire on any realistic document.
-    ver: "1.3.0",
+    ver: "1.4.0",
     name: "Recordation authorization to the USPTO",
     cite: cfr("37", "3.11", "Recording of assignments and other documents affecting title"),
     pat: [
       /(commissioner\s+for\s+patents|united\s+states\s+patent\s+and\s+trademark\s+office|uspto)/i,
-      /(record|authori[sz]|is\s+hereby\s+(requested|directed)\s+to)/i,
+      /\b(record|authori[sz]|is\s+hereby\s+(requested|directed)\s+to)/i,
     ],
     all: true,
     why: "Under 35 U.S.C. § 261 an assignment is void against a later purchaser for value without notice unless recorded within three months of its date or before the later purchase; the later purchaser need not record first. 15 U.S.C. § 1060(a)(4) applies the same rule to trademarks.",
@@ -96,11 +98,12 @@ const PATENT_ASSIGNMENT = pack("patent-assignment", C, [
 const TRADEMARK_ASSIGNMENT = pack("trademark-assignment", C, [
   {
     id: "IPL-106",
+    ver: "1.1.0",
     name: "Marks and registrations listed",
     cite: usc("15", "1060", "Lanham Act § 10 — assignment of marks"),
     pat: [
       /(registration\s+(no|number)|serial\s+(no|number)|reg\.?\s*no)/i,
-      /(schedule|exhibit|annexure|annex|appendix|listed|the\s+assigned\s+marks)/i,
+      /\b(schedule|exhibit|annexure|annex|appendix|listed|the\s+assigned\s+marks)/i,
     ],
     why: "USPTO recordation requires identification of each mark by registration or serial number. Unlisted common-law marks do not transfer with the registrations.",
     fix: "Attach a schedule listing each mark with its registration or serial number, class, and jurisdiction, and expressly include the associated common-law rights.",
@@ -146,12 +149,12 @@ const TRADEMARK_ASSIGNMENT = pack("trademark-assignment", C, [
     id: "IPL-109",
     // 1.0.1 — written as a synonym OR, but the USPTO addressee and the recordation authorization are distinct pillars; `authoriz` alone is satisfied by "authorized representatives". The check could not
     // fire on any realistic document.
-    ver: "1.1.0",
+    ver: "1.2.0",
     name: "Recordation authorization",
     cite: cfr("37", "3.11", "Recording of assignments and other documents affecting title"),
     pat: [
       /(united\s+states\s+patent\s+and\s+trademark\s+office|uspto|commissioner\s+for\s+trademarks)/i,
-      /(record|authori[sz]|is\s+hereby\s+(requested|directed))/i,
+      /\b(record|authori[sz]|is\s+hereby\s+(requested|directed))/i,
     ],
     all: true,
     why: "Under 35 U.S.C. § 261 an assignment is void against a later purchaser for value without notice unless recorded within three months of its date or before the later purchase; the later purchaser need not record first. 15 U.S.C. § 1060(a)(4) applies the same rule to trademarks.",
@@ -191,15 +194,15 @@ const COEXISTENCE = pack("trademark-coexistence-agreement", C, [
     id: "IPL-112",
     // 1.0.1 — written as a synonym OR, but the geographic limit and the channel limit are distinct pillars; `states? of` alone is satisfied by any governing-law clause. The check could not
     // fire on any realistic document.
-    ver: "1.0.1",
+    ver: "1.1.0",
     name: "Geographic and channel limits",
     cite: practice(
       "coexistence-geography",
       "geographic and trade-channel limits in coexistence agreements",
     ),
     pat: [
-      /(territory|geographic|region|states?\s+of)/i,
-      /(channels?\s+of\s+trade|retail|online|distribution)/i,
+      /\b(territory|geographic|region|states?\s+of)/i,
+      /\b(channels?\s+of\s+trade|retail|online|distribution)/i,
     ],
     all: true,
     why: "Coexistence built only on goods breaks down online, where every party's channel is the same. Channel and geographic limits are what make the arrangement durable.",
@@ -242,11 +245,11 @@ const COEXISTENCE = pack("trademark-coexistence-agreement", C, [
     id: "IPL-115",
     // 1.0.1 — written as a synonym OR, but the term and the successor binding are distinct pillars; `term` alone matches inside "terms". The check could not
     // fire on any realistic document.
-    ver: "1.0.1",
+    ver: "1.1.0",
     name: "Term, assignability, and successor binding",
     cite: practice("coexistence-term", "duration and successor binding in coexistence agreements"),
     pat: [
-      /(term|perpetual|(?:shall|will|must)\s+continue)/i,
+      /\b(term|perpetual|(?:shall|will|must)\s+continue)/i,
       /(successors?\s+and\s+assigns|binding\s+upon|assignment\s+of\s+the\s+marks)/i,
     ],
     all: true,
@@ -258,12 +261,12 @@ const COEXISTENCE = pack("trademark-coexistence-agreement", C, [
 const JDA = pack("joint-development-agreement", C, [
   {
     id: "IPL-116",
-    ver: "1.1.0",
+    ver: "1.2.0",
     name: "Background IP identified and licensed",
     cite: practice("background-ip", "background IP identification in collaboration agreements"),
     pat: [
       /background\s+(ip|intellectual\s+property|technology)/i,
-      /(identified|listed|schedule|licen[cs]e\s+to\s+use)/i,
+      /\b(identified|listed|schedule|licen[cs]e\s+to\s+use)/i,
     ],
     // `all: true`. "Identified" alone matched "the parties identified on the
     // signature page", so an agreement that never mentions background IP
@@ -307,6 +310,7 @@ const JDA = pack("joint-development-agreement", C, [
   },
   {
     id: "IPL-119",
+    ver: "1.1.0",
     name: "Prosecution and enforcement control",
     cite: practice(
       "prosecution-control",
@@ -314,18 +318,18 @@ const JDA = pack("joint-development-agreement", C, [
     ),
     pat: [
       /(prosecut(e|ion)|file\s+(patent\s+)?applications?)/i,
-      /(enforce|infringement\s+action|first\s+right|step\s+in|costs\s+of\s+prosecution)/i,
+      /\b(enforce|infringement\s+action|first\s+right|step\s+in|costs\s+of\s+prosecution)/i,
     ],
     why: "Joint owners are usually indispensable parties to an infringement suit, so a co-owner who refuses to join can block enforcement entirely. Control and joinder must be settled in advance.",
     fix: "Assign prosecution control and cost-sharing, give one party a first right to enforce with a step-in right for the other, and obtain an advance covenant to join as a party where required.",
   },
   {
     id: "IPL-120",
-    ver: "1.1.0",
+    ver: "1.2.0",
     name: "Publication review and delay period",
     cite: practice("publication-review", "publication review windows in research collaborations"),
     pat: [
-      /publi(sh|cation)/i,
+      /\bpubli(sh|cation)/i,
       new RegExp(
         String.raw`(review|delay|${PERIOD_COUNT}\s*(?:calendar\s+)?days\s+(prior|before)|remove\s+confidential|defer\s+publication)`,
         "i",
@@ -403,7 +407,7 @@ const TECH_TRANSFER = pack("technology-transfer-agreement", C, [
   },
   {
     id: "IPL-126",
-    ver: "1.1.0",
+    ver: "1.2.0",
     name: "Royalties, sublicense income, and reporting",
     cite: practice(
       "royalty-reporting",
@@ -411,14 +415,14 @@ const TECH_TRANSFER = pack("technology-transfer-agreement", C, [
     ),
     pat: [
       /(royalt|licen[cs]e\s+fee|milestone\s+payment)/i,
-      /(sub-?licen[cs]e\s+(income|revenue)|net\s+sales|report|minimum\s+annual)/i,
+      /\b(sub-?licen[cs]e\s+(income|revenue)|net\s+sales|report|minimum\s+annual)/i,
     ],
     why: "Net sales definitions and sublicense income sharing are where the economics actually live, and university templates often define net sales more broadly than a licensee expects.",
     fix: "Define net sales with its permitted deductions, state the royalty rate, sublicense income share, minimum annual royalties, and the reporting and payment schedule.",
   },
   {
     id: "IPL-127",
-    ver: "1.1.0",
+    ver: "1.2.0",
     name: "Publication and academic-use reservation",
     cite: practice(
       "academic-reservation",
@@ -426,7 +430,7 @@ const TECH_TRANSFER = pack("technology-transfer-agreement", C, [
     ),
     pat: [
       /\b(publish|publication)/i,
-      /(reserv|academic|research\s+(and\s+educational\s+)?purposes|non-?commercial\s+(research|use)|other\s+(non-?profit|academic)\s+institutions)/i,
+      /\b(reserv|academic|research\s+(and\s+educational\s+)?purposes|non-?commercial\s+(research|use)|other\s+(non-?profit|academic)\s+institutions)/i,
     ],
     why: "Universities reserve the right to publish and to use the technology for research, and often to license other non-profits. A licensee that does not know the scope of the reservation is buying less exclusivity than it thinks.",
     fix: "State the reserved academic and research rights, whether they extend to other non-profit institutions, and the publication review window.",
@@ -475,12 +479,12 @@ const ESCROW = pack("source-code-escrow-agreement", C, [
   },
   {
     id: "IPL-130",
-    ver: "1.1.0",
+    ver: "1.2.0",
     name: "Verification and integrity testing rights",
     cite: practice("escrow-verification", "verification services in technology escrow"),
     pat: [
       /\bverif/i,
-      /(integrity|compil|build\s+test|escrow\s+agent\s+((?:shall|will|must)|may)\s+(verify|test)|beneficiary\s+may\s+request)/i,
+      /\b(integrity|compil|build\s+test|escrow\s+agent\s+((?:shall|will|must)|may)\s+(verify|test)|beneficiary\s+may\s+request)/i,
     ],
     why: "Unverified deposits fail at release more often than they succeed. Verification is the only thing that turns an escrow from a comfort item into a working continuity plan.",
     fix: "Give the beneficiary the right to request verification at stated intervals, describe the verification level, and allocate the cost.",

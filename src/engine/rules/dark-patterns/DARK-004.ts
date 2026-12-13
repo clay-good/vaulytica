@@ -5,7 +5,7 @@ import { truncateQuote } from "../../text.js";
 /** DARK-004 — Mandatory arbitration with class waiver in consumer contract (warning). */
 export const rule: Rule = {
   id: "DARK-004",
-  version: "1.3.0",
+  version: "1.4.0",
   name: "Mandatory arbitration + class waiver (consumer)",
   category: "dark-patterns",
   default_severity: "warning",
@@ -18,7 +18,7 @@ export const rule: Rule = {
     // paragraph rather than a section heading — so keying on headings alone
     // left this rule dormant on the consumer terms it exists to police.
     const CONSUMER_CONTEXT =
-      /(lease|residential|terms\s+of\s+(?:service|use)|employment|consumer)/i;
+      /\b(lease|residential|terms\s+of\s+(?:service|use)|employment|consumer)/i;
     const caption = ctx.tree.sections[0]?.paragraphs[0]?.runs.map((r) => r.text).join("") ?? "";
     const consumer =
       ctx.tree.sections.some((s) => CONSUMER_CONTEXT.test(s.heading)) ||

@@ -86,7 +86,7 @@ const RELEASE_RULES: Rule[] = [
     // any future claims arising from conduct after the date") tripped the
     // express-denial frame, which read it as a release withheld. The carve-out
     // is now excluded from that frame; a genuine refusal still reports.
-    version: "1.1.2",
+    version: "1.2.0",
     name: "Scope of released claims — broad release language",
     description:
       "Release must state the scope of claims released (known / unknown, past / present).",
@@ -111,7 +111,7 @@ const RELEASE_RULES: Rule[] = [
       // HEREAFTER (arising / discovered)" unknown-claims formula — neither of
       // which the two patterns above reach, so a broadly-scoped release drafted
       // that way read as missing its scope clause.
-      /claims?\s+of\s+(?:any|every)\s+(?:kind|nature|character|description)/i,
+      /\bclaims?\s+of\s+(?:any|every)\s+(?:kind|nature|character|description)/i,
       /now\s+known\s+or\s+(?:hereafter|hereinafter|later|subsequently)\s+(?:arising|discovered|existing|known)/i,
     ],
     // Express-denial guard: the scope phrases ("any and all claims", "known or
@@ -428,6 +428,7 @@ const SETTLEMENT_AGREEMENT_RULES: Rule[] = [
 const DEMAND_LETTER_RULES: Rule[] = [
   presence({
     id: "SET-011",
+    version: "1.1.0",
     name: "Statement of facts and legal basis",
     description: "Demand letter must state the factual basis and the legal theory of the claim.",
     citation: settlePractice(
@@ -444,13 +445,13 @@ const DEMAND_LETTER_RULES: Rule[] = [
     recommendation:
       "Add a numbered statement of facts and a statement of the legal theory (e.g., breach of contract, fraud, statutory violation).",
     present_patterns: [
-      /(facts?|background)/i,
-      /(claim|cause\s+of\s+action|legal\s+theory|breach|fraud|statutor)/i,
+      /\b(facts?|background)/i,
+      /\b(claim|cause\s+of\s+action|legal\s+theory|breach|fraud|statutor)/i,
     ],
   }),
   presence({
     id: "SET-012",
-    version: "1.5.0",
+    version: "1.6.0",
     name: "Specific demand and response deadline",
     description:
       "Demand letter must state the specific demand (amount / action) and a response deadline.",
@@ -483,7 +484,7 @@ const DEMAND_LETTER_RULES: Rule[] = [
       // provide assurance / comply / cease within ten days", not only "respond
       // within 30 days" — a digit-and-verb-only pattern read a plainly stated
       // demand deadline as missing.
-      /(?:respond|reply|cure|confirm|assur\w+|compl\w+|provid\w+|cease)[^.]{0,60}\bwithin\s+(?:\d{1,3}|(?:twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)(?:-(?:one|two|three|four|five|six|seven|eight|nine))?|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|five|six|seven|eight|nine|one|two|three|four)\s+(?:\([\w\s-]{1,30}\)\s+)?(?:business\s+|calendar\s+)?days?/i,
+      /\b(?:respond|reply|cure|confirm|assur\w+|compl\w+|provid\w+|cease)[^.]{0,60}\bwithin\s+(?:\d{1,3}|(?:twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)(?:-(?:one|two|three|four|five|six|seven|eight|nine))?|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|five|six|seven|eight|nine|one|two|three|four)\s+(?:\([\w\s-]{1,30}\)\s+)?(?:business\s+|calendar\s+)?days?/i,
     ],
   }),
   language({
@@ -591,6 +592,7 @@ const DEMAND_LETTER_RULES: Rule[] = [
 const CEASE_DESIST_RULES: Rule[] = [
   presence({
     id: "SET-016",
+    version: "1.1.0",
     name: "Identification of protected IP / right",
     description:
       "Cease-and-desist must identify the specific IP, mark, copyrighted work, or right alleged to be infringed.",
@@ -604,13 +606,14 @@ const CEASE_DESIST_RULES: Rule[] = [
     recommendation:
       "Identify the specific trademark (with reg. no.), copyright (with cert. no.), patent (with patent no.), or right alleged to be infringed.",
     present_patterns: [
-      /(trademark|service\s+mark|mark)/i,
+      /\b(trademark|service\s+mark|mark)/i,
       /(copyright|registration|reg\.?\s*no\.?|patent\s+no\.?)/i,
       /(®|™|©|u\.?s\.?\s+pat)/i,
     ],
   }),
   presence({
     id: "SET-017",
+    version: "1.1.0",
     name: "Description of allegedly infringing conduct",
     description: "C&D must describe the allegedly infringing conduct with specificity.",
     citation: lanham43(),
@@ -623,12 +626,13 @@ const CEASE_DESIST_RULES: Rule[] = [
     recommendation:
       "Identify the URL, product, packaging, or content allegedly infringing and describe how it infringes.",
     present_patterns: [
-      /(infring|us(ing|e)\s+(of\s+)?the\s+(mark|work|patent))/i,
+      /\b(infring|us(ing|e)\s+(of\s+)?the\s+(mark|work|patent))/i,
       /(your\s+(product|website|advertisement|use))/i,
     ],
   }),
   presence({
     id: "SET-018",
+    version: "1.1.0",
     name: "Demand to cease and specific remedial actions",
     description:
       "C&D must demand cessation and specify the remedial actions (recall, transfer, accounting).",
@@ -646,7 +650,7 @@ const CEASE_DESIST_RULES: Rule[] = [
       "Add a numbered demand: cease, recall / destroy, transfer (e.g., domain), provide accounting, and confirm compliance.",
     present_patterns: [
       /(cease\s+and\s+desist|immediately\s+cease)/i,
-      /(recall|destroy|transfer|accounting|written\s+confirmation)/i,
+      /\b(recall|destroy|transfer|accounting|written\s+confirmation)/i,
     ],
   }),
   presence({
@@ -738,6 +742,7 @@ const CEASE_DESIST_RULES: Rule[] = [
 const TOLLING_RULES: Rule[] = [
   presence({
     id: "SET-021",
+    version: "1.1.0",
     name: "Identification of tolled claims",
     description:
       "Tolling agreement must identify the claims and statutes of limitations being tolled.",
@@ -752,14 +757,14 @@ const TOLLING_RULES: Rule[] = [
       "Identify each cause of action being tolled and the applicable statute of limitations (with citation).",
     present_patterns: [
       /toll(s|ing|ed)?/i,
-      /(claims?|causes?\s+of\s+action)/i,
+      /\b(claims?|causes?\s+of\s+action)/i,
       /(statute\s+of\s+limitations?|limitations?\s+period)/i,
     ],
     require_all_present: true,
   }),
   presence({
     id: "SET-022",
-    version: "1.1.0",
+    version: "1.2.0",
     name: "Tolling period — start and end dates / triggering events",
     description:
       "Tolling agreement must state the tolling period (start date / end date / triggers).",
@@ -774,7 +779,7 @@ const TOLLING_RULES: Rule[] = [
       "Add 'Tolling Period' specifying the start date, end date or terminating event, and any notice requirements.",
     present_patterns: [
       /(tolling\s+period|effective\s+date)/i,
-      /(commences?|begin|start)/i,
+      /\b(commences?|begin|start)/i,
       /\b(?:terminates?|ends?|expires?|expiry|expiration)\b/i,
     ],
   }),
@@ -799,7 +804,7 @@ const TOLLING_RULES: Rule[] = [
   }),
   presence({
     id: "SET-024",
-    version: "1.1.0",
+    version: "1.2.0",
     name: "Termination on notice",
     description: "Tolling agreement should be terminable on stated notice by either party.",
     citation: settlePractice(
@@ -815,7 +820,7 @@ const TOLLING_RULES: Rule[] = [
     recommendation:
       "Add 'Termination' permitting either party to terminate on 30 days' written notice; specify that the limitations period resumes on termination.",
     present_patterns: [
-      /(terminat(e|ion)|cancel).{0,60}(notice|days?)/is,
+      /\b(terminat(e|ion)|cancel).{0,60}(notice|days?)/is,
       /(30|thirty|10|ten|14|fourteen)\s+days?\s+(notice|written\s+notice)/i,
       // The clause commonly runs "… thirty (30) days after either Party
       // delivers written notice of termination of this Agreement" — the order
@@ -836,7 +841,7 @@ const TOLLING_RULES: Rule[] = [
 const LIT_HOLD_RULES: Rule[] = [
   presence({
     id: "SET-025",
-    version: "1.3.0",
+    version: "1.4.0",
     name: "Triggering event / pending or anticipated litigation",
     description:
       "Litigation hold must describe the triggering event (filed or anticipated litigation / investigation).",
@@ -853,13 +858,13 @@ const LIT_HOLD_RULES: Rule[] = [
       /\b(litigation|investigation|claim|dispute|matter)/i,
       // "the Company reasonably ANTICIPATES litigation" is the present tense
       // a hold notice is written in, and the past participle alone missed it.
-      /(anticipat\w+|pending|reasonably\s+(expects?|expected))/i,
+      /\b(anticipat\w+|pending|reasonably\s+(expects?|expected))/i,
     ],
     require_all_present: true,
   }),
   presence({
     id: "SET-026",
-    version: "1.1.0",
+    version: "1.2.0",
     name: "Scope of preservation — categories of materials",
     description:
       "Hold notice must identify categories of materials to preserve (documents, emails, ESI, mobile, IM, voicemail).",
@@ -872,9 +877,9 @@ const LIT_HOLD_RULES: Rule[] = [
     recommendation:
       "List categories: email, instant messaging (Slack / Teams), text / SMS / mobile, voicemail, paper, shared drives, cloud storage, third-party platforms (e.g., Dropbox, Box, GitHub).",
     present_patterns: [
-      /(email|e-mail)/i,
-      /(text|sms|slack|teams|chat|instant\s+messag)/i,
-      /(electronically\s+stored\s+information|esi|cloud|shared\s+drive)/i,
+      /\b(email|e-mail)/i,
+      /\b(text|sms|slack|teams|chat|instant\s+messag)/i,
+      /\b(electronically\s+stored\s+information|esi|cloud|shared\s+drive)/i,
     ],
   }),
   presence({

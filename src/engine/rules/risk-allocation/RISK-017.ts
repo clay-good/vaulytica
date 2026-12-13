@@ -23,7 +23,7 @@ import { emit, firstParagraphMatch, matchedSentence } from "../_helpers.js";
  */
 export const rule: Rule = {
   id: "RISK-017",
-  version: "1.1.1",
+  version: "1.2.0",
   name: "One-way attorneys'-fees clause",
   category: "risk-allocation",
   default_severity: "warning",
@@ -60,7 +60,7 @@ export const rule: Rule = {
     );
     const asymHit = ASYM_TO.exec(para) ?? ASYM_SUBJECT.exec(para);
     const COUNTERPARTY =
-      /(?:to|in\s+favou?r\s+of|for)\s+(Customer|Client|Buyer|Licensee|Tenant|Employee|Contractor|Subscriber|End\s+User)\b/i;
+      /\b(?:to|in\s+favou?r\s+of|for)\s+(Customer|Client|Buyer|Licensee|Tenant|Employee|Contractor|Subscriber|End\s+User)\b/i;
     // Also recognize the counterparty as the SUBJECT of its own fees-recovery
     // grant (a reciprocal second sentence: "Customer shall likewise be entitled
     // to recover its attorneys' fees from Vendor"). Without this, a fully mutual

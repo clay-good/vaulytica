@@ -60,11 +60,12 @@ const PLAN = pack("equity-incentive-plan", C, [
   },
   {
     id: "EQT-104",
+    ver: "1.1.0",
     name: "Capitalization adjustment provisions",
     cite: practice("plan-adjustment", "anti-dilution adjustment on capitalization changes"),
     pat: [
       /(stock\s+split|recapitali[sz]ation|stock\s+dividend|reorgani[sz]ation)/i,
-      /(adjust(ment)?|proportionate(ly)?|equitab(le|ly))/i,
+      /\b(adjust(ment)?|proportionate(ly)?|equitab(le|ly))/i,
     ],
     why: "Without an adjustment clause a stock split leaves outstanding options economically broken, and for ISOs an adjustment outside § 424(a) is a disqualifying modification.",
     fix: "Provide for equitable adjustment of the reserve, outstanding awards, and exercise prices on splits, dividends, recapitalizations, and similar events, consistent with §§ 424(a) and 409A.",
@@ -121,11 +122,12 @@ const PLAN = pack("equity-incentive-plan", C, [
 const ESPP = pack("employee-stock-purchase-plan", C, [
   {
     id: "EQT-108",
+    ver: "1.1.0",
     name: "Section 423 qualification election",
     cite: irs("26 U.S.C. § 423", "employee stock purchase plans"),
     pat: [
       /(?:section|sec\.)\s+423|§\s*423/i,
-      /(qualif(y|ied)|intended\s+to\s+(qualify|be)|non-?423\s+component)/i,
+      /\b(qualif(y|ied)|intended\s+to\s+(qualify|be)|non-?423\s+component)/i,
     ],
     why: "Only a § 423 plan gives participants the deferral and capital-gain treatment the ESPP is sold on. A plan that does not state the intent, or that mixes a non-423 component without segregating it, risks the qualification for everyone.",
     fix: "State that the plan is intended to qualify under § 423 and, if there is a non-423 component for non-US employees, segregate it expressly.",
@@ -133,13 +135,14 @@ const ESPP = pack("employee-stock-purchase-plan", C, [
   },
   {
     id: "EQT-109",
+    ver: "1.1.0",
     name: "Equal-rights and eligibility conditions",
     cite: irs(
       "26 U.S.C. § 423(b)(4)-(5)",
       "employee stock purchase plans — eligibility and equal rights",
     ),
     pat: [
-      /(eligib|all\s+employees)/i,
+      /\b(eligib|all\s+employees)/i,
       /(same\s+rights\s+and\s+privileges|equal(ly)?|two\s+years|20\s*\)?\s*hours|five\s+months|highly\s+compensated)/i,
     ],
     why: "§ 423(b)(4)-(5) require that all eligible employees participate on the same terms, with only the statutory exclusions permitted. A discretionary exclusion disqualifies the plan.",
@@ -147,9 +150,10 @@ const ESPP = pack("employee-stock-purchase-plan", C, [
   },
   {
     id: "EQT-110",
+    ver: "1.1.0",
     name: "$25,000 per-calendar-year limit",
     cite: irs("26 U.S.C. § 423(b)(8)", "employee stock purchase plans — $25,000 limitation"),
-    pat: [/\$25,000|25,000/i, /(calendar\s+year|per\s+year|accrue|limit)/i],
+    pat: [/\$25,000|25,000/i, /\b(calendar\s+year|per\s+year|accrue|limit)/i],
     why: "The $25,000 limit is measured on grant-date fair market value and accrues per calendar year. Administering without the limit in the plan document produces disqualified purchases that must be unwound.",
     fix: "State that no participant may accrue the right to purchase more than $25,000 of stock (grant-date fair market value) for any calendar year in which the right is outstanding.",
     sev: "critical",
@@ -303,11 +307,12 @@ const WARRANT = pack("warrant-agreement", C, [
   },
   {
     id: "EQT-122",
+    ver: "1.1.0",
     name: "Anti-dilution and capitalization adjustments",
     cite: practice("warrant-antidilution", "adjustment provisions in warrants"),
     pat: [
       /(stock\s+split|stock\s+dividend|recapitali[sz]ation|combination)/i,
-      /(adjust(ment|ed)?|proportionate)/i,
+      /\b(adjust(ment|ed)?|proportionate)/i,
     ],
     why: "A warrant without adjustment provisions is destroyed by a reverse split or a recapitalization. Whether price-based anti-dilution applies at all is a separate negotiation from structural adjustment.",
     fix: "Provide for structural adjustment on splits, dividends, combinations, and reclassifications, and state whether any price-based anti-dilution applies.",
@@ -317,11 +322,11 @@ const WARRANT = pack("warrant-agreement", C, [
     // Also accepts the HYPHENATED spelling of the compound this rule's own
     // name hyphenates — the ordinary spelling when it is used as an
     // adjective (`v5/title-vacuity.test.ts`).
-    ver: "1.1.0",
+    ver: "1.2.0",
     name: "Expiration and automatic-exercise trigger",
     cite: practice("warrant-expiration", "expiration and automatic exercise in warrants"),
     pat: [
-      /(expir(e|ation|es)|terminate)/i,
+      /\b(expir(e|ation|es)|terminate)/i,
       /(automatic(ally)?[-\s]+exercis|deemed\s+exercised|forfeit)/i,
     ],
     why: "In-the-money warrants expire unexercised more often than any other instrument, usually because the holder was not tracking the date. Automatic net exercise at expiry solves it.",
@@ -347,11 +352,12 @@ const WARRANT = pack("warrant-agreement", C, [
 const SECONDARY = pack("secondary-stock-transfer", C, [
   {
     id: "EQT-125",
+    ver: "1.1.0",
     name: "ROFR and co-sale waiver evidence",
     cite: practice("rofr-waiver", "right of first refusal clearance in secondary transfers"),
     pat: [
       /(right\s+of\s+first\s+refusal|rofr|co-?sale)/i,
-      /(waiv(e|ed|er)|expired|declined\s+to\s+exercise|notice\s+period\s+has\s+lapsed)/i,
+      /\b(waiv(e|ed|er)|expired|declined\s+to\s+exercise|notice\s+period\s+has\s+lapsed)/i,
     ],
     why: "A transfer made before the company's and investors' refusal rights have run is void under most stockholders' agreements. The waiver or lapse is the transaction's condition precedent.",
     fix: "Condition closing on written waiver or documented expiration of every right of first refusal, co-sale, and transfer-approval right.",
@@ -389,11 +395,12 @@ const SECONDARY = pack("secondary-stock-transfer", C, [
   },
   {
     id: "EQT-128",
+    ver: "1.1.0",
     name: "Seller representations on title and liens",
     cite: practice("secondary-title", "title representations in secondary stock sales"),
     pat: [
       /(good\s+and\s+(valid|marketable)\s+title|owns?\s+the\s+shares\s+free\s+and\s+clear)/i,
-      /(lien|encumbrance|claim|community\s+property|spousal\s+consent)/i,
+      /\b(lien|encumbrance|claim|community\s+property|spousal\s+consent)/i,
     ],
     why: "Shares carry pledges, community-property interests, and forfeiture conditions that only the seller knows. The title representation is the buyer's whole protection in a transaction with no diligence.",
     fix: "Take representations on title, absence of liens, no pledge or option, tax basis, and spousal consent where the seller is in a community-property state.",
@@ -500,6 +507,7 @@ const VENTURE_SPA = pack("venture-stock-purchase-agreement", C, [
   },
   {
     id: "EQT-135",
+    ver: "1.1.0",
     name: "Ancillary agreements executed at closing",
     cite: practice(
       "ancillary-agreements",
@@ -507,7 +515,7 @@ const VENTURE_SPA = pack("venture-stock-purchase-agreement", C, [
     ),
     pat: [
       /investors[’']?\s+rights\s+agreement|voting\s+agreement|co-?sale\s+agreement/i,
-      /(condition|deliver\w*|execut\w*|counterpart\s+signature)/i,
+      /\b(condition|deliver\w*|execut\w*|counterpart\s+signature)/i,
     ],
     all: true,
     why: "The governance, registration, and transfer terms of the round are not in this agreement — they are in the three ancillary agreements. A closing that does not condition on their execution leaves the round documented in one document out of four.",

@@ -253,6 +253,7 @@ const OFFER_LETTER_RULES: Rule[] = [
   }),
   presence({
     id: "EMP-010",
+    version: "1.1.0",
     name: "At-will employment statement",
     description: "Offer letter (outside MT) should state that employment is at-will.",
     citation: empPractice(
@@ -267,7 +268,7 @@ const OFFER_LETTER_RULES: Rule[] = [
       "Outside Montana, employment is at-will by default; the offer letter should explicitly state this to avoid creating implied contracts.",
     recommendation:
       "Add 'At-Will Employment' stating employment is at-will and may be terminated by either party with or without cause / notice.",
-    present_patterns: [/at.will/i, /at\s+will\s+employment/i, /terminated\s+at\s+any\s+time/i],
+    present_patterns: [/\bat.will/i, /at\s+will\s+employment/i, /terminated\s+at\s+any\s+time/i],
   }),
   presence({
     id: "EMP-011",
@@ -294,7 +295,7 @@ const OFFER_LETTER_RULES: Rule[] = [
   }),
   presence({
     id: "EMP-012",
-    version: "1.1.0",
+    version: "1.2.0",
     name: "Equity grant outline (if offered)",
     description:
       "Offer letter offering equity should outline the grant (number / share class / vesting).",
@@ -311,7 +312,7 @@ const OFFER_LETTER_RULES: Rule[] = [
     recommendation:
       "Add 'Equity Grant' outlining number of shares, class, and vesting subject to board approval and plan terms.",
     present_patterns: [
-      /(stock\s+option|option\s+grant|rsu|restricted\s+stock\s+unit|equity\s+grant)/i,
+      /\b(stock\s+option|option\s+grant|rsu|restricted\s+stock\s+unit|equity\s+grant)/i,
       /\bvesting/i,
     ],
     default_severity: "warning",
@@ -1073,7 +1074,7 @@ const PIIA_RULES: Rule[] = [
 const PIP_RULES: Rule[] = [
   presence({
     id: "EMP-039",
-    version: "1.1.0",
+    version: "1.2.0",
     name: "Specific performance deficiencies identified",
     description: "PIP must identify specific performance deficiencies.",
     citation: empPractice(
@@ -1089,7 +1090,7 @@ const PIP_RULES: Rule[] = [
     recommendation: "Add 'Performance Deficiencies' enumerating each deficiency with examples.",
     present_patterns: [
       /performance\s+(deficienc|issues?|concerns?)/i,
-      /(deficien|gap|fall(ing|en)\s+short)/i,
+      /\b(deficien|gap|fall(ing|en)\s+short)/i,
       // "Areas of Concern" is the heading a PIP overwhelmingly uses for the
       // deficiency list; the "performance concern" adjacency above misses it.
       /areas?\s+of\s+concern/i,
@@ -1153,7 +1154,7 @@ const PIP_RULES: Rule[] = [
   }),
   presence({
     id: "EMP-042",
-    version: "1.1.0",
+    version: "1.2.0",
     name: "Support and resources committed by employer",
     description: "PIP should identify support / resources the employer commits.",
     citation: empPractice(
@@ -1170,7 +1171,7 @@ const PIP_RULES: Rule[] = [
       "Add 'Support and Resources' committing coaching / training / manager check-ins.",
     present_patterns: [
       /\b(coaching|mentoring|training)/i,
-      /(check.in|one.on.one)/i,
+      /\b(check.in|one.on.one)/i,
       /(support|resources?)/i,
     ],
     default_severity: "warning",
@@ -1245,6 +1246,7 @@ const PIP_RULES: Rule[] = [
 const HANDBOOK_RULES: Rule[] = [
   presence({
     id: "EMP-045",
+    version: "1.1.0",
     name: "At-will employment statement / no contract disclaimer",
     description: "Handbook must contain an at-will / no-contract disclaimer.",
     citation: empPractice(
@@ -1260,7 +1262,7 @@ const HANDBOOK_RULES: Rule[] = [
     recommendation:
       "Add a conspicuous at-will / no-contract disclaimer at the front of the handbook.",
     present_patterns: [
-      /at.will/i,
+      /\bat.will/i,
       /(does\s+not|is\s+not\s+intended\s+to)\s+create\s+(an?\s+)?(contract|implied)/is,
     ],
   }),

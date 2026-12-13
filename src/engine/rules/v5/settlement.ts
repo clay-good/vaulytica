@@ -27,6 +27,7 @@ const CONSENT_JUDGMENT = pack("consent-judgment", C, [
   },
   {
     id: "SET-102",
+    ver: "1.1.0",
     name: "Retention of jurisdiction to enforce",
     cite: practice(
       "kokkonen",
@@ -34,7 +35,7 @@ const CONSENT_JUDGMENT = pack("consent-judgment", C, [
     ),
     pat: [
       /(retain(s|ed)?\s+jurisdiction|the\s+court\s+(?:shall|will|must)\s+retain)/i,
-      /(enforce|compliance\s+with\s+(this\s+)?(judgment|order)|until\s+(fully\s+)?(satisfied|performed))/i,
+      /\b(enforce|compliance\s+with\s+(this\s+)?(judgment|order)|until\s+(fully\s+)?(satisfied|performed))/i,
     ],
     why: "Under Kokkonen a federal court has no ancillary jurisdiction to enforce a settlement unless it expressly retained jurisdiction or incorporated the terms into the order. Without it, enforcement means a new breach-of-contract suit.",
     fix: "State that the court retains jurisdiction to enforce the judgment, and incorporate the operative settlement terms into the order itself.",
@@ -64,7 +65,7 @@ const CONSENT_JUDGMENT = pack("consent-judgment", C, [
   },
   {
     id: "SET-104",
-    ver: "1.1.0",
+    ver: "1.2.0",
     name: "Amount, payment terms, and default acceleration",
     cite: practice(
       "consent-judgment-payment",
@@ -75,7 +76,7 @@ const CONSENT_JUDGMENT = pack("consent-judgment", C, [
         String.raw`(judgment\s+(is\s+)?(hereby\s+)?entered|in\s+the\s+(amount|sum)\s+of|${CURRENCY_MARK})`,
         "i",
       ),
-      /(payment|instal?lment|default|acceler|interest)/i,
+      /\b(payment|instal?lment|default|acceler|interest)/i,
     ],
     why: "The value of a consent judgment is that it converts a payment promise into an executable judgment. Without an acceleration clause on default, the plaintiff must move for entry each time an installment is missed.",
     fix: "State the judgment amount, the payment schedule, the default grace period, and that the full unpaid balance accelerates and becomes immediately executable on default.",
@@ -137,12 +138,12 @@ const COVENANT = pack("covenant-not-to-sue", C, [
     // manufacture …"), and the time boundary is as often stated as the conduct
     // window ("whether such acts occurred BEFORE OR occur AFTER the date of
     // this Covenant") as by the "known and unknown" formula a release uses.
-    ver: "1.0.1",
+    ver: "1.1.0",
     name: "Scope of claims and time boundary",
     cite: practice("release-scope", "temporal and subject-matter scope of releases and covenants"),
     pat: [
-      /(?:claims?|causes?\s+of\s+action|demands?)\b[^.;]{0,140}?\b(?:arising|relating|based)\s+(?:out\s+of|from|on|to)/i,
-      /from\s+the\s+beginning\s+of\s+time|through\s+the\s+(?:date|effective\s+date)|known\s+(?:and|or)\s+unknown|(?:occurr\w+|acts?)\s+(?:on\s+or\s+)?(?:before|prior\s+to)\b|before\s+or\s+(?:occur\s+)?after\s+the\s+date/i,
+      /\b(?:claims?|causes?\s+of\s+action|demands?)\b[^.;]{0,140}?\b(?:arising|relating|based)\s+(?:out\s+of|from|on|to)/i,
+      /\b(?:from\s+the\s+beginning\s+of\s+time|through\s+the\s+(?:date|effective\s+date)|known\s+(?:and|or)\s+unknown|(?:occurr\w+|acts?)\s+(?:on\s+or\s+)?(?:before|prior\s+to)\b|before\s+or\s+(?:occur\s+)?after\s+the\s+date)/i,
     ],
     why: "A covenant with no temporal boundary bars claims that had not arisen when it was signed — which is usually more than either party intended and, for some statutory claims, is not permitted.",
     fix: "Define the covered claims by subject matter and bound them to conduct occurring on or before the effective date.",
@@ -150,6 +151,7 @@ const COVENANT = pack("covenant-not-to-sue", C, [
   },
   {
     id: "SET-108",
+    ver: "1.1.0",
     name: "Effect on joint tortfeasors and contribution",
     cite: stateLaw(
       "contribution-among-tortfeasors",
@@ -158,18 +160,19 @@ const COVENANT = pack("covenant-not-to-sue", C, [
     ),
     pat: [
       /(joint\s+tortfeasor|other\s+(defendants|parties)|contribution)/i,
-      /(reduc|credit|set-?off|pro\s+tanto|pro\s+rata|does\s+not\s+(release|discharge))/i,
+      /\b(reduc|credit|set-?off|pro\s+tanto|pro\s+rata|does\s+not\s+(release|discharge))/i,
     ],
     why: "Under UCATA-style statutes, a release of one tortfeasor reduces the claim against others by the amount paid or the released party's share. A covenant that does not address it invites a settlement-credit fight at trial.",
     fix: "State the effect on non-parties: that the covenant does not release them, and how any payment is credited against the remaining claim.",
   },
   {
     id: "SET-109",
+    ver: "1.1.0",
     name: "Assignment and successors",
     cite: practice("covenant-assignment", "binding successors and assigns in covenants not to sue"),
     pat: [
       /(successors?\s+and\s+assigns|heirs|executors)/i,
-      /(bind|inure\s+to\s+the\s+benefit|assign)/i,
+      /\b(bind|inure\s+to\s+the\s+benefit|assign)/i,
     ],
     why: "A covenant that binds only the signatory can be defeated by assigning the claim to a related entity that never promised anything.",
     fix: "Bind the covenantor's successors, assigns, heirs, and any assignee of the claim, and prohibit assignment of the covered claims.",
@@ -190,11 +193,12 @@ const COVENANT = pack("covenant-not-to-sue", C, [
 const ASSIGNMENT_OF_CLAIM = pack("assignment-of-claim", C, [
   {
     id: "SET-111",
+    ver: "1.1.0",
     name: "Claim identified with specificity",
     cite: practice("claim-identification", "identification of assigned claims"),
     pat: [
       /(the\s+(assigned\s+)?claim|cause\s+of\s+action|judgment\s+entered)/i,
-      /(against|case\s+no|arising\s+(out\s+)?of|dated)/i,
+      /\b(against|case\s+no|arising\s+(out\s+)?of|dated)/i,
     ],
     why: "An assignment of unspecified claims is unenforceable for indefiniteness and cannot be recorded against a judgment. The debtor, the court, and the amount all need to appear.",
     fix: "Identify the claim by obligor, subject matter, case or judgment number, and amount, and state whether the assignment is partial or entire.",
@@ -321,14 +325,14 @@ const PROTECTIVE_ORDER = pack("protective-order-stipulated", C, [
     // Also accepts the HYPHENATED spelling of the compound this rule's own
     // name hyphenates — the ordinary spelling when it is used as an
     // adjective (`v5/title-vacuity.test.ts`).
-    ver: "1.1.0",
+    ver: "1.2.0",
     name: "Filing under seal and public-access recital",
     cite: practice(
       "sealing",
       "the common-law and First Amendment right of access to judicial records",
     ),
     pat: [
-      /(under\s+seal|sealing)/i,
+      /\b(under\s+seal|sealing)/i,
       /(local\s+rule|motion\s+to\s+seal|public[-\s]+(access|right)|the\s+court\s+(will|shall|must)\s+determine)/i,
     ],
     why: "A stipulated order cannot itself authorize sealing; courts require a separate showing that overcomes the presumption of public access. Orders that assume automatic sealing get rejected.",
@@ -390,6 +394,7 @@ const ARB_DEMAND = pack("arbitration-demand", C, [
   },
   {
     id: "SET-124",
+    ver: "1.1.0",
     name: "Nature of the dispute and claims asserted",
     cite: standardForm(
       "AAA Commercial Arbitration Rules",
@@ -398,7 +403,7 @@ const ARB_DEMAND = pack("arbitration-demand", C, [
     ),
     pat: [
       /(nature\s+of\s+the\s+dispute|statement\s+of\s+(the\s+)?claim)/i,
-      /(breach|claim\s+for|alleges|counts?)/i,
+      /\b(breach|claim\s+for|alleges|counts?)/i,
     ],
     why: "The demand frames the scope of the arbitrator's authority. Claims omitted from it can require amendment and, after the panel is appointed, the arbitrator's consent.",
     fix: "State the facts and each legal claim asserted with enough specificity to define the scope of the proceeding.",
@@ -515,11 +520,12 @@ const EXPERT = pack("expert-witness-retention", C, [
   },
   {
     id: "SET-132",
+    ver: "1.1.0",
     name: "Document retention and return of case materials",
     cite: practice("expert-retention-docs", "document retention obligations of retained experts"),
     pat: [
       /(retain|preserve|document\s+retention)/i,
-      /(return|destroy|at\s+the\s+conclusion|litigation\s+hold)/i,
+      /\b(return|destroy|at\s+the\s+conclusion|litigation\s+hold)/i,
     ],
     why: "The expert's file is discoverable to the extent it contains facts or data considered. Uncontrolled retention creates surprise exhibits; premature destruction creates spoliation.",
     fix: "State what the expert must retain, what it must not create, and the return or destruction obligation at the conclusion of the engagement, subject to any litigation hold.",
@@ -577,6 +583,7 @@ const STIP_DISMISSAL = pack("stipulation-of-dismissal", C, [
   },
   {
     id: "SET-137",
+    ver: "1.1.0",
     name: "Retention of jurisdiction to enforce settlement",
     cite: practice(
       "kokkonen",
@@ -584,7 +591,7 @@ const STIP_DISMISSAL = pack("stipulation-of-dismissal", C, [
     ),
     pat: [
       /(retain(s|ed)?\s+jurisdiction|the\s+court\s+(shall|will|must)\s+retain)/i,
-      /(enforce|settlement\s+agreement|for\s+the\s+purpose\s+of)/i,
+      /\b(enforce|settlement\s+agreement|for\s+the\s+purpose\s+of)/i,
     ],
     why: "Under Kokkonen, dismissal without retained jurisdiction leaves the court powerless to enforce the settlement; the remedy becomes a new contract suit, often in another forum.",
     fix: "Ask the court to retain jurisdiction to enforce the settlement for a stated period, or incorporate the settlement terms into the dismissal order.",

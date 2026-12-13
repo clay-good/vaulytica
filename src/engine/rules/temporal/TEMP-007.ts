@@ -7,7 +7,12 @@ import { isLegendLine } from "../../../extract/legends.js";
 const EXPECTED = [
   ["confidentiality", /confidential/i],
   ["indemnity", /indemnif/i],
-  ["payment", /payment|fees?\s+accrued/i],
+  // A payment obligation, at a word start — "copayments" in a provider's
+  // member-billing clause is not one — but a grant's "REPAYMENT" clause and a
+  // royalty audit's "pay … the underpayment" are, and a survival list that
+  // carries them carries a payment obligation. Not the bare verb: "no amount
+  // advanced is REPAYABLE except out of Proceeds" disclaims one.
+  ["payment", /\b(?:(?:re|under|over)?payments?|fees?\s+accrued)/i],
   ["governing law", /governing\s+law|governed\s+by\s+the\s+laws?\b/i],
 ] as const;
 
@@ -81,7 +86,7 @@ export function survivalListGaps(
 /** TEMP-007 — Survival list completeness (info). */
 export const rule: Rule = {
   id: "TEMP-007",
-  version: "1.7.0",
+  version: "1.8.0",
   name: "Survival list completeness",
   category: "temporal",
   default_severity: "info",

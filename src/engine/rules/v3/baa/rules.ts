@@ -35,6 +35,7 @@ export const BAA_RULES: Rule[] = [
   // ────────────────────────────────────────────────────────────────
   presence({
     id: "BAA-001",
+    version: "1.1.0",
     name: "Permitted uses and disclosures of PHI",
     description:
       "BAA must establish the permitted and required uses and disclosures of PHI by the business associate.",
@@ -47,7 +48,7 @@ export const BAA_RULES: Rule[] = [
     recommendation:
       "Add a section titled 'Permitted Uses and Disclosures' stating the business purposes for which the BA may use or disclose PHI.",
     present_patterns: [
-      /(permitted|authori[sz]ed)\s+(uses|disclosures)\b/i,
+      /\b(permitted|authori[sz]ed)\s+(uses|disclosures)\b/i,
       /uses\s+and\s+disclosures\s+of\s+(PHI|protected health information)/i,
     ],
   }),
@@ -408,6 +409,7 @@ export const BAA_RULES: Rule[] = [
 
   presence({
     id: "BAA-017",
+    version: "1.1.0",
     name: "Security incident reporting",
     description: "BAA must require BA to report security incidents to the covered entity.",
     citation: "45 C.F.R. § 164.314(a)(2)(i)(C)",
@@ -417,7 +419,7 @@ export const BAA_RULES: Rule[] = [
       "Section 164.314(a)(2)(i)(C) requires BAs to report security incidents — including unsuccessful attempts — of which they become aware.",
     recommendation:
       "Add: 'Business Associate shall report to Covered Entity any security incident of which it becomes aware.'",
-    present_patterns: [/security\s+incident/i],
+    present_patterns: [/\b(?:cyber)?security\s+incident/i],
   }),
 
   presence({
@@ -759,6 +761,7 @@ export const BAA_RULES: Rule[] = [
 
   presence({
     id: "BAA-032",
+    version: "1.1.0",
     name: "Encryption or NIST safeguards referenced",
     description:
       "BAA should reference encryption / NIST-style safeguards for ePHI at rest and in transit.",
@@ -770,7 +773,7 @@ export const BAA_RULES: Rule[] = [
       "Encryption is an addressable specification under § 164.312, but is the 'safe harbor' for breach notification under HITECH. Strong BAAs reference encryption or NIST 800-53/800-66 explicitly.",
     recommendation:
       "Add an encryption clause referencing NIST 800-111 (data at rest) and NIST 800-52 (data in transit) or equivalent.",
-    present_patterns: [/(encrypt(ion)?|NIST\s*800|FIPS\s*140)/i],
+    present_patterns: [/\b(encrypt(ion)?|NIST\s*800|FIPS\s*140)/i],
     default_severity: "warning",
   }),
 
@@ -842,7 +845,7 @@ export const BAA_RULES: Rule[] = [
   // ────────────────────────────────────────────────────────────────
   presence({
     id: "BAA-036",
-    version: "1.1.0",
+    version: "1.2.0",
     name: "Signed by authorized representative",
     description:
       "BAA should be signed by an authorized representative of each party (satisfactory assurances).",
@@ -854,7 +857,7 @@ export const BAA_RULES: Rule[] = [
     recommendation:
       "Add signature blocks for both parties with name, title, and date of authorized representatives.",
     present_patterns: [
-      /By\s*[:|]\s*[_\-\s]+|signature\s+block|authori[sz]ed\s+(signatory|representative)|sign(ed)?\s+by/i,
+      /\b(?:By\s*[:|]\s*[_\-\s]+|signature\s+block|authori[sz]ed\s+(signatory|representative)|sign(ed)?\s+by)/i,
     ],
   }),
 

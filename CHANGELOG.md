@@ -110,6 +110,29 @@ All notable changes to this project will be documented in this file. Format adap
   folds move no finding.
 
 ### Fixed
+- **No pattern starts a match inside a word.** Running every letter-led
+  pattern under `src/engine/rules` against the corpus found 459 that
+  could, across 406 rules. Among them: "ucc" inside "successor" (a UCC
+  Article 9 disposition check that any assignment clause satisfied), "sar"
+  inside "necessary", "cip" inside "principal", "ctr" inside "electronic",
+  "esi" inside "designate", "phi" inside "Philadelphia", "mit" inside
+  "limited", "rsu" inside "pursue", "dpo" inside "endpoint", "tila" inside
+  "ventilation", "lease" inside "release", and "at.will" inside "that will".
+  Each now starts at a word boundary, and each rule's version is bumped.
+  Compounds that are the word itself are named: "homeowners association",
+  "cybersecurity incident", "irrevocable licence", "Noteholder",
+  "homeowner"/"landowner" on a lien notice. TEMP-007 (1.8.0) counts a
+  "repayment" or "underpayment" clause as a payment obligation, but no
+  longer counts "copayments" in a hold-harmless clause. Both payer-provider
+  specimens are now told their survival list omits the plan's obligation to
+  pay claims, which it does. `stem-inside-word.test.ts` runs every such
+  pattern against the corpus. Two
+  rules, COMM-246 and EST-405, fired only where they did not apply (their
+  applicability test read "ilit" inside "facilitate"), so each gains a
+  liveness fixture it does apply to; DPA-034 now reads an SCC "Clause 14 —
+  Local Laws Assessment", which the passing SCC fixture had satisfied only
+  through "TRA" inside "intra-EEA".
+
 - **The same guard, over alternations of bare words.** 115 presence
   patterns across 110 rules were lists of bare words that an unrelated word
   could satisfy: "cover" inside "discovery" and "recover", "cure" inside

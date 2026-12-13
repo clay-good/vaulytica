@@ -84,6 +84,7 @@ const FORM_D_RULES: Rule[] = [
   }),
   presence({
     id: "REG-003",
+    version: "1.1.0",
     name: "Accredited-investor reps + verification (if 506(c))",
     description:
       "Form D narrative must address accredited-investor reps; under 506(c), must describe verification method.",
@@ -95,7 +96,7 @@ const FORM_D_RULES: Rule[] = [
       "506(c) Rule 506(c) requires issuer to take 'reasonable steps to verify' accredited status; 506(b) accepts reasonable belief based on questionnaire.",
     recommendation:
       "Add 'Accredited Investor' covering reps and (for 506(c)) verification methods (income / net-worth / third-party letter).",
-    present_patterns: [/(accredited\s+investor)/i, /(verif(y|ication|ied)|reasonable\s+steps)/i],
+    present_patterns: [/(accredited\s+investor)/i, /\b(verif(y|ication|ied)|reasonable\s+steps)/i],
   }),
   presence({
     id: "REG-004",
@@ -191,6 +192,7 @@ const FORM_ADV_RULES: Rule[] = [
   }),
   presence({
     id: "REG-009",
+    version: "1.1.0",
     name: "Advisory business + services description",
     description: "Brochure must describe advisory business + types of services (Item 4).",
     citation: formAdv("4", "Advisory business"),
@@ -202,11 +204,12 @@ const FORM_ADV_RULES: Rule[] = [
     recommendation: "Add 'Item 4 — Advisory Business' describing services, AUM, and tailoring.",
     present_patterns: [
       /(advisory\s+business|investment\s+advisory\s+services|item\s+4)/i,
-      /(aum|assets\s+under\s+management)/i,
+      /\b(aum|assets\s+under\s+management)/i,
     ],
   }),
   presence({
     id: "REG-010",
+    version: "1.1.0",
     name: "Fees and compensation",
     description: "Brochure must describe fees and compensation (Item 5).",
     citation: formAdv("5", "Fees and compensation"),
@@ -217,7 +220,7 @@ const FORM_ADV_RULES: Rule[] = [
       "Form ADV Part 2A Item 5 requires description of fees, billing method, refund policy, and other compensation.",
     recommendation:
       "Add 'Item 5 — Fees and Compensation' describing fee schedule, billing, refunds, and other compensation.",
-    present_patterns: [/(fees|compensation|fee\s+schedule)/i, /(billing|refund|item\s+5)/i],
+    present_patterns: [/(fees|compensation|fee\s+schedule)/i, /\b(billing|refund|item\s+5)/i],
   }),
   presence({
     id: "REG-011",
@@ -238,6 +241,7 @@ const FORM_ADV_RULES: Rule[] = [
   }),
   presence({
     id: "REG-012",
+    version: "1.1.0",
     name: "Disciplinary information (Item 9)",
     description: "Brochure must disclose disciplinary events (or state none).",
     citation: formAdv("9", "Disciplinary information"),
@@ -250,7 +254,7 @@ const FORM_ADV_RULES: Rule[] = [
       "Add 'Item 9 — Disciplinary Information' disclosing any material disciplinary events (or stating none).",
     present_patterns: [
       /(disciplinary\s+(information|events?)|item\s+9)/i,
-      /(legal\s+(events?|proceedings?)|sanctions?)/i,
+      /\b(legal\s+(events?|proceedings?)|sanctions?)/i,
     ],
   }),
   presence({
@@ -563,6 +567,7 @@ const RISK_FACTORS_RULES: Rule[] = [
 const PPM_RULES: Rule[] = [
   presence({
     id: "REG-025",
+    version: "1.1.0",
     name: "Issuer + offering overview",
     description:
       "PPM must include issuer description + offering overview (security type, amount, use of proceeds).",
@@ -580,7 +585,7 @@ const PPM_RULES: Rule[] = [
       "Add 'Overview' covering issuer description, security type (equity / debt / SAFE), offering amount, and use of proceeds.",
     present_patterns: [
       /(overview|summary)/i,
-      /(security|securities|equity|debt|saf)/i,
+      /\b(security|securities|equity|debt|saf)/i,
       /(use\s+of\s+proceeds|offering\s+amount)/i,
     ],
   }),
@@ -619,7 +624,7 @@ const PPM_RULES: Rule[] = [
   }),
   presence({
     id: "REG-028",
-    version: "1.1.0",
+    version: "1.2.0",
     name: "Subscription procedure + minimum / maximum",
     description: "PPM must describe subscription procedure and any minimum / maximum.",
     citation: regPractice(
@@ -635,7 +640,7 @@ const PPM_RULES: Rule[] = [
     recommendation:
       "Add 'Subscription Procedure' with questionnaire / subscription agreement / payment process / closing.",
     present_patterns: [
-      /(subscription|subscribe|investor\s+questionnaire)/i,
+      /\b(subscription|subscribe|investor\s+questionnaire)/i,
       /\b(minimum|maximum|escrow|closing)/i,
     ],
   }),
@@ -664,7 +669,7 @@ const PPM_RULES: Rule[] = [
   }),
   presence({
     id: "REG-030",
-    version: "1.1.0",
+    version: "1.2.0",
     name: "Conflicts of interest disclosure",
     description: "PPM must disclose material conflicts of interest.",
     citation: regPractice(
@@ -681,7 +686,7 @@ const PPM_RULES: Rule[] = [
       "Add 'Conflicts of Interest' disclosing related-party transactions, sponsor / GP fees, and material conflicts.",
     present_patterns: [
       /(conflicts?\s+of\s+interest|related.?party)/i,
-      /(disclos|related|sponsor|general\s+partner)/i,
+      /\b(disclos|related|sponsor|general\s+partner)/i,
     ],
     denied_if: expressDenial(String.raw`conflicts?\s+of\s+interest|related.?party\s+transactions?`),
     denied_title: "Conflicts-of-interest disclosure expressly denied",
@@ -690,7 +695,7 @@ const PPM_RULES: Rule[] = [
   }),
   presence({
     id: "REG-031",
-    version: "1.1.0",
+    version: "1.2.0",
     name: "Tax considerations",
     description: "PPM should include material tax considerations.",
     citation: regPractice(
@@ -706,7 +711,7 @@ const PPM_RULES: Rule[] = [
     recommendation: "Add 'Tax Considerations' covering material federal income tax issues.",
     present_patterns: [
       /(tax\s+considerations?|tax\s+matters?)/i,
-      /(circular\s+230|federal\s+income\s+tax|ubti|k.?1)/i,
+      /\b(circular\s+230|federal\s+income\s+tax|ubti|k.?1)/i,
     ],
     default_severity: "warning",
   }),
@@ -827,7 +832,7 @@ const REG_A_RULES: Rule[] = [
   }),
   presence({
     id: "REG-038",
-    version: "1.1.0",
+    version: "1.2.0",
     name: "Audited financials (Tier 2) — narrative reference",
     description:
       "Tier 2 circular must reference audited financials (2 years of audited statements required).",
@@ -841,7 +846,7 @@ const REG_A_RULES: Rule[] = [
     recommendation:
       "Add 'Financial Statements' cross-reference to the audited financials (Tier 2) or the financial statements, labeled unaudited if not audited (Tier 1).",
     present_patterns: [
-      /(audited\s+financial(s|\s+statements?))/i,
+      /\b(audited\s+financial(s|\s+statements?))/i,
       /(2\s*\)?\s*years?|two\s+years?|fiscal\s+year)/i,
     ],
     default_severity: "warning",

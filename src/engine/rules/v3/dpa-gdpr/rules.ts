@@ -625,6 +625,7 @@ export const DPA_GDPR_RULES: Rule[] = [
   // ────────────────────────────────────────────────────────────────
   presence({
     id: "DPA-019",
+    version: "1.1.0",
     name: "Pseudonymisation / encryption referenced",
     description:
       "Art. 32(1)(a) lists pseudonymisation and encryption as appropriate measures where relevant.",
@@ -634,7 +635,7 @@ export const DPA_GDPR_RULES: Rule[] = [
     explanation:
       "Art. 32(1)(a) lists pseudonymisation and encryption among the technical and organisational measures appropriate to the risk.",
     recommendation: "Reference pseudonymisation or encryption in the security clause / Annex II.",
-    present_patterns: [/(pseudonymi[sz]ation|encrypt(?:ion|ed))/i],
+    present_patterns: [/\b(pseudonymi[sz]ation|encrypt(?:ion|ed))/i],
     default_severity: "warning",
   }),
   presence({
@@ -855,7 +856,7 @@ export const DPA_GDPR_RULES: Rule[] = [
   // ────────────────────────────────────────────────────────────────
   presence({
     id: "DPA-028",
-    version: "1.1.0",
+    version: "1.2.0",
     name: "Article 30 records of processing assistance",
     description:
       "Processor should assist controller with Art. 30 records of processing activities (RoPA).",
@@ -867,7 +868,7 @@ export const DPA_GDPR_RULES: Rule[] = [
       "Art. 30 requires records of processing activities; processors typically assist controllers by providing relevant information.",
     recommendation:
       "Add a clause obligating the processor to provide information needed for the controller's Art. 30 RoPA.",
-    present_patterns: [/(records\s+of\s+processing|(?:article|art\.)\s*30|RoPA)/i],
+    present_patterns: [/\b(records\s+of\s+processing|(?:article|art\.)\s*30|RoPA)/i],
     default_severity: "warning",
   }),
 
@@ -975,6 +976,7 @@ export const DPA_GDPR_RULES: Rule[] = [
   }),
   presence({
     id: "DPA-034",
+    version: "1.1.0",
     name: "Transfer Impact Assessment (TIA) referenced",
     description:
       "Following Schrems II, parties should reference a TIA where Chapter V transfers occur.",
@@ -986,7 +988,10 @@ export const DPA_GDPR_RULES: Rule[] = [
     recommendation:
       "Reference a TIA / Transfer Risk Assessment and the parties' obligations under Clause 14 SCCs.",
     present_patterns: [
-      /(transfer\s+impact\s+assessment|TIA\b|transfer\s+risk\s+assessment|TRA\b|local\s+laws\s+and\s+practices)/i,
+      // Clause 14's own subject, named as a heading does: "Clause 14 — Local
+      // Laws Assessment". The SCC fixture that states it passed only because
+      // "TRA" matched inside "inTRA-EEA".
+      /\b(transfer\s+impact\s+assessment|TIA\b|transfer\s+risk\s+assessment|TRA\b|local\s+laws?\s+(?:and\s+practices|assessment))/i,
     ],
     default_severity: "warning",
   }),
@@ -1084,6 +1089,7 @@ export const DPA_GDPR_RULES: Rule[] = [
   }),
   presence({
     id: "DPA-038",
+    version: "1.1.0",
     name: "Personal data scope defined or annexed",
     description: "DPA should define personal data scope in an Annex (Annex I for SCCs).",
     citation: "GDPR Art. 28(3) intro / SCC Annex I",
@@ -1092,7 +1098,7 @@ export const DPA_GDPR_RULES: Rule[] = [
     explanation:
       "Modern DPAs and SCCs require an Annex describing the parties, transfer scope, and processing operations.",
     recommendation: "Add an 'Annex I — Description of Transfer' or equivalent appendix.",
-    present_patterns: [/(annexure|annex|appendix|exhibit|schedule)\s+(I|1|A)/i],
+    present_patterns: [/\b(annexure|annex|appendix|exhibit|schedule)\s+(I|1|A)/i],
     default_severity: "warning",
   }),
   presence({
@@ -1162,6 +1168,7 @@ export const DPA_GDPR_RULES: Rule[] = [
   }),
   presence({
     id: "DPA-042",
+    version: "1.1.0",
     name: "Controller / Processor roles named",
     description:
       "DPA should clearly identify which party is the Controller and which is the Processor.",
@@ -1171,7 +1178,7 @@ export const DPA_GDPR_RULES: Rule[] = [
     explanation: "Both party roles must be named so the regulatory framework attaches correctly.",
     recommendation:
       "Use 'Controller' and 'Processor' (capitalised defined terms) consistently in the preamble and throughout.",
-    present_patterns: [/controller.*?processor|processor.*?controller/is],
+    present_patterns: [/\b(?:controller.*?processor|processor.*?controller)/is],
   }),
 
   // ────────────────────────────────────────────────────────────────
@@ -1248,6 +1255,7 @@ export const DPA_GDPR_RULES: Rule[] = [
   }),
   presence({
     id: "DPA-046",
+    version: "1.1.0",
     name: "Governing-law clause present",
     description: "DPA should specify governing law (typically EU Member State or UK).",
     citation: "GDPR Art. 28(3)",
@@ -1261,7 +1269,7 @@ export const DPA_GDPR_RULES: Rule[] = [
       // State", and an executed set selects it that way — "In Clause 17, the
       // Parties select the law of Ireland" — which the plural-only branch
       // could not read.
-      /(governing\s+law|governed\s+by\s+the\s+laws?|laws?\s+of\s+(?:the\s+)?(?:republic\s+of\s+)?[A-Za-z])/i,
+      /\b(governing\s+law|governed\s+by\s+the\s+laws?|laws?\s+of\s+(?:the\s+)?(?:republic\s+of\s+)?[A-Za-z])/i,
       // "Irish law governs this DPA" — the adjectival form, and the fourth
       // ruleset found carrying its own narrower copy of a clause the
       // jurisdictions extractor has read since v1 (CHOICE-001, NDA-D-017,

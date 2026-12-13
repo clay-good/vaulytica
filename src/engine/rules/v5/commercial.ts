@@ -211,31 +211,37 @@ const EQUIPMENT_LEASE = pack("equipment-lease", C, [
   },
   {
     id: "COMM-113",
+    ver: "1.1.0",
     name: "Rent, term, and end-of-term options",
     cite: ucc("2A-103", "Definitions — lease"),
     pat: [
-      /(rent|lease\s+payments?)/i,
-      /(end\s+of\s+(the\s+)?term|purchase\s+option|renewal\s+option|fair\s+market\s+value)/i,
+      /\b(rent|lease\s+payments?)/i,
+      /\b(end\s+of\s+(the\s+)?term|purchase\s+option|renewal\s+option|fair\s+market\s+value)/i,
     ],
     why: "The end-of-term structure — $1 buyout, FMV purchase, renewal, or return — decides whether the transaction is a true lease or a disguised security interest under § 1-203, which changes the tax, accounting, and priority analysis entirely.",
     fix: "State rent, term, and the end-of-term options (return / renew / purchase at FMV or a stated price), and confirm the intended characterization.",
   },
   {
     id: "COMM-114",
+    ver: "1.1.0",
     name: "Maintenance, insurance, and casualty risk",
     cite: ucc("2A-219", "Risk of loss"),
     pat: [
       /(maintain|maintenance|service\s+the\s+equipment)/i,
-      /(insur(e|ance)|casualty|loss\s+or\s+damage)/i,
+      /\b(insur(e|ance)|casualty|loss\s+or\s+damage)/i,
     ],
     why: "§ 2A-219(1) leaves risk of loss with the lessor except in a finance lease, where it passes to the lessee. Insurance limits, loss-payee status, and stipulated-loss values need to be stated or the lessor is unsecured after a total loss.",
     fix: "Require the lessee to maintain the equipment, carry property and liability insurance naming the lessor as loss payee and additional insured, and pay the stipulated loss value on a casualty.",
   },
   {
     id: "COMM-115",
+    ver: "1.1.0",
     name: "Warranty pass-through or disclaimer",
     cite: ucc("2A-209", "Lessee under finance lease as beneficiary of supply contract"),
-    pat: [/(supply\s+contract|manufacturer['’]?s?\s+warrant)/i, /(disclaim|as\s+is|no\s+warrant)/i],
+    pat: [
+      /(supply\s+contract|manufacturer['’]?s?\s+warrant)/i,
+      /\b(disclaim|as\s+is|no\s+warrant)/i,
+    ],
     why: "In a finance lease the lessor gives no warranties, and § 2A-209 extends the supplier's warranties to the lessee. If the lease disclaims without passing the supply-contract warranties through, the lessee has paid for equipment it cannot make a warranty claim on.",
     fix: "Disclaim lessor warranties in conspicuous form and expressly assign or pass through the supplier's warranties under § 2A-209.",
   },
@@ -252,11 +258,12 @@ const EQUIPMENT_LEASE = pack("equipment-lease", C, [
   },
   {
     id: "COMM-117",
+    ver: "1.1.0",
     name: "Return condition and location",
     cite: practice("equipment-return", "return-condition standards in equipment leasing"),
     pat: [
       /(return\s+(the\s+)?equipment|surrender\s+the\s+equipment)/i,
-      /(condition|ordinary\s+wear\s+and\s+tear|de-?install)/i,
+      /\b(condition|ordinary\s+wear\s+and\s+tear|de-?install)/i,
     ],
     why: "Return conditions are the most-litigated term in equipment leasing: without a stated standard, location, and packing/freight allocation, the lessor bills restoration costs the lessee never priced.",
     fix: "State the return location, the required condition (with an ordinary wear-and-tear carve-out), de-installation and freight responsibility, and any certification requirement.",
@@ -298,10 +305,11 @@ const FREIGHT = pack("freight-transportation-agreement", C, [
   },
   {
     id: "COMM-120",
+    ver: "1.1.0",
     name: "Insurance and certificates",
     cite: cfr("49", "387", "Minimum levels of financial responsibility for motor carriers"),
     pat: [
-      /(insur(e|ance)|certificate\s+of\s+insurance)/i,
+      /\b(insur(e|ance)|certificate\s+of\s+insurance)/i,
       /(auto\s+liability|cargo\s+(insurance|coverage)|general\s+liability)/i,
     ],
     why: "49 C.F.R. Part 387 sets minimum public-liability limits for for-hire motor carriers, but cargo coverage is a contract matter. A shipper that does not require and verify coverage is unsecured against an uninsured carrier.",
@@ -396,9 +404,10 @@ const WAREHOUSING = pack("warehousing-3pl-agreement", C, [
   },
   {
     id: "COMM-128",
+    ver: "1.1.0",
     name: "Insurance and risk of loss",
     cite: practice("3pl-insurance", "insurance allocation in warehousing agreements"),
-    pat: [/insur(e|ance)/i, /(risk\s+of\s+loss|warehouse\s+legal\s+liability|all\s+risk)/i],
+    pat: [/\binsur(e|ance)/i, /(risk\s+of\s+loss|warehouse\s+legal\s+liability|all\s+risk)/i],
     why: "A warehouse's legal-liability policy covers only what it is legally liable for — which the liability limitation has just reduced. The bailor usually must carry its own all-risk stock coverage or absorb the gap.",
     fix: "Require warehouse legal liability coverage at stated limits, state who carries all-risk coverage on the stored goods, and add waivers of subrogation.",
   },
@@ -612,11 +621,12 @@ const FDD = pack("franchise-disclosure-document", C, [
   },
   {
     id: "COMM-144",
+    ver: "1.1.0",
     name: "Item 21 — audited financial statements",
     cite: cfr("16", "436.5(u)", "FTC Franchise Rule — Item 21, financial statements"),
     pat: [
       /item\s+21/i,
-      /(audited\s+financial\s+statements|balance\s+sheet|statements?\s+of\s+operations)/i,
+      /\b(audited\s+financial\s+statements|balance\s+sheet|statements?\s+of\s+operations)/i,
     ],
     why: "Three years of audited financials are required (with phase-in relief for start-up franchisors). Unaudited statements outside the phase-in are a disqualifying defect in every registration state.",
     fix: "Attach audited financial statements for the last three fiscal years, or the phase-in schedule with the required unaudited opening balance sheet.",
@@ -643,7 +653,7 @@ const FDD = pack("franchise-disclosure-document", C, [
 const JOINT_VENTURE = pack("joint-venture-agreement", C, [
   {
     id: "COMM-146",
-    ver: "1.3.0",
+    ver: "1.4.0",
     name: "Scope and exclusivity of the venture",
     cite: practice("jv-scope", "scope and exclusivity definition in joint ventures"),
     pat: [
@@ -655,7 +665,7 @@ const JOINT_VENTURE = pack("joint-venture-agreement", C, [
       // "Neither", not on the verb, and `shall not compete` missed it.
       // The restriction is as often "may not pursue" as "shall not compete",
       // and the boundary as often "outside the Venture" as "outside the scope".
-      /(exclusiv|(?:shall|must|may|will)\s+not\s+(?:compete|engage|pursue|carry\s+on|conduct)|neither\s+\w+(?:\s+\w+){0,3}\s+(?:shall|may|will)\s+(?:compete|engage|pursue|develop|manufacture|sell)|outside\s+the\s+(?:scope|venture|jv))/i,
+      /\b(exclusiv|(?:shall|must|may|will)\s+not\s+(?:compete|engage|pursue|carry\s+on|conduct)|neither\s+\w+(?:\s+\w+){0,3}\s+(?:shall|may|will)\s+(?:compete|engage|pursue|develop|manufacture|sell)|outside\s+the\s+(?:scope|venture|jv))/i,
     ],
     // The name and the rationale both assert a CONJUNCTION, and `pat` defaults
     // to an OR, so either half alone scored the document clean. See the
@@ -683,11 +693,11 @@ const JOINT_VENTURE = pack("joint-venture-agreement", C, [
   },
   {
     id: "COMM-148",
-    ver: "1.1.0",
+    ver: "1.2.0",
     name: "Governance, reserved matters, and deadlock",
     cite: practice("jv-deadlock", "deadlock resolution in 50/50 joint ventures"),
     pat: [
-      /(board|management\s+committee|steering\s+committee)/i,
+      /\b(board|management\s+committee|steering\s+committee)/i,
       /(reserved\s+matters|supermajority|deadlock|unanimous\s+(consent|approval))/i,
     ],
     // The name and the rationale both assert a CONJUNCTION, and `pat` defaults
@@ -699,12 +709,12 @@ const JOINT_VENTURE = pack("joint-venture-agreement", C, [
   },
   {
     id: "COMM-149",
-    ver: "1.1.0",
+    ver: "1.2.0",
     name: "Profit and loss allocation",
     cite: practice("jv-allocation", "profit and loss allocation in joint ventures"),
     pat: [
       /(profits?\s+and\s+losses|allocation\s+of\s+(profits|income))/i,
-      /(distribut|tax\s+distribution)/i,
+      /\b(distribut|tax\s+distribution)/i,
     ],
     // The name and the rationale both assert a CONJUNCTION, and `pat` defaults
     // to an OR, so either half alone scored the document clean. See the
@@ -768,11 +778,12 @@ const JOINT_VENTURE = pack("joint-venture-agreement", C, [
 const TEAMING = pack("teaming-agreement", C, [
   {
     id: "COMM-152",
+    ver: "1.1.0",
     name: "Identified program or solicitation",
     cite: cfr("48", "9.601", "FAR — contractor team arrangements"),
     pat: [
       /(solicitation\s+(no|number)|rfp\s+(no|number)|the\s+programme?)/i,
-      /(agency|contracting\s+activity|opportunity)/i,
+      /\b(agency|contracting\s+activity|opportunity)/i,
     ],
     why: "FAR 9.6 recognizes team arrangements but says nothing about enforceability. A teaming agreement that does not identify the specific procurement is an agreement to agree about nothing in particular.",
     fix: "Identify the agency, solicitation number, program name, and anticipated award vehicle the team is pursuing.",
@@ -808,7 +819,7 @@ const TEAMING = pack("teaming-agreement", C, [
   },
   {
     id: "COMM-155",
-    ver: "1.1.0",
+    ver: "1.2.0",
     name: "Enforceability recital and duty to negotiate",
     cite: practice(
       "teaming-enforceability",
@@ -816,7 +827,7 @@ const TEAMING = pack("teaming-agreement", C, [
     ),
     pat: [
       /(good\s+faith\s+(negotiat|efforts|endeavou?rs)|negotiate\s+in\s+good\s+faith)/i,
-      /(binding|not\s+binding|agreement\s+to\s+agree|unenforceable)/i,
+      /\b(binding|not\s+binding|agreement\s+to\s+agree|unenforceable)/i,
     ],
     why: "Courts in Virginia and elsewhere have held teaming agreements unenforceable as agreements to agree where material subcontract terms were left open. Saying which obligations are binding now is the only cure available at signature.",
     fix: "State which provisions are presently binding (exclusivity, confidentiality, proposal cost allocation) and either attach the subcontract form or set the terms to be negotiated.",
@@ -950,10 +961,11 @@ const GSA = pack("gsa-schedule-contract", C, [
   },
   {
     id: "COMM-164",
+    ver: "1.1.0",
     name: "Industrial Funding Fee and sales reporting",
     cite: cfr("48", "552.238-80", "GSAR — industrial funding fee and sales reporting"),
     pat: [
-      /(industrial\s+funding\s+fee|iff)/i,
+      /\b(industrial\s+funding\s+fee|iff)/i,
       /(sales\s+report|72a|transactional\s+data\s+report)/i,
     ],
     why: "The IFF is remitted quarterly on reported Schedule sales; under-reporting is both a contract breach and a potential FCA claim. Whether the contract is on 72A or TDR changes the reporting entirely.",
@@ -998,6 +1010,7 @@ const GSA = pack("gsa-schedule-contract", C, [
 const INSERTION_ORDER = pack("advertising-insertion-order", C, [
   {
     id: "COMM-168",
+    ver: "1.1.0",
     name: "Flight dates, inventory, and impressions",
     cite: standardForm(
       "IAB Standard Terms and Conditions v3.0",
@@ -1006,13 +1019,14 @@ const INSERTION_ORDER = pack("advertising-insertion-order", C, [
     ),
     pat: [
       /(flight\s+dates?|campaign\s+dates?|start\s+date)/i,
-      /(impressions?|inventory|placements?|units)/i,
+      /\b(impressions?|inventory|placements?|units)/i,
     ],
     why: "The IO is the contract; the terms are the boilerplate. Without flight dates and a deliverable quantity there is nothing to measure under-delivery against.",
     fix: "State the flight dates, ad units, placements, targeting, and the guaranteed impression or delivery quantity.",
   },
   {
     id: "COMM-169",
+    ver: "1.1.0",
     name: "Pricing, discrepancy resolution, and third-party measurement",
     cite: standardForm(
       "IAB Standard Terms and Conditions v3.0",
@@ -1020,7 +1034,7 @@ const INSERTION_ORDER = pack("advertising-insertion-order", C, [
       "https://www.iab.com/guidelines/standard-terms-conditions-internet-advertising-media-buys-one-year-less/",
     ),
     pat: [
-      /(cpm|cpc|net\s+cost|rate)/i,
+      /\b(cpm|cpc|net\s+cost|rate)/i,
       /(discrepanc|third[- ]party\s+(ad\s+server|measurement)|counting\s+method)/i,
     ],
     why: "Ad server counts differ by a few percent as a matter of course. IAB § III sets a discrepancy tolerance and names the system of record; without it, every invoice is negotiable.",
@@ -1071,6 +1085,7 @@ const INSERTION_ORDER = pack("advertising-insertion-order", C, [
 const SPONSORSHIP = pack("sponsorship-agreement", C, [
   {
     id: "COMM-173",
+    ver: "1.1.0",
     name: "Rights granted and category exclusivity",
     cite: practice(
       "sponsorship-rights",
@@ -1078,7 +1093,7 @@ const SPONSORSHIP = pack("sponsorship-agreement", C, [
     ),
     pat: [
       /(rights\s+granted|sponsor(ship)?\s+(rights|benefits)|official\s+(sponsor|partner))/i,
-      /(exclusiv|category|competing\s+(brand|sponsor))/i,
+      /\b(exclusiv|category|competing\s+(brand|sponsor))/i,
     ],
     why: "Category exclusivity is what the sponsor is paying for. Its boundary — the product category, not the company — must be drawn precisely or a competitor arrives through an adjacent category.",
     fix: "Enumerate the rights granted (signage, naming, hospitality, digital, IP use) and define the exclusive category by product, not by named competitor.",
@@ -1086,35 +1101,36 @@ const SPONSORSHIP = pack("sponsorship-agreement", C, [
   },
   {
     id: "COMM-174",
+    ver: "1.1.0",
     name: "Sponsorship fee and payment schedule",
     cite: practice("sponsorship-fee", "fee and payment structuring in sponsorship agreements"),
     pat: [
       /(sponsorship\s+fee|rights\s+fee|the\s+fee)/i,
-      /(payment\s+schedule|instal?lments?|value-?in-?kind)/i,
+      /\b(payment\s+schedule|instal?lments?|value-?in-?kind)/i,
     ],
     why: "Sponsorship fees are usually paid before the season or event delivers, so the payment schedule and any value-in-kind component decide who is exposed if the property under-delivers.",
     fix: "State the cash fee, the payment schedule tied to delivery milestones, and the agreed valuation of any value-in-kind component.",
   },
   {
     id: "COMM-175",
-    ver: "1.1.0",
+    ver: "1.2.0",
     name: "Trademark license and approval rights",
     cite: usc("15", "1055", "Lanham Act — use by related companies and quality control"),
     pat: [
       // Either ORDER: the section is headed "USE OF MARKS" as often as
       // "Trademark License".
-      /(trademark|logo|marks?)\s+(licen[cs]e|licence|use)|use\s+of\s+(?:the\s+)?(?:event\s+)?(?:marks?|logo|trademarks?)/i,
+      /\b(?:(trademark|logo|marks?)\s+(licen[cs]e|licence|use)|use\s+of\s+(?:the\s+)?(?:event\s+)?(?:marks?|logo|trademarks?))/i,
       // The approval right is stated as an obligation to approve, not as the
       // noun phrase: "Each party shall APPROVE the other's USE of its marks in
       // advance."
-      /(approv(e|al)\s+(of\s+)?(all\s+)?(uses|materials|creative)|prior\s+written\s+approval|approv\w+[^.;]{0,40}?\b(?:use|marks?|materials|creative|artwork)\b)/i,
+      /\b(approv(e|al)\s+(of\s+)?(all\s+)?(uses|materials|creative)|prior\s+written\s+approval|approv\w+[^.;]{0,40}?\b(?:use|marks?|materials|creative|artwork)\b)/i,
     ],
     why: "Both parties license marks to each other. A trademark licensor that does not control quality risks abandonment through naked licensing under the Lanham Act.",
     fix: "Grant reciprocal, limited trademark licenses with brand guidelines, an approval process with a deemed-approval deadline, and quality-control rights.",
   },
   {
     id: "COMM-176",
-    ver: "1.1.0",
+    ver: "1.2.0",
     name: "Event cancellation and force majeure remedy",
     cite: practice(
       "sponsorship-cancellation",
@@ -1122,7 +1138,7 @@ const SPONSORSHIP = pack("sponsorship-agreement", C, [
     ),
     pat: [
       /(force\s+majeure|cancel(l)?ation\s+of\s+the\s+event|postpone|(?:event|cause|circumstance)s?\s+beyond\s+(?:its|their|the\s+party['’]s|a\s+party['’]s|its\s+reasonable|their\s+reasonable)\s*(?:reasonable\s+)?control)/i,
-      /(refund|pro\s?rata|credit\s+against\s+future)/i,
+      /\b(refund|pro\s?rata|credit\s+against\s+future)/i,
     ],
     why: "The 2020 season cancellations proved that sponsorship force majeure clauses usually excused the property's performance without refunding the sponsor. The remedy — refund, proration, or make-good year — has to be stated.",
     fix: "State the remedy for cancellation, postponement, and reduced-capacity events: pro rata refund, credit, or extension, with a mechanism for partial delivery.",
@@ -1161,10 +1177,11 @@ const INFLUENCER = pack("influencer-agreement", C, [
   },
   {
     id: "COMM-179",
+    ver: "1.1.0",
     name: "Substantiation of claims made",
     cite: cfr("16", "255.1", "FTC Endorsement Guides — general considerations"),
     pat: [
-      /(substantiat|claims?\s+about\s+the\s+products?|approved\s+claims)/i,
+      /\b(substantiat|claims?\s+about\s+the\s+products?|approved\s+claims)/i,
       /(may\s+not\s+(make|state)|(?:shall|will|must)\s+only\s+(make|use)|talking\s+points)/i,
     ],
     why: "An endorsement may not convey a claim the advertiser could not itself substantiate, and the endorser must be a bona fide user where the ad says so. Free-form creator copy is where unsubstantiated claims enter.",
@@ -1199,6 +1216,7 @@ const INFLUENCER = pack("influencer-agreement", C, [
   },
   {
     id: "COMM-182",
+    ver: "1.1.0",
     name: "Takedown right and content correction",
     cite: cfr(
       "16",
@@ -1207,17 +1225,18 @@ const INFLUENCER = pack("influencer-agreement", C, [
     ),
     pat: [
       /(remove|take\s?down|delete\s+the\s+(content|post))/i,
-      /(correct|edit|amend\s+the\s+(post|disclosure))/i,
+      /\b(correct|edit|amend\s+the\s+(post|disclosure))/i,
     ],
     why: "The brand's monitoring duty is meaningless without the contractual power to require correction or removal of a non-compliant post — and to do so quickly.",
     fix: "Reserve the right to require correction or removal within a stated number of hours, and make repeated non-compliance a termination event with fee forfeiture.",
   },
   {
     id: "COMM-183",
+    ver: "1.1.0",
     name: "FTC compliance training and monitoring",
     cite: cfr("16", "255.5", "FTC Endorsement Guides — monitoring of endorsers"),
     pat: [
-      /(train(ing)?|guidelines\s+provided|compliance\s+programme?)/i,
+      /\b(train(ing)?|guidelines\s+provided|compliance\s+programme?)/i,
       /(monitor|periodic\s+review|audit\s+of\s+(posts|content))/i,
     ],
     why: "FTC consent orders in this area consistently require the advertiser to have a monitoring program. Contractual language creating one is the evidence that the program existed.",
@@ -1260,7 +1279,7 @@ const MEDIA_RELEASE = pack("media-release", C, [
   },
   {
     id: "COMM-186",
-    ver: "1.1.0",
+    ver: "1.2.0",
     name: "Minor's parent or guardian signature",
     cite: practice("minor-release", "parental consent for likeness releases by minors"),
     pat: [
@@ -1269,7 +1288,7 @@ const MEDIA_RELEASE = pack("media-release", C, [
     ],
     why: "A minor's release is voidable; only a parent or guardian signature — and in some states court approval — binds. Productions using minors without the signature block have no release at all.",
     fix: "Add a parent/guardian signature block with an affirmation of authority, and note where court approval is required for the engagement.",
-    when: [/(minor|child|under\s+the\s+age\s+of\s+18|parent\s+or\s+guardian)/i],
+    when: [/\b(minor|child|under\s+the\s+age\s+of\s+18|parent\s+or\s+guardian)/i],
   },
   {
     id: "COMM-187",

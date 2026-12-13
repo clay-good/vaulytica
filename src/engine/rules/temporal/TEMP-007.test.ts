@@ -108,3 +108,27 @@ describe("the survival list resolves the § symbol like the word 'Section' (v1.7
     ).toBeNull();
   });
 });
+
+describe("TEMP-007 — what counts as a surviving payment obligation", () => {
+  const doc = (...paras: string[]) =>
+    TEMP_007.check(
+      buildContext([
+        "Agreement",
+        "4. Compensation. Plan shall make payment of each clean claim within thirty days.",
+        ...paras,
+      ]),
+    );
+  it("does not count 'copayments' in a hold-harmless clause", () => {
+    const f = doc(
+      "Provider shall not bill a Member except for copayments. This Section survives termination of this Agreement.",
+    );
+    expect(f?.description).toMatch(/payment/);
+  });
+  it("counts a surviving underpayment obligation", () => {
+    expect(
+      doc(
+        "Licensee shall pay any underpayment with interest. This Section survives termination of this Agreement.",
+      ),
+    ).toBeNull();
+  });
+});

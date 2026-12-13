@@ -59,7 +59,7 @@ const NET_LEASE_RULES: Rule[] = [
     // compound modifier (the rule's own missing_description writes it that way).
     // A NNN lease that allocated hyphenated "real-estate taxes" to the tenant
     // was told it allocated nothing, at `critical`.
-    version: "1.4.0",
+    version: "1.5.0",
     name: "Triple-net (NNN) cost allocation stated",
     description:
       "Net lease must specify which expenses (real estate taxes, insurance, CAM / operating expenses) pass through to tenant.",
@@ -99,7 +99,7 @@ const NET_LEASE_RULES: Rule[] = [
       // Conjoined with the other two, that made the rule unsatisfiable by the
       // very document it exists for, at `critical`. The cost CATEGORIES are
       // the allocation, whoever bills them.
-      /(cam|common\s+area\s+maintenance|operating\s+expenses|insurance\s+premiums?|utilities|all\s+costs\s+and\s+expenses|maintenance[,\s]+(?:and\s+)?repairs?)/i,
+      /\b(cam|common\s+area\s+maintenance|operating\s+expenses|insurance\s+premiums?|utilities|all\s+costs\s+and\s+expenses|maintenance[,\s]+(?:and\s+)?repairs?)/i,
     ],
     require_all_present: true,
   }),
@@ -233,6 +233,7 @@ const NET_LEASE_RULES: Rule[] = [
   }),
   presence({
     id: "RE-006",
+    version: "1.1.0",
     name: "Casualty and condemnation",
     description: "Net lease must address damage / destruction and condemnation.",
     citation: rePractice(
@@ -247,7 +248,7 @@ const NET_LEASE_RULES: Rule[] = [
       "Allocation of rebuild obligation and termination rights on partial / total casualty is essential to a NNN lease.",
     recommendation: "Add 'Damage and Destruction' and 'Condemnation' sections.",
     present_patterns: [
-      /(casualty|damage\s+and\s+destruction|fire\s+and\s+other\s+casualty)/i,
+      /\b(casualty|damage\s+and\s+destruction|fire\s+and\s+other\s+casualty)/i,
       /condemnation/i,
       /eminent\s+domain/i,
     ],
@@ -520,6 +521,7 @@ const GROUND_LEASE_RULES: Rule[] = [
   }),
   presence({
     id: "RE-019",
+    version: "1.1.0",
     name: "Tenant's right to construct / improvements",
     description: "Ground lease should specify tenant's right to construct improvements.",
     citation: rePractice(
@@ -534,7 +536,10 @@ const GROUND_LEASE_RULES: Rule[] = [
       "Ground leases turn on tenant's right to develop. Standard pattern: tenant may construct subject to plan approval.",
     recommendation:
       "Add 'Improvements' specifying construction rights, plan-approval mechanic, and contractor / insurance requirements.",
-    present_patterns: [/tenant.{0,40}(construct|improvements?|build)/is, /right\s+to\s+construct/i],
+    present_patterns: [
+      /\btenant.{0,40}(construct|improvements?|build)/is,
+      /right\s+to\s+construct/i,
+    ],
   }),
   presence({
     id: "RE-020",
@@ -824,7 +829,7 @@ const EASEMENT_RULES: Rule[] = [
 const CCR_RULES: Rule[] = [
   presence({
     id: "RE-032",
-    version: "1.1.0",
+    version: "1.2.0",
     name: "Declaration of CC&Rs identification",
     description:
       "CC&Rs should identify themselves as the recorded declaration of covenants, conditions, and restrictions.",
@@ -843,12 +848,13 @@ const CCR_RULES: Rule[] = [
       // IDENTIFICATION, and a declaration is identified by its recording
       // data.
       /(covenants,?\s+conditions(,?\s+and)?\s+restrictions|\bcc.?rs?\b|declaration\s+of\s+covenants)/i,
-      /(recorded|recording|book\s+\d|page\s+\d|instrument\s+(no|number)|document\s+(no|number)|official\s+records|register\s+of\s+deeds)/i,
+      /\b(recorded|recording|book\s+\d|page\s+\d|instrument\s+(no|number)|document\s+(no|number)|official\s+records|register\s+of\s+deeds)/i,
     ],
     require_all_present: true,
   }),
   presence({
     id: "RE-033",
+    version: "1.1.0",
     name: "HOA / association formation",
     description: "CC&Rs typically create an owners association and assign powers.",
     citation: hoaStatutes(),
@@ -859,10 +865,15 @@ const CCR_RULES: Rule[] = [
       "State HOA statutes presume an association; CC&Rs should formalize its formation and powers.",
     recommendation:
       "Add 'Association' creating the homeowners / owners association and identifying its powers.",
-    present_patterns: [/homeowners.?\s+association/i, /owners?\s+association/i, /\bhoa\b/i],
+    present_patterns: [
+      /homeowners.?\s+association/i,
+      /\b(?:home)?owners?\s+association/i,
+      /\bhoa\b/i,
+    ],
   }),
   presence({
     id: "RE-034",
+    version: "1.1.0",
     name: "Assessment and lien rights",
     description: "CC&Rs must address assessments and lien rights against delinquent owners.",
     citation: hoaStatutes(),
@@ -872,10 +883,11 @@ const CCR_RULES: Rule[] = [
     explanation: "Assessments fund the association; without lien rights they are uncollectable.",
     recommendation:
       "Add 'Assessments and Liens' specifying assessment authority, special assessments, and the lien procedure under state HOA law.",
-    present_patterns: [/assessment/i, /lien.{0,40}(delinquent|unpaid|owners?)/is],
+    present_patterns: [/assessment/i, /\blien.{0,40}(delinquent|unpaid|owners?)/is],
   }),
   presence({
     id: "RE-035",
+    version: "1.1.0",
     name: "Use restrictions / architectural standards",
     description: "CC&Rs must specify use restrictions and any architectural-control standards.",
     citation: hoaStatutes(),
@@ -888,7 +900,7 @@ const CCR_RULES: Rule[] = [
       "Add 'Use Restrictions' and 'Architectural Control' covering permitted uses, prohibited uses, and the approval process for changes.",
     present_patterns: [
       /use\s+restrictions?/i,
-      /(architectural\s+control|review)/i,
+      /\b(architectural\s+control|review)/i,
       /(prohibited|permitted)\s+uses?/i,
     ],
   }),
@@ -992,7 +1004,7 @@ const CCR_RULES: Rule[] = [
   }),
   presence({
     id: "RE-039",
-    version: "1.3.0",
+    version: "1.4.0",
     name: "Dispute resolution / enforcement",
     description: "CC&Rs should specify dispute resolution / enforcement procedure.",
     citation: hoaStatutes(),
@@ -1005,7 +1017,7 @@ const CCR_RULES: Rule[] = [
       "Add 'Dispute Resolution' including mandatory ADR / mediation before litigation.",
     present_patterns: [
       /dispute\s+resolution/i,
-      /(alternative\s+dispute\s+resolution|adr)/i,
+      /\b(alternative\s+dispute\s+resolution|adr)/i,
       /\bmediation/i,
       // The rule covers ENFORCEMENT too (per its title): a CC&R's "Enforcement"
       // section — "the Association or any owner may enforce these covenants by
@@ -1059,6 +1071,7 @@ const ESTOPPEL_RULES: Rule[] = [
   }),
   presence({
     id: "RE-042",
+    version: "1.1.0",
     name: "No default representation",
     description:
       "Estoppel must include a representation that no default exists (or list defaults).",
@@ -1072,7 +1085,7 @@ const ESTOPPEL_RULES: Rule[] = [
     missing_description: "No 'no default' representation was found.",
     explanation: "The most common diligence question — both sides need it stated.",
     recommendation: "Add 'No Default' affirmatively stating no defaults exist (or listing them).",
-    present_patterns: [/no\s+default/i, /(landlord|tenant)\s+is\s+not\s+in\s+default/i],
+    present_patterns: [/no\s+default/i, /\b(landlord|tenant)\s+is\s+not\s+in\s+default/i],
   }),
   presence({
     id: "RE-043",

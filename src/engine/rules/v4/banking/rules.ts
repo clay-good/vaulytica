@@ -147,7 +147,7 @@ const PROMISSORY_NOTE_RULES: Rule[] = [
   }),
   presence({
     id: "BNK-004",
-    version: "1.2.0",
+    version: "1.3.0",
     name: "Time of payment — demand or definite time",
     description:
       "Promissory note must be payable on demand or at a definite time (UCC § 3-104(a)(2)).",
@@ -161,7 +161,7 @@ const PROMISSORY_NOTE_RULES: Rule[] = [
       "Add 'Maturity / Time of Payment' specifying a definite maturity date OR demand language.",
     present_patterns: [
       /(maturity\s+date|due\s+date|date\s+of\s+maturity)/i,
-      /(on\s+demand|payable\s+on\s+demand|definite\s+time)/i,
+      /\b(on\s+demand|payable\s+on\s+demand|definite\s+time)/i,
       // A definite time is as often stated "this Note MATURES on …", bare
       // "maturity", or "DUE AND PAYABLE on <date>" — none reached by the
       // "maturity date" / "due date" compounds above.
@@ -348,6 +348,7 @@ const LOAN_AGREEMENT_RULES: Rule[] = [
   }),
   presence({
     id: "BNK-010",
+    version: "1.1.0",
     name: "Negative covenants",
     description:
       "Loan agreement must include negative covenants (debt incurrence, liens, restricted payments, asset sales).",
@@ -365,7 +366,7 @@ const LOAN_AGREEMENT_RULES: Rule[] = [
       "Add 'Negative Covenants' restricting indebtedness, liens, restricted payments, asset sales, mergers, and affiliate transactions.",
     present_patterns: [
       /negative\s+covenants?/i,
-      /(indebtedness|liens?|restricted\s+payments?|asset\s+sales?)/i,
+      /\b(indebtedness|liens?|restricted\s+payments?|asset\s+sales?)/i,
     ],
   }),
   presence({
@@ -429,7 +430,7 @@ const LOAN_AGREEMENT_RULES: Rule[] = [
   }),
   presence({
     id: "BNK-013",
-    version: "1.2.0",
+    version: "1.3.0",
     name: "Reg Z disclosures (consumer loans only)",
     description:
       "Consumer-purpose loans must include TILA / Reg Z disclosures (APR, finance charge, amount financed, total of payments).",
@@ -454,7 +455,7 @@ const LOAN_AGREEMENT_RULES: Rule[] = [
     present_patterns: [
       /(annual\s+percentage\s+rate|apr)/i,
       /(finance\s+charge|amount\s+financed|total\s+of\s+payments)/i,
-      /(regulation\s+z|tila|truth\s+in\s+lending)/i,
+      /\b(regulation\s+z|tila|truth\s+in\s+lending)/i,
     ],
     default_severity: "warning",
     denied_if: expressDenial(String.raw`regulation\s+z|truth\s+in\s+lending|tila\s+disclosures?`),
@@ -471,6 +472,7 @@ const LOAN_AGREEMENT_RULES: Rule[] = [
 const SECURITY_AGREEMENT_RULES: Rule[] = [
   presence({
     id: "BNK-014",
+    version: "1.1.0",
     name: "Debtor / secured party identification",
     description: "Security agreement must identify debtor and secured party with full legal names.",
     citation: ucc("9-203", "Attachment"),
@@ -481,7 +483,7 @@ const SECURITY_AGREEMENT_RULES: Rule[] = [
       "UCC § 9-203 requires debtor authentication; § 9-502 requires the financing statement to identify both parties.",
     recommendation:
       "Add 'Debtor' and 'Secured Party' lines stating each party's full legal name and organizational form.",
-    present_patterns: [/(debtor|borrower)/i, /(secured\s+party|lender|holder)/i],
+    present_patterns: [/(debtor|borrower)/i, /\b(secured\s+party|lender|(?:note)?holder)/i],
   }),
   presence({
     id: "BNK-015",
@@ -552,6 +554,7 @@ const SECURITY_AGREEMENT_RULES: Rule[] = [
   }),
   presence({
     id: "BNK-017",
+    version: "1.1.0",
     name: "After-acquired property + proceeds clause",
     description:
       "Security agreement should cover after-acquired property and proceeds (§ 9-204, § 9-315).",
@@ -563,7 +566,7 @@ const SECURITY_AGREEMENT_RULES: Rule[] = [
       "Under UCC § 9-204, after-acquired property requires express language for most collateral categories (consumer-goods exception); § 9-315 attaches proceeds automatically but conventions confirm.",
     recommendation:
       "Add 'After-Acquired Property and Proceeds' covering all after-acquired collateral of the listed types and identifiable proceeds.",
-    present_patterns: [/after.acquired/i, /proceeds/i],
+    present_patterns: [/\bafter.acquired/i, /proceeds/i],
     default_severity: "warning",
   }),
   presence({
@@ -596,7 +599,7 @@ const SECURITY_AGREEMENT_RULES: Rule[] = [
     // OTHER lien" — the standard phrase, where "other" distinguishes the lien
     // being granted — and "liens and encumbrances" were missed. An optional
     // intervening "other"/"such" and an "encumbrance" synonym now read them.
-    version: "1.0.2",
+    version: "1.1.0",
     name: "Debtor representations as to ownership / no liens",
     description: "Debtor must represent it owns the collateral free of competing liens.",
     citation: ucc("9-203(b)(2)", "Debtor rights"),
@@ -614,7 +617,7 @@ const SECURITY_AGREEMENT_RULES: Rule[] = [
       // ("Debtor represents that it owns the Collateral free of liens") as
       // under a "Representations and Warranties" heading.
       /(representations?\s+(and|&)\s+warranties|reps?\s+and\s+warranties|represents?\s+(and\s+warrants?\s+)?(that|to)\b)/i,
-      /(own(s|ership)|title)/i,
+      /\b(own(s|ership)|title)/i,
       // "free AND CLEAR of all liens" is the standard phrase; `free of` alone
       // missed it, which only became visible once the pillars were conjoined.
       /(no\s+(competing\s+)?(?:lien|encumbrance)s?|free\s+(?:and\s+clear\s+)?of\s+(?:any\s+and\s+all\s+|any\s+|all\s+)?(?:other\s+|such\s+)?(?:lien|encumbrance)s?)/i,
@@ -623,7 +626,7 @@ const SECURITY_AGREEMENT_RULES: Rule[] = [
   }),
   presence({
     id: "BNK-020",
-    version: "1.1.0",
+    version: "1.2.0",
     name: "Remedies on default — UCC Part 6",
     description:
       "Security agreement must specify remedies on default (UCC Part 6 — sale, repossession, deficiency).",
@@ -638,7 +641,7 @@ const SECURITY_AGREEMENT_RULES: Rule[] = [
     present_patterns: [
       /(remed(y|ies)|default)/i,
       /(repossess|disposition|foreclosure|deficiency)/i,
-      /(commercially\s+reasonable|ucc|(?:article|art\.)\s+9)/i,
+      /\b(commercially\s+reasonable|ucc|(?:article|art\.)\s+9)/i,
     ],
   }),
 ];
@@ -650,7 +653,7 @@ const SECURITY_AGREEMENT_RULES: Rule[] = [
 const GUARANTY_RULES: Rule[] = [
   presence({
     id: "BNK-021",
-    version: "1.1.0",
+    version: "1.2.0",
     name: "Guarantor / obligee identification + underlying obligation",
     description:
       "Guaranty must identify guarantor, obligee (lender), and the underlying obligation.",
@@ -666,7 +669,7 @@ const GUARANTY_RULES: Rule[] = [
     present_patterns: [
       /(guarantor|surety)/i,
       /\b(obligee|lender|(?:note)?holder|beneficiary)/i,
-      /(underlying\s+obligation|note|loan\s+agreement)/i,
+      /\b(underlying\s+obligation|note|loan\s+agreement)/i,
     ],
   }),
   presence({
@@ -911,6 +914,7 @@ const INTERCREDITOR_RULES: Rule[] = [
   }),
   presence({
     id: "BNK-031",
+    version: "1.1.0",
     name: "Buy-out / option to purchase senior debt",
     description: "Junior should have an option to purchase senior debt at par on enforcement.",
     citation: bnkPractice(
@@ -926,7 +930,7 @@ const INTERCREDITOR_RULES: Rule[] = [
     recommendation:
       "Add 'Junior Purchase Right' permitting junior to purchase senior debt at par + accrued upon senior acceleration or 363-sale election.",
     present_patterns: [
-      /(option\s+to\s+purchase|purchase\s+option|right\s+to\s+purchase)/i,
+      /\b(option\s+to\s+purchase|purchase\s+option|right\s+to\s+purchase)/i,
       /(senior\s+debt|senior\s+facility|par\s+plus\s+accrued)/i,
     ],
     default_severity: "warning",
@@ -963,6 +967,7 @@ const INTERCREDITOR_RULES: Rule[] = [
 const SUBORDINATION_RULES: Rule[] = [
   presence({
     id: "BNK-033",
+    version: "1.1.0",
     name: "Subordinated debt identified",
     description: "Subordination agreement must identify the subordinated debt with specificity.",
     citation: ucc("9-339", "Subordination by agreement"),
@@ -973,7 +978,10 @@ const SUBORDINATION_RULES: Rule[] = [
       "UCC § 9-339 honors subordination by agreement; the agreement must identify the debt being subordinated by note / facility reference.",
     recommendation:
       "Add 'Subordinated Debt' identifying the note / loan agreement, principal, and date.",
-    present_patterns: [/(subordinated\s+debt|junior\s+debt)/i, /(note|loan\s+agreement|facility)/i],
+    present_patterns: [
+      /(subordinated\s+debt|junior\s+debt)/i,
+      /\b(note|loan\s+agreement|facility)/i,
+    ],
   }),
   presence({
     id: "BNK-034",
@@ -1113,6 +1121,7 @@ const DEED_OF_TRUST_RULES: Rule[] = [
   }),
   presence({
     id: "BNK-040",
+    version: "1.1.0",
     name: "Legal description of real property",
     description:
       "Mortgage / deed of trust must contain a Statute-of-Frauds-grade legal description.",
@@ -1129,12 +1138,13 @@ const DEED_OF_TRUST_RULES: Rule[] = [
     recommendation:
       "Add 'Legal Description' or Exhibit A with metes-and-bounds, lot-and-block, or recorded-plat reference (including book / page or instrument number).",
     present_patterns: [
-      /(legal\s+description|(?:exhibit|schedule|annexure|annex|appendix)\s+a)/i,
+      /\b(legal\s+description|(?:exhibit|schedule|annexure|annex|appendix)\s+a)/i,
       /(metes\s+and\s+bounds|lot\s+\d|block\s+\d|book\s+\d.+page\s+\d|instrument\s+no)/i,
     ],
   }),
   presence({
     id: "BNK-041",
+    version: "1.1.0",
     name: "Granting / habendum clause",
     description:
       "Mortgage / deed of trust must contain a granting clause conveying the property to trustee / mortgagee.",
@@ -1151,12 +1161,13 @@ const DEED_OF_TRUST_RULES: Rule[] = [
     recommendation:
       "Add 'Grant / Conveyance' conveying the described real property to trustee in trust (deed of trust) or to mortgagee (mortgage), with the customary 'to have and to hold' (habendum) language.",
     present_patterns: [
-      /(grant(s|ed)?|convey(s|ed)?|mortgages?\s+and\s+warrants?)/i,
+      /\b(grant(s|ed)?|convey(s|ed)?|mortgages?\s+and\s+warrants?)/i,
       /(to\s+have\s+and\s+to\s+hold|habendum|in\s+trust)/i,
     ],
   }),
   presence({
     id: "BNK-042",
+    version: "1.1.0",
     name: "Power of sale / judicial foreclosure election",
     description:
       "Deed of trust must include a power of sale (non-judicial foreclosure) — mortgages typically rely on judicial foreclosure.",
@@ -1174,7 +1185,7 @@ const DEED_OF_TRUST_RULES: Rule[] = [
       "Add 'Power of Sale' (or judicial-foreclosure recital) with state-required notice / publication / sale procedure.",
     present_patterns: [
       /(power\s+of\s+sale|non.?judicial\s+foreclosure|trustee.?s\s+sale)/i,
-      /(notice|publication|sale\s+procedure)/i,
+      /\b(notice|publication|sale\s+procedure)/i,
     ],
   }),
   presence({
@@ -1289,6 +1300,7 @@ const UCC1_RULES: Rule[] = [
   }),
   presence({
     id: "BNK-048",
+    version: "1.1.0",
     name: "Filing office identification",
     description:
       "UCC-1 should identify the filing office (state SoS) — typically based on debtor's location (§ 9-307).",
@@ -1302,7 +1314,7 @@ const UCC1_RULES: Rule[] = [
       "Identify the filing office (e.g., 'Delaware Secretary of State, UCC Division').",
     present_patterns: [
       /(secretary\s+of\s+state|filing\s+office|ucc\s+division)/i,
-      /(delaware|california|new\s+york|texas|state\s+of)/i,
+      /\b(delaware|california|new\s+york|texas|state\s+of)/i,
     ],
     default_severity: "warning",
   }),
@@ -1336,6 +1348,7 @@ const UCC1_RULES: Rule[] = [
   }),
   presence({
     id: "BNK-050",
+    version: "1.1.0",
     name: "Authorization by debtor (§ 9-509)",
     description: "UCC-1 must be filed with debtor's authentication / authorization (§ 9-509(a)).",
     citation: ucc("9-509", "Authorization to file"),
@@ -1347,7 +1360,7 @@ const UCC1_RULES: Rule[] = [
     recommendation:
       "Reference the debtor's signed security agreement / authorization for the filing (e.g., 'authorized by Security Agreement of [date]').",
     present_patterns: [
-      /(authori[sz](e|ed|ation)|debtor.{0,20}(authori[sz]es?|authenticated))/i,
+      /\b(authori[sz](e|ed|ation)|debtor.{0,20}(authori[sz]es?|authenticated))/i,
       /(security\s+agreement|9.?509)/i,
     ],
   }),

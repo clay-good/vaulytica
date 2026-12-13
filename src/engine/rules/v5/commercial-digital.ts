@@ -123,10 +123,11 @@ const WEBSITE_TOU = pack("website-terms-of-use", C, [
   },
   {
     id: "COMM-206",
+    ver: "1.1.0",
     name: "Disclaimer and liability cap conspicuousness",
     cite: ucc("2-316", "Exclusion or modification of warranties"),
     pat: [
-      /(as\s+is|disclaim(s|er)?\s+(all|any)\s+warrant|without\s+warrant(y|ies)\s+of\s+any\s+kind)/i,
+      /\b(as\s+is|disclaim(s|er)?\s+(all|any)\s+warrant|without\s+warrant(y|ies)\s+of\s+any\s+kind)/i,
       /(limitation\s+of\s+liability|(?:shall|will|must)\s+not\s+be\s+liable|aggregate\s+liability)/i,
     ],
     why: "A warranty disclaimer must be conspicuous to be effective, and consequential-damage exclusions are unenforceable where unconscionable. Both usually appear on a consumer page in the same undifferentiated block of body text.",
@@ -265,11 +266,12 @@ const DATA_LICENSE = pack("data-license-agreement", C, [
   },
   {
     id: "COMM-217",
+    ver: "1.1.0",
     name: "Attribution and audit obligations",
     cite: practice("data-audit", "attribution and audit rights in data licenses"),
     pat: [
       /(attribut|credit\s+the\s+source|cite\s+the\s+data)/i,
-      /(audit|usage\s+report|records\s+of\s+use|inspect)/i,
+      /\b(audit|usage\s+report|records\s+of\s+use|inspect)/i,
     ],
     why: "Usage-based data licenses are unenforceable in practice without records and an audit right; attribution is often required by the licensor's own upstream sources.",
     fix: "State the required attribution and the licensee's obligation to keep usage records, with an audit right, notice period, and cost-shifting for material under-reporting.",
@@ -291,14 +293,14 @@ const DATA_LICENSE = pack("data-license-agreement", C, [
 const LOYALTY = pack("loyalty-program-terms", C, [
   {
     id: "COMM-219",
-    ver: "1.1.0",
+    ver: "1.2.0",
     name: "Points expiration and forfeiture",
     cite: stateLaw(
       "loyalty-points",
       "expiration and forfeiture limits applied to loyalty points and stored value",
       "https://www.law.cornell.edu/wex/gift_card",
     ),
-    pat: [/\b(expir|forfeit)/i, /(points|rewards|miles|programme?\s+currency)/i],
+    pat: [/\b(expir|forfeit)/i, /\b(points|rewards|miles|programme?\s+currency)/i],
     all: true,
     why: "Several state gift-card and unclaimed-property statutes reach loyalty currency where it was purchased rather than earned. Undisclosed expiration is also the classic UDAP theory.",
     fix: "Disclose the expiration rule and the inactivity period that triggers it, state whether purchased points expire, and describe the notice given before forfeiture.",
@@ -347,11 +349,12 @@ const LOYALTY = pack("loyalty-program-terms", C, [
   },
   {
     id: "COMM-223",
+    ver: "1.1.0",
     name: "Account closure and transfer on death",
     cite: practice("loyalty-account", "account closure and inheritance of loyalty balances"),
     pat: [
       /(close\s+(your\s+)?account|account\s+(closure|termination)|inactive\s+account)/i,
-      /(death|estate|transfer\s+(of\s+)?points|non-?transferable)/i,
+      /\b(death|estate|transfer\s+(of\s+)?points|non-?transferable)/i,
     ],
     why: "Whether a balance survives account closure or the member's death is a routine consumer question that most programs answer nowhere, and a growing subject of state legislation.",
     fix: "State the grounds for account closure, whether points survive it, and the program's position on transfer to an estate.",
@@ -393,10 +396,11 @@ const SWEEPSTAKES = pack("sweepstakes-official-rules", C, [
   },
   {
     id: "COMM-226",
+    ver: "1.1.0",
     name: "Eligibility, age, and geographic limits",
     cite: practice("sweeps-eligibility", "eligibility and geographic limits in US promotions"),
     pat: [
-      /(eligib|open\s+(only\s+)?to|must\s+be\s+at\s+least)/i,
+      /\b(eligib|open\s+(only\s+)?to|must\s+be\s+at\s+least)/i,
       /(legal\s+residents?|18\s*\)?\s*years|void\s+where\s+prohibited|excluding)/i,
     ],
     why: "Eligibility limits are how a sponsor stays out of registration and bonding states, out of jurisdictions that ban the promotion type, and out of COPPA territory.",
@@ -415,7 +419,7 @@ const SWEEPSTAKES = pack("sweepstakes-official-rules", C, [
   },
   {
     id: "COMM-228",
-    ver: "1.1.0",
+    ver: "1.2.0",
     name: "Prize description, ARV, and winner tax responsibility",
     cite: agency(
       "IRS",
@@ -423,7 +427,7 @@ const SWEEPSTAKES = pack("sweepstakes-official-rules", C, [
       "https://www.irs.gov/forms-pubs/about-form-1099-misc",
     ),
     pat: [
-      /(approximate\s+retail\s+value|arv|prize\s+value)/i,
+      /\b(approximate\s+retail\s+value|arv|prize\s+value)/i,
       /(tax(es)?\s+(are|is)\s+the\s+(sole\s+)?responsibility|1099|w-?9)/i,
     ],
     why: "For prizes paid after December 31, 2025, the Form 1099-MISC reporting threshold is $2,000 (One Big Beautiful Bill Act amending IRC § 6041(a)), indexed for inflation after 2026, and the winner owes the tax. Rules that do not disclose ARV and tax responsibility routinely produce refusals at affidavit stage.",
@@ -627,19 +631,21 @@ const OEM = pack("oem-agreement", C, [
   },
   {
     id: "COMM-240",
+    ver: "1.1.0",
     name: "IP indemnity and defense control",
     cite: practice("oem-indemnity", "IP indemnity in embedded-technology agreements"),
-    pat: [/indemnif/i, /(infring|intellectual\s+property\s+claim)/i],
+    pat: [/indemnif/i, /\b(infring|intellectual\s+property\s+claim)/i],
     why: "An infringement claim lands on the OEM's customer, not the supplier. The OEM needs an indemnity that reaches downstream and a defense-control allocation that does not leave it unable to settle.",
     fix: "Provide an IP indemnity covering the OEM and its end users, with defense control, a duty to procure rights or replace, and a stated cap treatment.",
   },
   {
     id: "COMM-241",
+    ver: "1.1.0",
     name: "Minimum commitments and pricing",
     cite: practice("oem-pricing", "minimum commitments in OEM agreements"),
     pat: [
       /(minimum\s+(purchase|commitment|volume)|committed\s+(volume|revenue))/i,
-      /(price|royalty|per\s+(unit|seat|copy))/i,
+      /\b(price|royalty|per\s+(unit|seat|copy))/i,
     ],
     why: "OEM pricing is volume-tiered and the tiers only work if the commitment is real. A commitment with no shortfall consequence is a forecast.",
     fix: "State the minimum commitment by period, the pricing tiers, and the consequence of a shortfall (true-up payment or tier reset).",
@@ -703,11 +709,11 @@ const VENUE = pack("venue-rental-agreement", C, [
     // Also accepts the HYPHENATED spelling of the compound this rule's own
     // name hyphenates — the ordinary spelling when it is used as an
     // adjective (`v5/title-vacuity.test.ts`).
-    ver: "1.2.0",
+    ver: "1.3.0",
     name: "Insurance and additional-insured status",
     cite: practice("venue-insurance", "insurance requirements in venue rental agreements"),
     pat: [
-      /insur(e|ance)/i,
+      /\binsur(e|ance)/i,
       new RegExp(
         String.raw`(additional[-\s]+insured|certificate\s+of\s+insurance|general\s+liability|(?:${CURRENCY_MARK}\d|${AMOUNT_IN_WORDS}))`,
         "i",
@@ -721,7 +727,7 @@ const VENUE = pack("venue-rental-agreement", C, [
     // Also accepts the HYPHENATED spelling of the compound this rule's own
     // name hyphenates — the ordinary spelling when it is used as an
     // adjective (`v5/title-vacuity.test.ts`).
-    ver: "1.1.0",
+    ver: "1.2.0",
     name: "Alcohol service and dram-shop allocation",
     cite: stateLaw(
       "dram-shop",
@@ -734,15 +740,16 @@ const VENUE = pack("venue-rental-agreement", C, [
     ],
     why: "Dram-shop statutes impose liability on the server, and social-host statutes can reach the host. Which party holds the license and the liquor-liability coverage decides who is exposed.",
     fix: "State who holds the liquor license, that only licensed servers may serve, and require liquor-liability coverage from the serving party.",
-    when: [/(alcohol|liquor|bar\s+service|wine|beer|open\s+bar)/i],
+    when: [/\b(alcohol|liquor|bar\s+service|wine|beer|open\s+bar)/i],
   },
   {
     id: "COMM-247",
+    ver: "1.1.0",
     name: "Damage deposit and restoration",
     cite: practice("venue-damage", "damage deposits and restoration obligations in venue rentals"),
     pat: [
       /(deposit|security\s+deposit)/i,
-      /(damage|restore|return\s+the\s+(space|premises)|clean(ing|up))/i,
+      /\b(damage|restore|return\s+the\s+(space|premises)|clean(ing|up))/i,
     ],
     why: "Restoration disputes after an event are routine. A stated deposit, a documented pre-event condition, and a return deadline convert them into a short accounting.",
     fix: "State the deposit amount, the condition standard on return, the pre- and post-event walkthrough, and the deadline for returning the unused deposit with an itemized statement.",

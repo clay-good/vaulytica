@@ -110,7 +110,7 @@
       "fired": true,
       "ran": true,
       "rule_id": "DARK-004",
-      "rule_version": "1.3.0"
+      "rule_version": "1.4.0"
     },
     {
       "elapsed_ms": 0,
@@ -541,7 +541,7 @@
       "fired": false,
       "ran": true,
       "rule_id": "RISK-006",
-      "rule_version": "1.7.0"
+      "rule_version": "1.8.0"
     },
     {
       "elapsed_ms": 0,
@@ -618,7 +618,7 @@
       "fired": false,
       "ran": true,
       "rule_id": "RISK-017",
-      "rule_version": "1.1.1"
+      "rule_version": "1.2.0"
     },
     {
       "elapsed_ms": 0,
@@ -801,7 +801,7 @@
       "fired": false,
       "ran": true,
       "rule_id": "TEMP-007",
-      "rule_version": "1.7.0"
+      "rule_version": "1.8.0"
     },
     {
       "elapsed_ms": 0,
@@ -836,7 +836,7 @@
       "fired": false,
       "ran": true,
       "rule_id": "TEMP-012",
-      "rule_version": "1.5.0"
+      "rule_version": "1.6.0"
     },
     {
       "elapsed_ms": 0,
@@ -1005,7 +1005,7 @@
       "id": "DARK-004-s5-1208",
       "recommendation": "Confirm the pairing is enforceable for this consumer population, that the individual mechanism is genuinely usable (venue, cost-sharing, small-claims carve-out), and that a public-injunctive claim survives where state law preserves one.",
       "rule_id": "DARK-004",
-      "rule_version": "1.3.0",
+      "rule_version": "1.4.0",
       "severity": "warning",
       "source_citations": [
         {
@@ -1196,7 +1196,7 @@
   "playbook_id": "employment-at-will-us",
   "playbook_match_confidence": 1,
   "playbook_match_reasoning": "Selected employment-at-will-us (score 1). Title matched: \"employment agreement\". Distinguishing phrases: \"at-will\", \"salary\".",
-  "result_hash": "990e2619d774e8c23235378241aeccac32d3043f6d4cecd1e535017f95c5c721",
+  "result_hash": "c7a660a570ea7f9bd22281aafb6ba3d52edb7471853f75620ff2ebf74a6ac0de",
   "source_file": {
     "name": "bad-employment-trap.docx",
     "sha256": "c0ef11cc8a800daead332bf1bc265f96d72af1c51953958734b1bf18c4058b2a",

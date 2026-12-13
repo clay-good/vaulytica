@@ -23,6 +23,7 @@ const C = "banking";
 const REVOLVER = pack("revolving-credit-agreement", C, [
   {
     id: "BNK-101",
+    ver: "1.1.0",
     name: "Commitment, availability, and borrowing base",
     cite: standardForm(
       "LSTA",
@@ -31,7 +32,7 @@ const REVOLVER = pack("revolving-credit-agreement", C, [
     ),
     pat: [
       /(revolving\s+commitment|aggregate\s+commitments?|availability)/i,
-      /(borrowing\s+base|eligible\s+(accounts|inventory)|advance\s+rate|reserve)/i,
+      /\b(borrowing\s+base|eligible\s+(accounts|inventory)|advance\s+rate|reserve)/i,
     ],
     why: "In an asset-based facility the borrowing base, not the commitment, is what the borrower can actually draw. Eligibility criteria and discretionary reserves are where availability disappears without notice.",
     fix: "State the commitment, the borrowing base formula with eligibility criteria and advance rates, the reporting cadence, and any limits on the agent's discretion to impose reserves.",
@@ -56,11 +57,12 @@ const REVOLVER = pack("revolving-credit-agreement", C, [
   },
   {
     id: "BNK-103",
+    ver: "1.1.0",
     name: "Financial covenants and testing dates",
     cite: practice("financial-covenants", "financial covenant structure in credit agreements"),
     pat: [
       /(financial\s+covenant|leverage\s+ratio|fixed\s+charge\s+coverage|interest\s+coverage|minimum\s+(ebitda|liquidity))/i,
-      /(tested|as\s+of\s+the\s+last\s+day\s+of|quarterly|compliance\s+certificate)/i,
+      /\b(tested|as\s+of\s+the\s+last\s+day\s+of|quarterly|compliance\s+certificate)/i,
     ],
     why: "Covenant levels and the EBITDA definition (particularly the add-backs) are the whole credit negotiation. Springing covenants tied to availability change when the test even applies.",
     fix: "State each covenant, its level and step-downs, the testing dates, any springing trigger, and the EBITDA definition with its permitted add-backs and caps.",
@@ -97,17 +99,19 @@ const REVOLVER = pack("revolving-credit-agreement", C, [
   },
   {
     id: "BNK-106",
+    ver: "1.1.0",
     name: "Collateral and guarantor package",
     cite: ucc("9-203", "Attachment and enforceability of security interest"),
     pat: [
       /(collateral|security\s+interest|guarant)/i,
-      /(perfect|ucc-?1|pledge|subsidiar|control\s+agreement|mortgage)/i,
+      /\b(perfect|ucc-?1|pledge|subsidiar|control\s+agreement|mortgage)/i,
     ],
     why: "The collateral and guarantor package is what the lender relies on in default, and the perfection steps are conditions to closing. Excluded assets and non-guarantor subsidiaries are the negotiated leakage.",
     fix: "Identify the collateral, the excluded assets, the guarantors and the thresholds for adding new ones, and the perfection deliverables (UCC-1s, control agreements, mortgages, IP filings).",
   },
   {
     id: "BNK-107",
+    ver: "1.1.0",
     name: "Agent authority, assignment, and participation",
     cite: standardForm(
       "LSTA",
@@ -116,7 +120,7 @@ const REVOLVER = pack("revolving-credit-agreement", C, [
     ),
     pat: [
       /(administrative\s+agent|the\s+agent)/i,
-      /(assign|participation|required\s+lenders|consent\s+of\s+the\s+borrower|eligible\s+assignee)/i,
+      /\b(assign|participation|required\s+lenders|consent\s+of\s+the\s+borrower|eligible\s+assignee)/i,
     ],
     why: "Who ends up holding the loan matters to a borrower in distress. Consent rights over assignments, disqualified-lender lists, and the required-lender thresholds for amendments are all negotiated.",
     fix: "State the agent's authority and exculpation, the assignment consent rights and disqualified institution list, and the voting thresholds for amendments and sacred rights.",
@@ -140,6 +144,7 @@ const REVOLVER = pack("revolving-credit-agreement", C, [
 const SBA = pack("sba-loan-agreement", C, [
   {
     id: "BNK-109",
+    ver: "1.1.0",
     name: "SBA authorization incorporated",
     cite: agency(
       "US Small Business Administration",
@@ -148,7 +153,7 @@ const SBA = pack("sba-loan-agreement", C, [
     ),
     pat: [
       /(sba\s+authori[sz]ation|loan\s+authori[sz]ation|small\s+business\s+administration)/i,
-      /(incorporated|attached|conditions\s+of\s+the\s+authori[sz]ation|sba\s+form)/i,
+      /\b(incorporated|attached|conditions\s+of\s+the\s+authori[sz]ation|sba\s+form)/i,
     ],
     why: "The SBA Authorization sets the conditions on which the guaranty rests. A lender that closes outside the Authorization risks repair or denial of the guaranty, and the borrower inherits the fallout.",
     fix: "Incorporate the SBA Authorization by reference, attach it, and state that its conditions control over inconsistent loan-document terms.",
@@ -192,6 +197,7 @@ const SBA = pack("sba-loan-agreement", C, [
   },
   {
     id: "BNK-112",
+    ver: "1.1.0",
     name: "Collateral and hazard insurance",
     cite: agency(
       "US Small Business Administration",
@@ -199,7 +205,7 @@ const SBA = pack("sba-loan-agreement", C, [
       "https://www.sba.gov/document/sop-50-10-lender-development-company-loan-programs",
     ),
     pat: [
-      /(collateral|security\s+interest|lien)/i,
+      /\b(collateral|security\s+interest|lien)/i,
       /(hazard\s+insurance|flood\s+insurance|loss\s+payee|insurable\s+value)/i,
     ],
     why: "SBA requires collateral to the extent available and hazard insurance on it, with flood insurance where the property is in a special flood hazard area. Absent coverage is a repair event.",
@@ -246,6 +252,7 @@ const SBA = pack("sba-loan-agreement", C, [
 const FORBEARANCE = pack("forbearance-agreement", C, [
   {
     id: "BNK-115",
+    ver: "1.1.0",
     name: "Existing defaults acknowledged and specified",
     cite: practice(
       "forbearance-defaults",
@@ -253,7 +260,7 @@ const FORBEARANCE = pack("forbearance-agreement", C, [
     ),
     pat: [
       /(existing\s+defaults?|specified\s+defaults?)/i,
-      /(acknowledg|schedule|listed|(?:(?:section|sec\.)|clause)\s+\d+\.\d+\s+of\s+the\s+(credit|loan)\s+agreement)/i,
+      /\b(acknowledg|schedule|listed|(?:(?:section|sec\.)|clause)\s+\d+\.\d+\s+of\s+the\s+(credit|loan)\s+agreement)/i,
     ],
     why: "A forbearance that does not identify the defaults it covers can be read to reach later ones, and the borrower's acknowledgment is the lender's protection against a later dispute about whether default occurred at all.",
     fix: "List each existing default by provision and have the borrower acknowledge that each has occurred and is continuing.",
@@ -261,11 +268,12 @@ const FORBEARANCE = pack("forbearance-agreement", C, [
   },
   {
     id: "BNK-116",
+    ver: "1.1.0",
     name: "Forbearance period and termination events",
     cite: practice("forbearance-period", "forbearance periods and termination events"),
     pat: [
       /forbearance\s+(period|termination)/i,
-      /(expires?|terminat|(?:shall|will|must)\s+(immediately\s+)?(end|cease)|upon\s+the\s+occurrence)/i,
+      /\b(expires?|terminat|(?:shall|will|must)\s+(immediately\s+)?(end|cease)|upon\s+the\s+occurrence)/i,
     ],
     why: "Forbearance is a standstill, not a waiver. When it ends — by date or by a new default — the lender's full remedy set springs back, so the trigger list is the borrower's operating constraint.",
     fix: "State the forbearance end date and enumerate the events that terminate it early, with any notice or grace applicable to each.",
@@ -308,12 +316,12 @@ const FORBEARANCE = pack("forbearance-agreement", C, [
   },
   {
     id: "BNK-120",
-    ver: "1.1.0",
+    ver: "1.2.0",
     name: "Conditions, milestones, and new consideration",
     cite: practice("forbearance-milestones", "milestones and conditions in forbearance agreements"),
     pat: [
       /\b(milestone|condition)/i,
-      /(by\s+\w+\s+\d{1,2}|deliver|retain\s+(a\s+)?(financial\s+advisor|consultant)|budget|forbearance\s+fee)/i,
+      /\b(by\s+\w+\s+\d{1,2}|deliver|retain\s+(a\s+)?(financial\s+advisor|consultant)|budget|forbearance\s+fee)/i,
     ],
     why: "Forbearance buys the borrower time to execute a plan. Milestones — a retained advisor, a marketing process, a budget with variance limits — are how the lender monitors it, and the fee is the consideration.",
     fix: "State the conditions precedent, the milestones with dates, the reporting and budget variance covenants, and the forbearance fee.",
@@ -339,20 +347,22 @@ const FACTORING = pack("factoring-agreement", C, [
   },
   {
     id: "BNK-122",
+    ver: "1.1.0",
     name: "Recourse and dispute chargebacks",
     cite: practice("factoring-recourse", "recourse and chargeback mechanics in factoring"),
-    pat: [/(recourse|non-?recourse)/i, /(chargeback|repurchase|dispute|credit\s+risk|dilution)/i],
+    pat: [/(recourse|non-?recourse)/i, /\b(chargeback|repurchase|dispute|credit\s+risk|dilution)/i],
     why: "Non-recourse factoring covers credit risk only — a customer dispute over the goods still comes back to the client. Clients routinely misunderstand this as insurance against non-payment for any reason.",
     fix: "State whether the facility is recourse or non-recourse, define the credit-risk event covered, and enumerate the chargeback triggers (dispute, offset, return, breach of warranty).",
     sev: "critical",
   },
   {
     id: "BNK-123",
+    ver: "1.1.0",
     name: "Advance rate, discount fee, and reserve release",
     cite: practice("factoring-economics", "advance rates, fees, and reserve accounts in factoring"),
     pat: [
       /(advance\s+rate|advance\s+percentage)/i,
-      /(reserve|discount\s+fee|factoring\s+fee|release\s+of\s+the\s+reserve)/i,
+      /\b(reserve|discount\s+fee|factoring\s+fee|release\s+of\s+the\s+reserve)/i,
     ],
     why: "The reserve is the client's money held back; when it is released, and against what, determines the facility's real cost and the client's working-capital position.",
     fix: "State the advance rate, the discount or factoring fee and how it accrues, the reserve percentage, and the conditions and timing for reserve release.",
@@ -367,21 +377,22 @@ const FACTORING = pack("factoring-agreement", C, [
     // wanted ("directing the account debtor to PAY FACTOR"). A facility whose
     // Section 2 is headed "Notification" and says so in its first sentence
     // matched neither.
-    ver: "1.1.0",
+    ver: "1.2.0",
     pat: [
       /(notif(y|ies|ication)\s+(of\s+|to\s+)?(any\s+|each\s+|every\s+|all\s+|the\s+)?account\s+debtors?|notice\s+of\s+(the\s+)?assignment|notification\s+facility)/i,
-      /(verif|pay\s+(directly\s+)?(to\s+)?(the\s+)?factor\b|lockbox|non-?notification)/i,
+      /\b(verif|pay\s+(directly\s+)?(to\s+)?(the\s+)?factor\b|lockbox|non-?notification)/i,
     ],
     why: "Under § 9-406 an account debtor is discharged by paying the assignor until it receives notification of the assignment. Non-notification factoring leaves the factor exposed to payments made to the client.",
     fix: "State whether the facility is notification or non-notification, the form of notice to account debtors, verification rights, and the lockbox or payment-direction arrangements.",
   },
   {
     id: "BNK-125",
+    ver: "1.1.0",
     name: "UCC-1 filing and lien priority",
     cite: ucc("9-322", "Priorities among conflicting security interests in the same collateral"),
     pat: [
       /(ucc-?1|financing\s+statement)/i,
-      /(perfect|priority|first\s+position|subordination|intercreditor|lien\s+search)/i,
+      /\b(perfect|priority|first\s+position|subordination|intercreditor|lien\s+search)/i,
     ],
     why: "A factor that does not file first loses to a prior blanket lender with an accounts lien. Subordinations or intercreditor agreements with any existing lender are usually conditions to funding.",
     fix: "Require UCC-1 filing, lien searches, and payoff, release, or subordination from any existing secured party with a competing accounts lien.",
@@ -389,7 +400,7 @@ const FACTORING = pack("factoring-agreement", C, [
   },
   {
     id: "BNK-126",
-    ver: "1.1.0",
+    ver: "1.2.0",
     name: "Effective cost-of-funds disclosure",
     cite: stateLaw(
       "commercial-financing-disclosure",
@@ -398,7 +409,7 @@ const FACTORING = pack("factoring-agreement", C, [
     ),
     pat: [
       /(annual\s+percentage\s+rate|apr|effective\s+(annual\s+)?(rate|cost))/i,
-      /(total\s+cost|disclosure|estimated)/i,
+      /\b(total\s+cost|disclosure|estimated)/i,
     ],
     why: "California and New York require an (estimated) APR, and Utah and Virginia require cost disclosures without an APR, on commercial financing including factoring. The laws cover transactions at or below a cap (e.g., $500,000 in California and New York). A facility priced only as a discount rate obscures a cost that may be several times higher annualized.",
     fix: "Provide the state-required commercial financing disclosure with the annualized rate, total dollar cost, and prepayment terms where the transaction is covered.",
@@ -474,11 +485,12 @@ const DACA = pack("deposit-account-control-agreement", C, [
 const CREDIT_CARD = pack("credit-card-agreement", C, [
   {
     id: "BNK-132",
+    ver: "1.1.0",
     name: "APR types, ranges, and variable-rate index",
     cite: cfr("12", "1026.6(b)", "Regulation Z — account-opening disclosures for open-end plans"),
     pat: [
       /(annual\s+percentage\s+rate|apr)/i,
-      /(purchase|balance\s+transfer|cash\s+advance|variable|index|prime\s+rate)/i,
+      /\b(purchase|balance\s+transfer|cash\s+advance|variable|index|prime\s+rate)/i,
     ],
     why: "§ 1026.6(b)(2) requires the APR for each feature and, for a variable rate, the index and margin and how the rate is determined. These are the disclosures the account-opening table is built from.",
     fix: "State the APR for purchases, balance transfers, and cash advances, and for variable rates the index, the margin, and the adjustment frequency.",
@@ -580,10 +592,11 @@ const CREDIT_CARD = pack("credit-card-agreement", C, [
 const EFA = pack("equipment-finance-agreement", C, [
   {
     id: "BNK-139",
+    ver: "1.1.0",
     name: "Loan versus true-lease characterization",
     cite: ucc("1-203", "Lease distinguished from security interest"),
     pat: [
-      /(security\s+interest|loan|financing)/i,
+      /\b(security\s+interest|loan|financing)/i,
       /(not\s+a\s+(true\s+)?lease|title\s+(to\s+the\s+equipment\s+)?(passes|vests)\s+(to|in)\s+(the\s+)?(borrower|obligor)|nominal\s+(purchase\s+)?(price|option)|1-203)/i,
     ],
     why: "§ 1-203 makes the characterization a matter of economics, not labels. If the transaction is really a secured loan, the finance party must perfect under Article 9 or it is unsecured in a bankruptcy.",
@@ -594,12 +607,12 @@ const EFA = pack("equipment-finance-agreement", C, [
     id: "BNK-140",
     // 1.1.0 — an express disclaimer of this column is now reported as a
     // disclaimer rather than read as compliance (`v5/_pack.ts`, `denied`).
-    ver: "1.1.0",
+    ver: "1.2.0",
     name: "Security interest grant and UCC-1 filing",
     cite: ucc("9-203", "Attachment and enforceability of security interest"),
     pat: [
       /grants?\s+(to\s+\w+\s+)?a\s+security\s+interest/i,
-      /(ucc-?1|financing\s+statement|authori[sz]es?\s+(the\s+)?filing|perfect)/i,
+      /\b(ucc-?1|financing\s+statement|authori[sz]es?\s+(the\s+)?filing|perfect)/i,
     ],
     why: "§ 9-203 requires a security agreement authenticated by the debtor describing the collateral, and § 9-509 requires authorization for the financing statement. Both are usually in this one document.",
     fix: "Include an express grant of a security interest with a collateral description, and the debtor's authorization to file financing statements.",
@@ -608,10 +621,11 @@ const EFA = pack("equipment-finance-agreement", C, [
   },
   {
     id: "BNK-141",
+    ver: "1.1.0",
     name: "Payment schedule, rate, and prepayment terms",
     cite: practice("efa-payment", "payment, rate, and prepayment terms in equipment finance"),
     pat: [
-      /(payment\s+schedule|monthly\s+(payment|instal?lment))/i,
+      /\b(payment\s+schedule|monthly\s+(payment|instal?lment))/i,
       /(interest\s+rate|prepay|early\s+(payoff|termination)|balloon)/i,
     ],
     why: "EFAs frequently quote a payment amount without a rate, and a prepayment payoff computed on undiscounted remaining payments can make early payoff cost more than holding the debt.",
@@ -619,11 +633,12 @@ const EFA = pack("equipment-finance-agreement", C, [
   },
   {
     id: "BNK-142",
+    ver: "1.1.0",
     name: "Insurance and casualty risk",
     cite: practice("efa-insurance", "insurance and casualty allocation in equipment finance"),
     pat: [
-      /insur(e|ance)/i,
-      /(loss\s+payee|casualty|stipulated\s+loss\s+value|force-?placed|lender['’]?s\s+loss\s+payable)/i,
+      /\binsur(e|ance)/i,
+      /\b(loss\s+payee|casualty|stipulated\s+loss\s+value|force-?placed|lender['’]?s\s+loss\s+payable)/i,
     ],
     why: "The finance party's collateral can be destroyed in a day. Loss-payee status, a stipulated loss value, and the force-placement remedy are the standard protections.",
     fix: "Require property and liability insurance naming the finance party as loss payee and additional insured, state the casualty payment obligation, and reserve force-placement rights.",

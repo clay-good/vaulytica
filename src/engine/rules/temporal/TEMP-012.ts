@@ -26,7 +26,7 @@ import { truncateQuote } from "../../text.js";
  */
 export const rule: Rule = {
   id: "TEMP-012",
-  version: "1.5.0",
+  version: "1.6.0",
   name: "Survival clause silent on confidentiality / IP / indemnity",
   category: "temporal",
   default_severity: "warning",
@@ -95,7 +95,7 @@ export const rule: Rule = {
     if (hasConfidentiality && !/confidential/i.test(text)) missing.push("confidentiality");
     if (
       hasIpOwnership &&
-      !/(?:intellectual\s+property|ip\s+|work\s+for\s+hire|ownership)/i.test(text)
+      !/\b(?:intellectual\s+property|ip\s+|work\s+for\s+hire|ownership)/i.test(text)
     )
       missing.push("IP ownership / assignment");
     // "Indemnity" is what a section is HEADED, and the stem `indemnif` does

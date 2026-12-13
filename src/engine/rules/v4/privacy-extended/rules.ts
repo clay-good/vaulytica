@@ -94,7 +94,7 @@ const COOKIE_NOTICE_RULES: Rule[] = [
   }),
   presence({
     id: "PRV-003",
-    version: "1.1.0",
+    version: "1.2.0",
     name: "Per-cookie disclosure — name / provider / purpose / duration",
     description:
       "Cookie notice should disclose per-cookie details: name, provider, purpose, and retention duration.",
@@ -108,7 +108,7 @@ const COOKIE_NOTICE_RULES: Rule[] = [
     recommendation:
       "Add a 'Cookies We Use' table with columns: Name, Provider (first / third party), Purpose, Retention (session / N days).",
     present_patterns: [
-      /(name|cookie\s+name)/i,
+      /\b(name|cookie\s+name)/i,
       /(provider|third.?party)/i,
       /\b(purpose|duration|retention|expir)/i,
     ],
@@ -188,6 +188,7 @@ const COOKIE_NOTICE_RULES: Rule[] = [
   }),
   presence({
     id: "PRV-006",
+    version: "1.1.0",
     name: "Third-party recipients / international transfers",
     description:
       "Cookie notice must disclose third-party recipients and any international transfers.",
@@ -201,7 +202,7 @@ const COOKIE_NOTICE_RULES: Rule[] = [
     recommendation:
       "Add 'Third-Party Recipients' and 'International Transfers' (e.g., 'Google Analytics may transfer data to the US under the EU-US Data Privacy Framework').",
     present_patterns: [
-      /(third.?party|recipients?)/i,
+      /\b(third.?party|recipients?)/i,
       /(international\s+transfers?|outside\s+the\s+(eu|eea|uk))/i,
       /(scc|dpf|data\s+privacy\s+framework)/i,
     ],
@@ -234,6 +235,7 @@ const NPP_RULES: Rule[] = [
   }),
   presence({
     id: "PRV-008",
+    version: "1.1.0",
     name: "Uses and disclosures — TPO + required + permitted + authorization",
     description:
       "NPP must describe uses and disclosures for treatment, payment, and health-care operations (TPO), plus required, permitted, and authorization-based disclosures.",
@@ -246,7 +248,7 @@ const NPP_RULES: Rule[] = [
     recommendation:
       "Add 'Uses and Disclosures' covering Treatment, Payment, Health Care Operations, and other permitted / required uses, with one example each.",
     present_patterns: [
-      /(treatment|payment|health\s+care\s+operations|tpo)/i,
+      /\b(treatment|payment|health\s+care\s+operations|tpo)/i,
       /(uses\s+and\s+disclosures?|use\s+or\s+disclos)/i,
     ],
   }),
@@ -271,6 +273,7 @@ const NPP_RULES: Rule[] = [
   }),
   presence({
     id: "PRV-010",
+    version: "1.1.0",
     name: "Covered entity duties statement",
     description:
       "NPP must describe the covered entity's duties (maintain privacy, provide notice, abide by current notice).",
@@ -283,7 +286,7 @@ const NPP_RULES: Rule[] = [
     recommendation:
       "Add 'Our Duties' with the required statement: required by law to maintain privacy, provide notice, and abide by the terms of the current notice.",
     present_patterns: [
-      /(required\s+by\s+law|our\s+duties)/i,
+      /\b(required\s+by\s+law|our\s+duties)/i,
       /(maintain\s+the\s+privacy|protect\s+(your|the)\s+(health\s+)?information)/i,
       /(abide\s+by\s+the\s+terms|provide\s+notice)/i,
     ],
@@ -344,7 +347,7 @@ const NPP_RULES: Rule[] = [
   }),
   presence({
     id: "PRV-014",
-    version: "1.1.0",
+    version: "1.2.0",
     name: "Specific high-sensitivity disclosure provisions (substance use / mental health / HIV / genetic)",
     description:
       "NPP should address specific protections that may apply to substance use, mental health, HIV, or genetic information.",
@@ -360,7 +363,7 @@ const NPP_RULES: Rule[] = [
     present_patterns: [
       /(substance\s+(use|abuse)|part\s+2|42\s+c\.?f\.?r\.?\s+part\s+2)/i,
       /(mental\s+health|psychotherapy)/i,
-      /(hiv|aids|genetic|gina)/i,
+      /\b(hiv|aids|genetic|gina)/i,
     ],
     default_severity: "warning",
   }),
@@ -373,7 +376,7 @@ const NPP_RULES: Rule[] = [
 const ROPA_RULES: Rule[] = [
   presence({
     id: "PRV-015",
-    version: "1.1.0",
+    version: "1.2.0",
     name: "Controller / DPO identification — Art. 30(1)(a)",
     description: "ROPA must identify controller (and joint controller / representative / DPO).",
     citation: gdprArt("30", "Records of processing activities"),
@@ -387,7 +390,7 @@ const ROPA_RULES: Rule[] = [
       "Add a 'Controller / DPO Identification' section with name, contact details, joint-controller info, and DPO contact.",
     present_patterns: [
       /(controller|joint\s+controller|representative)/i,
-      /(data\s+protection\s+officer|dpo)/i,
+      /\b(data\s+protection\s+officer|dpo)/i,
       /\b(contact|address|email)/i,
     ],
   }),
@@ -413,6 +416,7 @@ const ROPA_RULES: Rule[] = [
   }),
   presence({
     id: "PRV-017",
+    version: "1.1.0",
     name: "Categories of data subjects and personal data — Art. 30(1)(c)",
     description:
       "ROPA must describe the categories of data subjects and the categories of personal data.",
@@ -428,12 +432,12 @@ const ROPA_RULES: Rule[] = [
     present_patterns: [
       /categor(y|ies)\s+of\s+(data\s+subjects?|personal\s+data)/i,
       /(employees?|customers?|suppliers?|users?)/i,
-      /(special\s+categor|article\s+9|art\.?\s*9)/i,
+      /\b(special\s+categor|article\s+9|art\.?\s*9)/i,
     ],
   }),
   presence({
     id: "PRV-018",
-    version: "1.1.0",
+    version: "1.2.0",
     name: "Recipients — Art. 30(1)(d)",
     description: "ROPA must enumerate categories of recipients.",
     citation: gdprArt("30", "Recipients"),
@@ -445,7 +449,7 @@ const ROPA_RULES: Rule[] = [
     recommendation:
       "Add 'Categories of Recipients' enumerating processors, joint controllers, third-country recipients, and any law-enforcement / regulator disclosures.",
     present_patterns: [
-      /recipients?/i,
+      /\brecipients?/i,
       /(processors?|sub-?processors?|joint\s+controllers?)/i,
       /(third\s+countr|international\s+organi[sz]ation)/i,
     ],
@@ -571,6 +575,7 @@ const DPIA_RULES: Rule[] = [
   }),
   presence({
     id: "PRV-025",
+    version: "1.1.0",
     name: "DPO consultation",
     description:
       "DPIA must record the DPO's advice (Art. 35(2)) and the controller's decision (whether followed).",
@@ -582,7 +587,7 @@ const DPIA_RULES: Rule[] = [
       "Art. 35(2) requires the controller to seek the advice of the DPO when carrying out a DPIA. Documentation evidences the consultation (and any non-acceptance with reasons).",
     recommendation: "Add 'DPO Advice' summarizing the DPO's input and the controller's response.",
     present_patterns: [
-      /(dpo|data\s+protection\s+officer)/i,
+      /\b(dpo|data\s+protection\s+officer)/i,
       /(advice|consult|consultation|opinion)/i,
     ],
     default_severity: "warning",
@@ -634,7 +639,7 @@ const VENDOR_QUESTIONNAIRE_RULES: Rule[] = [
   }),
   presence({
     id: "PRV-028",
-    version: "1.1.0",
+    version: "1.2.0",
     name: "Access control — role-based, least privilege, MFA",
     description:
       "VSQ must describe access control: RBAC, least privilege, MFA, and quarterly access reviews.",
@@ -647,14 +652,14 @@ const VENDOR_QUESTIONNAIRE_RULES: Rule[] = [
     recommendation:
       "Add 'Access Control' describing RBAC, least-privilege provisioning, MFA enforcement (incl. for admins), and quarterly access reviews.",
     present_patterns: [
-      /(access\s+control|rbac|role.based)/i,
+      /\b(access\s+control|rbac|role.based)/i,
       /(mfa|multi.?factor|2fa|sso)/i,
       /(least\s+privilege|access\s+review)/i,
     ],
   }),
   presence({
     id: "PRV-029",
-    version: "1.3.0",
+    version: "1.4.0",
     name: "Encryption at rest and in transit",
     description: "VSQ must confirm encryption at rest and in transit with stated algorithms.",
     citation: nistIso(),
@@ -667,8 +672,8 @@ const VENDOR_QUESTIONNAIRE_RULES: Rule[] = [
       "Add 'Encryption' confirming AES-256 (or equivalent) at rest and TLS 1.2+ in transit; identify any storage that is not encrypted.",
     present_patterns: [
       /\b(encryption|encrypted)/i,
-      /(at\s+rest|in\s+transit)/i,
-      /(aes.?256|tls\s+1\.[23]|rsa|ssh)/i,
+      /\b(at\s+rest|in\s+transit)/i,
+      /\b(aes.?256|tls\s+1\.[23]|rsa|ssh)/i,
     ],
     denied_if: expressDenial(String.raw`encrypt(?:ion|ed)\s+(?:at\s+rest|in\s+transit)`),
     denied_title: "Encryption at rest or in transit expressly disclaimed",
@@ -818,6 +823,7 @@ const INCIDENT_NOTIFICATION_RULES: Rule[] = [
   }),
   presence({
     id: "PRV-036",
+    version: "1.1.0",
     name: "DPO / privacy contact information",
     description: "Notification must identify the DPO / privacy contact.",
     citation: gdprArt("33", "Contact"),
@@ -828,12 +834,13 @@ const INCIDENT_NOTIFICATION_RULES: Rule[] = [
       "GDPR Art. 33(3)(b) requires DPO (or equivalent contact) identification. US state laws typically require a toll-free / privacy contact for affected individuals.",
     recommendation: "Add 'Contact' with DPO / privacy contact name, email, and phone.",
     present_patterns: [
-      /(dpo|data\s+protection\s+officer|privacy\s+officer|privacy\s+contact)/i,
+      /\b(dpo|data\s+protection\s+officer|privacy\s+officer|privacy\s+contact)/i,
       /(@|phone|telephone)/i,
     ],
   }),
   presence({
     id: "PRV-037",
+    version: "1.1.0",
     name: "Likely consequences for individuals",
     description: "Notification must describe the likely consequences of the breach.",
     citation: gdprArt("33", "Consequences"),
@@ -846,11 +853,12 @@ const INCIDENT_NOTIFICATION_RULES: Rule[] = [
       "Add 'Likely Consequences' describing potential harms (identity theft, fraud, account compromise, reputational harm).",
     present_patterns: [
       /(likely\s+consequences|risk\s+to)/i,
-      /(identity\s+theft|fraud|financial\s+loss|harm)/i,
+      /\b(identity\s+theft|fraud|financial\s+loss|harm)/i,
     ],
   }),
   presence({
     id: "PRV-038",
+    version: "1.1.0",
     name: "Measures taken / proposed to address the breach",
     description:
       "Notification must describe the measures taken / proposed to address the breach and mitigate consequences.",
@@ -865,7 +873,7 @@ const INCIDENT_NOTIFICATION_RULES: Rule[] = [
       "Add 'Measures Taken' describing containment, eradication, recovery, credit monitoring (where appropriate), and longer-term mitigations.",
     present_patterns: [
       /(measures\s+(taken|proposed)|remediation|mitigat)/i,
-      /(contain|eradicat|recover|credit\s+monitoring)/i,
+      /\b(contain|eradicat|recover|credit\s+monitoring)/i,
     ],
   }),
   presence({
@@ -907,7 +915,7 @@ const INCIDENT_NOTIFICATION_RULES: Rule[] = [
       // A template may state any threshold, not only the two that happened
       // to be written here.
       /(\d{2,5}\s+(?:or\s+more\s+)?(?:residents?|individuals?|persons?|consumers?)|more\s+than\s+\d|threshold)/i,
-      /(media|notice|notif\w+)/i,
+      /\b(media|notice|notif\w+)/i,
     ],
     require_all_present: true,
     // These two are TEMPLATE checks: a record count and a state-AG
@@ -920,7 +928,7 @@ const INCIDENT_NOTIFICATION_RULES: Rule[] = [
     // and a state-AG trigger threshold, neither of which it is supposed to
     // state.
     applicable_if: [/^(?![\s\S]*\bDear\s+(?:Mr|Mrs|Ms|Mx|Dr|Prof|Hon|Rev)\b)/],
-    version: "1.3.0",
+    version: "1.4.0",
     default_severity: "warning",
   }),
 ];

@@ -113,11 +113,12 @@ const ENGAGEMENT = pack("engagement-letter", C, [
   },
   {
     id: "ENG-005",
+    ver: "1.1.0",
     name: "Billing frequency and payment terms",
     cite: practice("billing-terms", "billing and payment terms in engagement letters"),
     pat: [
-      /(invoice|bill(ed|ing)?|statement)/i,
-      /(monthly|quarterly|due\s+(within|upon)|days\s+of\s+receipt|interest|late\s+charge)/i,
+      /\b(invoice|bill(ed|ing)?|statement)/i,
+      /\b(monthly|quarterly|due\s+(within|upon)|days\s+of\s+receipt|interest|late\s+charge)/i,
     ],
     all: true,
     why: "The billing cadence and the payment deadline are what let a client budget and what let the firm act on nonpayment. Without them, a firm that stops work over an unpaid invoice has no agreed trigger to point to.",
@@ -151,14 +152,14 @@ const ENGAGEMENT = pack("engagement-letter", C, [
   },
   {
     id: "ENG-008",
-    ver: "1.1.0",
+    ver: "1.2.0",
     name: "Termination, withdrawal, and file return",
     cite: modelRule(
       "1.16(d)",
       "declining or terminating representation — surrendering papers and property",
     ),
     pat: [
-      /(terminat|withdraw|end\s+(the\s+)?(engagement|representation))/i,
+      /\b(terminat|withdraw|end\s+(the\s+)?(engagement|representation))/i,
       /\b(file|papers|documents|return|retain|records)/i,
     ],
     all: true,
@@ -181,6 +182,7 @@ const CONTINGENCY = pack("contingency-fee-agreement", C, [
   },
   {
     id: "ENG-010",
+    ver: "1.1.0",
     name: "Expenses deducted before or after the fee",
     cite: modelRule(
       "1.5(c)",
@@ -188,7 +190,7 @@ const CONTINGENCY = pack("contingency-fee-agreement", C, [
     ),
     pat: [
       /(expenses?|costs?|disbursements?)/i,
-      /(before|after|deducted|net\s+(recovery|of)|gross\s+recovery)/i,
+      /\b(before|after|deducted|net\s+(recovery|of)|gross\s+recovery)/i,
     ],
     all: true,
     why: "Rule 1.5(c) requires the agreement to state whether expenses are deducted before or after the contingent fee is calculated. The difference is thousands of dollars, and it is the single most-litigated term in contingency practice.",
@@ -197,14 +199,15 @@ const CONTINGENCY = pack("contingency-fee-agreement", C, [
   },
   {
     id: "ENG-011",
+    ver: "1.1.0",
     name: "Expenses owed if there is no recovery",
     cite: modelRule(
       "1.5(c)",
       "contingent fee agreements — expenses for which the client is liable whether or not the client prevails",
     ),
     pat: [
-      /(no\s+recovery|do\s+not\s+(prevail|recover)|unsuccessful|lose)/i,
-      /(expenses?|costs?|owe|responsible|not\s+(be\s+)?(liable|responsible))/i,
+      /\b(no\s+recovery|do\s+not\s+(prevail|recover)|unsuccessful|lose)/i,
+      /\b(expenses?|costs?|owe|responsible|not\s+(be\s+)?(liable|responsible))/i,
     ],
     all: true,
     why: "The rule requires the agreement to state the expenses for which the client is liable whether or not the client prevails. Clients who lose and then receive a costs bill they were never warned about have a fee-arbitration claim and a grievance.",
@@ -213,7 +216,7 @@ const CONTINGENCY = pack("contingency-fee-agreement", C, [
   },
   {
     id: "ENG-012",
-    ver: "1.1.0",
+    ver: "1.2.0",
     name: "Matters excluded from the contingent fee",
     cite: modelRule("1.5(c)", "contingent fee agreements — scope"),
     pat: [
@@ -222,7 +225,7 @@ const CONTINGENCY = pack("contingency-fee-agreement", C, [
       // matter unless the parties sign a separate agreement" is the ordinary
       // drafting, and it carried none of the tokens this column wanted.
       /(not\s+(covered|included)|exclud|separate\s+(fee|engagement|agreement|retainer)|does\s+not\s+(cover|include|extend\s+to|apply\s+to)|will\s+not\s+represent)/i,
-      /(appeal|counterclaim|collection|bankruptcy|related\s+matter|enforce)/i,
+      /\b(appeal|counterclaim|collection|bankruptcy|related\s+matter|enforce)/i,
     ],
     all: true,
     why: "Appeals, collection of the judgment, defense of a counterclaim, and related matters are commonly outside the contingency. If the agreement does not say so, the client will reasonably expect them included.",
@@ -266,28 +269,29 @@ const CONTINGENCY = pack("contingency-fee-agreement", C, [
   },
   {
     id: "ENG-015",
+    ver: "1.1.0",
     name: "Lien and third-party payor obligations",
     cite: modelRule("1.15(d)", "safekeeping property — third persons with an interest in funds"),
     pat: [
-      /(lien|subrogation|medicare|medicaid|erisa\s+plan|health\s+insurer|provider)/i,
-      /(satisf|resolv|withhold|escrow|pay(ment)?\s+(of|from)\s+the\s+recovery)/i,
+      /\b(lien|subrogation|medicare|medicaid|erisa\s+plan|health\s+insurer|provider)/i,
+      /\b(satisf|resolv|withhold|escrow|pay(ment)?\s+(of|from)\s+the\s+recovery)/i,
     ],
     all: true,
     why: "Rule 1.15(d) requires a lawyer holding funds in which a third person has an interest to deliver them promptly. Medicare conditional payments and ERISA plan reimbursement rights attach to the recovery, and disbursing over them exposes both client and firm.",
     fix: "Describe how liens and subrogation claims are identified, held, and resolved before disbursement, and who bears responsibility for negotiating them.",
-    when: [/(lien|subrogation|medicare|medicaid|health\s+insur|personal\s+injury|provider)/i],
+    when: [/\b(lien|subrogation|medicare|medicaid|health\s+insur|personal\s+injury|provider)/i],
   },
 ]);
 
 const FLAT_FEE = pack("flat-fee-agreement", C, [
   {
     id: "ENG-016",
-    ver: "1.1.0",
+    ver: "1.2.0",
     name: "Services the flat fee covers",
     cite: modelRule("1.5(b)", "fees — communication of the basis or rate"),
     pat: [
       new RegExp(String.raw`(flat\s+fee|fixed\s+fee|the\s+fee\s+(of|is)\s+${CURRENCY_MARK})`, "i"),
-      /(covers?|includes?|for\s+the\s+following|scope\s+of\s+(the\s+)?(work|services))/i,
+      /\b(covers?|includes?|for\s+the\s+following|scope\s+of\s+(the\s+)?(work|services))/i,
     ],
     all: true,
     why: "A flat fee only works if both sides know what it buys. Undefined scope produces the two failure modes flat fees are meant to avoid: unpaid overruns and disputes about what was included.",
@@ -325,15 +329,15 @@ const FLAT_FEE = pack("flat-fee-agreement", C, [
   },
   {
     id: "ENG-019",
-    ver: "1.1.0",
+    ver: "1.2.0",
     name: "Refund of the unearned portion on early termination",
     cite: modelRule(
       "1.16(d)",
       "declining or terminating representation — refunding any advance payment not earned",
     ),
     pat: [
-      /(terminat|withdraw|discharge|end\s+(the\s+)?representation)/i,
-      /(refund|unearned|prorat|quantum\s+meruit|return\s+(of|any))/i,
+      /\b(terminat|withdraw|discharge|end\s+(the\s+)?representation)/i,
+      /\b(refund|unearned|prorat|quantum\s+meruit|return\s+(of|any))/i,
     ],
     all: true,
     why: "Model Rule 1.16(d) requires refunding any unearned advance fee; states differ on nonrefundable and 'earned on receipt' fees, and a true availability retainer may be earned when paid.",
@@ -363,11 +367,11 @@ const JOINT_REP = pack("joint-representation-waiver", C, [
     // represented client)" — and was told it identified none. "represent both
     // …" (not only "both of you") and "jointly represented client(s)" are now
     // read.
-    ver: "1.2.0",
+    ver: "1.3.0",
     name: "Identification of every jointly represented client",
     cite: modelRule("1.7", "conflict of interest — current clients"),
     pat: [
-      /(joint(ly)?\s+represent|common\s+representation|both\s+of\s+you|each\s+of\s+you)/i,
+      /\b(joint(ly)?\s+represent|common\s+representation|both\s+of\s+you|each\s+of\s+you)/i,
       // A joint-representation letter identifies its clients by ADDRESSING
       // them — the address block, the salutation, the consent signature blocks
       // — and almost never says "the clients are". Requiring that made the
@@ -456,10 +460,10 @@ const JOINT_REP = pack("joint-representation-waiver", C, [
     // signature block every document has. The consent pillar now has to name
     // a consent rather than an agreement, and the signing pillar has to be
     // about the CLIENTS signing this waiver.
-    ver: "1.1.0",
+    ver: "1.2.0",
     pat: [
       /(informed\s+consent|consents?\s+(?:in\s+writing\s+)?to\b|each\s+client\s+(?:consents|agrees|acknowledges)|waives?\s+(?:any\s+)?conflict)/i,
-      /(sign(?:ed)?\s+below|by\s+signing\s+(?:this|below)|each\s+client\s+(?:(?:shall|will|must)\s+)?sign|signed\s+by\s+each\s+client)/i,
+      /\b(sign(?:ed)?\s+below|by\s+signing\s+(?:this|below)|each\s+client\s+(?:(?:shall|will|must)\s+)?sign|signed\s+by\s+each\s+client)/i,
     ],
     all: true,
     why: "Rule 1.7(b)(4) requires informed consent confirmed in writing. Under Model Rule 1.0(b), 'confirmed in writing' is met by the client's written consent or a writing the lawyer promptly sends confirming oral consent; a client signature is required only where a rule says 'signed by the client' (e.g., Rule 1.8(a)). Some states, such as California, require the client's written consent.",
@@ -497,10 +501,11 @@ const LIMITED_SCOPE = pack("limited-scope-representation", C, [
   },
   {
     id: "ENG-028",
+    ver: "1.1.0",
     name: "Reasonableness of the limitation for this matter",
     cite: modelRule("1.2(c)", "scope of representation — reasonableness"),
     pat: [
-      /(reasonab|appropriate\s+(for|given)|sufficient\s+for\s+(the|your))/i,
+      /\b(reasonab|appropriate\s+(for|given)|sufficient\s+for\s+(the|your))/i,
       /(limitation|limited\s+scope|circumstances\s+of\s+(this|the)\s+matter)/i,
     ],
     all: true,
@@ -523,12 +528,12 @@ const LIMITED_SCOPE = pack("limited-scope-representation", C, [
   },
   {
     id: "ENG-030",
-    ver: "1.2.0",
+    ver: "1.3.0",
     name: "Court disclosure of limited-scope appearance",
     cite: ethicsOpinion("07-446", "undisclosed legal assistance to pro se litigants"),
     pat: [
       /\b(court|tribunal|judge|clerk)/i,
-      /(notice\s+of\s+limited\s+(scope|appearance)|disclos|file\s+a\s+(notice|substitution)|local\s+rule)/i,
+      /\b(notice\s+of\s+limited\s+(scope|appearance)|disclos|file\s+a\s+(notice|substitution)|local\s+rule)/i,
     ],
     all: true,
     why: "Disclosure of a limited-scope appearance or ghostwriting is set by state court rules; many require a notice of limited appearance and a separate withdrawal. ABA Formal Opinion 07-446 concludes the Model Rules do not require disclosing drafting help. What the court is told is a rule question, not a client-preference question.",
@@ -537,11 +542,11 @@ const LIMITED_SCOPE = pack("limited-scope-representation", C, [
   },
   {
     id: "ENG-031",
-    ver: "1.1.0",
+    ver: "1.2.0",
     name: "How and when the representation ends",
     cite: modelRule("1.16(d)", "declining or terminating representation"),
     pat: [
-      /(conclu(de|sion)|end(s)?|complete(d|s)?|terminat)/i,
+      /\b(conclu(de|sion)|end(s)?|complete(d|s)?|terminat)/i,
       // "The representation ends when the transaction closes" and "we will
       // confirm the end of the representation in writing" are how a letter
       // says it; none of the tokens below appears in either.
@@ -556,14 +561,14 @@ const LIMITED_SCOPE = pack("limited-scope-representation", C, [
 const TERMINATION = pack("termination-of-representation", C, [
   {
     id: "ENG-032",
-    ver: "1.2.0",
+    ver: "1.3.0",
     name: "Statement that the representation has ended",
     cite: modelRule("1.16", "declining or terminating representation"),
     pat: [
       // "our representation OF YOU IN THIS MATTER has ended" puts the scope
       // between the noun and the verb, which the adjacent form cannot see.
       /(representation\b[^.;]{0,40}?\s(?:has\s+)?(?:ended|concluded|is\s+(?:now\s+)?(?:complete|terminated))|we\s+(are\s+)?(no\s+longer|have\s+concluded))/i,
-      /(this\s+(letter|matter)|as\s+of\s+\w+\s+\d{1,2}|effective)/i,
+      /\b(this\s+(letter|matter)|as\s+of\s+\w+\s+\d{1,2}|effective)/i,
     ],
     all: true,
     why: "A closing letter's purpose is to fix the date the representation ended. Ending it shifts conflicts analysis from Rule 1.7 to Rule 1.9, whose former-client duties continue; the effect on the malpractice limitations period depends on whether the state tolls claims during continuous representation. Ambiguity here clouds both.",
@@ -572,11 +577,12 @@ const TERMINATION = pack("termination-of-representation", C, [
   },
   {
     id: "ENG-033",
+    ver: "1.1.0",
     name: "No continuing obligation to monitor deadlines",
     cite: modelRule("1.3", "diligence"),
     pat: [
       /(no\s+(further|continuing)\s+(obligation|duty|responsibility)|we\s+will\s+not\s+(be\s+)?(monitor|track|advise))/i,
-      /(deadline|statute\s+of\s+limitations|appeal|filing|renewal)/i,
+      /\b(deadline|statute\s+of\s+limitations|appeal|filing|renewal)/i,
     ],
     all: true,
     why: "Clients assume the firm is still watching the calendar. Saying that it is not — and naming the deadlines the client must now track — is what makes the closing effective rather than a formality.",
@@ -585,12 +591,12 @@ const TERMINATION = pack("termination-of-representation", C, [
   },
   {
     id: "ENG-034",
-    ver: "1.1.0",
+    ver: "1.2.0",
     name: "Return or retention of the client file",
     cite: modelRule("1.16(d)", "surrendering papers and property to which the client is entitled"),
     pat: [
       /\b(file|papers|documents|records)/i,
-      /(return|deliver|retain|destroy|available\s+(to|upon)|retention\s+period)/i,
+      /\b(return|deliver|retain|destroy|available\s+(to|upon)|retention\s+period)/i,
     ],
     all: true,
     why: "Rule 1.16(d) requires surrender of the client's papers and property. A closing letter that states the retention period and the destruction date is the firm's authority to destroy the file later.",
@@ -599,12 +605,12 @@ const TERMINATION = pack("termination-of-representation", C, [
   },
   {
     id: "ENG-035",
-    ver: "1.1.0",
+    ver: "1.2.0",
     name: "Final accounting and refund of unearned funds",
     cite: modelRule("1.15(d)", "safekeeping property — prompt accounting and delivery"),
     pat: [
       /(final\s+(invoice|statement|accounting)|balance)/i,
-      /(refund|remit|unearned|trust[-\s]+account|enclosed\s+is)/i,
+      /\b(refund|remit|unearned|trust[-\s]+account|enclosed\s+is)/i,
     ],
     all: true,
     why: "Rule 1.15(d) requires a full accounting on the client's request, and Rule 1.16(d) requires refunding unearned advance fees. Trust-account balances left after a matter closes are a recurring source of discipline.",

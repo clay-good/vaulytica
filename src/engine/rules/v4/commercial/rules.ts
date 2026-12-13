@@ -110,6 +110,7 @@ const MANUFACTURING_SUPPLY_RULES: Rule[] = [
   }),
   presence({
     id: "COMM-003",
+    version: "1.1.0",
     name: "Specifications / conformance and warranty",
     description: "The goods must be tied to specifications and an express warranty of conformance.",
     citation: ucc("2-313", "Express warranties by affirmation, promise, description, sample"),
@@ -123,7 +124,7 @@ const MANUFACTURING_SUPPLY_RULES: Rule[] = [
       "Add 'Specifications' (or reference an attached spec sheet) and a warranty that the goods will conform to those specifications and be free from defects in material and workmanship.",
     present_patterns: [
       /specifications?\b|spec\s+sheet/i,
-      /conform\w*\s+(to|with)/i,
+      /\bconform\w*\s+(to|with)/i,
       /warrant\w*\s+that\s+the\s+(goods|products)/i,
       /free\s+from\s+defects/i,
     ],
@@ -555,7 +556,7 @@ const DISTRIBUTION_RULES: Rule[] = [
   }),
   presence({
     id: "COMM-038",
-    version: "1.1.0",
+    version: "1.2.0",
     name: "Inventory / stocking and forecasting",
     description:
       "A distribution agreement should require the Distributor to maintain adequate inventory and provide demand forecasts.",
@@ -573,7 +574,7 @@ const DISTRIBUTION_RULES: Rule[] = [
       "Add an 'Inventory' clause setting a minimum stocking level and a 'Forecasting' clause requiring periodic (e.g., rolling 90-day) non-binding demand forecasts.",
     applicable_if: [NOT_SOFTWARE, PHYSICAL_GOODS],
     present_patterns: [
-      /(maintain|carry|hold|stock)[\s\S]{0,40}(inventory|stock)/is,
+      /\b(maintain|carry|hold|stock)[\s\S]{0,40}(inventory|stock)/is,
       /(inventory|stocking)\s+(level|requirement|obligation)/i,
       /forecast\w*/i,
       /safety\s+stock|reorder\s+point/i,
@@ -1099,7 +1100,7 @@ const MARKETING_RULES: Rule[] = [
   }),
   presence({
     id: "COMM-035",
-    version: "1.1.0",
+    version: "1.2.0",
     name: "Third-party rights clearance and non-infringement of deliverables",
     description:
       "A marketing agreement should require the Agency to clear all third-party rights in the deliverables and warrant non-infringement.",
@@ -1113,7 +1114,7 @@ const MARKETING_RULES: Rule[] = [
     recommendation:
       "Add a clause requiring the Agency to obtain all licenses, releases, and clearances for third-party materials (stock, music, fonts, talent / model releases) and to warrant that the deliverables do not infringe any third-party intellectual-property or publicity right.",
     present_patterns: [
-      /(clear\w*|obtain\w*|secur\w*)[\s\S]{0,40}(rights|licen[cs]es?|releases?|clearances?|permissions?)/is,
+      /\b(clear\w*|obtain\w*|secur\w*)[\s\S]{0,40}(rights|licen[cs]es?|releases?|clearances?|permissions?)/is,
       /(talent|model|appearance)\s+releases?/i,
       /(stock|licensed|third.?party)\s+(imagery|images|music|footage|content|material)/i,
       /(warrant|represent)\w*[\s\S]{0,60}(deliverables?|work\s+product|materials)[\s\S]{0,40}(not\s+infring|do\s+not\s+infring|non.?infring)/is,
