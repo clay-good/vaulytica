@@ -1021,6 +1021,7 @@ const MARKETING_RULES: Rule[] = [
   }),
   presence({
     id: "COMM-023",
+    version: "1.1.0",
     name: "Advertising-claims substantiation",
     description:
       "A marketing services agreement should require that advertising claims be truthful and substantiated.",
@@ -1034,7 +1035,7 @@ const MARKETING_RULES: Rule[] = [
     recommendation:
       "Add a clause requiring all advertising claims to be truthful, non-deceptive, and substantiated before use, and allocating responsibility for maintaining the substantiation file.",
     present_patterns: [
-      /substantiat\w*/i,
+      /\bsubstantiat\w*/i,
       /(truthful|not\s+(false|deceptive|misleading))\s+.{0,20}(advertis|claims?)/is,
       /reasonable\s+basis\s+for\s+.{0,20}claims?/is,
       /comply\s+with[\s\S]{0,40}(ftc|advertising)\s+(act|law|regulations)/is,

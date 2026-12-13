@@ -146,9 +146,10 @@ const BOARD_RESOLUTION = pack("board-resolution", C, [
   },
   {
     id: "GOV-110",
+    ver: "1.1.0",
     name: "Date, secretary certification, and effectiveness",
     cite: practice("secretary-certificate", "secretary's certification of board resolutions"),
-    pat: [/(dated|as\s+of\s+the\s+\w+\s+day|adopted\s+on)/i, /(secretary|certif|attest)/i],
+    pat: [/(dated|as\s+of\s+the\s+\w+\s+day|adopted\s+on)/i, /\b(secretary|certif|attest)/i],
     why: "A resolution without a date and a secretary's certification is not usable as evidence of corporate action; every institutional counterparty asks for the certificate.",
     fix: "Date the resolution and add the secretary's certification that it was duly adopted and remains in full force and effect.",
   },
@@ -192,9 +193,13 @@ const MINUTES = pack("meeting-minutes", C, [
   },
   {
     id: "GOV-114",
+    ver: "1.1.0",
     name: "Motions, votes, and abstentions",
     cite: uniformAct("Model Business Corporation Act § 8.24(d)", "director assent and dissent"),
-    pat: [/(motion|resolved|moved\s+and\s+seconded)/i, /(vote|unanimous|abstain|dissent|carried)/i],
+    pat: [
+      /(motion|resolved|moved\s+and\s+seconded)/i,
+      /\b(vote|unanimous|abstain|dissent|carried)/i,
+    ],
     why: "§ 8.24(d) deems a director to have assented unless dissent is entered in the minutes. A director who opposed an action and did not have it recorded is treated as having voted for it.",
     fix: "Record each motion, the vote count, and every abstention and dissent by name.",
     sev: "critical",
@@ -441,13 +446,14 @@ const FISCAL_SPONSORSHIP = pack("fiscal-sponsorship-agreement", C, [
   },
   {
     id: "GOV-132",
+    ver: "1.1.0",
     name: "Termination and transfer of the project fund",
     cite: practice(
       "fiscal-sponsorship-exit",
       "successor transfer on termination of fiscal sponsorship",
     ),
     pat: [
-      /(terminat|withdraw)/i,
+      /\b(terminat|withdraw)/i,
       /(successor\s+(sponsor|organi[sz]ation)|transfer\s+(the\s+)?(fund|balance)|remaining\s+funds)/i,
     ],
     why: "Projects graduate to their own exempt status. Without a transfer mechanism the accumulated fund can be stranded, and the sponsor's variance power makes the transfer discretionary by design.",
@@ -498,11 +504,12 @@ const GRANT = pack("grant-agreement", C, [
   },
   {
     id: "GOV-136",
+    ver: "1.1.0",
     name: "Unexpended funds and clawback",
     cite: cfr("2", "200.344", "Uniform Guidance — closeout"),
     pat: [
       /(unexpended|unused|remaining)\s+funds/i,
-      /(return|refund|repay|revert|clawback|recoup)/i,
+      /\b(return|refund|repay|revert|clawback|recoup)/i,
     ],
     why: "A grantee that keeps unexpended restricted funds has converted them. The return obligation and its deadline need to be explicit for the grantee's own audit.",
     fix: "State whether unexpended funds must be returned or may be carried forward, the deadline, and the grounds for recovering funds already disbursed.",
@@ -526,10 +533,11 @@ const GRANT = pack("grant-agreement", C, [
   },
   {
     id: "GOV-138",
+    ver: "1.1.0",
     name: "Audit, records access, and retention",
     cite: cfr("2", "200.334", "Uniform Guidance — retention requirements for records"),
     pat: [
-      /(audit|records)/i,
+      /\b(audit|records)/i,
       /(retain|three\s+years|access\s+to\s+(the\s+)?records|single\s+audit|inspect)/i,
     ],
     why: "The Uniform Guidance requires three-year retention from final report submission and a Single Audit above the federal expenditure threshold. Grantees frequently discover the obligation only at audit.",

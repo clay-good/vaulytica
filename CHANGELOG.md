@@ -110,6 +110,18 @@ All notable changes to this project will be documented in this file. Format adap
   folds move no finding.
 
 ### Fixed
+- **The same guard, over alternations of bare words.** 115 presence
+  patterns across 110 rules were lists of bare words that an unrelated word
+  could satisfy: "cover" inside "discovery" and "recover", "cure" inside
+  "secure" and "procure", "signed" inside "assigned", "test" inside
+  "contest", "used" inside "caused", "position" inside "deposition", "title"
+  inside "entitlement", "motion" inside "promotion", and more. Each now
+  starts at a word boundary, and each rule's version is bumped. Where the
+  compound is the word itself, it is named: a note's "Noteholder", a
+  sublease estoppel's "Sublandlord" and "Subtenant", a minor's
+  "grandparent". No specimen moved; `stem-inside-word.test.ts` now checks
+  alternations too.
+
 - **A bare stem is no longer satisfied by a word that contains it.** After
   RE-106's "attorn" was found inside "attorneys", a sweep of every bare-stem
   presence pattern against the corpus vocabulary found twenty more that an

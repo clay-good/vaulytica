@@ -198,10 +198,11 @@ const API_TERMS = pack("api-terms", C, [
   },
   {
     id: "COMM-212",
+    ver: "1.1.0",
     name: "Termination and wind-down of live integrations",
     cite: practice("api-termination", "wind-down obligations on API termination"),
     pat: [
-      /(terminat|expire)/i,
+      /\b(terminat|expire)/i,
       /(cease\s+(all\s+)?use|delete\s+(all\s+)?data|wind-?down|transition\s+period)/i,
     ],
     why: "Termination of API terms strands live end users of the developer's product. A wind-down period and a data-deletion duty are what convert an abrupt cutoff into a managed transition.",
@@ -290,13 +291,14 @@ const DATA_LICENSE = pack("data-license-agreement", C, [
 const LOYALTY = pack("loyalty-program-terms", C, [
   {
     id: "COMM-219",
+    ver: "1.1.0",
     name: "Points expiration and forfeiture",
     cite: stateLaw(
       "loyalty-points",
       "expiration and forfeiture limits applied to loyalty points and stored value",
       "https://www.law.cornell.edu/wex/gift_card",
     ),
-    pat: [/(expir|forfeit)/i, /(points|rewards|miles|programme?\s+currency)/i],
+    pat: [/\b(expir|forfeit)/i, /(points|rewards|miles|programme?\s+currency)/i],
     all: true,
     why: "Several state gift-card and unclaimed-property statutes reach loyalty currency where it was purchased rather than earned. Undisclosed expiration is also the classic UDAP theory.",
     fix: "Disclose the expiration rule and the inactivity period that triggers it, state whether purchased points expire, and describe the notice given before forfeiture.",
@@ -314,9 +316,13 @@ const LOYALTY = pack("loyalty-program-terms", C, [
   },
   {
     id: "COMM-221",
+    ver: "1.1.0",
     name: "Redemption mechanics and blackout limits",
     cite: practice("loyalty-redemption", "redemption terms in loyalty programs"),
-    pat: [/redeem|redemption/i, /(blackout|availability|restrictions|capacity\s+controlled)/i],
+    pat: [
+      /\b(?:redeem|redemption)/i,
+      /(blackout|availability|restrictions|capacity\s+controlled)/i,
+    ],
     why: "A points balance is worthless if redemption is discretionary. The disclosed mechanics are what makes the program currency a benefit rather than a marketing statement.",
     fix: "Describe the redemption process, the value or award chart, and any blackout dates, capacity controls, or minimum balances.",
   },

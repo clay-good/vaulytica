@@ -425,10 +425,11 @@ const PAYER = pack("payer-provider-agreement", C, [
   },
   {
     id: "HC-124",
+    ver: "1.1.0",
     name: "Credentialing and re-credentialing terms",
     cite: practice("credentialing", "credentialing and re-credentialing in payer agreements"),
     pat: [
-      /credential/i,
+      /\bcredential/i,
       /(re-?credential|effective\s+date\s+of\s+participation|primary\s+source\s+verification|roster|three\s+years)/i,
     ],
     why: "Participation, and therefore payment, usually begins on credentialing approval rather than the contract date. A provider that treats before the effective date is out of network and unpaid.",

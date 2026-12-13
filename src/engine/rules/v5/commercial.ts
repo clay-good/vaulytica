@@ -793,13 +793,14 @@ const TEAMING = pack("teaming-agreement", C, [
   },
   {
     id: "COMM-154",
+    ver: "1.1.0",
     name: "Exclusivity and duration",
     cite: practice(
       "teaming-exclusivity",
       "exclusivity in government-contracting teaming agreements",
     ),
     pat: [
-      /exclusiv/i,
+      /\bexclusiv/i,
       /((?:shall|will|must)\s+not\s+(team|participate)\s+with|other\s+offerors?|competing\s+team)/i,
     ],
     why: "Exclusivity is the consideration the team member gives up. Its scope — this solicitation only, and for how long — needs a boundary, or the member is locked out of a recompete it was never promised work on.",
@@ -1128,9 +1129,10 @@ const SPONSORSHIP = pack("sponsorship-agreement", C, [
   },
   {
     id: "COMM-177",
+    ver: "1.1.0",
     name: "Morals clause and reputational termination",
     cite: practice("morals-clause", "morals clauses in sponsorship and endorsement agreements"),
-    pat: [/(morals?\s+clause|disrepute|scandal|reputation)/i, /(terminat|suspend|withhold)/i],
+    pat: [/(morals?\s+clause|disrepute|scandal|reputation)/i, /\b(terminat|suspend|withhold)/i],
     why: "Reputational harm runs both ways, and a one-sided morals clause protecting only the sponsor is the norm the property should push back on. The trigger must be objective enough to invoke.",
     fix: "Add a mutual morals clause with an objective trigger (conviction, admitted conduct, or conduct that brings the party into public disrepute), a cure or suspension step, and the fee consequence.",
   },
@@ -1185,10 +1187,11 @@ const INFLUENCER = pack("influencer-agreement", C, [
   },
   {
     id: "COMM-181",
+    ver: "1.1.0",
     name: "Exclusivity and competing brands",
     cite: practice("influencer-exclusivity", "category exclusivity in creator agreements"),
     pat: [
-      /exclusiv/i,
+      /\bexclusiv/i,
       /(competing\s+(brand|product)|(?:shall|will|must)\s+not\s+promote|category)/i,
     ],
     why: "Exclusivity is the creator's largest cost and is frequently written open-ended. Category and duration have to be bounded or the creator has sold their whole calendar for one campaign fee.",
@@ -1257,10 +1260,11 @@ const MEDIA_RELEASE = pack("media-release", C, [
   },
   {
     id: "COMM-186",
+    ver: "1.1.0",
     name: "Minor's parent or guardian signature",
     cite: practice("minor-release", "parental consent for likeness releases by minors"),
     pat: [
-      /(parent|guardian)/i,
+      /\b(parent|guardian)/i,
       /(minor|under\s+the\s+age\s+of\s+18|on\s+behalf\s+of\s+my\s+child)/i,
     ],
     why: "A minor's release is voidable; only a parent or guardian signature — and in some states court approval — binds. Productions using minors without the signature block have no release at all.",
@@ -1283,6 +1287,7 @@ const MEDIA_RELEASE = pack("media-release", C, [
   },
   {
     id: "COMM-188",
+    ver: "1.1.0",
     name: "Post-mortem right-of-publicity treatment",
     cite: stateLaw(
       "post-mortem-publicity",
@@ -1290,7 +1295,7 @@ const MEDIA_RELEASE = pack("media-release", C, [
       "https://www.law.cornell.edu/wex/publicity",
     ),
     pat: [
-      /(heirs|successors|assigns|estate)/i,
+      /\b(heirs|successors|assigns|estate)/i,
       /(post-?mortem|after\s+(my\s+)?death|descendible)/i,
     ],
     why: "About half the states recognize a descendible post-mortem right of publicity running decades past death. A release that does not bind heirs leaves a claim the estate can assert.",

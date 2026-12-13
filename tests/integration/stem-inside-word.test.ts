@@ -17,9 +17,16 @@
  * the unrelated word also has the real one — which is exactly why only a
  * static check can hold the line.
  *
- * The check: for every recognizer that is a single bare word stem, no corpus
- * word may contain that stem anywhere but at its start. What remains is
- * declared below, and each is the same word with a prefix, not another word.
+ * The same sweep over ALTERNATIONS of bare words found about a hundred more:
+ * "cover" inside disCOVERy, "cure" inside seCURE and proCURE, "signed" inside
+ * asSIGNED, "test" inside conTEST, "used" inside caUSED, "position" inside
+ * dePOSITION, "title" inside enTITLEment. Every one now starts at a word
+ * boundary. Where a compound IS the word — a note's "Noteholder", a sublease
+ * estoppel's "Sublandlord", a minor's "grandparent" — the compound is named in
+ * the pattern rather than admitted by accident.
+ *
+ * The check: for every recognizer that is a bare word stem, or an alternation
+ * of them, no corpus word may contain a stem anywhere but at its start.
  */
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
@@ -28,30 +35,8 @@ import { recognizerSources, sourceFiles } from "./_recognizer-sources.js";
 
 const DIR = join(process.cwd(), "tests", "fixtures", "specimens");
 
-/** `stem ⊂ word` pairs that are the same word family behind a prefix. */
+/** `stem ⊂ word` pairs a recognizer may still match mid-word, with the reason. */
 const DECLARED: ReadonlySet<string> = new Set([
-  // un- / non- / re- / sub- / home- / land- / double- compounds of the word itself.
-  "audit ⊂ unaudited",
-  "contractor ⊂ subcontractor",
-  "contractor ⊂ subcontractors",
-  "credential ⊂ recredentialed",
-  "disclos ⊂ nondisclosure",
-  "disclos ⊂ redisclose",
-  "disclos ⊂ redisclosed",
-  "disclos ⊂ undisclosed",
-  "exclusiv ⊂ nonexclusive",
-  "exercis ⊂ unexercised",
-  "name ⊂ rename",
-  "name ⊂ username",
-  "object ⊂ unobjectionable",
-  "owner ⊂ homeowner",
-  "owner ⊂ homeowners",
-  "owner ⊂ landowner",
-  "prorat ⊂ reprorated",
-  "record ⊂ unrecorded",
-  "substantiat ⊂ unsubstantiated",
-  "verif ⊂ doubleverify",
-  "verif ⊂ unverified",
   // `cite-rules.ts` tests "crim" against a parsed RULE citation ("Fed. R.
   // Crim. P. 32"), never against prose, so "discrimination" cannot reach it.
   "crim ⊂ discriminate",
@@ -76,10 +61,14 @@ describe("a bare stem is not satisfied by a word that contains it", () => {
     for (const file of sourceFiles(join(process.cwd(), "src", "engine", "rules"))) {
       if (file.endsWith(".test.ts")) continue;
       for (const r of recognizerSources(file)) {
-        const m = /^\/\(?([a-z]{4,})(?:\\w\*)?\)?\/[a-z]*$/i.exec(r.text);
+        // One bare word, or an alternation of bare words: `/attorn/i`,
+        // `/(holder|payee)/i`, `/cover|insure/i`.
+        const m = /^\/\(?((?:[a-z]{4,}(?:\\w\*)?\|)*[a-z]{4,}(?:\\w\*)?)\)?\/[a-z]*$/i.exec(r.text);
         if (!m) continue;
-        const stem = m[1]!.toLowerCase();
-        for (const w of words) if (w.indexOf(stem) > 0) found.add(`${stem} ⊂ ${w}`);
+        for (const alt of m[1]!.split("|")) {
+          const stem = alt.replace("\\w*", "").toLowerCase();
+          for (const w of words) if (w.indexOf(stem) > 0) found.add(`${stem} ⊂ ${w}`);
+        }
       }
     }
     expect([...found].filter((k) => !DECLARED.has(k)).sort()).toEqual([]);

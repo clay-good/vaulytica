@@ -42,6 +42,7 @@ const language = (s: Omit<V4LanguageSpec, "category">): Rule =>
 const POLICY_SUMMARY_RULES: Rule[] = [
   presence({
     id: "INS-001",
+    version: "1.1.0",
     name: "Named Insured + producer / broker",
     description:
       "Declarations must identify Named Insured (and any additional insureds) and producer.",
@@ -53,7 +54,7 @@ const POLICY_SUMMARY_RULES: Rule[] = [
       "Coverage rights run to the Named Insured. State insurance codes require declarations to identify the insured and producer / broker.",
     recommendation:
       "Add 'Named Insured' (full legal entity) and 'Producer / Broker' (agent name + license number).",
-    present_patterns: [/named\s+insured/i, /(producer|broker|agent)/i],
+    present_patterns: [/named\s+insured/i, /\b(producer|broker|agent)/i],
   }),
   presence({
     id: "INS-002",
@@ -356,7 +357,7 @@ const INDEMNIFICATION_AGREEMENT_RULES: Rule[] = [
     // ("and"), but the patterns were a synonym OR: the indemnitor and the indemnitee are distinct pillars, and `(parties|affiliate|officer|director|agent)` alone is satisfied by the word "parties" in any recital.
     // The check could not fire on a document that carried nothing but
     // execution boilerplate.
-    version: "1.0.1",
+    version: "1.1.0",
     name: "Indemnitor / indemnitee identified",
     description:
       "Indemnification agreement must identify indemnitor and indemnitee (and any third-party beneficiaries).",
@@ -370,7 +371,7 @@ const INDEMNIFICATION_AGREEMENT_RULES: Rule[] = [
       "Add 'Parties' identifying indemnitor and indemnitee, including affiliates / officers / directors / employees / agents.",
     present_patterns: [
       /(indemnit(or|ee|y|or)|indemnif(y|ies|ied))/i,
-      /(parties|affiliate|officer|director|agent)/i,
+      /\b(parties|affiliate|officer|director|agent)/i,
     ],
     require_all_present: true,
   }),
@@ -504,6 +505,7 @@ const INDEMNIFICATION_AGREEMENT_RULES: Rule[] = [
   }),
   presence({
     id: "INS-018",
+    version: "1.1.0",
     name: "Insurance support — minimum limits matching indemnity",
     description:
       "Agreement should require insurance with limits matching the indemnity obligation (additional insured + waiver of subrogation).",
@@ -521,13 +523,14 @@ const INDEMNIFICATION_AGREEMENT_RULES: Rule[] = [
     recommendation:
       "Add 'Insurance' with minimum limits per coverage, additional-insured endorsement (current ISO form), waiver of subrogation, and certificate / endorsement delivery.",
     present_patterns: [
-      /(insurance|coverage)/i,
+      /\b(insurance|coverage)/i,
       /(additional\s+insured|cg\s+20\s+10)/i,
       /(waiver\s+of\s+subrogation|cg\s+24\s+04)/i,
     ],
   }),
   presence({
     id: "INS-019",
+    version: "1.1.0",
     name: "Survival of indemnity",
     description: "Agreement should state that indemnity obligations survive termination.",
     citation: insPractice(
@@ -542,7 +545,7 @@ const INDEMNIFICATION_AGREEMENT_RULES: Rule[] = [
       "Without explicit survival, indemnity may terminate with the contract — leaving long-tail claims (latent defects, third-party IP) without an indemnitor.",
     recommendation:
       "Add 'Survival' clause stating indemnity obligations survive termination of this Agreement for the applicable statute of limitations / repose.",
-    present_patterns: [/(surviv(e|es|ing|al))/i, /(termination|expiration|expir)/i],
+    present_patterns: [/(surviv(e|es|ing|al))/i, /\b(termination|expiration|expir)/i],
     default_severity: "warning",
   }),
 ];
@@ -641,6 +644,7 @@ const HOLD_HARMLESS_RULES: Rule[] = [
   }),
   presence({
     id: "INS-023",
+    version: "1.1.0",
     name: "Acknowledgment of risk + assumption of risk language",
     description:
       "Hold-harmless should include an explicit acknowledgment of risk + assumption of risk where activity involves physical risk.",
@@ -659,13 +663,13 @@ const HOLD_HARMLESS_RULES: Rule[] = [
     present_patterns: [
       /(acknowledge|i\s+understand)/i,
       /(assume|assumption\s+of\s+risk)/i,
-      /(risk|hazard|danger)/i,
+      /\b(risk|hazard|danger)/i,
     ],
     default_severity: "warning",
   }),
   presence({
     id: "INS-024",
-    version: "1.2.0",
+    version: "1.3.0",
     name: "Signature + date + minor / guardian recital (when applicable)",
     description:
       "Hold-harmless must be signed and dated; minor-participant forms need a guardian signature recital.",
@@ -684,7 +688,7 @@ const HOLD_HARMLESS_RULES: Rule[] = [
     present_patterns: [
       /(signature|signed|sign\s+here)/i,
       /(\bdated?\b)/i,
-      /(parent|guardian|minor)/i,
+      /\b(?:grand)?(parent|guardian|minor)/i,
     ],
     default_severity: "warning",
   }),

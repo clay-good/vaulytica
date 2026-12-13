@@ -296,9 +296,10 @@ const BONUS = pack("bonus-plan", C, [
   },
   {
     id: "EMP-119",
+    ver: "1.1.0",
     name: "Proration on leave, hire, or termination",
     cite: practice("bonus-proration", "proration of annual incentives"),
-    pat: [/prorat/i, /(hired\s+(during|after)|leave\s+of\s+absence|partial\s+year|termination)/i],
+    pat: [/\bprorat/i, /(hired\s+(during|after)|leave\s+of\s+absence|partial\s+year|termination)/i],
     why: "Mid-year hires, protected leaves, and terminations all need a rule. Failing to prorate for protected leave can itself be a discrimination claim.",
     fix: "State the proration method for mid-year hires and terminations, and confirm that protected leave is treated no less favorably than other paid time off.",
   },
@@ -820,11 +821,12 @@ const FCRA = pack("background-check-disclosure", C, [
   },
   {
     id: "EMP-152",
+    ver: "1.1.0",
     name: "Summary of Rights delivery",
     cite: cfr("12", "1022 App. K", "Regulation V — Summary of Consumer Rights"),
     pat: [
       /(summary\s+of\s+(your\s+)?rights|a\s+summary\s+of\s+your\s+rights\s+under\s+the\s+fair\s+credit\s+reporting\s+act)/i,
-      /(provided|attached|enclosed|delivered)/i,
+      /\b(provided|attached|enclosed|delivered)/i,
     ],
     why: "The CFPB's Summary of Consumer Rights must accompany the pre-adverse action notice, and its current form is prescribed by regulation. Using an outdated version is a recurring defect.",
     fix: "Attach the current CFPB Summary of Consumer Rights and confirm the version in use.",

@@ -90,6 +90,7 @@ const WILL_RULES: Rule[] = [
   }),
   presence({
     id: "EST-003",
+    version: "1.1.0",
     name: "Executor / personal representative nomination",
     description: "Will must nominate an executor / personal representative (and successors).",
     citation: upc("3-203", "Priority for appointment"),
@@ -102,7 +103,7 @@ const WILL_RULES: Rule[] = [
       "Add 'Executor / Personal Representative' nominating a primary and at least one successor.",
     present_patterns: [
       /(executor|personal\s+representative|administrator)/i,
-      /(nominate|appoint|designate)/i,
+      /\b(nominate|appoint|designate)/i,
     ],
   }),
   presence({
@@ -270,6 +271,7 @@ const REVOCABLE_TRUST_RULES: Rule[] = [
   }),
   presence({
     id: "EST-011",
+    version: "1.1.0",
     name: "Revocability / amendment power",
     description: "Revocable trust must clearly state it is revocable and amendable by the settlor.",
     citation: utc("602", "Revocation or amendment"),
@@ -280,7 +282,7 @@ const REVOCABLE_TRUST_RULES: Rule[] = [
       "UTC § 602(a) presumes revocability for trusts created after the UTC's adoption in a state — but explicit revocability + amendment language avoids dispute, especially in non-UTC states.",
     recommendation:
       "Add 'Revocation and Amendment' stating settlor may revoke or amend at any time by written instrument.",
-    present_patterns: [/(revoke|revocation|revocable)/i, /(amend|amendment|alter)/i],
+    present_patterns: [/\b(revoke|revocation|revocable)/i, /(amend|amendment|alter)/i],
     require_all_present: true,
   }),
   presence({
@@ -302,7 +304,7 @@ const REVOCABLE_TRUST_RULES: Rule[] = [
   }),
   presence({
     id: "EST-013",
-    version: "1.1.0",
+    version: "1.2.0",
     name: "Distributions during settlor's life",
     description:
       "Trust must address distributions during settlor's lifetime (typically: all income and principal to settlor).",
@@ -316,11 +318,12 @@ const REVOCABLE_TRUST_RULES: Rule[] = [
       "Add 'Distributions During Settlor's Lifetime' authorizing income + principal as settlor directs / requests.",
     present_patterns: [
       /(during\s+(settlor.?s|grantor.?s)\s+lifetime|while\s+settlor\s+(is\s+)?living)/i,
-      /(income|principal|distribut)/i,
+      /\b(income|principal|distribut)/i,
     ],
   }),
   presence({
     id: "EST-014",
+    version: "1.1.0",
     name: "Distributions on settlor's death — beneficiaries identified",
     description:
       "Trust must specify the disposition of trust property on settlor's death (named beneficiaries / shares).",
@@ -334,7 +337,7 @@ const REVOCABLE_TRUST_RULES: Rule[] = [
       "Add 'Distributions on Settlor's Death' naming beneficiaries, shares, and contingent beneficiaries.",
     present_patterns: [
       /(upon\s+(settlor.?s|grantor.?s)\s+death|after\s+death)/i,
-      /(beneficiar|distribute)/i,
+      /\b(beneficiar|distribute)/i,
     ],
   }),
   presence({
@@ -929,7 +932,7 @@ const PRENUP_RULES: Rule[] = [
   }),
   presence({
     id: "EST-044",
-    version: "1.1.0",
+    version: "1.2.0",
     name: "Choice of law + venue",
     description:
       "Prenup should specify governing law and venue (state where parties expect to marry / reside).",
@@ -941,12 +944,12 @@ const PRENUP_RULES: Rule[] = [
       "UPMAA § 4 applies the chosen law if that jurisdiction has a significant relationship to the agreement or a party and the choice does not offend the forum's fundamental public policy; otherwise the forum's law, including its choice-of-law rules, applies.",
     recommendation:
       "Add 'Governing Law and Venue' specifying state law that will govern enforceability and venue.",
-    present_patterns: [/(governing\s+law|choice\s+of\s+law)/i, /(venue|jurisdiction)/i],
+    present_patterns: [/(governing\s+law|choice\s+of\s+law)/i, /\b(venue|jurisdiction)/i],
     default_severity: "warning",
   }),
   presence({
     id: "EST-045",
-    version: "1.1.0",
+    version: "1.2.0",
     name: "Execution — signatures + notarial acknowledgment + time-before-marriage",
     description:
       "Prenup must be in a record signed by both parties; notarization is customary but not required by the UPMAA; should be signed adequately before the wedding.",
@@ -959,7 +962,7 @@ const PRENUP_RULES: Rule[] = [
     recommendation:
       "Add execution block with both parties' signatures (notarial acknowledgment optional) + a recital of when the agreement was executed relative to the wedding.",
     present_patterns: [
-      /(signature|signed)/i,
+      /\b(signature|signed)/i,
       /(notary|notar(y|ial)|acknowledg(ment|ed))/i,
       /(date|prior\s+to\s+marriage|before\s+the\s+wedding)/i,
     ],
@@ -1100,7 +1103,7 @@ const POSTNUP_RULES: Rule[] = [
   }),
   presence({
     id: "EST-052",
-    version: "1.1.0",
+    version: "1.2.0",
     name: "Execution — signatures + notarial acknowledgment",
     description:
       "Postnup must be in a record signed by both parties; check state law for any added formalities.",
@@ -1112,7 +1115,7 @@ const POSTNUP_RULES: Rule[] = [
       "UPMAA § 6 requires a marital agreement to be in a record signed by both parties; neither the UPMAA nor the UPAA requires notarization. Execution formalities cannot be verified from text — see EST-060.",
     recommendation:
       "Add execution block with signatures and notarial acknowledgment where required.",
-    present_patterns: [/(signature|signed)/i, /(notary|notar(y|ial)|acknowledg(ment|ed))/i],
+    present_patterns: [/\b(signature|signed)/i, /(notary|notar(y|ial)|acknowledg(ment|ed))/i],
   }),
 ];
 
@@ -1160,6 +1163,7 @@ const FAMILY_MSA_RULES: Rule[] = [
   }),
   presence({
     id: "EST-055",
+    version: "1.1.0",
     name: "Spousal support / alimony — amount + duration",
     description: "MSA must address spousal support / alimony or expressly waive.",
     citation: stateAdv("alimony", "State alimony / spousal-support statutes"),
@@ -1172,7 +1176,7 @@ const FAMILY_MSA_RULES: Rule[] = [
       "Add 'Spousal Support' specifying amount, duration, modifiability, and termination triggers (or expressly waive).",
     present_patterns: [
       /(spousal\s+support|alimony|maintenance)/i,
-      /(amount|duration|modifiable|terminat)/i,
+      /\b(amount|duration|modifiable|terminat)/i,
     ],
   }),
   presence({
@@ -1252,6 +1256,7 @@ const FAMILY_MSA_RULES: Rule[] = [
   }),
   presence({
     id: "EST-059",
+    version: "1.1.0",
     name: "Incorporation / merger into judgment + execution",
     description:
       "MSA must address whether it will be incorporated / merged into the divorce judgment and include execution block.",
@@ -1265,7 +1270,7 @@ const FAMILY_MSA_RULES: Rule[] = [
       "Add 'Incorporation' specifying incorporation / merger and a notarized execution block. Execution formalities cannot be verified from text — see EST-060.",
     present_patterns: [
       /(incorporat(ion|ed)|merg(e|er|ed)|surviv)/i,
-      /(judgment|decree|notar|signed|execution)/i,
+      /\b(judgment|decree|notar|signed|execution)/i,
     ],
   }),
 ];

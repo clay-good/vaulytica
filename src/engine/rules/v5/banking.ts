@@ -308,10 +308,11 @@ const FORBEARANCE = pack("forbearance-agreement", C, [
   },
   {
     id: "BNK-120",
+    ver: "1.1.0",
     name: "Conditions, milestones, and new consideration",
     cite: practice("forbearance-milestones", "milestones and conditions in forbearance agreements"),
     pat: [
-      /(milestone|condition)/i,
+      /\b(milestone|condition)/i,
       /(by\s+\w+\s+\d{1,2}|deliver|retain\s+(a\s+)?(financial\s+advisor|consultant)|budget|forbearance\s+fee)/i,
     ],
     why: "Forbearance buys the borrower time to execute a plan. Milestones — a retained advisor, a marketing process, a budget with variance limits — are how the lender monitors it, and the fee is the consideration.",

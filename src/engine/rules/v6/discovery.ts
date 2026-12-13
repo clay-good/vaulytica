@@ -29,11 +29,11 @@ const RFP = pack("document-requests", C, [
     // and contains none of respond/response/answer, so the deadline pillar
     // missed it and the check fired at `critical` on a request that had
     // stated its deadline.
-    ver: "1.1.0",
+    ver: "1.2.0",
     name: "Response deadline stated",
     cite: frcp("34(b)(2)(A)", "producing documents — time to respond"),
     pat: [
-      /(respond|response|answer|produce|production)/i,
+      /\b(respond|response|answer|produce|production)/i,
       new RegExp(
         String.raw`30\s*\)?\s*days|thirty\s+(?:\(?30\)?\s+)?days|within\s+${PERIOD_COUNT}\s*(?:calendar\s+)?days|not?\s+later\s+than`,
         "i",
@@ -170,11 +170,11 @@ const ROGS = pack("interrogatories", C, [
   },
   {
     id: "DISC-008",
-    ver: "1.1.0",
+    ver: "1.2.0",
     name: "Response deadline stated",
     cite: frcp("33(b)(2)", "interrogatories — time to respond"),
     pat: [
-      /(respond|answer)/i,
+      /\b(respond|answer)/i,
       new RegExp(
         String.raw`30\s*\)?\s*days|thirty\s+(?:\(?30\)?\s+)?days|within\s+${PERIOD_COUNT}\s*(?:calendar\s+)?days`,
         "i",
@@ -298,13 +298,14 @@ const RFA = pack("requests-for-admission", C, [
   },
   {
     id: "DISC-015",
+    ver: "1.1.0",
     name: "Document authentication requests identified",
     cite: fre("901", "authenticating or identifying evidence"),
     pat: [/(genuine|authentic)/i, /(document|exhibit|attached\s+as|bates|produced\s+at)/i],
     all: true,
     why: "Rule 36(a)(1)(B) reaches the genuineness of described documents, which is the cheapest route to authentication under FRE 901. Requests that describe the document only loosely produce admissions that authenticate nothing.",
     fix: "Attach or Bates-identify each document whose genuineness is requested, and describe it precisely in the request.",
-    when: [/(genuine|authentic|document|exhibit|bates)/i],
+    when: [/\b(genuine|authentic|document|exhibit|bates)/i],
   },
   {
     id: "DISC-016",
@@ -330,14 +331,14 @@ const RFA = pack("requests-for-admission", C, [
 const RESPONSES = pack("discovery-responses", C, [
   {
     id: "DISC-017",
-    ver: "1.1.0",
+    ver: "1.2.0",
     name: "Objections stated with specificity",
     cite: frcp(
       "34(b)(2)(B)",
       "responding to document requests — stating objections with specificity",
     ),
     pat: [
-      /object/i,
+      /\bobject/i,
       // A specific objection is written "objects to this request as overbroad
       // BECAUSE it seeks documents from 2011, six years before the parties
       // first did business" — the specificity Rule 34(b)(2)(B) asks for, in
@@ -751,11 +752,11 @@ const DEPO = pack("deposition-notice", C, [
     // commonest label of all, "Attachment A". A notice that asked a party
     // deponent to produce the documents listed in an attachment — ordinary
     // Rule 30(b)(2) drafting — was told it requested nothing.
-    ver: "1.2.0",
+    ver: "1.3.0",
     name: "Documents requested with the deposition",
     cite: frcp("30(b)(2)", "depositions — producing documents"),
     pat: [
-      /(document|material|produce)/i,
+      /\b(document|material|produce)/i,
       /(rule\s+34|attached|(?:schedule|exhibit|annexure|annex|appendix|attachment)\s+[a-z]|request(?:ed|s)?\s+(?:to\s+)?(?:be\s+)?produce(?:d)?|subpoena\s+duces\s+tecum)/i,
     ],
     all: true,

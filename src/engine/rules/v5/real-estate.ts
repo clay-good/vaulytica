@@ -337,10 +337,11 @@ const OPTION = pack("option-to-purchase-real-estate", C, [
   },
   {
     id: "RE-124",
+    ver: "1.1.0",
     name: "Exercise notice mechanics and deadline",
     cite: practice("option-exercise", "exercise mechanics in real property options"),
     pat: [
-      /exercis/i,
+      /\bexercis/i,
       /(written\s+notice|on\s+or\s+before|time\s+is\s+of\s+the\s+essence|deadline)/i,
     ],
     why: "Option exercise is strictly construed: late, informal, or conditional exercise fails. The notice method, address, and deemed-delivery rule are the terms that decide whether the option was exercised at all.",
@@ -397,7 +398,7 @@ const OPTION = pack("option-to-purchase-real-estate", C, [
 const QUITCLAIM = pack("quitclaim-deed", C, [
   {
     id: "RE-128",
-    ver: "1.1.0",
+    ver: "1.2.0",
     name: "Granting words appropriate to a quitclaim",
     cite: stateLaw(
       "deed-granting-words",
@@ -412,7 +413,7 @@ const QUITCLAIM = pack("quitclaim-deed", C, [
       // by what follows it, which is also what keeps the check off the
       // document's own title: "QUITCLAIM DEED" is not "quitclaims to".
       /(?:remise[sd]?,?\s+release|releases?\s+and\s+forever\s+quit|quit\s?claims?(?:\s+and\s+\w+)?\s+(?:to|unto|all|any|whatever|forever)\b)/i,
-      /(convey|grant|transfer)/i,
+      /\b(convey|grant|transfer)/i,
     ],
     all: true,
     why: "Granting words determine the deed's operative effect and, in several states, whether the statutory short form applies. A deed titled quitclaim but using warranty granting words is ambiguous.",

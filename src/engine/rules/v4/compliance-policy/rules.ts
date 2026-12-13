@@ -57,6 +57,7 @@ const language = (s: Omit<V4LanguageSpec, "category">): Rule =>
 const CODE_OF_CONDUCT_RULES: Rule[] = [
   presence({
     id: "POL-001",
+    version: "1.1.0",
     name: "Scope — applies to directors, officers, employees",
     description: "Code must state it applies to directors, officers, and employees.",
     citation: nyse303A(),
@@ -68,7 +69,7 @@ const CODE_OF_CONDUCT_RULES: Rule[] = [
       "NYSE § 303A.10 / Nasdaq 5610 require listed-issuer codes to cover all directors, officers, and employees.",
     recommendation:
       "Add 'Scope' applying the Code to directors, officers, employees (and contractors / agents where appropriate).",
-    present_patterns: [/(directors?|officers?|employees?)/i, /(apply|applies|applicable|cover)/i],
+    present_patterns: [/(directors?|officers?|employees?)/i, /\b(apply|applies|applicable|cover)/i],
   }),
   presence({
     id: "POL-002",
@@ -137,7 +138,7 @@ const CODE_OF_CONDUCT_RULES: Rule[] = [
     // ("and"), but the patterns were a synonym OR: laws and regulations are distinct pillars, and `(laws|regulations|rules|statutes)` alone is satisfied by any governing-law clause.
     // The check could not fire on a document that carried nothing but
     // execution boilerplate.
-    version: "1.0.1",
+    version: "1.1.0",
     name: "Compliance with laws + regulations",
     description: "Code must require compliance with applicable laws and regulations.",
     citation: nyse303A(),
@@ -149,7 +150,10 @@ const CODE_OF_CONDUCT_RULES: Rule[] = [
       "The compliance-with-law obligation is the baseline. Listed-issuer codes always include this; private-company codes routinely do.",
     recommendation:
       "Add 'Compliance with Laws' requiring conformance with all applicable laws, rules, and regulations.",
-    present_patterns: [/(compliance\s+with|comply\s+with)/i, /(laws|regulations|rules|statutes)/i],
+    present_patterns: [
+      /(compliance\s+with|comply\s+with)/i,
+      /\b(laws|regulations|rules|statutes)/i,
+    ],
     require_all_present: true,
   }),
 ];
@@ -204,6 +208,7 @@ const FCPA_RULES: Rule[] = [
   }),
   presence({
     id: "POL-008",
+    version: "1.1.0",
     name: "Books-and-records + internal-controls (FCPA accounting)",
     description:
       "Policy must address FCPA accounting provisions — accurate books and records + adequate internal controls.",
@@ -219,7 +224,7 @@ const FCPA_RULES: Rule[] = [
     present_patterns: [
       /(books\s+and\s+records|accounting\s+(records|controls))/i,
       /(internal\s+(accounting\s+)?controls?|78m)/i,
-      /(accurate|accuracy)/i,
+      /\b(accurate|accuracy)/i,
     ],
   }),
   presence({
@@ -528,6 +533,7 @@ const INSIDER_TRADING_RULES: Rule[] = [
   }),
   presence({
     id: "POL-021",
+    version: "1.1.0",
     name: "Tipper / tippee liability + family members + 'spreading the love' prohibition",
     description:
       "Policy must address tipping liability (covers family members / friends / brokers).",
@@ -542,7 +548,7 @@ const INSIDER_TRADING_RULES: Rule[] = [
     present_patterns: [
       /(tipping|tippee|tipper)/i,
       /(family|friends?|relatives?)/i,
-      /(disclos|disclos)/i,
+      /\b(disclos|disclos)/i,
     ],
   }),
   presence({
@@ -621,7 +627,7 @@ const WHISTLEBLOWER_RULES: Rule[] = [
   }),
   presence({
     id: "POL-025",
-    version: "1.1.0",
+    version: "1.2.0",
     name: "SEC Rule 21F-17 — no impeding whistleblower communications",
     description:
       "Policy must comply with SEC Rule 21F-17 (17 C.F.R. § 240.21F-17) — no provision shall impede whistleblower communications.",
@@ -640,7 +646,7 @@ const WHISTLEBLOWER_RULES: Rule[] = [
     present_patterns: [
       /(21f.?17|21f17|nothing\s+(in\s+)?this\s+(policy|agreement))/i,
       /government\s+(agency|investigation)|communicat\w*\s+with|\bSEC\b/,
-      /(impede|prevent|restrict|interfere)/i,
+      /\b(impede|prevent|restrict|interfere)/i,
     ],
   }),
   presence({
@@ -852,6 +858,7 @@ const COI_POLICY_RULES: Rule[] = [
   }),
   presence({
     id: "POL-035",
+    version: "1.1.0",
     name: "Recusal + review procedure for related-party transactions",
     description:
       "Policy must require recusal of conflicted board member + review / approval by disinterested directors.",
@@ -870,11 +877,12 @@ const COI_POLICY_RULES: Rule[] = [
     present_patterns: [
       /(recus(e|al|ed))/i,
       /(disinterested|independent\s+directors?)/i,
-      /(approval|review)/i,
+      /\b(approval|review)/i,
     ],
   }),
   presence({
     id: "POL-036",
+    version: "1.1.0",
     name: "Sanctions for violations",
     description: "Policy must address sanctions for violations (board removal, employment action).",
     citation: polPractice(
@@ -891,7 +899,7 @@ const COI_POLICY_RULES: Rule[] = [
       "Add 'Sanctions' specifying consequences for non-disclosure / violation (board removal, discipline up to termination).",
     present_patterns: [
       /(sanctions?|discipline|consequences|violation)/i,
-      /(remove|termination|disciplinary)/i,
+      /\b(remove|termination|disciplinary)/i,
     ],
     default_severity: "warning",
   }),
@@ -990,6 +998,7 @@ const AI_AUP_RULES: Rule[] = [
   }),
   presence({
     id: "POL-041",
+    version: "1.1.0",
     name: "Training + incident reporting",
     description:
       "AI AUP must require training and establish AI-incident reporting (data leak, hallucination harm, bias finding).",
@@ -1002,7 +1011,7 @@ const AI_AUP_RULES: Rule[] = [
     recommendation:
       "Add 'Training and Incident Reporting' requiring annual AI training + procedures for reporting AI-related incidents.",
     present_patterns: [
-      /(training|trained)/i,
+      /\b(training|trained)/i,
       /(incident\s+reporting|report\s+(an\s+)?incident|hotline)/i,
     ],
     default_severity: "warning",

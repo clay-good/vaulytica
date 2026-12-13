@@ -336,10 +336,11 @@ const JDA = pack("joint-development-agreement", C, [
   },
   {
     id: "IPL-121",
+    ver: "1.1.0",
     name: "Exclusivity and field-of-use limits",
     cite: practice("jda-exclusivity", "exclusivity and field limits in joint development"),
     pat: [
-      /exclusiv/i,
+      /\bexclusiv/i,
       /(field\s+of\s+use|(?:shall|will|must)\s+not\s+(develop|engage|work\s+with)|competing\s+(programme?|product)|during\s+the\s+term)/i,
     ],
     why: "Collaboration exclusivity is an antitrust-sensitive restraint between potential competitors and a serious commercial commitment. Both call for a bounded field and duration.",
@@ -417,13 +418,14 @@ const TECH_TRANSFER = pack("technology-transfer-agreement", C, [
   },
   {
     id: "IPL-127",
+    ver: "1.1.0",
     name: "Publication and academic-use reservation",
     cite: practice(
       "academic-reservation",
       "reserved academic and research rights in university licenses",
     ),
     pat: [
-      /(publish|publication)/i,
+      /\b(publish|publication)/i,
       /(reserv|academic|research\s+(and\s+educational\s+)?purposes|non-?commercial\s+(research|use)|other\s+(non-?profit|academic)\s+institutions)/i,
     ],
     why: "Universities reserve the right to publish and to use the technology for research, and often to license other non-profits. A licensee that does not know the scope of the reservation is buying less exclusivity than it thinks.",
@@ -473,10 +475,11 @@ const ESCROW = pack("source-code-escrow-agreement", C, [
   },
   {
     id: "IPL-130",
+    ver: "1.1.0",
     name: "Verification and integrity testing rights",
     cite: practice("escrow-verification", "verification services in technology escrow"),
     pat: [
-      /verif/i,
+      /\bverif/i,
       /(integrity|compil|build\s+test|escrow\s+agent\s+((?:shall|will|must)|may)\s+(verify|test)|beneficiary\s+may\s+request)/i,
     ],
     why: "Unverified deposits fail at release more often than they succeed. Verification is the only thing that turns an escrow from a comfort item into a working continuity plan.",

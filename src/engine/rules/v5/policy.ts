@@ -66,7 +66,7 @@ const INFOSEC = pack("information-security-policy", C, [
   },
   {
     id: "POL-104",
-    ver: "1.1.0",
+    ver: "1.2.0",
     name: "Vulnerability and patch management",
     cite: agency(
       "NIST",
@@ -74,7 +74,7 @@ const INFOSEC = pack("information-security-policy", C, [
       "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final",
     ),
     pat: [
-      /(vulnerabilit|patch)/i,
+      /\b(vulnerabilit|patch)/i,
       new RegExp(
         String.raw`(scan|remediat|severity|critical|within\s+${PERIOD_COUNT}\s*(?:calendar\s+)?days|sla)`,
         "i",
@@ -275,14 +275,14 @@ const EXPORT = pack("export-control-policy", C, [
   },
   {
     id: "POL-118",
-    ver: "1.1.0",
+    ver: "1.2.0",
     name: "Training and audit cadence",
     cite: agency(
       "Bureau of Industry and Security",
       "Export Compliance Program guidelines — training and audits",
       "https://www.bis.gov/",
     ),
-    pat: [/\btrain/i, /(audit|assessment|annual|periodic|refresher)/i],
+    pat: [/\btrain/i, /\b(audit|assessment|annual|periodic|refresher)/i],
     why: "BIS and OFAC both weight training and periodic audits in their penalty guidelines. They are among the cheapest mitigating factors an organization can document.",
     fix: "State who receives training, its frequency and content, and the internal audit or assessment cadence with reporting to management.",
   },
@@ -372,13 +372,14 @@ const BCP = pack("business-continuity-plan", C, [
   },
   {
     id: "POL-124",
+    ver: "1.1.0",
     name: "Communication and notification tree",
     cite: practice(
       "bcp-communication",
       "notification and communication planning in continuity plans",
     ),
     pat: [
-      /(communicat|notification)/i,
+      /\b(communicat|notification)/i,
       /(call\s+tree|contact\s+list|employees|customers|regulators|spokesperson|out-?of-?band)/i,
     ],
     why: "Primary channels are often the first casualty. Plans that rely on corporate email to coordinate a corporate email outage are common and useless.",
@@ -386,6 +387,7 @@ const BCP = pack("business-continuity-plan", C, [
   },
   {
     id: "POL-125",
+    ver: "1.1.0",
     name: "Testing cadence and plan maintenance",
     cite: agency(
       "ISO",
@@ -393,7 +395,7 @@ const BCP = pack("business-continuity-plan", C, [
       "https://www.iso.org/standard/75106.html",
     ),
     pat: [
-      /(test|exercis|tabletop|drill)/i,
+      /\b(test|exercis|tabletop|drill)/i,
       /(annual|cadence|after-?action|lessons\s+learned|update\s+the\s+plan|review)/i,
     ],
     why: "An untested plan is a document, not a capability. Regulators and cyber insurers increasingly ask for the exercise record specifically.",
@@ -420,13 +422,14 @@ const IRP = pack("security-incident-response-plan", C, [
   },
   {
     id: "POL-127",
+    ver: "1.1.0",
     name: "Severity classification and escalation matrix",
     cite: agency(
       "NIST",
       "SP 800-61r3 — incident prioritization",
       "https://csrc.nist.gov/pubs/sp/800/61/r3/final",
     ),
-    pat: [/(severity|priorit)/i, /(sev\s?[0-3]|p[0-3]|escalat|classification|criteria|matrix)/i],
+    pat: [/\b(severity|priorit)/i, /(sev\s?[0-3]|p[0-3]|escalat|classification|criteria|matrix)/i],
     why: "Severity drives who is woken up and how fast. Without objective criteria, severity is set by whoever is on call and the executive notification arrives too late.",
     fix: "Define severity levels with objective criteria, and map each to notification targets and response time expectations.",
     sev: "critical",

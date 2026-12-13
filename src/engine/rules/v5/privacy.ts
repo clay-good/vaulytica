@@ -61,6 +61,7 @@ const BIOMETRIC = pack("biometric-consent", C, [
   },
   {
     id: "PRV-103",
+    ver: "1.1.0",
     name: "Length of term stated",
     cite: stateLaw(
       "biometric-term",
@@ -69,7 +70,7 @@ const BIOMETRIC = pack("biometric-consent", C, [
     ),
     pat: [
       /(length\s+of\s+term|period\s+(of\s+time\s+)?(for\s+which|the\s+data\s+will\s+be)|duration)/i,
-      /(collected|stored|used|retained)/i,
+      /\b(collected|stored|used|retained)/i,
     ],
     why: "§ 15(b)(2) requires the length of term for collection, storage, and use — a separate element from the retention schedule, and one omitted from most consent forms.",
     fix: "State how long the biometric identifier will be collected, stored, and used — typically for the duration of employment or the relationship plus a stated period.",
@@ -207,6 +208,7 @@ const COPPA = pack("childrens-privacy-notice", C, [
   },
   {
     id: "PRV-111",
+    ver: "1.1.0",
     name: "No conditioning participation on excess collection",
     cite: cfr(
       "16",
@@ -214,7 +216,7 @@ const COPPA = pack("childrens-privacy-notice", C, [
       "COPPA Rule — prohibition against conditioning a child's participation on collection of personal information",
     ),
     pat: [
-      /(condition|require)/i,
+      /\b(condition|require)/i,
       /(participation|more\s+information\s+than\s+is\s+reasonably\s+necessary|not\s+condition)/i,
     ],
     why: "§ 312.7 prohibits conditioning a child's participation in an activity on disclosing more personal information than is reasonably necessary to participate.",

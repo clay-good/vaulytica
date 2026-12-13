@@ -473,6 +473,7 @@ const PSA_RULES: Rule[] = [
   }),
   presence({
     id: "RE-017",
+    version: "1.1.0",
     name: "Brokers / commission representation",
     description: "PSA should include broker / commission representations and indemnification.",
     citation: rePractice(
@@ -486,7 +487,7 @@ const PSA_RULES: Rule[] = [
     explanation:
       "Each side represents which brokers it dealt with and indemnifies the other for additional commissions.",
     recommendation: "Add 'Brokers' with reciprocal reps and indemnification.",
-    present_patterns: [/(broker|commission)/i],
+    present_patterns: [/\b(broker|commission)/i],
     default_severity: "warning",
   }),
 ];
@@ -751,7 +752,7 @@ const EASEMENT_RULES: Rule[] = [
   }),
   presence({
     id: "RE-029",
-    version: "1.1.0",
+    version: "1.2.0",
     name: "Indemnification and insurance",
     description: "Easement should include indemnification and insurance covenant.",
     citation: rePractice(
@@ -770,7 +771,7 @@ const EASEMENT_RULES: Rule[] = [
     // a disclaimer, not an indemnity — so an easement that disclaims indemnity
     // and carries no insurance covenant still fires. The insurance alternative
     // is unchanged.
-    present_patterns: [/(?<!\bno\s)(?<!\bnot\s)indemnif/i, /(insurance|insured)/i],
+    present_patterns: [/(?<!\bno\s)(?<!\bnot\s)indemnif/i, /\b(insurance|insured)/i],
     default_severity: "warning",
   }),
   presence({
@@ -1024,6 +1025,7 @@ const CCR_RULES: Rule[] = [
 const ESTOPPEL_RULES: Rule[] = [
   presence({
     id: "RE-040",
+    version: "1.1.0",
     name: "Lease identification (parties / dates / amendments)",
     description: "Estoppel certificate must identify the lease (parties, dates, amendments).",
     citation: rePractice(
@@ -1036,7 +1038,7 @@ const ESTOPPEL_RULES: Rule[] = [
     missing_description: "No lease-identification clause was found.",
     explanation: "Without identifying the lease and amendments the estoppel cannot bind.",
     recommendation: "Add 'Lease' identifying the lease, parties, dates, and amendments.",
-    present_patterns: [/the\s+lease/i, /(amendment|amendments?)/i, /(landlord|tenant)/i],
+    present_patterns: [/the\s+lease/i, /(amendment|amendments?)/i, /\b(?:sub)?(landlord|tenant)/i],
   }),
   presence({
     id: "RE-041",
@@ -1100,7 +1102,7 @@ const ESTOPPEL_RULES: Rule[] = [
   }),
   presence({
     id: "RE-044",
-    version: "1.1.0",
+    version: "1.2.0",
     name: "Reliance / addressee identification",
     description: "Estoppel should identify who may rely on it (lender, buyer, successor).",
     citation: rePractice(
@@ -1116,7 +1118,7 @@ const ESTOPPEL_RULES: Rule[] = [
     present_patterns: [
       /entitled\s+to\s+rely/i,
       /reliance/i,
-      /(addressee|recipient)/i,
+      /\b(addressee|recipient)/i,
       // "each of them … WILL RELY on the statements in this Certificate" —
       // the verb form, which the noun-only branch missed.
       /\brel(?:y|ies)\s+(?:up)?on\b/i,
@@ -1365,6 +1367,7 @@ const SNDA_RULES: Rule[] = [
   }),
   presence({
     id: "RE-053",
+    version: "1.1.0",
     name: "Recording / memorandum of SNDA",
     description: "SNDA is commonly recorded.",
     citation: recordingAct(),
@@ -1373,7 +1376,7 @@ const SNDA_RULES: Rule[] = [
     missing_description: "No recording / memorandum clause was found.",
     explanation: "Recording binds successor lenders / owners and provides constructive notice.",
     recommendation: "Add 'Recording' authorizing recording of the SNDA or a short-form memorandum.",
-    present_patterns: [/record/i, /memorandum/i],
+    present_patterns: [/\brecord/i, /memorandum/i],
     default_severity: "warning",
   }),
 ];
@@ -1506,6 +1509,7 @@ const LEASE_ASSIGNMENT_RULES: Rule[] = [
   }),
   presence({
     id: "RE-060",
+    version: "1.1.0",
     name: "Recording / notice to mortgagee",
     description:
       "Lease assignments may need to be recorded (memorandum of lease was recorded) and / or noticed to mortgagee under SNDA.",
@@ -1516,7 +1520,7 @@ const LEASE_ASSIGNMENT_RULES: Rule[] = [
     explanation:
       "If a memorandum of the underlying lease was recorded the assignment should also be recorded; lender notice required under SNDA.",
     recommendation: "Add 'Recording / Notice to Mortgagee' addressing both.",
-    present_patterns: [/record/i, /(mortgagee|lender).{0,40}notice/is],
+    present_patterns: [/\brecord/i, /(mortgagee|lender).{0,40}notice/is],
     default_severity: "info",
   }),
 ];

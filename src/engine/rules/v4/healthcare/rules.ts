@@ -129,6 +129,7 @@ const INFORMED_CONSENT_RULES: Rule[] = [
   }),
   presence({
     id: "HC-006",
+    version: "1.1.0",
     name: "Voluntary participation + withdrawal right (no penalty / loss of benefits)",
     description:
       "Informed consent must state that participation is voluntary and the subject may withdraw without penalty / loss of benefits.",
@@ -142,7 +143,7 @@ const INFORMED_CONSENT_RULES: Rule[] = [
     recommendation:
       "Add 'Voluntary Participation' stating that participation is voluntary, refusal involves no penalty, and the subject may withdraw at any time without loss of benefits.",
     present_patterns: [
-      /(voluntary|voluntarily)/i,
+      /\b(voluntary|voluntarily)/i,
       /(withdraw|discontinue|stop\s+participating)/i,
       /(no\s+penalty|without\s+penalty|no\s+loss\s+of\s+benefits)/i,
     ],
@@ -202,6 +203,7 @@ const INFORMED_CONSENT_RULES: Rule[] = [
   }),
   presence({
     id: "HC-009",
+    version: "1.1.0",
     name: "Compensation for injury (when applicable)",
     description:
       "For research involving more than minimal risk, the consent should describe compensation / medical treatment for research-related injury.",
@@ -214,7 +216,7 @@ const INFORMED_CONSENT_RULES: Rule[] = [
       "§ 46.116(b)(6) requires a statement (for research involving more than minimal risk) explaining whether compensation and medical treatments are available for injury.",
     recommendation:
       "Add 'Research-Related Injury' describing available compensation / medical treatment and where additional information can be obtained.",
-    present_patterns: [/(injury|injuries|harm)/i, /(compensation|medical\s+(treatment|care))/i],
+    present_patterns: [/\b(injury|injuries|harm)/i, /(compensation|medical\s+(treatment|care))/i],
     default_severity: "warning",
   }),
 ];
@@ -459,7 +461,7 @@ const NPP_ACK_RULES: Rule[] = [
   }),
   presence({
     id: "HC-021",
-    version: "1.1.0",
+    version: "1.2.0",
     name: "Signature of individual / personal representative",
     description:
       "Acknowledgment should be signed by the individual or a personal representative with authority recital.",
@@ -473,11 +475,12 @@ const NPP_ACK_RULES: Rule[] = [
       "Add 'Signature' and (if signed by a representative) a description of authority (parent, guardian, POA).",
     present_patterns: [
       /(signature|signed|sign\s+here)/i,
-      /(individual|patient|representative|guardian)/i,
+      /\b(individual|patient|representative|guardian)/i,
     ],
   }),
   presence({
     id: "HC-022",
+    version: "1.1.0",
     name: "Good-faith-effort failure recital (if applicable)",
     description:
       "If acknowledgment was not obtained, the form should document the good-faith effort and the reason.",
@@ -492,7 +495,7 @@ const NPP_ACK_RULES: Rule[] = [
       "Add 'Good Faith Effort' field for cases where the patient does not sign — record the effort and the reason (emergency, refusal, language barrier).",
     present_patterns: [
       /(good\s+faith\s+effort|unable\s+to\s+obtain)/i,
-      /(reason|declined|refused|emergency)/i,
+      /\b(reason|declined|refused|emergency)/i,
     ],
     default_severity: "warning",
   }),
@@ -517,6 +520,7 @@ const NPP_ACK_RULES: Rule[] = [
   }),
   presence({
     id: "HC-024",
+    version: "1.1.0",
     name: "Covered entity identification",
     description: "Acknowledgment must identify the covered entity.",
     citation: hipaa("520(c)(2)(ii)", "Covered entity"),
@@ -527,7 +531,7 @@ const NPP_ACK_RULES: Rule[] = [
       "The acknowledgment should identify the covered entity (provider / health plan) so individuals can later request a copy or file a complaint.",
     recommendation:
       "Add identification of the covered entity (name and any DBA) at the top of the acknowledgment.",
-    present_patterns: [/(covered\s+entity|provider|hospital|clinic|health\s+plan)/i, /(name)/i],
+    present_patterns: [/(covered\s+entity|provider|hospital|clinic|health\s+plan)/i, /\b(name)/i],
     default_severity: "warning",
   }),
   presence({

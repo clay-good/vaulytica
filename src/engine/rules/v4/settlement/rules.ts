@@ -836,7 +836,7 @@ const TOLLING_RULES: Rule[] = [
 const LIT_HOLD_RULES: Rule[] = [
   presence({
     id: "SET-025",
-    version: "1.2.0",
+    version: "1.3.0",
     name: "Triggering event / pending or anticipated litigation",
     description:
       "Litigation hold must describe the triggering event (filed or anticipated litigation / investigation).",
@@ -850,7 +850,7 @@ const LIT_HOLD_RULES: Rule[] = [
     recommendation:
       "Identify the matter (case caption / investigation), the parties, and the date the duty to preserve attached.",
     present_patterns: [
-      /(litigation|investigation|claim|dispute|matter)/i,
+      /\b(litigation|investigation|claim|dispute|matter)/i,
       // "the Company reasonably ANTICIPATES litigation" is the present tense
       // a hold notice is written in, and the past participle alone missed it.
       /(anticipat\w+|pending|reasonably\s+(expects?|expected))/i,
@@ -898,7 +898,7 @@ const LIT_HOLD_RULES: Rule[] = [
   }),
   presence({
     id: "SET-028",
-    version: "1.1.0",
+    version: "1.2.0",
     name: "Custodian list and acknowledgment requirement",
     description: "Hold should identify covered custodians and require written acknowledgment.",
     citation: zubulakeV(),
@@ -910,7 +910,7 @@ const LIT_HOLD_RULES: Rule[] = [
       "Zubulake V, 229 F.R.D. 422 (S.D.N.Y. 2004), persuasive district-court authority, holds that counsel must oversee preservation. Acknowledgment establishes that custodians received and understood the hold; the custodian list scopes preservation.",
     recommendation:
       "Identify covered custodians and require each to return a signed acknowledgment within a stated period (typically 5–7 business days).",
-    present_patterns: [/(custodian|recipient)/i, /(acknowledg(e|ment)|confirm\s+receipt)/i],
+    present_patterns: [/\b(custodian|recipient)/i, /(acknowledg(e|ment)|confirm\s+receipt)/i],
     default_severity: "warning",
   }),
   presence({

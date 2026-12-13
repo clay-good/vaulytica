@@ -63,7 +63,7 @@ const IP_ASSIGNMENT_RULES: Rule[] = [
     // ("and"), but the patterns were a synonym OR: the assignor and the assignee are distinct pillars, and `(party|parties)` alone is satisfied by the word "parties" in any recital.
     // The check could not fire on a document that carried nothing but
     // execution boilerplate.
-    version: "1.1.0",
+    version: "1.2.0",
     name: "Assignor / assignee identified",
     description: "IP assignment must identify assignor and assignee with full legal names.",
     citation: iplPractice(
@@ -78,7 +78,7 @@ const IP_ASSIGNMENT_RULES: Rule[] = [
       "An assignment is only effective as to identified parties. Recordation at the USPTO / Copyright Office requires identification.",
     recommendation:
       "Identify the assignor and assignee with full legal names, jurisdictions of formation, and addresses.",
-    present_patterns: [/(assignor|assignee)/i, /(party|parties)/i],
+    present_patterns: [/(assignor|assignee)/i, /\b(party|parties)/i],
     require_all_present: true,
   }),
   presence({
@@ -299,6 +299,7 @@ const PATENT_LICENSE_RULES: Rule[] = [
   }),
   presence({
     id: "IPL-010",
+    version: "1.1.0",
     name: "Royalty rate, base, audit",
     description: "Patent license must state royalty rate, base, payment timing, and audit right.",
     citation: iplPractice(
@@ -316,7 +317,7 @@ const PATENT_LICENSE_RULES: Rule[] = [
     present_patterns: [
       /(royalt(y|ies)|payment)/i,
       /(net\s+sales|gross\s+sales|revenue)/i,
-      /audit/i,
+      /\baudit/i,
     ],
   }),
   presence({
@@ -626,6 +627,7 @@ const COPYRIGHT_LICENSE_RULES: Rule[] = [
   }),
   presence({
     id: "IPL-023",
+    version: "1.1.0",
     name: "Attribution / credit / moral rights",
     description: "Copyright license should address attribution and moral-rights treatment.",
     citation: copyrightAct("106A", "VARA moral rights"),
@@ -636,7 +638,7 @@ const COPYRIGHT_LICENSE_RULES: Rule[] = [
       "17 U.S.C. § 106A (VARA) grants moral rights for visual works; many foreign jurisdictions recognize broader moral rights. Attribution requirements and moral-rights waivers (where waivable) should be addressed explicitly.",
     recommendation:
       "Add 'Attribution' specifying credit / byline conventions and addressing moral rights (waiver / non-assertion where waivable).",
-    present_patterns: [/(attribution|credit|byline)/i, /(moral\s+rights?|droit\s+moral|vara)/i],
+    present_patterns: [/\b(attribution|credit|byline)/i, /(moral\s+rights?|droit\s+moral|vara)/i],
     default_severity: "warning",
   }),
   presence({
@@ -908,6 +910,7 @@ const OSS_COMPLIANCE_RULES: Rule[] = [
   }),
   presence({
     id: "IPL-035",
+    version: "1.1.0",
     name: "Vulnerability / CVE tracking obligation",
     description:
       "OSS compliance documents should require CVE / vulnerability monitoring of inventoried components.",
@@ -924,7 +927,7 @@ const OSS_COMPLIANCE_RULES: Rule[] = [
       "Modern OSS-compliance programs (NIST SSDF, EO 14028, CISA SBOM) require continuous monitoring for vulnerabilities in third-party components.",
     recommendation:
       "Add 'Vulnerability Monitoring' requiring continuous CVE / advisory tracking against the SBOM, with severity thresholds and patch-window SLAs.",
-    present_patterns: [/(cve|vulnerability|advisor(y|ies))/i, /(monitor|track|patch)/i],
+    present_patterns: [/(cve|vulnerability|advisor(y|ies))/i, /\b(monitor|track|patch)/i],
     default_severity: "warning",
   }),
 ];

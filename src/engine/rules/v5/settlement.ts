@@ -245,11 +245,11 @@ const ASSIGNMENT_OF_CLAIM = pack("assignment-of-claim", C, [
     id: "SET-115",
     // 1.0.1 — written as a synonym OR, but the warranty and its subject are distinct pillars; `represent` alone matches inside "representatives". The check could not
     // fire on any realistic document.
-    ver: "1.1.0",
+    ver: "1.2.0",
     name: "Warranties as to title and collectability",
     cite: practice("claim-warranties", "title and collectability warranties in claim assignments"),
     pat: [
-      /(warrant|represent)/i,
+      /\b(warrant|represent)/i,
       // The title warranty is written as a VERB SERIES at least as often as a
       // noun phrase: "Assignor is the SOLE LEGAL AND BENEFICIAL OWNER of the
       // Claim and HAS NOT SOLD, ASSIGNED, PLEDGED, OR ENCUMBERED it". The
@@ -661,7 +661,7 @@ const LIT_FUNDING = pack("litigation-funding-agreement", C, [
   },
   {
     id: "SET-142",
-    ver: "1.1.0",
+    ver: "1.2.0",
     name: "Disclosure obligations under local rules and standing orders",
     cite: agency(
       "U.S. District Court for the District of New Jersey",
@@ -669,7 +669,7 @@ const LIT_FUNDING = pack("litigation-funding-agreement", C, [
       "https://www.njd.uscourts.gov/",
     ),
     pat: [
-      /disclos/i,
+      /\bdisclos/i,
       /(local\s+rule|standing\s+order|court\s+order|third-?party\s+funding|(?:shall|will|must)\s+cooperate\s+in\s+(any\s+)?disclosure)/i,
     ],
     why: "D.N.J. L. Civ. R. 7.1.1 requires litigation-funding disclosure district-wide; in Delaware the requirement is Chief Judge Connolly's April 2022 standing order, which covers only his cases; FRCP 7.1 does not require funding disclosure. Other courts order it case by case. The agreement should not obstruct compliance.",
@@ -677,13 +677,14 @@ const LIT_FUNDING = pack("litigation-funding-agreement", C, [
   },
   {
     id: "SET-143",
+    ver: "1.1.0",
     name: "Termination, budget overrun, and case-abandonment terms",
     cite: practice(
       "funding-termination",
       "termination and budget provisions in litigation funding",
     ),
     pat: [
-      /(terminat|withdraw)/i,
+      /\b(terminat|withdraw)/i,
       /(budget|overrun|additional\s+(funding|tranche)|abandon|no\s+further\s+obligation)/i,
     ],
     why: "A funder that can stop funding mid-case leaves the claimant unable to finish. What happens to the funder's return, and to counsel's fees, when funding stops has to be settled in advance.",

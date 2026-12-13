@@ -151,6 +151,7 @@ const ENGAGEMENT = pack("engagement-letter", C, [
   },
   {
     id: "ENG-008",
+    ver: "1.1.0",
     name: "Termination, withdrawal, and file return",
     cite: modelRule(
       "1.16(d)",
@@ -158,7 +159,7 @@ const ENGAGEMENT = pack("engagement-letter", C, [
     ),
     pat: [
       /(terminat|withdraw|end\s+(the\s+)?(engagement|representation))/i,
-      /(file|papers|documents|return|retain|records)/i,
+      /\b(file|papers|documents|return|retain|records)/i,
     ],
     all: true,
     why: "Rule 1.16(d) requires surrendering papers and property to which the client is entitled and refunding any unearned advance. Firms that never wrote down their retention policy end up litigating what 'the file' means years later.",
@@ -423,10 +424,11 @@ const JOINT_REP = pack("joint-representation-waiver", C, [
   },
   {
     id: "ENG-024",
+    ver: "1.1.0",
     name: "Advantages and risks of the common representation",
     cite: modelRule("1.0(e)", "terminology — informed consent"),
     pat: [
-      /(advantage|benefit|risk)/i,
+      /\b(advantage|benefit|risk)/i,
       /(common\s+representation|joint\s+representation|separate\s+counsel|independent[-\s]+counsel)/i,
     ],
     all: true,
@@ -507,11 +509,12 @@ const LIMITED_SCOPE = pack("limited-scope-representation", C, [
   },
   {
     id: "ENG-029",
+    ver: "1.1.0",
     name: "Client's responsibility for everything else",
     cite: practice("limited-scope-client-duties", "allocation of unbundled tasks to the client"),
     pat: [
       /(you\s+(are|will\s+be)\s+responsible|the\s+client\s+(is|shall\s+be)\s+responsible)/i,
-      /(deadline|filing|service|appear|hearing|discovery|court)/i,
+      /\b(deadline|filing|service|appear|hearing|discovery|court)/i,
     ],
     all: true,
     why: "In unbundled work the client carries the deadlines the lawyer is not handling. Saying so specifically — including which court dates the client must attend — is the difference between an informed client and a defaulted one.",
@@ -520,17 +523,17 @@ const LIMITED_SCOPE = pack("limited-scope-representation", C, [
   },
   {
     id: "ENG-030",
-    ver: "1.1.0",
+    ver: "1.2.0",
     name: "Court disclosure of limited-scope appearance",
     cite: ethicsOpinion("07-446", "undisclosed legal assistance to pro se litigants"),
     pat: [
-      /(court|tribunal|judge|clerk)/i,
+      /\b(court|tribunal|judge|clerk)/i,
       /(notice\s+of\s+limited\s+(scope|appearance)|disclos|file\s+a\s+(notice|substitution)|local\s+rule)/i,
     ],
     all: true,
     why: "Disclosure of a limited-scope appearance or ghostwriting is set by state court rules; many require a notice of limited appearance and a separate withdrawal. ABA Formal Opinion 07-446 concludes the Model Rules do not require disclosing drafting help. What the court is told is a rule question, not a client-preference question.",
     fix: "State what will be filed with the court about the limited scope, and how and when the appearance ends.",
-    when: [/(court|litigation|filing|hearing|pleading|complaint|motion)/i],
+    when: [/\b(court|litigation|filing|hearing|pleading|complaint|motion)/i],
   },
   {
     id: "ENG-031",
@@ -582,10 +585,11 @@ const TERMINATION = pack("termination-of-representation", C, [
   },
   {
     id: "ENG-034",
+    ver: "1.1.0",
     name: "Return or retention of the client file",
     cite: modelRule("1.16(d)", "surrendering papers and property to which the client is entitled"),
     pat: [
-      /(file|papers|documents|records)/i,
+      /\b(file|papers|documents|records)/i,
       /(return|deliver|retain|destroy|available\s+(to|upon)|retention\s+period)/i,
     ],
     all: true,

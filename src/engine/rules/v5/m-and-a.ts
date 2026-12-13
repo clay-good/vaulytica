@@ -196,12 +196,12 @@ const ASSIGNMENT = pack("assignment-and-assumption-agreement", C, [
 const BILL_OF_SALE = pack("bill-of-sale", C, [
   {
     id: "MNA-113",
-    ver: "1.1.0",
+    ver: "1.2.0",
     name: "Assets conveyed with schedule reference",
     cite: ucc("2-401", "Passing of title; reservation for security"),
     pat: [
       /(purchased\s+assets|assets\s+(described|listed|set\s+forth))/i,
-      /(schedule|exhibit|annexure|annex|appendix)/i,
+      /\b(schedule|exhibit|annexure|annex|appendix)/i,
       // A bill of sale for ONE thing identifies it inline — "the following
       // motor vehicle: … VIN 4S4BTACC5M3104712". A clean vehicle bill of sale
       // was told at `critical` that it conveys unidentified assets.

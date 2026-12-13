@@ -92,7 +92,7 @@ const language = (s: Omit<V4LanguageSpec, "category">): Rule =>
 const PROMISSORY_NOTE_RULES: Rule[] = [
   presence({
     id: "BNK-001",
-    version: "1.2.0",
+    version: "1.3.0",
     name: "Maker, payee, and principal amount",
     description: "Promissory note must identify maker, payee, and principal amount.",
     citation: ucc("3-104", "Negotiable instrument requirements"),
@@ -103,8 +103,8 @@ const PROMISSORY_NOTE_RULES: Rule[] = [
       "UCC § 3-104 requires a definite obligation to pay a fixed amount of money — these three elements must appear for negotiability.",
     recommendation: "Add 'Maker', 'Payee', and 'Principal Amount' lines stating each clearly.",
     present_patterns: [
-      /(maker|borrower)/i,
-      /(payee|lender|holder)/i,
+      /\b(maker|borrower)/i,
+      /\b(payee|lender|(?:note)?holder)/i,
       new RegExp(String.raw`(principal\s+(amount|sum)|${CURRENCY_MARK})`, "i"),
     ],
   }),
@@ -650,6 +650,7 @@ const SECURITY_AGREEMENT_RULES: Rule[] = [
 const GUARANTY_RULES: Rule[] = [
   presence({
     id: "BNK-021",
+    version: "1.1.0",
     name: "Guarantor / obligee identification + underlying obligation",
     description:
       "Guaranty must identify guarantor, obligee (lender), and the underlying obligation.",
@@ -664,13 +665,13 @@ const GUARANTY_RULES: Rule[] = [
       "Add 'Parties' identifying guarantor, lender / obligee, and the underlying obligation by reference (Note / Loan Agreement of [date]).",
     present_patterns: [
       /(guarantor|surety)/i,
-      /(obligee|lender|holder|beneficiary)/i,
+      /\b(obligee|lender|(?:note)?holder|beneficiary)/i,
       /(underlying\s+obligation|note|loan\s+agreement)/i,
     ],
   }),
   presence({
     id: "BNK-022",
-    version: "1.1.0",
+    version: "1.2.0",
     name: "Payment-vs-collection (absolute vs collection guaranty)",
     description:
       "Guaranty must specify whether it is of payment (primary, absolute) or of collection (resort-first to collateral / borrower).",
@@ -686,7 +687,7 @@ const GUARANTY_RULES: Rule[] = [
       /(guarant(y|ee)\s+of\s+(payment|collection))/i,
       // "unconditional" is the standard synonym for an absolute / primary
       // (payment) guaranty.
-      /(absolute|primary|continuing|unconditional)/i,
+      /\b(absolute|primary|continuing|unconditional)/i,
     ],
   }),
   presence({
@@ -1178,6 +1179,7 @@ const DEED_OF_TRUST_RULES: Rule[] = [
   }),
   presence({
     id: "BNK-043",
+    version: "1.1.0",
     name: "Due-on-sale + due-on-encumbrance",
     description:
       "Mortgage / deed of trust should include due-on-sale and due-on-encumbrance acceleration triggers.",
@@ -1195,7 +1197,7 @@ const DEED_OF_TRUST_RULES: Rule[] = [
       "Add 'Due on Sale / Encumbrance' permitting acceleration on transfer / further encumbrance, subject to Garn-St Germain § 1701j-3(d) carve-outs.",
     present_patterns: [
       /due.?on.?(sale|transfer|encumbrance)/i,
-      /(transfer|sale|assignment|conveyance)/i,
+      /\b(transfer|sale|assignment|conveyance)/i,
       /accelerat/i,
     ],
     default_severity: "warning",

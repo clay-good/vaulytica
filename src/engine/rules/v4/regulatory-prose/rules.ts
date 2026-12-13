@@ -52,6 +52,7 @@ const language = (s: Omit<V4LanguageSpec, "category">): Rule =>
 const FORM_D_RULES: Rule[] = [
   presence({
     id: "REG-001",
+    version: "1.1.0",
     name: "Issuer identification",
     description:
       "Form D narrative must identify the issuer (name, jurisdiction of organization, CIK).",
@@ -64,7 +65,7 @@ const FORM_D_RULES: Rule[] = [
     recommendation:
       "Add 'Issuer' identifying name, jurisdiction of organization, and CIK / EDGAR file number.",
     present_patterns: [
-      /(issuer|company|registrant)/i,
+      /\b(issuer|company|registrant)/i,
       /(jurisdiction\s+of\s+(organi[sz]ation|incorporation)|state\s+of\s+(organi[sz]ation|formation))/i,
     ],
   }),
@@ -618,6 +619,7 @@ const PPM_RULES: Rule[] = [
   }),
   presence({
     id: "REG-028",
+    version: "1.1.0",
     name: "Subscription procedure + minimum / maximum",
     description: "PPM must describe subscription procedure and any minimum / maximum.",
     citation: regPractice(
@@ -634,7 +636,7 @@ const PPM_RULES: Rule[] = [
       "Add 'Subscription Procedure' with questionnaire / subscription agreement / payment process / closing.",
     present_patterns: [
       /(subscription|subscribe|investor\s+questionnaire)/i,
-      /(minimum|maximum|escrow|closing)/i,
+      /\b(minimum|maximum|escrow|closing)/i,
     ],
   }),
   presence({

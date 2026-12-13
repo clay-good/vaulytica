@@ -72,7 +72,7 @@ const EXEC_EMPLOYMENT_RULES: Rule[] = [
     // ("and"), but the patterns were a synonym OR: title, duties, and the reporting line are distinct pillars, and `(title|position|role)` alone is satisfied by the "Title: ____" line of a signature block.
     // The check could not fire on a document that carried nothing but
     // execution boilerplate.
-    version: "1.2.0",
+    version: "1.3.0",
     name: "Title, duties, and reporting line",
     description:
       "Executive agreement must state title, duties, and reporting line (CEO / Board / supervising executive).",
@@ -88,7 +88,7 @@ const EXEC_EMPLOYMENT_RULES: Rule[] = [
       "Title and reporting line trigger 'Good Reason' termination protections; without them the protection is unusable.",
     recommendation: "Add 'Position and Duties' with title, duties, and reporting relationship.",
     present_patterns: [
-      /(title|position|role)/i,
+      /\b(title|position|role)/i,
       /(duties|responsibilities)/i,
       /(report(s|ing)?\s+to|reporting\s+line)/i,
     ],
@@ -235,7 +235,7 @@ const OFFER_LETTER_RULES: Rule[] = [
     // ("and"), but the patterns were a synonym OR: position, start date, and base compensation are distinct pillars, and `(position|title)` alone is satisfied by the "Title: ____" line of a signature block.
     // The check could not fire on a document that carried nothing but
     // execution boilerplate.
-    version: "1.0.1",
+    version: "1.1.0",
     name: "Position, start date, base compensation",
     description: "Offer letter must state position, start date, and base compensation.",
     citation: empPractice(
@@ -248,7 +248,7 @@ const OFFER_LETTER_RULES: Rule[] = [
     missing_description: "No clause was found stating position, start date, and base compensation.",
     explanation: "These three terms are universal — without them the offer is incomplete.",
     recommendation: "Add 'Position', 'Start Date', and 'Base Compensation' lines.",
-    present_patterns: [/(position|title)/i, /start\s+date/i, /base\s+(salary|compensation)/i],
+    present_patterns: [/\b(position|title)/i, /start\s+date/i, /base\s+(salary|compensation)/i],
     require_all_present: true,
   }),
   presence({
@@ -1153,6 +1153,7 @@ const PIP_RULES: Rule[] = [
   }),
   presence({
     id: "EMP-042",
+    version: "1.1.0",
     name: "Support and resources committed by employer",
     description: "PIP should identify support / resources the employer commits.",
     citation: empPractice(
@@ -1168,7 +1169,7 @@ const PIP_RULES: Rule[] = [
     recommendation:
       "Add 'Support and Resources' committing coaching / training / manager check-ins.",
     present_patterns: [
-      /(coaching|mentoring|training)/i,
+      /\b(coaching|mentoring|training)/i,
       /(check.in|one.on.one)/i,
       /(support|resources?)/i,
     ],

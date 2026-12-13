@@ -42,6 +42,7 @@ const presence = (s: Omit<V4PresenceSpec, "category">): Rule =>
 const COOKIE_NOTICE_RULES: Rule[] = [
   presence({
     id: "PRV-001",
+    version: "1.1.0",
     name: "Cookie categories disclosed (strictly necessary / functional / analytics / advertising)",
     description:
       "Cookie notice must categorize cookies (strictly necessary, functional / preferences, analytics / performance, targeting / advertising).",
@@ -57,7 +58,7 @@ const COOKIE_NOTICE_RULES: Rule[] = [
     present_patterns: [
       /(strictly\s+necessary|essential)/i,
       /(functional|preferences?)/i,
-      /(analytics|performance|targeting|advertising)/i,
+      /\b(analytics|performance|targeting|advertising)/i,
     ],
   }),
   presence({
@@ -93,6 +94,7 @@ const COOKIE_NOTICE_RULES: Rule[] = [
   }),
   presence({
     id: "PRV-003",
+    version: "1.1.0",
     name: "Per-cookie disclosure — name / provider / purpose / duration",
     description:
       "Cookie notice should disclose per-cookie details: name, provider, purpose, and retention duration.",
@@ -108,7 +110,7 @@ const COOKIE_NOTICE_RULES: Rule[] = [
     present_patterns: [
       /(name|cookie\s+name)/i,
       /(provider|third.?party)/i,
-      /(purpose|duration|retention|expir)/i,
+      /\b(purpose|duration|retention|expir)/i,
     ],
     default_severity: "warning",
   }),
@@ -371,6 +373,7 @@ const NPP_RULES: Rule[] = [
 const ROPA_RULES: Rule[] = [
   presence({
     id: "PRV-015",
+    version: "1.1.0",
     name: "Controller / DPO identification — Art. 30(1)(a)",
     description: "ROPA must identify controller (and joint controller / representative / DPO).",
     citation: gdprArt("30", "Records of processing activities"),
@@ -385,7 +388,7 @@ const ROPA_RULES: Rule[] = [
     present_patterns: [
       /(controller|joint\s+controller|representative)/i,
       /(data\s+protection\s+officer|dpo)/i,
-      /(contact|address|email)/i,
+      /\b(contact|address|email)/i,
     ],
   }),
   presence({
@@ -613,7 +616,7 @@ const DPIA_RULES: Rule[] = [
 const VENDOR_QUESTIONNAIRE_RULES: Rule[] = [
   presence({
     id: "PRV-027",
-    version: "1.1.0",
+    version: "1.2.0",
     name: "Information security policy / governance",
     description: "VSQ must confirm a written information security policy approved by management.",
     citation: nistIso(),
@@ -626,7 +629,7 @@ const VENDOR_QUESTIONNAIRE_RULES: Rule[] = [
       "Add 'Information Security Policy' confirming a written policy approved by management with stated review cadence.",
     present_patterns: [
       /(information\s+security\s+policy|security\s+policy)/i,
-      /(approved|reviewed)/i,
+      /\b(approved|reviewed)/i,
     ],
   }),
   presence({
@@ -651,7 +654,7 @@ const VENDOR_QUESTIONNAIRE_RULES: Rule[] = [
   }),
   presence({
     id: "PRV-029",
-    version: "1.2.0",
+    version: "1.3.0",
     name: "Encryption at rest and in transit",
     description: "VSQ must confirm encryption at rest and in transit with stated algorithms.",
     citation: nistIso(),
@@ -663,7 +666,7 @@ const VENDOR_QUESTIONNAIRE_RULES: Rule[] = [
     recommendation:
       "Add 'Encryption' confirming AES-256 (or equivalent) at rest and TLS 1.2+ in transit; identify any storage that is not encrypted.",
     present_patterns: [
-      /(encryption|encrypted)/i,
+      /\b(encryption|encrypted)/i,
       /(at\s+rest|in\s+transit)/i,
       /(aes.?256|tls\s+1\.[23]|rsa|ssh)/i,
     ],
@@ -674,6 +677,7 @@ const VENDOR_QUESTIONNAIRE_RULES: Rule[] = [
   }),
   presence({
     id: "PRV-030",
+    version: "1.1.0",
     name: "Audit / certifications — SOC 2 / ISO 27001",
     description:
       "VSQ must identify current third-party audits / certifications and provide a contact for report distribution.",
@@ -688,7 +692,7 @@ const VENDOR_QUESTIONNAIRE_RULES: Rule[] = [
     present_patterns: [
       /(soc\s*2|aicpa)/i,
       /(iso\s*27001|hitrust|fedramp|pci\s*dss)/i,
-      /(audit|certification|attestation)/i,
+      /\b(audit|certification|attestation)/i,
     ],
   }),
   presence({
@@ -740,7 +744,7 @@ const VENDOR_QUESTIONNAIRE_RULES: Rule[] = [
   }),
   presence({
     id: "PRV-033",
-    version: "1.1.0",
+    version: "1.2.0",
     name: "Subprocessor / fourth-party disclosure",
     description: "VSQ must list material subprocessors / fourth parties and their function.",
     citation: gdprArt("28", "Subprocessor disclosure"),
@@ -753,7 +757,7 @@ const VENDOR_QUESTIONNAIRE_RULES: Rule[] = [
       "Add 'Subprocessors' listing each material subprocessor, function, and location, with a process for change notification.",
     present_patterns: [
       /(sub-?processors?|sub.processors?|fourth.?part(y|ies))/i,
-      /(list|register)/i,
+      /\b(list|register)/i,
     ],
     default_severity: "warning",
   }),
@@ -766,6 +770,7 @@ const VENDOR_QUESTIONNAIRE_RULES: Rule[] = [
 const INCIDENT_NOTIFICATION_RULES: Rule[] = [
   presence({
     id: "PRV-034",
+    version: "1.1.0",
     name: "Nature of the incident",
     description: "Incident notification must describe the nature of the personal-data breach.",
     citation: gdprArt("33", "Breach notification"),
@@ -778,7 +783,7 @@ const INCIDENT_NOTIFICATION_RULES: Rule[] = [
       "Add 'Nature of Incident' describing what happened, when discovered, root cause (preliminary), and discovery method.",
     present_patterns: [
       /(nature\s+of\s+the\s+(incident|breach)|what\s+happened)/i,
-      /(date|when|discovered)/i,
+      /\b(date|when|discovered)/i,
     ],
   }),
   presence({

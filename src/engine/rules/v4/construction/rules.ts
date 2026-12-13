@@ -39,6 +39,7 @@ const presence = (s: Omit<V4PresenceSpec, "category">): Rule =>
 const CONSTRUCTION_CONTRACT_RULES: Rule[] = [
   presence({
     id: "CON-001",
+    version: "1.1.0",
     name: "Owner / contractor / architect identified",
     description:
       "Construction contract must identify owner, contractor, and (if applicable) architect.",
@@ -50,7 +51,7 @@ const CONSTRUCTION_CONTRACT_RULES: Rule[] = [
       "AIA A101 / A201 contemplate owner, contractor, and architect as the three principal parties. Without identification the General Conditions cannot apply.",
     recommendation:
       "Add 'Parties' clause identifying owner, contractor, and architect with addresses and licenses.",
-    present_patterns: [/owner/i, /contractor/i, /(architect|design\s+professional)/i],
+    present_patterns: [/\bowner/i, /\bcontractor/i, /(architect|design\s+professional)/i],
   }),
   presence({
     id: "CON-002",
@@ -250,6 +251,7 @@ const SUBCONTRACTOR_RULES: Rule[] = [
   }),
   presence({
     id: "CON-011",
+    version: "1.1.0",
     name: "Schedule + coordination + cleanup",
     description:
       "Subcontract should address schedule, coordination with other subs, and daily cleanup.",
@@ -266,7 +268,7 @@ const SUBCONTRACTOR_RULES: Rule[] = [
     recommendation:
       "Add 'Schedule and Coordination' incorporating GC schedule and 'Cleanup' requiring daily / progressive cleanup.",
     present_patterns: [
-      /(schedule|sequence|progress)/i,
+      /\b(schedule|sequence|progress)/i,
       /(coordinat|coordination)/i,
       /(cleanup|clean.?up|debris\s+removal)/i,
     ],
@@ -274,6 +276,7 @@ const SUBCONTRACTOR_RULES: Rule[] = [
   }),
   presence({
     id: "CON-012",
+    version: "1.1.0",
     name: "Subcontractor warranties + workmanship + materials",
     description:
       "Subcontract must include workmanship + materials warranties matching the prime contract.",
@@ -291,12 +294,13 @@ const SUBCONTRACTOR_RULES: Rule[] = [
       "Add 'Warranty' covering workmanship, materials, and conformance to drawings / specs, with a stated warranty period.",
     present_patterns: [
       /warrant/i,
-      /(workmanship|materials|conformance)/i,
+      /\b(workmanship|materials|conformance)/i,
       /(one\s+year|1\s*\)?\s*year|period\s+of)/i,
     ],
   }),
   presence({
     id: "CON-013",
+    version: "1.1.0",
     name: "Dispute resolution + venue + governing law",
     description:
       "Subcontract must include dispute-resolution, venue, and governing-law provisions.",
@@ -314,7 +318,7 @@ const SUBCONTRACTOR_RULES: Rule[] = [
       "Add 'Dispute Resolution' (mediation → arbitration / litigation), 'Venue', and 'Governing Law' clauses; consider conditioning on prime-contract election.",
     present_patterns: [
       /(dispute\s+resolution|mediation|arbitration|litigation)/i,
-      /(venue|jurisdiction)/i,
+      /\b(venue|jurisdiction)/i,
       /(governing\s+law|choice\s+of\s+law)/i,
     ],
     default_severity: "warning",
@@ -328,6 +332,7 @@ const SUBCONTRACTOR_RULES: Rule[] = [
 const LIEN_WAIVER_RULES: Rule[] = [
   presence({
     id: "CON-014",
+    version: "1.1.0",
     name: "Waiver type — conditional / unconditional + progress / final",
     description: "Lien waiver must identify type: conditional vs unconditional, progress vs final.",
     citation: caLienWaiver("8132"),
@@ -340,7 +345,7 @@ const LIEN_WAIVER_RULES: Rule[] = [
     recommendation:
       "Label the waiver clearly: 'Conditional Waiver and Release on Progress Payment' (or analogous) and use the state's prescribed form where required.",
     present_patterns: [
-      /(conditional|unconditional)/i,
+      /\b(conditional|unconditional)/i,
       /(progress|final)/i,
       /(waiver\s+and\s+release|lien\s+waiver)/i,
     ],
@@ -439,6 +444,7 @@ const LIEN_WAIVER_RULES: Rule[] = [
   }),
   presence({
     id: "CON-019",
+    version: "1.1.0",
     name: "Signature + date + statutory form recital",
     description:
       "Lien waiver must be signed and dated; in states using prescribed forms, the form recital must appear verbatim.",
@@ -451,7 +457,7 @@ const LIEN_WAIVER_RULES: Rule[] = [
     recommendation:
       "Use the state-prescribed form text verbatim where required; add signature + date + claimant title.",
     present_patterns: [
-      /(signature|signed|dated)/i,
+      /\b(signature|signed|dated)/i,
       /(notice|warning|important)/i,
       /(this\s+document|the\s+claimant)/i,
     ],
@@ -465,6 +471,7 @@ const LIEN_WAIVER_RULES: Rule[] = [
 const BOND_RULES: Rule[] = [
   presence({
     id: "CON-020",
+    version: "1.1.0",
     name: "Principal / surety / obligee identification",
     description: "Bond must identify principal, surety, and obligee.",
     citation: millerAct(),
@@ -474,7 +481,7 @@ const BOND_RULES: Rule[] = [
     explanation:
       "Bonds are tri-party instruments — principal (contractor), surety (bonding company), obligee (owner / claimants). Identification is essential for claim procedure.",
     recommendation: "Add 'Parties' identifying principal, surety (with NAIC number), and obligee.",
-    present_patterns: [/(principal|contractor)/i, /surety/i, /(obligee|owner|government)/i],
+    present_patterns: [/\b(principal|contractor)/i, /surety/i, /\b(obligee|owner|government)/i],
   }),
   presence({
     id: "CON-021",
@@ -588,6 +595,7 @@ const BOND_RULES: Rule[] = [
   }),
   presence({
     id: "CON-025",
+    version: "1.1.0",
     name: "Performance-bond default + remedies",
     description:
       "Performance bond must specify default mechanics — declaration of default, surety options (complete / pay / tender).",
@@ -602,7 +610,7 @@ const BOND_RULES: Rule[] = [
     present_patterns: [
       /(declaration\s+of\s+default|default)/i,
       /(complete|tender|surety\s+options)/i,
-      /(notice|cure)/i,
+      /\b(notice|cure)/i,
     ],
     default_severity: "warning",
   }),
@@ -670,6 +678,7 @@ const CHANGE_ORDER_RULES: Rule[] = [
   }),
   presence({
     id: "CON-029",
+    version: "1.1.0",
     name: "Signatures — owner + architect + contractor",
     description: "Change order must be signed by owner, architect, and contractor.",
     citation: aia("G701", "Signatures"),
@@ -680,7 +689,7 @@ const CHANGE_ORDER_RULES: Rule[] = [
       "AIA G701 requires all three signatures. Unsigned COs are often treated as 'directives' that may not bind on price / time.",
     recommendation:
       "Add signature blocks for owner, architect, and contractor with name / title / date lines.",
-    present_patterns: [/(owner)/i, /(architect|design\s+professional)/i, /(contractor)/i],
+    present_patterns: [/\b(owner)/i, /(architect|design\s+professional)/i, /\b(contractor)/i],
   }),
   presence({
     id: "CON-030",
