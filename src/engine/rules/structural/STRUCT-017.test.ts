@@ -226,3 +226,65 @@ describe("STRUCT-017 — the entity the agreement forms, and a dotted L.L.C.", (
     expect(f?.description).toMatch(/Initech|Guarantor/);
   });
 });
+
+describe("STRUCT-017 — the English execution clause", () => {
+  const PREAMBLE =
+    'This Agreement is made between (1) HARROW MILLING LIMITED, a company incorporated in England and Wales with company number 01234567 (the "Supplier"); (2) TAMSIN FOODS LIMITED, a company incorporated in England and Wales with company number 07654321 (the "Customer"); and (3) OSTRAVA HOLDINGS LIMITED, a company incorporated in England and Wales with company number 05555555 (the "Guarantor").';
+  const STYLES: Record<string, (co: string, who: string) => string[]> = {
+    "Signed by … for and on behalf of": (co, who) => [
+      `Signed by ${who}, director, for and on behalf of ${co}`,
+      "..............................",
+      "Director",
+    ],
+    "Signed for and on behalf of": (co, who) => [
+      `Signed for and on behalf of ${co}`,
+      `/s/ ${who}`,
+      "Director",
+    ],
+    "Executed as a deed by": (co, who) => [
+      `Executed as a deed by ${co} acting by ${who}, a director, in the presence of:`,
+      "Witness signature: ....................",
+    ],
+  };
+  const doc = (style: (co: string, who: string) => string[], signers: [string, string][]) =>
+    buildContext(
+      ["Supply Agreement", PREAMBLE],
+      ["Execution", ...signers.flatMap(([co, who]) => style(co, who))],
+    );
+
+  it.each(Object.keys(STYLES))("reports the guarantor that did not sign (%s)", (name) => {
+    const f = STRUCT_017.check(
+      doc(STYLES[name]!, [
+        ["HARROW MILLING LIMITED", "JANE MORGAN"],
+        ["TAMSIN FOODS LIMITED", "PAUL REED"],
+      ]),
+    );
+    expect(f?.description).toMatch(/OSTRAVA HOLDINGS LIMITED/);
+  });
+
+  it.each(Object.keys(STYLES))("is silent when every party signs (%s)", (name) => {
+    expect(
+      STRUCT_017.check(
+        doc(STYLES[name]!, [
+          ["HARROW MILLING LIMITED", "JANE MORGAN"],
+          ["TAMSIN FOODS LIMITED", "PAUL REED"],
+          ["OSTRAVA HOLDINGS LIMITED", "ANN LEE"],
+        ]),
+      ),
+    ).toBeNull();
+  });
+
+  it("does not read prose that mentions signing as a block", () => {
+    expect(
+      STRUCT_017.check(
+        buildContext(
+          ["Supply Agreement", PREAMBLE],
+          [
+            "Notices",
+            "Each notice is valid once signed by an officer for and on behalf of the sender.",
+          ],
+        ),
+      ),
+    ).toBeNull();
+  });
+});

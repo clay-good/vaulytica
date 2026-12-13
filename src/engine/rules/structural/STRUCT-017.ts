@@ -39,6 +39,18 @@ const EXHIBIT_HEADING = /\b(?:exhibit|schedule|attachment|appendix|annex|annexur
 const SIG_SIGNAL = /\b(?:By|Name|Title|Signature|Signed|Authorized\s+Signatory)\s*:/i;
 
 /**
+ * The ENGLISH execution clause, which names its party in the same line and
+ * carries no colon field at all: "Signed by JANE MORGAN, director, for and on
+ * behalf of HARROW MILLING LIMITED", "Signed for and on behalf of …",
+ * "Executed as a deed by HARROW MILLING LIMITED acting by …". A three-party
+ * English agreement whose guarantor never signed drew no finding in any of
+ * the three, because the block was found only through "By:" / "Name:". It
+ * must OPEN the paragraph, so prose that mentions signing is not a block.
+ */
+const EXECUTION_CLAUSE =
+  /^\s*(?:Signed|Executed)(?:\s+(?:and\s+delivered\s+)?as\s+a\s+deed)?\s+(?:by|for\s+and\s+on\s+behalf\s+of|on\s+behalf\s+of)\b/i;
+
+/**
  * Max length of a paragraph treated as a "label line" above a By: line.
  *
  * A signature block labels its signatory the way the preamble named it —
@@ -72,7 +84,7 @@ function labelLike(text: string): boolean {
 
 export const rule: Rule = {
   id: "STRUCT-017",
-  version: "1.2.0",
+  version: "1.3.0",
   name: "Signature-block completeness",
   category: "structural",
   default_severity: "warning",
@@ -108,7 +120,7 @@ export const rule: Rule = {
     // is merely mentioned in an operative clause near the end."
     const blockParas = new Map<number, P>();
     for (let i = 0; i < paragraphs.length; i++) {
-      if (SIG_SIGNAL.test(paragraphs[i]!.text)) {
+      if (SIG_SIGNAL.test(paragraphs[i]!.text) || EXECUTION_CLAUSE.test(paragraphs[i]!.text)) {
         // Only fold in the preceding paragraph when it is SHORT and
         // label-like (e.g. "PROVIDER:" / "ACME CORP., a Delaware
         // corporation") — never a full operative or preamble paragraph,

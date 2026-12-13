@@ -110,6 +110,15 @@ All notable changes to this project will be documented in this file. Format adap
   folds move no finding.
 
 ### Fixed
+- **STRUCT-017 (1.3.0) reads the English execution clause.** A three-party
+  English agreement whose guarantor never signed drew no finding when the
+  blocks read "Signed by JANE MORGAN, director, for and on behalf of …",
+  "Signed for and on behalf of …" or "Executed as a deed by … acting by …":
+  the signature block was found only through a "By:" / "Name:" field. A
+  paragraph that opens with an execution clause now counts, and it names
+  its party itself. Silent when every party signs; prose that mentions
+  signing is not a block. The unmodified corpus moved no finding.
+
 - **Commonwealth party clauses.** Four more forms lost a party or its role:
   an LLP ("a limited liability partnership incorporated in …", and the
   ampersand in "HARROW & PARTNERS LLP" split the name); a New Zealand or
