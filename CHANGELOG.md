@@ -103,6 +103,10 @@ All notable changes to this project will be documented in this file. Format adap
   folds move no finding.
 
 ### Fixed
+- **The results page's dates fold reads "Dates to verify (N)"**, as the
+  results-page spec named it; it had shipped as "Dates", which did not say the
+  dates are the reader's to check.
+
 - **Production QA writes its reconciliation CSV.** The spec recorded "DOCX/JSON
   export + reconciliation CSV" as done; nothing wrote the CSV, and
   `--production-qa` printed JSON whatever `--format` said. `--format csv` now

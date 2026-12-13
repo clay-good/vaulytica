@@ -64,6 +64,10 @@ for (const width of [1280, 360]) {
     // A fold with nothing in it is not shown (no custom playbook was loaded).
     await expect(page.locator('[data-role="negotiation-fold"]')).toBeHidden();
     await expect(page.locator('[data-role="dates-fold"]')).toBeVisible();
+    // The proposal's name: these are dates for the reader to verify, not a calendar.
+    await expect(page.locator('[data-role="dates-fold-summary"]')).toHaveText(
+      /^Dates to verify \(\d+\)$/,
+    );
     const terms = page.locator('[data-role="key-terms"]');
     await expect(terms).toContainText("Signed by");
     await expect(terms).toContainText("Not found in the text");

@@ -785,7 +785,7 @@ const TEMPLATES: Record<DropzoneState["kind"], string> = {
     <div class="rule-errored" data-role="rule-errored" hidden></div>
     <section class="results-page" data-role="results-page" aria-label="What to raise" hidden></section>
     <details class="results-fold" data-role="dates-fold" hidden>
-      <summary data-role="dates-fold-summary">Dates</summary>
+      <summary data-role="dates-fold-summary">Dates to verify</summary>
       <div class="critical-dates-section" data-role="critical-dates" hidden></div>
     </details>
     <details class="results-fold" data-role="negotiation-fold" hidden>
@@ -1700,7 +1700,7 @@ function renderResultsPage(dz: HTMLElement, results: RenderedPage | undefined): 
   const datesSummary = select<HTMLElement>(dz, "dates-fold-summary");
   if (dates && datesSummary) {
     const n = dates.querySelectorAll(".cd-card").length;
-    datesSummary.textContent = n > 0 ? `Dates (${n})` : "Dates";
+    datesSummary.textContent = n > 0 ? `Dates to verify (${n})` : "Dates to verify";
   }
   const covered = select<HTMLDetailsElement>(dz, "covered-fold");
   if (!results) {
