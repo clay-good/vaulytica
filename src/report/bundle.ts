@@ -69,6 +69,7 @@ import {
 } from "./execution-log.js";
 import type { ReportSecondaryFamily } from "./json.js";
 import { buildJsonReport } from "./json.js";
+import { buildBundleDefinitionsReport, buildDefinitionsCsv } from "./definitions.js";
 import {
   buildFixListMarkdown,
   buildFixListCsv,
@@ -719,6 +720,27 @@ export async function buildBundleZip(input: BundleZipInput): Promise<Blob> {
   // each a deterministic projection of the document's run / extracted data.
   if (input.include_per_document_exports) {
     const enc = new TextEncoder();
+    // add-defined-terms-report task 2's bundle mode, which had a model and
+    // no surface: each document's definitions report, and the terms two
+    // documents define differently (the CROSS-DEFTERM-001 comparison).
+    const defined = input.documents.filter((d) => d.extracted && d.ingest);
+    if (defined.length > 0) {
+      const definitions = await buildBundleDefinitionsReport(
+        defined.map((d) => ({
+          doc_id: d.doc_id,
+          source_file_name: d.source_file_name,
+          extracted: d.extracted!,
+          tree: d.ingest!.tree,
+          playbook_id: d.run.playbook_id,
+        })),
+      );
+      files["definitions.json"] = enc.encode(JSON.stringify(definitions, null, 2) + "\n");
+      defined.forEach((d, i) => {
+        files[`per-document/${d.doc_id}.definitions.csv`] = enc.encode(
+          buildDefinitionsCsv(definitions.documents[i]!.report),
+        );
+      });
+    }
     for (const doc of input.documents) {
       const stem = `per-document/${doc.doc_id}`;
       files[`${stem}.fixlist.md`] = enc.encode(

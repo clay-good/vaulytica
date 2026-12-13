@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file. Format adap
 ## [Unreleased]
 
 ### Added
+- **A bundle's "everything" ZIP carries the definitions report.**
+  `definitions.json` holds each document's definitions report and the terms
+  two documents define differently (the CROSS-DEFTERM-001 comparison), and
+  each member gets a `.definitions.csv`. The bundle model had been built and
+  reached by nothing but its unit test. Same archive in the tab and in the
+  CLI's `--format bundle-zip`.
+
 - **`npm run draft:legal -- <RULE-ID>`** drafts a legal-basis ledger entry
   for a reviewer: the claim and cited DKB nodes filled in, the sign-off left
   blank so the draft cannot validate unsigned. The attorney-review proposal
