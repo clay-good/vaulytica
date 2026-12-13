@@ -3470,7 +3470,9 @@ export const EXPECTED: Record<string, Expectation> = {
   // non-competition … agreement") as a non-compete clause present.
   "offer-letter.txt": {
     playbook: "offer-letter",
-    findings: ["OBLI-003", "OBLI-005", "PERS-002", "STRUCT-006"],
+    // STRUCT-006 removed (1.13.0): "Invention Assignment" was one item of the
+    // enclosed agreement's listed name, never a term of its own.
+    findings: ["OBLI-003", "OBLI-005", "PERS-002"],
   },
 
   // A statement of work issued under a named master agreement.

@@ -2544,6 +2544,18 @@ describe("two defined terms in one parenthetical, with no collective connective"
     expect(terms).toContain("Consulting Services");
   });
 
+  it("finds both without the serial comma", () => {
+    const map = extractDefinitions(
+      buildTree([
+        "Services",
+        'The Consultant shall perform the services described in each statement of work the parties sign (each, an "SOW" and the services under all SOWs, the "Consulting Services").',
+      ]),
+    );
+    const terms = map.entries.map((e) => e.term);
+    expect(terms).toContain("SOW");
+    expect(terms).toContain("Consulting Services");
+  });
+
   it("does not read a term merely USED inside the parenthetical as a pair", () => {
     // The run between the two names admits neither a quote nor a paren.
     const map = extractDefinitions(

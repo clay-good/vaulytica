@@ -3,6 +3,7 @@ import type { ExtractedData } from "../../../extract/types.js";
 import { makeFinding } from "../../finding.js";
 import { dropLegends } from "../../../extract/legends.js";
 import { borrowsParentVocabulary } from "../_helpers.js";
+import { INSTRUMENT_NOUN } from "../../../extract/instrument-kinds.js";
 
 /**
  * STRUCT-006 — Used-but-never-defined capitalized terms (warning).
@@ -177,6 +178,47 @@ function isJobTitle(documentBody: string, term: string): boolean {
 }
 
 /**
+ * Part of a listed INSTRUMENT NAME is that name, not a term. An offer
+ * letter encloses the "Employee Confidentiality, Invention Assignment, and
+ * Non-Solicitation Agreement" and was told Invention Assignment is undefined;
+ * without the serial comma the run reached "Agreement" and was exempt, so the
+ * finding turned on a comma. Only when EVERY use sits in such a list: a term
+ * the body also uses on its own is still the draft's to define.
+ */
+const LISTED_NAME_ITEM = String.raw`[A-Z][\w'’-]*(?:\s+[A-Z][\w'’-]*){0,3}`;
+// The instrument nouns come from their one owner (a hand-written copy here
+// listed Agreement and not Contract, which instrument-vocabulary.test.ts caught
+// at once). Plan, Policy and Handbook are added for this use only: as the head
+// of a listed Title-Case name they are the instrument, which the shared list
+// declines for them as bare nouns in a contract's prose.
+const INSTRUMENT_HEAD = String.raw`(?:(?:${INSTRUMENT_NOUN})s?|Plan|Polic(?:y|ies)|Handbook)`;
+
+function onlyInListedInstrumentName(documentBody: string, term: string): boolean {
+  // The whole name: two or more comma-listed Title-Case items, then "and" and
+  // the instrument noun's own phrase. At least one comma, so a plain "Purchase
+  // and Sale Agreement" is not read as a list. The list is BOUNDED (eight
+  // items) so a paragraph of comma-separated capitals is scanned in linear
+  // time: an unbounded repeat restarts from every capital it passes.
+  const names = [
+    ...documentBody.matchAll(
+      new RegExp(
+        `\\b${LISTED_NAME_ITEM}(?:,\\s+${LISTED_NAME_ITEM}){0,8},?\\s+(?:and|&)\\s+(?:[A-Z][\\w'’-]*\\s+){0,4}${INSTRUMENT_HEAD}\\b`,
+        "g",
+      ),
+    ),
+  ]
+    .filter((m) => m[0].includes(","))
+    .map((m) => [m.index, m.index + m[0].length] as const);
+  if (names.length === 0) return false;
+  const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const uses = [...documentBody.matchAll(new RegExp(`\\b${escaped}\\b`, "g"))];
+  return (
+    uses.length > 0 &&
+    uses.every((u) => names.some(([from, to]) => u.index >= from && u.index + u[0].length <= to))
+  );
+}
+
+/**
  * The Title-Case terms this document uses and never defines, after every
  * exemption below. The ONE owner of that list: STRUCT-006 reports it and the
  * definitions report's "undefined-but-used" bucket prints it. The bucket used
@@ -266,6 +308,7 @@ export function undefinedTermCandidates(ctx: {
     if (STATUTORY_FIDUCIARY_OFFICE.test(e.term.trim())) return false;
     // The job the document offers is a role, not a term it forgot to define.
     if (isJobTitle(body, e.term)) return false;
+    if (onlyInListedInstrumentName(body, e.term)) return false;
     // An internal function is a department, not a defined term.
     if (INTERNAL_FUNCTION.test(e.term.trim())) return false;
     // The document's OWN NAME is not a term it forgot to define. Every
@@ -284,7 +327,7 @@ export function undefinedTermCandidates(ctx: {
 
 export const rule: Rule = {
   id: "STRUCT-006",
-  version: "1.12.0",
+  version: "1.13.0",
   name: "Used-but-never-defined capitalized terms",
   category: "structural",
   default_severity: "warning",

@@ -110,6 +110,14 @@ All notable changes to this project will be documented in this file. Format adap
   folds move no finding.
 
 ### Fixed
+- **Two more findings no longer turn on a serial comma.** STRUCT-006 (1.13.0)
+  told an offer letter that "Invention Assignment" is undefined, where it is
+  one item of the enclosed "Employee Confidentiality, Invention Assignment,
+  and Non-Solicitation Agreement"; an item of a listed instrument name is now
+  exempt when every use sits in such a name. And the two-term parenthetical
+  `(each, an "SOW" and the services under all SOWs, the "Consulting
+  Services")` lost both terms without the comma before "and".
+
 - **A dropped comma no longer drops a covenant.** Rewriting the corpus with
   ", and" → " and" (and ", or" → " or") moved findings on 10 specimens. Two
   extractor seams, both fixed with no finding change on the unrewritten

@@ -267,10 +267,12 @@ const DEFINITION_OR_ALIAS_PARENTHETICAL =
  * Tight by construction: the second quoted name must close the parenthetical
  * behind `, the`, and the run between the two names admits neither a quote nor
  * a paren — so `(the "Services" described in the "Statement of Work")` is not
- * a pair.
+ * a pair. The comma before "and" is optional: `(each, an "SOW" and the
+ * services under all SOWs, the "Consulting Services")` is the same pair with
+ * no serial comma, and requiring it lost both terms again.
  */
 const DEFINITION_APPOSITIVE_PAIR_PARENTHETICAL =
-  /\((?:\s*(?:the|this|these|each|an?|collectively|together|individually|severally|hereinafter)[,]?\s+)*["\u201C]([A-Z][\w\s\-&/'’\u2019.]{1,60}?)["\u201D]\s*,\s+and\b[^)"\u201C\u201D]{0,200},\s+(?:collectively\s+|together\s+|individually\s+)?the\s+["\u201C]([A-Z][\w\s\-&/'’\u2019.]{1,60}?)["\u201D]\s*\)/g;
+  /\((?:\s*(?:the|this|these|each|an?|collectively|together|individually|severally|hereinafter)[,]?\s+)*["\u201C]([A-Z][\w\s\-&/'’\u2019.]{1,60}?)["\u201D]\s*,?\s+and\b[^)"\u201C\u201D]{0,200},\s+(?:collectively\s+|together\s+|individually\s+)?the\s+["\u201C]([A-Z][\w\s\-&/'’\u2019.]{1,60}?)["\u201D]\s*\)/g;
 
 /**
  * A single defined term that trails a PROSE preamble inside its parenthetical:

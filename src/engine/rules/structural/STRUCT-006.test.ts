@@ -392,3 +392,30 @@ describe("STRUCT-006 — a titled role the body gives duties to is still reporte
     expect(f?.description).toContain("Project Director");
   });
 });
+
+/**
+ * One item of a listed instrument name is that name: an offer letter encloses
+ * the "Employee Confidentiality, Invention Assignment, and Non-Solicitation
+ * Agreement". Without the serial comma the run reached "Agreement" and was
+ * exempt, so the finding turned on a comma.
+ */
+describe("STRUCT-006 — an item of a listed instrument name", () => {
+  const LETTER = (extra: string) =>
+    doc(
+      "Offer of Employment",
+      "This offer is contingent on your execution of the Company's Employee Confidentiality, Invention Assignment, and Non-Solicitation Agreement.",
+      extra,
+      "Enclosure: Employee Confidentiality, Invention Assignment, and Non-Solicitation Agreement",
+    );
+
+  it("is silent when every use sits in the name", () => {
+    expect(STRUCT_006.check(LETTER("We look forward to working with you."))).toBeNull();
+  });
+
+  it("still reports the term when the body also uses it on its own", () => {
+    const found = STRUCT_006.check(
+      LETTER("Any Invention Assignment you sign survives the end of your employment."),
+    );
+    expect(found?.description).toContain("Invention Assignment");
+  });
+});

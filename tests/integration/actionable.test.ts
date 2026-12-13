@@ -97,8 +97,10 @@ describe("actionable", { timeout: 600_000 }, () => {
     // cross-reference. 1599 → 1598 (actionable unchanged): OBLI-002 1.10.0
     // reads "each shall indemnify the other" as mutual, so cre-psa is no longer
     // told only Buyer bears indemnification (an info finding, never a task).
-    expect(all).toHaveLength(1598);
-    expect(tasks).toHaveLength(951);
+    // 1598 → 1597 (951 → 950 actionable): STRUCT-006 1.13.0 no longer reads "Invention Assignment",
+    // one item of an offer letter's enclosed agreement name, as a term.
+    expect(all).toHaveLength(1597);
+    expect(tasks).toHaveLength(950);
     const silent = all.filter((f) => !isActionable(f) && f.severity !== "info");
     // The one non-info observation is a clause being present, not a gap.
     expect([...new Set(silent.map((f) => `${f.rule_id} ${f.title}`))]).toEqual([
