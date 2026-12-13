@@ -395,13 +395,17 @@ const RELOCATION = pack("relocation-agreement", C, [
 const REMOTE = pack("remote-work-agreement", C, [
   {
     id: "EMP-125",
+    // Both halves of its name (see MNA-104); the narrower pillar now reads
+    // the forms the specimen corpus uses.
+    all: true,
+    ver: "1.1.0",
     name: "Designated work location and change notice",
     cite: practice(
       "remote-location",
       "work location designation and multi-state exposure in telework",
     ),
     pat: [
-      /(designated\s+(work\s+)?location|primary\s+work\s+location|remote\s+(work\s+)?location)/i,
+      /(designated\s+(work\s+)?location|primary\s+work\s+location|remote\s+(work\s+)?location|approved\s+(work\s+)?location|work\s+location|work\s+remotely\s+from)/i,
       /(notify|prior\s+(written\s+)?(approval|consent)|change\s+(of|in)\s+(the\s+)?location|may\s+not\s+relocate)/i,
     ],
     why: "The employee's physical location determines which state's wage, leave, tax, and non-compete law applies, and whether the employer has nexus there. An unannounced move creates all of it at once.",

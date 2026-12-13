@@ -1350,6 +1350,10 @@ const ESCROW_AGREEMENT_RULES: Rule[] = [
   }),
   presence({
     id: "MNA-054",
+    // Both halves of its name (see MNA-104); the narrower pillar now reads
+    // the forms the specimen corpus uses.
+    require_all_present: true,
+    version: "1.1.0",
     name: "Notices and addresses",
     description: "Escrow agreement must include notices addresses for buyer, seller, and agent.",
     citation: maPractice(
@@ -1362,7 +1366,10 @@ const ESCROW_AGREEMENT_RULES: Rule[] = [
     missing_description: "No notices / addresses clause was found.",
     explanation: "Operationally critical — agents will not act without an updated notices block.",
     recommendation: "Add 'Notices' with addresses, emails, and a manner-of-delivery clause.",
-    present_patterns: [/notices/i, /(?:shall|will|must)\s+be\s+delivered/i],
+    present_patterns: [
+      /notices/i,
+      /(?:shall|will|must)\s+be\s+(?:in\s+writing\s+and\s+)?(?:delivered|given|sent)/i,
+    ],
     default_severity: "info",
   }),
 ];

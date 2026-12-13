@@ -85,8 +85,8 @@ describe("no check is satisfied by a contentless skeleton", () => {
 describe("a column named for two things needs both", () => {
   // SET-135, "which claims and which parties": read as either-or, the costs
   // clause every stipulation of dismissal carries satisfied it.
-  const probe = (text: string) => {
-    const spec = PACK_SPECS.get("SET-135")!;
+  const probe = (text: string, id = "SET-135") => {
+    const spec = PACK_SPECS.get(id) ?? V4_PRESENCE_SPECS.get(id)!;
     const hits = spec.pat.filter((p) => p.test(text));
     return spec.all ? hits.length === spec.pat.length : hits.length > 0;
   };
@@ -101,5 +101,41 @@ describe("a column named for two things needs both", () => {
         "Plaintiff dismisses all claims against Defendant with prejudice. Each party shall bear its own costs.",
       ),
     ).toBe(true);
+  });
+
+  it.each([
+    [
+      "MNA-104",
+      "The Company shall not, without Buyer's consent, incur Indebtedness.",
+      "The Sellers consent to the admission of Buyer as a member under the Operating Agreement.",
+    ],
+    [
+      "MNA-107",
+      "Buyer shall deliver a statement of Closing Working Capital.",
+      "The conditions to closing are set out in Article 7, and each party shall deliver its certificate.",
+    ],
+    [
+      "EMP-125",
+      "Employee shall notify the Company of any change of address.",
+      "Employee shall work only from the approved location and shall notify the Company before moving.",
+    ],
+    [
+      "MNA-054",
+      "Notices of claim are listed on Schedule 2.",
+      "All notices shall be in writing and delivered by hand or courier.",
+    ],
+    [
+      "SET-109",
+      "Covenantor shall not assign this Covenant.",
+      "This Covenant binds Covenantor and any successor or assignee of the Patents.",
+    ],
+    [
+      "SET-125",
+      "Claimant seeks interest at the statutory rate.",
+      "Claimant is entitled to damages of $2,037,400.",
+    ],
+  ])("%s is not satisfied by one half alone", (id, half, both) => {
+    expect(probe(half, id)).toBe(false);
+    expect(probe(both, id)).toBe(true);
   });
 });

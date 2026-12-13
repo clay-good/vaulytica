@@ -167,11 +167,14 @@ const COVENANT = pack("covenant-not-to-sue", C, [
   },
   {
     id: "SET-109",
-    ver: "1.1.0",
+    // Both halves of its name (see MNA-104); the narrower pillar now reads
+    // the forms the specimen corpus uses.
+    all: true,
+    ver: "1.2.0",
     name: "Assignment and successors",
     cite: practice("covenant-assignment", "binding successors and assigns in covenants not to sue"),
     pat: [
-      /(successors?\s+and\s+assigns|heirs|executors)/i,
+      /(successors?\s+and\s+(?:permitted\s+)?assigns|heirs|executors|any\s+successor)/i,
       /\b(bind|inure\s+to\s+the\s+benefit|assign)/i,
     ],
     why: "A covenant that binds only the signatory can be defeated by assigning the claim to a related entity that never promised anything.",
@@ -410,7 +413,10 @@ const ARB_DEMAND = pack("arbitration-demand", C, [
   },
   {
     id: "SET-125",
-    ver: "1.1.0",
+    // Both halves of its name (see MNA-104); the narrower pillar now reads
+    // the forms the specimen corpus uses.
+    all: true,
+    ver: "1.2.0",
     name: "Relief and amount in controversy",
     cite: standardForm(
       "AAA Commercial Arbitration Rules",
@@ -418,7 +424,7 @@ const ARB_DEMAND = pack("arbitration-demand", C, [
       "https://www.adr.org/Rules",
     ),
     pat: [
-      /(relief\s+sought|remedy|amount\s+(in\s+controversy|claimed))/i,
+      /(relief\s+sought|remedy|amount\s+(in\s+controversy|claimed)|entitled\s+to\s+(?:damages|relief|recover)|(?:seeks|requests|demands)\s+(?:an\s+award|damages|judgment|relief))/i,
       new RegExp(
         String.raw`(${CURRENCY_MARK}|damages|specific\s+performance|declaratory|interest|fees)`,
         "i",

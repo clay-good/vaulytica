@@ -154,9 +154,12 @@ All notable changes to this project will be documented in this file. Format adap
   and deliverables"; the MIPA specimen, which signs before it closes,
   states neither. A probe of all 26 two-pillar "X and Y" checks whose
   pillar plain boilerplate satisfies found six more that would move a
-  specimen, and in each the OTHER pillar was too narrow to require (it
-  missed "Employee works in Idaho", a named operator, "damages of
-  $2,037,400"), so those six and the 18 that move nothing stay either-or.
+  specimen; in each the OTHER pillar was too narrow to require. Four are
+  widened and now need both: EMP-125 reads an "approved location", MNA-054
+  notices "in writing and delivered", SET-109 "any successor", SET-125
+  "entitled to damages". PRV-107 (an operator named only by its legal name)
+  and IPL-101 (numbers on an unattached schedule) stay either-or, as do the
+  18 no specimen exercises.
 - **No pattern starts a match inside a word.** Running every letter-led
   pattern under `src/engine/rules` against the corpus found 459 that
   could, across 406 rules. Among them: "ucc" inside "successor" (a UCC
