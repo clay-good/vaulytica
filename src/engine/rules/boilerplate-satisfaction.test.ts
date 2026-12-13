@@ -33,6 +33,10 @@ import { V4_RULES } from "./v4/index.js";
 import { V5_RULES } from "./v5/index.js";
 import { V6_RULES } from "./v6/index.js";
 import { V7_RULES } from "./v7/index.js";
+import { V3_RULES } from "./v3/index.js";
+import { LAUNCH_RULES } from "./index.js";
+import { buildContext } from "../_test-fixtures.js";
+import type { Rule } from "../finding.js";
 
 /**
  * A contract with a preamble, a definitions cross-reference, an intent
@@ -226,5 +230,35 @@ describe("no two-pillar 'X and Y' check passes on a pillar boilerplate satisfies
       loose,
       `read either-or, and boilerplate satisfies one pillar:\n${loose.join("\n")}`,
     ).toEqual([]);
+  });
+});
+
+describe("no v3 or launch rule is satisfied by a contentless skeleton", () => {
+  // These rules keep their patterns inside closures, so there is no registry
+  // to probe: they are run instead, under their own playbook, against a
+  // title-only document and against the skeleton. A rule that fires on the
+  // first and is silent on the second was satisfied by the skeleton.
+  const fires = (r: Rule, lines: [string, ...string[]]) => {
+    const ctx = buildContext(lines);
+    const pb = r.applies_to_playbooks?.[0];
+    const out = r.check(pb ? { ...ctx, playbook: { id: pb, version: "1.0.0" } } : ctx);
+    return Array.isArray(out) ? out.length > 0 : out !== null;
+  };
+  // The skeleton states a date, and these check for one.
+  const STATED_BY_THE_SKELETON = new Set(["BAA-037", "STRUCT-002"]);
+
+  it("fires on the skeleton wherever it fires on a bare title", () => {
+    const bare: [string, ...string[]] = [
+      "Agreement",
+      "This document was signed on March 14, 2026 by the parties.",
+    ];
+    const skeleton: [string, ...string[]] = ["Agreement", ...SKELETON.split("\n")];
+    const satisfied = [...V3_RULES, ...LAUNCH_RULES]
+      .filter((r) => !STATED_BY_THE_SKELETON.has(r.id))
+      .filter((r) => fires(r, bare) && !fires(r, skeleton))
+      .map((r) => `${r.id} — ${r.name}`);
+    expect(satisfied, `silent on a document that says nothing:\n${satisfied.join("\n")}`).toEqual(
+      [],
+    );
   });
 });
