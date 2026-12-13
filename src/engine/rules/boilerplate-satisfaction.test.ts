@@ -159,6 +159,11 @@ describe("a column named for two things needs both", () => {
       "Signed on the date below.",
       "Signed thirty days prior to marriage and acknowledged before a notary.",
     ],
+    [
+      "INS-002",
+      "This Agreement is effective as of the Effective Date.",
+      "Policy Period: July 1, 2026 to July 1, 2027",
+    ],
   ])("%s is not satisfied by one half alone", (id, half, both) => {
     expect(probe(half, id)).toBe(false);
     expect(probe(both, id)).toBe(true);

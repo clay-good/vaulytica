@@ -10,6 +10,7 @@
  * Rule ids are flat `INS-NNN` (001..025).
  */
 
+import { DATE_SHAPE } from "../../../../extract/dates.js";
 import type { Rule } from "../../../finding.js";
 import {
   buildV4PresenceRule,
@@ -58,7 +59,8 @@ const POLICY_SUMMARY_RULES: Rule[] = [
   }),
   presence({
     id: "INS-002",
-    version: "1.1.0",
+    require_all_present: true,
+    version: "1.2.0",
     name: "Policy period — inception + expiration",
     description: "Declarations must state the policy period (inception and expiration).",
     citation: stateInsCode(),
@@ -69,10 +71,21 @@ const POLICY_SUMMARY_RULES: Rule[] = [
       "Coverage is bounded by policy period; ambiguity invites Montrose / Continental trigger-of-coverage disputes.",
     recommendation:
       "Add 'Policy Period' with specific inception and expiration dates and time-of-day at the Named Insured's address.",
+    // Every pillar (1.2.0): either alone was the Effective Date of any
+    // contract. A declarations page states both dates as a range —
+    // "Policy Period: July 1, 2026 to July 1, 2027" — so its first date is
+    // the inception and the date after "to" the expiration, in any notation
+    // `DATE_SHAPE` reads.
     present_patterns: [
       /policy\s+period/i,
-      /(inception|effective\s+date)/i,
-      /\b(?:expiration|expires?|expiry)\b/i,
+      new RegExp(
+        String.raw`(inception|effective\s+date|policy\s+period\s*:?\s*(?:from\s+)?${DATE_SHAPE})`,
+        "i",
+      ),
+      new RegExp(
+        String.raw`\b(?:expiration|expires?|expiry)\b|${DATE_SHAPE}\s*(?:to|through|until|[-–—])\s*${DATE_SHAPE}`,
+        "i",
+      ),
     ],
   }),
   presence({

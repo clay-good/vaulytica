@@ -172,8 +172,9 @@ All notable changes to this project will be documented in this file. Format adap
   Effective Date, "notice", "default", "date". Every specimen of each type
   satisfies all three, once SET-022 reads "the period from March 2" and
   CON-019 a "/s/" signature (and, as the notation folds then demanded,
-  SET-022 an abbreviated month and CON-024 "90 (ninety) days"). INS-002 stays either-or: its specimen states
-  a policy period with neither word "inception" nor "expiration".
+  SET-022 an abbreviated month and CON-024 "90 (ninety) days"). INS-002 needs all three too, reading a
+  declarations-page range ("Policy Period: July 1, 2026 to July 1, 2027",
+  in any date notation) as the inception and expiration.
 - **No pattern starts a match inside a word.** Running every letter-led
   pattern under `src/engine/rules` against the corpus found 459 that
   could, across 406 rules. Among them: "ucc" inside "successor" (a UCC
