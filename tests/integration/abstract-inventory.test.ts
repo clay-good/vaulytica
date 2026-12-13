@@ -161,3 +161,30 @@ describe("signatories", () => {
     expect(none.signatories).toBeUndefined();
   });
 });
+
+describe("indemnity_cap", () => {
+  const read = async (clause: string) =>
+    (await abstractOf(`${SUPPLY}\n13. Limitation.\n\n${clause}\n`, "cap.txt")).indemnity_cap?.value;
+
+  it("quotes a cap, in dollars or not, and a carve-out from the liability cap", async () => {
+    for (const clause of [
+      "Each selling Investor shall indemnify the Company for a loss, limited to the net proceeds that Investor received.",
+      "Indemnification for a breach of a Fundamental Representation is capped at the Purchase Price.",
+      "Seller's aggregate liability for indemnification shall not exceed $1,800,000.",
+      "These limits do not apply to a party's indemnity obligations under Section 10.",
+    ]) {
+      expect(await read(clause), clause).toBe(clause);
+    }
+  });
+
+  it("reads nothing into a list idiom, a definition, a preserved right or a bare liability cap", async () => {
+    for (const clause of [
+      "The Borrower shall indemnify the Lender against any loss, including, but not limited to, legal fees.",
+      '"Senior Debt" means all obligations, including fees and indemnities, in an amount not to exceed $85,000,000.',
+      "Nothing here limits Buyer's indemnification rights under that agreement.",
+      "Each party's aggregate liability shall not exceed the fees paid in the prior twelve months.",
+    ]) {
+      expect(await read(clause), clause).toBeUndefined();
+    }
+  });
+});

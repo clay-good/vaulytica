@@ -1017,6 +1017,12 @@ export async function abstractDocumentTool(
       ...(abstract.assignment.section ? { section: abstract.assignment.section } : {}),
     };
   }
+  if (args.excerpts === false && abstract.indemnity_cap) {
+    abstract.indemnity_cap = {
+      value: "present (quoted text withheld: excerpts false)",
+      ...(abstract.indemnity_cap.section ? { section: abstract.indemnity_cap.section } : {}),
+    };
+  }
   return { statement: ABSTRACT_STATEMENT, ...abstract };
 }
 

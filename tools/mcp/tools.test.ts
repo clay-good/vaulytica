@@ -23,6 +23,7 @@ import {
   MAX_RESULT_CHARS,
   MAX_TEXT_CHARS,
   ToolError,
+  abstractDocumentTool,
   analyzeDocumentTool,
   analyzeFolderTool,
   compareDocumentsTool,
@@ -712,5 +713,22 @@ describe("compare_documents redline_path", () => {
       /alone/,
     );
     await expect(compareDocumentsTool({ redline_path: NDA }, ctx)).rejects.toThrow(/not one/);
+  });
+});
+
+describe("abstract_document", () => {
+  it("excerpts: false withholds every quoted cell, and only those", async () => {
+    const path = join(SPECIMENS, "distribution.txt");
+    const loud = await abstractDocumentTool({ path }, ctx);
+    const quiet = await abstractDocumentTool({ path, excerpts: false }, ctx);
+    if (!("result_hash" in loud) || !("result_hash" in quiet)) throw new Error("not analyzed");
+    // distribution.txt quotes both: its assignment rule and its indemnity carve-out.
+    expect(loud.indemnity_cap?.value).toMatch(/indemnity obligations/);
+    expect(loud.assignment?.value).toBeTruthy();
+    for (const cell of [quiet.indemnity_cap, quiet.assignment]) {
+      expect(cell?.value).toMatch(/^present \(quoted text withheld/);
+    }
+    expect(quiet.indemnity_cap?.section).toBe(loud.indemnity_cap?.section);
+    expect(quiet.governing_law).toEqual(loud.governing_law);
   });
 });

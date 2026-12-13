@@ -56,6 +56,14 @@ export type DocumentAbstract = {
    * one table a diligence trusts.
    */
   assignment?: AbstractCell;
+  /**
+   * The sentence that caps an indemnity, or takes one outside the liability
+   * cap ("These limits do not apply to … indemnification obligations"),
+   * verbatim and truncated. Quoted for the reason `assignment` is: "capped
+   * at the Purchase Price" and "limited to the net proceeds" are caps no
+   * dollar reader finds, and a carve-out is the answer, not a blank.
+   */
+  indemnity_cap?: AbstractCell;
   /** `mentioned` when that sentence names a change of control, a merger or a sale of substantially all assets. */
   change_of_control?: AbstractCell;
   /**
@@ -199,6 +207,10 @@ export async function buildDocumentAbstract(input: {
   const assignment: AbstractCell | undefined = assigned
     ? { value: assigned.sentence, ...at({ paragraph_id: assigned.paragraphId }) }
     : undefined;
+  const indemnified = indemnityCapSentence(tree);
+  const indemnity_cap: AbstractCell | undefined = indemnified
+    ? { value: indemnified.sentence, ...at({ paragraph_id: indemnified.paragraphId }) }
+    : undefined;
   const change_of_control: AbstractCell | undefined =
     assigned && CHANGE_OF_CONTROL.test(assigned.sentence)
       ? { value: "mentioned", ...at({ paragraph_id: assigned.paragraphId }) }
@@ -228,6 +240,7 @@ export async function buildDocumentAbstract(input: {
     ...(liability_cap ? { liability_cap } : {}),
     ...(assignment ? { assignment } : {}),
     ...(change_of_control ? { change_of_control } : {}),
+    ...(indemnity_cap ? { indemnity_cap } : {}),
     ...(signatories ? { signatories } : {}),
     word_count: text.split(/\s+/).filter(Boolean).length,
     ...(input.pageCount !== undefined ? { page_count: input.pageCount } : {}),
@@ -253,6 +266,8 @@ const COLUMNS: ReadonlyArray<[string, (a: DocumentAbstract) => string]> = [
   ["assignment", (a) => a.assignment?.value ?? ""],
   ["assignment_section", (a) => a.assignment?.section ?? ""],
   ["change_of_control", (a) => a.change_of_control?.value ?? ""],
+  ["indemnity_cap", (a) => a.indemnity_cap?.value ?? ""],
+  ["indemnity_cap_section", (a) => a.indemnity_cap?.section ?? ""],
   ["signatories", (a) => a.signatories?.value ?? ""],
   ["word_count", (a) => String(a.word_count)],
   ["page_count", (a) => (a.page_count === undefined ? "" : String(a.page_count))],
@@ -418,6 +433,48 @@ function assignmentSentence(
     return undefined;
   };
   return walk(tree.sections) ?? first;
+}
+
+/** An indemnity, named in the sentence itself. */
+const INDEMNITY = /\bindemni(?:f|ty|ties)/i;
+/**
+ * A cap, or a carve-out from one. "limited to" after "not" is the list idiom
+ * ("including, but not limited to"), never a cap.
+ */
+const CAPS =
+  /\b(?:capped\s+at|(?<!\bnot\s)limited\s+to|not\s+to\s+exceed|(?:shall|will|must|may)\s+not\s+exceed|in\s+no\s+event\b[^.]{0,80}\bexceed|no\s+cap\b|(?:limit|limitation|cap)s?\s+(?:on\s+liability\s+)?(?:does|do|shall|will)\s+not\s+apply)/i;
+/** A definition, which may list indemnities among what a defined amount caps. */
+const DEFINES = /["“][^"”]{1,60}["”]\s+(?:means|shall\s+mean|has\s+the\s+meaning)\b/i;
+
+/**
+ * The first sentence that caps an indemnity or carves one out of a cap. The
+ * sentence must name the indemnity itself: a general liability cap that only
+ * sits under an indemnification heading is not one.
+ */
+function indemnityCapSentence(
+  tree: DocumentTree,
+): { sentence: string; paragraphId: string } | undefined {
+  const walk = (
+    sections: DocumentTree["sections"],
+  ): { sentence: string; paragraphId: string } | undefined => {
+    for (const section of sections) {
+      for (const p of section.paragraphs) {
+        const text = p.runs
+          .map((r) => r.text)
+          .join("")
+          .replace(/\s+/g, " ");
+        for (const sentence of text.split(/(?<=[.;])\s+(?=[A-Z("“])/)) {
+          if (INDEMNITY.test(sentence) && CAPS.test(sentence) && !DEFINES.test(sentence)) {
+            return { sentence: cut(sentence.trim(), 220), paragraphId: p.id };
+          }
+        }
+      }
+      const inner = walk(section.children);
+      if (inner) return inner;
+    }
+    return undefined;
+  };
+  return walk(tree.sections);
 }
 
 /** At most `n` characters, cut at a word and marked. */

@@ -12,6 +12,11 @@ All notable changes to this project will be documented in this file. Format adap
   signed, 2 blank", counted from conformed `/s/` signatures and blank
   signature slots (a rule over a signer's name, "Signature", "Witness" or
   "Notary Public"); a rule over "Date" or "Printed name" is not one.
+- **The abstract and inventory carry `indemnity_cap`**: the sentence that
+  caps an indemnity, in dollars or not ("capped at the Purchase Price"), or
+  carves one out of the liability cap, quoted with its section. MCP's
+  `excerpts: false` withholds it. `notice_addresses` is measured and
+  deferred: no specimen states a notice address a count could find.
 - **A bundle's "everything" ZIP carries the definitions report.**
   `definitions.json` holds each document's definitions report and the terms
   two documents define differently (the CROSS-DEFTERM-001 comparison), and
