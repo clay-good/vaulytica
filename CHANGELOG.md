@@ -110,6 +110,14 @@ All notable changes to this project will be documented in this file. Format adap
   folds move no finding.
 
 ### Fixed
+- **The comma before "and" no longer moves any finding.** The last three
+  seams: a repeated "and that my Agent may not …" and an inverted "and in no
+  event shall the Claimant …" now open a clause without a comma, and a
+  subject that itself holds a modal is no longer taken as one (a deed of
+  trust had a phantom "Beneficiary shall not be unreasonably withheld" with
+  the demolition covenant inside its subject). The fold is now a guard in
+  `notation-invariance.test.ts`: 0 of 344 specimens move.
+
 - **Two more findings no longer turn on a serial comma.** STRUCT-006 (1.13.0)
   told an offer letter that "Invention Assignment" is undefined, where it is
   one item of the enclosed "Employee Confidentiality, Invention Assignment,

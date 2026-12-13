@@ -113,6 +113,13 @@ const FOLDS: Array<[string, (t: string) => string, number, readonly string[]]> =
   ["em dash → hyphen", (t) => t.replace(/—/g, "-"), 80, []],
   ["full month → abbreviation", abbreviateMonths, 300, []],
   ["long-form date → ISO 8601", isoDates, 300, []],
+  // The comma before a coordinating "and"/"or" — the serial comma and the
+  // one before a second clause, both a matter of house style. It moved 10
+  // specimens when first run: covenants filed inside a condition, a pronoun
+  // or "that my Agent" not opening a clause, a subject read through a modal,
+  // a listed agreement name split into "undefined terms", a two-term
+  // definition lost.
+  ["', and' → ' and'", (t) => t.replace(/,\s+(and|or)\s/g, " $1 "), 300, []],
 ];
 
 const findings = (r: Awaited<ReturnType<typeof analyzeText>>): string[] =>

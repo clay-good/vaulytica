@@ -107,6 +107,8 @@ const NOUN_WILL_BEFORE =
   /(?:\b(?:this|my|his|her|their|our|your|the|a|an|last|prior|any|said|such|joint|mutual|holographic|living|own|free|by)|\w['’]s|\ws['’])\s+["“]?$/i;
 
 const MODAL_RE = new RegExp(String.raw`\b(${MODALS.join("|").replace(/ /g, "\\s+")})\b`, "gi");
+/** The same modals, non-global, for a plain "is there one in here" test. */
+const MODAL_ANYWHERE = new RegExp(MODAL_RE.source, "i");
 
 /**
  * One character of clause text.
@@ -660,8 +662,14 @@ const PROTASIS =
 // "and" the same sentence split, so dropping a serial comma (a notation fold
 // over the corpus) merged a code of conduct's covenants. So does a possessive
 // before the name ("and its Affiliates shall").
+// A second proviso repeats its "that": "provided that gifts … may not exceed
+// the annual exclusion and that my Agent may not make a gift to the Agent" —
+// "that" is consumed, so the new subject is "my Agent".
+// And the inverted negative "… and in no event shall the Claimant receive
+// less" opens a clause as ", and in no event" does; `invertNegation` then
+// moves the subject back behind the modal.
 const BARE_AND_NAMED_SUBJECT =
-  /\s+and\s+(?=(?:(?:(?:the|each|either|its|their|our|your|my)\s+)?[A-Z][\w'’-]*(?:\s+[A-Z][\w'’-]*){0,3}|(?:you|we|they|he|she|it))\s*$)/;
+  /\s+and\s+(?:that\s+)?(?=(?:(?:(?:the|each|either|its|their|our|your|my)\s+)?[A-Z][\w'’-]*(?:\s+[A-Z][\w'’-]*){0,3}|(?:you|we|they|he|she|it)|in\s+no\s+event)\s*$)/;
 
 function splitModalClauses(
   sentence: string,
@@ -800,6 +808,13 @@ function splitModalClauses(
       clauseStart = subjectStart + provisoLead[0].length;
     }
     if (sentence.slice(clauseStart, modals[k]!.index).trim().length === 0) continue; // elided subject
+    // A subject holds no modal. The boundary is searched back to the last
+    // clause KEPT, so after an elided duty ("…, and shall not demolish …
+    // consent, which shall not be unreasonably withheld") it found the ", and"
+    // before that duty and made "shall not demolish … consent, which" the
+    // subject of the relative clause: a phantom "Beneficiary shall not be
+    // unreasonably withheld" and the demolition covenant lost inside it.
+    if (MODAL_ANYWHERE.test(sentence.slice(clauseStart, modals[k]!.index))) continue;
     clauses[clauses.length - 1]!.predEnd = regionStart + last.index;
     clauses.push({ subjectStart: clauseStart, modal: modals[k]! });
   }

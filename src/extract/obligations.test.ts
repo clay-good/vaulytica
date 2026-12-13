@@ -1399,6 +1399,31 @@ describe("extractObligations — a website development agreement", () => {
     }
   });
 
+  it("splits a repeated 'that' and an inverted 'in no event', with or without a comma", () => {
+    for (const comma of [",", ""]) {
+      const gifts = rows(
+        `Gifts to any one recipient may not exceed the annual exclusion amount${comma} and that my Agent may not make a gift to the Agent.`,
+      );
+      expect(gifts.map((o) => o.action)).toContain("make a gift to the Agent");
+      const funding = rows(
+        `Funder shall not receive more than fifty percent (50%) of Proceeds${comma} and in no event shall the Claimant receive less than its counsel's fee would leave it.`,
+      );
+      expect(funding).toHaveLength(2);
+    }
+  });
+
+  it("does not take a subject that contains a modal", () => {
+    // After an elided duty, the relative clause "which shall not be
+    // unreasonably withheld" found the ", and" before that duty and took
+    // "shall not demolish … consent, which" as its subject.
+    const found = rows(
+      "Trustor shall keep the Property in good repair, shall not commit waste, and shall not demolish any improvement without Beneficiary's prior written consent, which shall not be unreasonably withheld.",
+    );
+    expect(found).toHaveLength(1);
+    expect(found[0]!.obligor).toBe("Trustor");
+    expect(found[0]!.action).toContain("shall not demolish any improvement");
+  });
+
   it("keeps a modal inside a condition with the condition", () => {
     // Only a deadline is cut: "may" in a fronted condition states when the duty
     // arises, and stays there.
