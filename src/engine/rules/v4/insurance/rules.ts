@@ -600,7 +600,7 @@ const HOLD_HARMLESS_RULES: Rule[] = [
   }),
   language({
     id: "INS-022",
-    version: "1.2.0",
+    version: "1.3.0",
     name: "Release-of-future-claims overreach flagged",
     description:
       "Pre-dispute hold-harmless agreements that release ordinary negligence may be unenforceable in some states (esp. for recreational / fitness activities for consumers).",
@@ -617,18 +617,18 @@ const HOLD_HARMLESS_RULES: Rule[] = [
     // for gross negligence" forms silent.
     bad_patterns: [
       /(release|hold\s+harmless|waiv\w*).{0,200}(any\s+and\s+all|all)\s+(future|prospective)\s+claims?/is,
-      /(release|hold\s+harmless|waiv\w*).{0,200}(gross\s+negligence|willful\s+misconduct|intentional)/is,
+      /(release|hold\s+harmless|waiv\w*).{0,200}(gross\s+negligence|wil{1,2}ful\s+misconduct|intentional)/is,
     ],
     exclude_if: [
       /(?:release|releases?|hold\s+harmless)\s+(?:does|do|shall|will|must)\s+not\s+(?:apply|extend|cover|include|reach)\b/i,
-      /(?:does|do|shall|will|must)\s+not\s+(?:apply|extend|release|cover|waive)\b[^.]{0,80}(?:gross\s+negligence|willful|intentional)/i,
-      /\bnothing\b[^.]{0,80}(?:gross\s+negligence|willful|intentional)/i,
-      /(?:except|other\s+than|excluding|but\s+not)\b[^.]{0,80}(?:gross\s+negligence|willful|intentional)/i,
+      /(?:does|do|shall|will|must)\s+not\s+(?:apply|extend|release|cover|waive)\b[^.]{0,80}(?:gross\s+negligence|wil{1,2}ful|intentional)/i,
+      /\bnothing\b[^.]{0,80}(?:gross\s+negligence|wil{1,2}ful|intentional)/i,
+      /(?:except|other\s+than|excluding|but\s+not)\b[^.]{0,80}(?:gross\s+negligence|wil{1,2}ful|intentional)/i,
       // Fronted negation. Every guard above expects `subject … does not verb`,
       // so the equally common disclaimer "No waiver of claims arising from
       // gross negligence is intended" matched bad_pattern #2 on its own
       // "waiver … gross negligence" and was flagged as the overreach it denies.
-      /\bno\s+(?:waiver|release|hold\s+harmless)\s+of\b[^.]{0,80}(?:gross\s+negligence|willful|intentional)/i,
+      /\bno\s+(?:waiver|release|hold\s+harmless)\s+of\b[^.]{0,80}(?:gross\s+negligence|wil{1,2}ful|intentional)/i,
     ],
     bad_title: "Pre-dispute release / hold-harmless overreach flagged",
     bad_description:

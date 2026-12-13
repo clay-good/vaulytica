@@ -110,6 +110,16 @@ All notable changes to this project will be documented in this file. Format adap
   folds move no finding.
 
 ### Fixed
+- **"Wilful misconduct" and a "remedy period".** Two more English spellings
+  of clauses the rules already know. Rewriting "willful" as "wilful" moved 19
+  specimens: RISK-006 (1.7.0) counted one fewer liability-cap carve-out on
+  every one, and two specimens that already say "wilful misconduct" were told
+  the carve-out was missing. RISK-015 (1.14.0), INS-022 (1.3.0) and RE-116
+  (1.1.0) read the same word. The shared cure-period matcher (TEMP-008
+  1.6.0, TEMP-009 1.8.0) now reads "the remedy period is thirty (30) days"
+  as it read "the cure period". The Commonwealth-spelling ratchet now holds
+  "willful" too.
+
 - **"Reasonable endeavours" is an efforts standard.** Rewriting "efforts" as
   "endeavours" across the corpus moved 34 specimens. OBLI-008 (1.5.0) read
   "reasonable endeavours" as no standard at all and cut "reasonable best

@@ -28,8 +28,11 @@ import { PERIOD_COUNT, countValue } from "../../../extract/counts.js";
 // period of 20 days on that sentence, when its actual cure period is the 30
 // days in its termination clause. The file already drew this line for "correct
 // the invoice"; a test failure is the same shape one step further.
+// English drafting names the window a "REMEDY period" ("the remedy period is
+// thirty (30) days"); only "cure period" was read, so the same clause had no
+// cure period, or borrowed a later one.
 const CURE_TRIGGER =
-  "(?:cure|remed(?:y|ies))\\s+(?:such\\s+|the\\s+|any\\s+|its\\s+)?(?:breach|default|failure|violation|non[-\\s]?performance)|correct\\s+(?:such\\s+|the\\s+|any\\s+|its\\s+)?(?:breach|default|violation|non[-\\s]?performance)|opportunity\\s+to\\s+(?:cure|remedy|correct)|cure\\s+period";
+  "(?:cure|remed(?:y|ies))\\s+(?:such\\s+|the\\s+|any\\s+|its\\s+)?(?:breach|default|failure|violation|non[-\\s]?performance)|correct\\s+(?:such\\s+|the\\s+|any\\s+|its\\s+)?(?:breach|default|violation|non[-\\s]?performance)|opportunity\\s+to\\s+(?:cure|remedy|correct)|(?:cure|remedy)\\s+period";
 // The reversed (count-first) branch also accepts a bare "to cure / remedy /
 // correct" with no explicit breach noun — "shall have 90 days to cure" — which
 // the count-first drafting frequently leaves implicit.

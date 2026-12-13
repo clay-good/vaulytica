@@ -6,7 +6,9 @@ import { truncateQuote } from "../../text.js";
 
 const TYPICAL = [
   ["fraud", /fraud/i],
-  ["willful misconduct", /willful\s+misconduct/i],
+  // "wilful" is the English spelling; 19 specimens folded to it each lost a
+  // carve-out.
+  ["willful misconduct", /wil{1,2}ful\s+misconduct/i],
   // General indemnification is the single most common LoL carve-out — a clause
   // reading "except for indemnification obligations" must not read as zero
   // carve-outs. Kept distinct from the narrower "IP indemnity" category so a doc
@@ -123,7 +125,7 @@ function sectionMatch(
 /** RISK-006 — LoL exceptions list (info). */
 export const rule: Rule = {
   id: "RISK-006",
-  version: "1.6.0",
+  version: "1.7.0",
   name: "LoL exceptions list",
   category: "risk-allocation",
   default_severity: "info",

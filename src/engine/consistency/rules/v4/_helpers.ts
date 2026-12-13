@@ -785,7 +785,7 @@ const CARVEOUT_TERMS: Array<[string, RegExp]> = [
   ["confidentiality", /\bconfidential(?:ity)?\b/i],
   ["indemnification", /\bindemnif\w+/i],
   ["gross negligence", /\bgross\s+negligence\b/i],
-  ["willful misconduct", /\b(?:willful|wilful)\s+misconduct\b/i],
+  ["willful misconduct", /\bwil{1,2}ful\s+misconduct\b/i],
   ["bodily injury", /\b(?:bodily|personal)\s+injury\b/i],
   ["death", /\bdeath\b/i],
   ["fraud", /\bfraud\b/i],

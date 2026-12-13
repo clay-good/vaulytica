@@ -215,11 +215,12 @@ const PROPERTY_MGMT = pack("property-management-agreement", C, [
   },
   {
     id: "RE-116",
+    ver: "1.1.0",
     name: "Insurance, indemnity, and standard of care",
     cite: practice("pma-insurance", "insurance and indemnity allocation in property management"),
     pat: [
       /insur(e|ance)/i,
-      /(indemnif|standard\s+of\s+care|gross\s+negligence|willful\s+misconduct)/i,
+      /(indemnif|standard\s+of\s+care|gross\s+negligence|wil{1,2}ful\s+misconduct)/i,
     ],
     why: "Managers seek indemnity for acts within the scope of the agreement; owners resist covering the manager's own negligence. Where that line falls is the agreement's main risk term.",
     fix: "Require the manager to carry general liability, crime/fidelity, and E&O coverage naming the owner, and state a mutual indemnity carving out negligence and willful misconduct.",

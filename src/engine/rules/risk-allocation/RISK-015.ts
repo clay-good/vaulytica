@@ -78,7 +78,7 @@ export function isStatutoryDandOIndemnity(text: string): boolean {
     // property-management indemnity between two businesses, and it still needs
     // its cap; "The Partnership shall indemnify the General Partner" does not.
     new RegExp(
-      `\\b(?:the\\s+)?(?:Partnership|Company|Corporation|Trust|LLC|Limited\\s+Liability\\s+Company)\\s+${OBLIGATION_MODAL}${MODAL_QUALIFIER}indemnif\\w+[^.]{0,100}?\\b(?:General\\s+Partner|Managing\\s+Member|Manager|Managers|Members?|Directors?|Officers?|Trustees?)\\b[^.]{0,200}?\\b(?:fraud|willful\\s+misconduct|gross\\s+negligence|knowing\\s+violation\\s+of\\s+law)\\b`,
+      `\\b(?:the\\s+)?(?:Partnership|Company|Corporation|Trust|LLC|Limited\\s+Liability\\s+Company)\\s+${OBLIGATION_MODAL}${MODAL_QUALIFIER}indemnif\\w+[^.]{0,100}?\\b(?:General\\s+Partner|Managing\\s+Member|Manager|Managers|Members?|Directors?|Officers?|Trustees?)\\b[^.]{0,200}?\\b(?:fraud|wil{1,2}ful\\s+misconduct|gross\\s+negligence|knowing\\s+violation\\s+of\\s+law)\\b`,
       "i",
     ).test(text) ||
     // The THIRD-PARTY RELIANCE indemnity of a personal instrument, which is
@@ -105,7 +105,7 @@ export function isStatutoryDandOIndemnity(text: string): boolean {
 
 export const rule: Rule = {
   id: "RISK-015",
-  version: "1.13.0",
+  version: "1.14.0",
   name: "Indemnification without aggregate cap",
   category: "risk-allocation",
   default_severity: "warning",

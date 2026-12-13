@@ -120,3 +120,15 @@ describe("RISK-006 — the obligation to pay (v1.5.0)", () => {
     expect(f?.description).toContain("Present: payment obligations");
   });
 });
+
+describe("RISK-006 — the English spelling of wilful misconduct", () => {
+  it("counts 'wilful misconduct' as a carve-out", () => {
+    const f = RISK_006.check(
+      buildContext([
+        "Limitation of Liability",
+        "Except for either party's fraud or wilful misconduct, each party's total liability under this Agreement is limited to the fees paid in the twelve months before the claim.",
+      ]),
+    );
+    expect(f?.description).toMatch(/Present: fraud, willful misconduct\./);
+  });
+});

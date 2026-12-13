@@ -92,3 +92,15 @@ describe("TEMP-008 — the numeral before the words", () => {
     expect(f?.title).toBe(title);
   });
 });
+
+describe("TEMP-008 — a remedy period", () => {
+  it("reads 'the remedy period is thirty (30) days'", () => {
+    const f = TEMP_008.check(
+      buildContext([
+        "Termination",
+        "Either party may terminate this Agreement for material breach. For a failure to pay, the remedy period is thirty (30) days.",
+      ]),
+    );
+    expect(f?.title).toBe("Cure period: 30 days");
+  });
+});

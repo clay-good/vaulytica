@@ -79,6 +79,10 @@ const VARIANTS: [word: RegExp, tolerant: string][] = [
   // corpus moved 34 specimens: OBLI-008 read "reasonable endeavours" as no
   // standard at all, and COMM-007 and MNA-058 reported the clause missing.
   [/(?<![a-zA-Z])efforts(?![a-zA-Z])/, "endeavou?rs"],
+  // "wilful misconduct" is the English (and the Restatement's older) spelling.
+  // Folding "willful" → "wilful" moved 19 specimens: RISK-006 counted one
+  // fewer liability-cap carve-out on every one.
+  [/(?<![a-zA-Z])willful(?:ly)?(?![a-zA-Z])/i, "wil{1,2}ful"],
 ];
 
 /**
