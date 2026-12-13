@@ -718,14 +718,15 @@ describe("compare_documents redline_path", () => {
 
 describe("abstract_document", () => {
   it("excerpts: false withholds every quoted cell, and only those", async () => {
-    const path = join(SPECIMENS, "distribution.txt");
+    const path = join(SPECIMENS, "software-licence-complete.txt");
     const loud = await abstractDocumentTool({ path }, ctx);
     const quiet = await abstractDocumentTool({ path, excerpts: false }, ctx);
     if (!("result_hash" in loud) || !("result_hash" in quiet)) throw new Error("not analyzed");
-    // distribution.txt quotes both: its assignment rule and its indemnity carve-out.
-    expect(loud.indemnity_cap?.value).toMatch(/indemnity obligations/);
+    // software-licence-complete quotes all three: assignment, indemnity carve-out, notices.
+    expect(loud.indemnity_cap?.value).toMatch(/indemnity/);
     expect(loud.assignment?.value).toBeTruthy();
-    for (const cell of [quiet.indemnity_cap, quiet.assignment]) {
+    expect(loud.notice_addresses?.value).toMatch(/addresses/);
+    for (const cell of [quiet.indemnity_cap, quiet.assignment, quiet.notice_addresses]) {
       expect(cell?.value).toMatch(/^present \(quoted text withheld/);
     }
     expect(quiet.indemnity_cap?.section).toBe(loud.indemnity_cap?.section);

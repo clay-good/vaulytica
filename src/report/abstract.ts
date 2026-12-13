@@ -64,6 +64,15 @@ export type DocumentAbstract = {
    * dollar reader finds, and a carve-out is the answer, not a blank.
    */
   indemnity_cap?: AbstractCell;
+  /**
+   * The sentence that says where notices go, verbatim and truncated: "to the
+   * addresses stated beneath the signatures", "to the addresses on Schedule
+   * A". Quoted, not counted: the documents that state where notices go
+   * mostly point elsewhere in the document, and whether an address is there
+   * is a reading a person makes (a count of street lines would count a
+   * lease's premises).
+   */
+  notice_addresses?: AbstractCell;
   /** `mentioned` when that sentence names a change of control, a merger or a sale of substantially all assets. */
   change_of_control?: AbstractCell;
   /**
@@ -207,6 +216,10 @@ export async function buildDocumentAbstract(input: {
   const assignment: AbstractCell | undefined = assigned
     ? { value: assigned.sentence, ...at({ paragraph_id: assigned.paragraphId }) }
     : undefined;
+  const noticed = firstSentence(tree, (s) => NOTICE_TO.test(s) && !NOT_A_SENDING.test(s));
+  const notice_addresses: AbstractCell | undefined = noticed
+    ? { value: noticed.sentence, ...at({ paragraph_id: noticed.paragraphId }) }
+    : undefined;
   const indemnified = indemnityCapSentence(tree);
   const indemnity_cap: AbstractCell | undefined = indemnified
     ? { value: indemnified.sentence, ...at({ paragraph_id: indemnified.paragraphId }) }
@@ -241,6 +254,7 @@ export async function buildDocumentAbstract(input: {
     ...(assignment ? { assignment } : {}),
     ...(change_of_control ? { change_of_control } : {}),
     ...(indemnity_cap ? { indemnity_cap } : {}),
+    ...(notice_addresses ? { notice_addresses } : {}),
     ...(signatories ? { signatories } : {}),
     word_count: text.split(/\s+/).filter(Boolean).length,
     ...(input.pageCount !== undefined ? { page_count: input.pageCount } : {}),
@@ -268,6 +282,8 @@ const COLUMNS: ReadonlyArray<[string, (a: DocumentAbstract) => string]> = [
   ["change_of_control", (a) => a.change_of_control?.value ?? ""],
   ["indemnity_cap", (a) => a.indemnity_cap?.value ?? ""],
   ["indemnity_cap_section", (a) => a.indemnity_cap?.section ?? ""],
+  ["notice_addresses", (a) => a.notice_addresses?.value ?? ""],
+  ["notice_addresses_section", (a) => a.notice_addresses?.section ?? ""],
   ["signatories", (a) => a.signatories?.value ?? ""],
   ["word_count", (a) => String(a.word_count)],
   ["page_count", (a) => (a.page_count === undefined ? "" : String(a.page_count))],
@@ -452,12 +468,22 @@ const CAPS =
 const DEFINES = /["“][^"”]{1,60}["”]\s+(?:means|shall\s+mean|has\s+the\s+meaning)\b/i;
 
 /**
- * The first sentence that caps an indemnity or carves one out of a cap. The
- * sentence must name the indemnity itself: a general liability cap that only
- * sits under an indemnification heading is not one.
+ * A notice SENT somewhere: "notices ... to the address(es)", "at the address",
+ * "addressed to". The notice must be the communication, so "privacy notice",
+ * "with less notice" and the like are excluded below.
  */
-function indemnityCapSentence(
+const NOTICE_TO =
+  /\bnotices?\b[^.]{0,200}?\b(?:(?:to|at)\s+(?:the|its|their|each\s+party['’]s|such)\s+(?:\w+\s+){0,2}?address(?:es)?\b|addressed\s+to\b)/i;
+// Not the notices clause: a notice the document is NAMED for or one the
+// party is excused from ("without notice"), and notice OF an event sent to
+// strangers to the instrument (a dissolution's creditors).
+const NOT_A_SENDING =
+  /\b(?:privacy|less|more|advance|prior|reasonable|without|preliminary)\s+notice\b|\bnotice\s+of\s+(?:the\s+)?[a-z]+\s+to\s+all\b/i;
+
+/** The first sentence, in document order, that `test` accepts. */
+function firstSentence(
   tree: DocumentTree,
+  test: (sentence: string) => boolean,
 ): { sentence: string; paragraphId: string } | undefined {
   const walk = (
     sections: DocumentTree["sections"],
@@ -469,9 +495,7 @@ function indemnityCapSentence(
           .join("")
           .replace(/\s+/g, " ");
         for (const sentence of text.split(/(?<=[.;])\s+(?=[A-Z("“])/)) {
-          if (INDEMNITY.test(sentence) && CAPS.test(sentence) && !DEFINES.test(sentence)) {
-            return { sentence: cut(sentence.trim(), 220), paragraphId: p.id };
-          }
+          if (test(sentence)) return { sentence: cut(sentence.trim(), 220), paragraphId: p.id };
         }
       }
       const inner = walk(section.children);
@@ -480,6 +504,17 @@ function indemnityCapSentence(
     return undefined;
   };
   return walk(tree.sections);
+}
+
+/**
+ * The first sentence that caps an indemnity or carves one out of a cap. The
+ * sentence must name the indemnity itself: a general liability cap that only
+ * sits under an indemnification heading is not one.
+ */
+function indemnityCapSentence(
+  tree: DocumentTree,
+): { sentence: string; paragraphId: string } | undefined {
+  return firstSentence(tree, (s) => INDEMNITY.test(s) && CAPS.test(s) && !DEFINES.test(s));
 }
 
 /** At most `n` characters, cut at a word and marked. */

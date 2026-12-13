@@ -211,3 +211,30 @@ describe("assignment reads the instrument by the name it calls itself", () => {
     ).toBeUndefined();
   });
 });
+
+describe("notice_addresses", () => {
+  const read = async (clause: string) =>
+    (await abstractOf(`${SUPPLY}\n14. Notices.\n\n${clause}\n`, "notice.txt")).notice_addresses
+      ?.value;
+
+  it("quotes where notices go, including where they point elsewhere in the document", async () => {
+    for (const clause of [
+      "All notices shall be in writing and delivered by hand to the addresses stated beneath the signatures.",
+      "Notices must be in writing and delivered to the addresses on Schedule B.",
+      "I may revoke this authorization by giving written notice to the Privacy Officer at the address above.",
+      "Notices to the Company shall be addressed to its General Counsel.",
+    ]) {
+      expect(await read(clause), clause).toBe(clause);
+    }
+  });
+
+  it("does not read rent, a notice the document is named for, or notice of an event to strangers", async () => {
+    for (const clause of [
+      "Lessee shall pay the monthly rent in advance, without notice or demand, at the address Lessor designates.",
+      "I declare that I served copies of this Preliminary Notice by certified mail to the address of the owner.",
+      "The Company shall give notice of the dissolution to all persons having a claim against it at their last known address.",
+    ]) {
+      expect(await read(clause), clause).toBeUndefined();
+    }
+  });
+});

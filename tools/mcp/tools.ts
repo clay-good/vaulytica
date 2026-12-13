@@ -1011,17 +1011,17 @@ export async function abstractDocumentTool(
     pageCount: result.ingest.page_count,
     title: titleCorpus(result.ingest.tree, name).split("\n")[0]!.trim().slice(0, 160),
   });
-  if (args.excerpts === false && abstract.assignment) {
-    abstract.assignment = {
-      value: "present (quoted text withheld: excerpts false)",
-      ...(abstract.assignment.section ? { section: abstract.assignment.section } : {}),
-    };
-  }
-  if (args.excerpts === false && abstract.indemnity_cap) {
-    abstract.indemnity_cap = {
-      value: "present (quoted text withheld: excerpts false)",
-      ...(abstract.indemnity_cap.section ? { section: abstract.indemnity_cap.section } : {}),
-    };
+  // Every cell that quotes the document. A new quoted cell joins this list.
+  if (args.excerpts === false) {
+    for (const key of ["assignment", "indemnity_cap", "notice_addresses"] as const) {
+      const cell = abstract[key];
+      if (cell) {
+        abstract[key] = {
+          value: "present (quoted text withheld: excerpts false)",
+          ...(cell.section ? { section: cell.section } : {}),
+        };
+      }
+    }
   }
   return { statement: ABSTRACT_STATEMENT, ...abstract };
 }

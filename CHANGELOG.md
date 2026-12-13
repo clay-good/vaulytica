@@ -15,8 +15,11 @@ All notable changes to this project will be documented in this file. Format adap
 - **The abstract and inventory carry `indemnity_cap`**: the sentence that
   caps an indemnity, in dollars or not ("capped at the Purchase Price"), or
   carves one out of the liability cap, quoted with its section. MCP's
-  `excerpts: false` withholds it. `notice_addresses` is measured and
-  deferred: no specimen states a notice address a count could find.
+  `excerpts: false` withholds it.
+- **The abstract and inventory carry `notice_addresses`**: the sentence
+  that says where notices go, quoted with its section ("to the addresses
+  stated beneath the signatures", "to the addresses on Schedule B"). A count
+  would have been a guess: most such clauses point elsewhere in the document.
 - **A bundle's "everything" ZIP carries the definitions report.**
   `definitions.json` holds each document's definitions report and the terms
   two documents define differently (the CROSS-DEFTERM-001 comparison), and
