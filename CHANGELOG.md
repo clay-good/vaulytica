@@ -158,8 +158,12 @@ All notable changes to this project will be documented in this file. Format adap
   widened and now need both: EMP-125 reads an "approved location", MNA-054
   notices "in writing and delivered", SET-109 "any successor", SET-125
   "entitled to damages". PRV-107 (an operator named only by its legal name)
-  and IPL-101 (numbers on an unattached schedule) stay either-or, as do the
-  18 no specimen exercises.
+  and IPL-101 (numbers on an unattached schedule) stay either-or. The other
+  18 move no specimen, and each has a specimen of its own type that
+  satisfies both pillars, so they now require both too.
+  `boilerplate-satisfaction.test.ts` fails on any two-pillar "X and Y"
+  check read either-or whose pillar plain boilerplate satisfies, unless it
+  is listed with its reason.
 - **No pattern starts a match inside a word.** Running every letter-led
   pattern under `src/engine/rules` against the corpus found 459 that
   could, across 406 rules. Among them: "ucc" inside "successor" (a UCC

@@ -30,7 +30,7 @@ import { describe, expect, it } from "vitest";
 import { PACK_SPECS } from "./v5/_pack.js";
 import { V4_PRESENCE_SPECS } from "./v4/_helpers.js";
 import { V4_RULES } from "./v4/index.js";
-import "./v5/index.js";
+import { V5_RULES } from "./v5/index.js";
 
 /**
  * A contract with a preamble, a definitions cross-reference, an intent
@@ -137,5 +137,52 @@ describe("a column named for two things needs both", () => {
   ])("%s is not satisfied by one half alone", (id, half, both) => {
     expect(probe(half, id)).toBe(false);
     expect(probe(both, id)).toBe(true);
+  });
+});
+
+describe("no two-pillar 'X and Y' check passes on a pillar boilerplate satisfies", () => {
+  // Clauses nearly every agreement carries. A check named for two things,
+  // read either-or, whose pillar one of these satisfies, is satisfied by the
+  // boilerplate alone: SET-136 by "each party shall bear its own costs",
+  // MNA-107 by "shall deliver". Each such check now requires both.
+  const BOILERPLATE = [
+    "Each party shall bear its own costs and attorneys' fees.",
+    "All notices under this Agreement shall be in writing and delivered to the addresses set forth above.",
+    "This Agreement may be executed in counterparts, each of which is an original.",
+    "If any provision is held invalid, the remaining provisions remain in full force and effect.",
+    "This Agreement is governed by the laws of the State of Delaware.",
+    "This Agreement is the entire agreement between the parties and supersedes all prior agreements.",
+    "Neither party may assign this Agreement without the other party's prior written consent.",
+    "IN WITNESS WHEREOF, the parties have executed this Agreement as of the Effective Date.",
+  ].join("\n");
+
+  // Left either-or, each for a stated reason.
+  const EITHER_OR: Record<string, string> = {
+    "PRV-107":
+      'names the operator; its specimen names it only by legal name ("Larkmoor Learning, Inc."), which the case-insensitive pillar cannot tell from prose',
+    "IPL-101":
+      "patents listed by number; its specimen lists them on a Schedule A the text does not include",
+  };
+
+  it("every such check requires both pillars, or is listed with its reason", () => {
+    const names = new Map([...V4_RULES, ...V5_RULES].map((r) => [r.id, r.name]));
+    const loose: string[] = [];
+    for (const specs of [PACK_SPECS, V4_PRESENCE_SPECS] as Map<
+      string,
+      { pat: RegExp[]; all: boolean }
+    >[]) {
+      for (const [id, spec] of specs) {
+        const name = names.get(id) ?? "";
+        if (spec.all || spec.pat.length !== 2) continue;
+        if (!/\band\b|\s\+\s|&/.test(name)) continue;
+        if (/\b(if|when|where|vs\.?|or|applicable)\b/i.test(name)) continue;
+        if (!spec.pat.some((p) => p.test(BOILERPLATE))) continue;
+        if (!(id in EITHER_OR)) loose.push(`${id} — ${name}`);
+      }
+    }
+    expect(
+      loose,
+      `read either-or, and boilerplate satisfies one pillar:\n${loose.join("\n")}`,
+    ).toEqual([]);
   });
 });

@@ -111,7 +111,9 @@ const REVOLVER = pack("revolving-credit-agreement", C, [
   },
   {
     id: "BNK-107",
-    ver: "1.1.0",
+    // Both halves of its name: either alone is boilerplate.
+    all: true,
+    ver: "1.2.0",
     name: "Agent authority, assignment, and participation",
     cite: standardForm(
       "LSTA",
@@ -234,6 +236,9 @@ const SBA = pack("sba-loan-agreement", C, [
   },
   {
     id: "BNK-114",
+    // Both halves of its name: either alone is boilerplate.
+    all: true,
+    ver: "1.1.0",
     name: "Prepayment penalties and program limits",
     cite: agency(
       "US Small Business Administration",
@@ -293,6 +298,9 @@ const FORBEARANCE = pack("forbearance-agreement", C, [
   },
   {
     id: "BNK-118",
+    // Both halves of its name: either alone is boilerplate.
+    all: true,
+    ver: "1.1.0",
     name: "Reaffirmation by borrower and guarantors",
     cite: practice("forbearance-reaffirmation", "reaffirmation of loan documents and guaranties"),
     pat: [
@@ -316,7 +324,9 @@ const FORBEARANCE = pack("forbearance-agreement", C, [
   },
   {
     id: "BNK-120",
-    ver: "1.2.0",
+    // Both halves of its name: either alone is boilerplate.
+    all: true,
+    ver: "1.3.0",
     name: "Conditions, milestones, and new consideration",
     cite: practice("forbearance-milestones", "milestones and conditions in forbearance agreements"),
     pat: [

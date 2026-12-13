@@ -209,7 +209,9 @@ const FORM_ADV_RULES: Rule[] = [
   }),
   presence({
     id: "REG-010",
-    version: "1.1.0",
+    // Both halves of its name: either alone is boilerplate.
+    require_all_present: true,
+    version: "1.2.0",
     name: "Fees and compensation",
     description: "Brochure must describe fees and compensation (Item 5).",
     citation: formAdv("5", "Fees and compensation"),

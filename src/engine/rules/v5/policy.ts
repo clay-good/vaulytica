@@ -19,7 +19,9 @@ const C = "policy";
 const INFOSEC = pack("information-security-policy", C, [
   {
     id: "POL-101",
-    ver: "1.1.0",
+    // Both halves of its name: either alone is boilerplate.
+    all: true,
+    ver: "1.2.0",
     name: "Scope, ownership, and review cadence",
     cite: agency(
       "NIST",

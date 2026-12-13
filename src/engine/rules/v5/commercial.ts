@@ -463,6 +463,9 @@ const STAFFING = pack("staffing-services-agreement", C, [
   },
   {
     id: "COMM-133",
+    // Both halves of its name: either alone is boilerplate.
+    all: true,
+    ver: "1.1.0",
     name: "Background check and screening consents",
     cite: usc(
       "15",

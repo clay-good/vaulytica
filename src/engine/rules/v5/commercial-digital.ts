@@ -177,6 +177,9 @@ const API_TERMS = pack("api-terms", C, [
   },
   {
     id: "COMM-210",
+    // Both halves of its name: either alone is boilerplate.
+    all: true,
+    ver: "1.1.0",
     name: "End-user data handling and privacy flow-down",
     cite: practice("api-data", "end-user data obligations in API terms"),
     pat: [
@@ -255,6 +258,9 @@ const DATA_LICENSE = pack("data-license-agreement", C, [
   },
   {
     id: "COMM-216",
+    // Both halves of its name: either alone is boilerplate.
+    all: true,
+    ver: "1.1.0",
     name: "Source warranties and right to license",
     cite: practice("data-provenance", "provenance warranties in data licenses"),
     pat: [

@@ -583,6 +583,9 @@ const STIP_DISMISSAL = pack("stipulation-of-dismissal", C, [
   },
   {
     id: "SET-136",
+    // Both halves of its name: either alone is boilerplate.
+    all: true,
+    ver: "1.1.0",
     name: "Costs and attorneys' fees allocation",
     cite: frcp("54(d)", "costs and attorney's fees"),
     pat: [

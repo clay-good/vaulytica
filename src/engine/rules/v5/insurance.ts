@@ -169,6 +169,9 @@ const CYBER = pack("cyber-insurance-policy", C, [
   },
   {
     id: "INS-110",
+    // Both halves of its name: either alone is boilerplate.
+    all: true,
+    ver: "1.1.0",
     name: "Ransomware sublimit and consent requirement",
     cite: practice("cyber-ransom", "extortion sublimits and consent conditions in cyber policies"),
     pat: [
@@ -180,6 +183,9 @@ const CYBER = pack("cyber-insurance-policy", C, [
   },
   {
     id: "INS-111",
+    // Both halves of its name: either alone is boilerplate.
+    all: true,
+    ver: "1.1.0",
     name: "Panel-provider and pre-approval constraints",
     cite: practice("cyber-panel", "panel counsel and vendor pre-approval in cyber policies"),
     pat: [

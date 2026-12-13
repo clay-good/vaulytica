@@ -238,7 +238,9 @@ const PROPERTY_MGMT = pack("property-management-agreement", C, [
   },
   {
     id: "RE-117",
-    ver: "1.2.0",
+    // Both halves of its name: either alone is boilerplate.
+    all: true,
+    ver: "1.3.0",
     name: "Termination rights and transition of records",
     cite: practice(
       "pma-termination",
@@ -292,12 +294,14 @@ const LISTING = pack("listing-agreement", C, [
   },
   {
     id: "RE-121",
+    // Both halves of its name: either alone is boilerplate.
+    all: true,
     // 1.1.0 — an express disclaimer of this column is now reported as a
     // disclaimer rather than read as compliance (`v5/_pack.ts`, `denied`).
     // Also accepts the HYPHENATED spelling of the compound this rule's own
     // name hyphenates — the ordinary spelling when it is used as an
     // adjective (`v5/title-vacuity.test.ts`).
-    ver: "1.2.0",
+    ver: "1.3.0",
     name: "Agency disclosure and dual-agency consent",
     cite: stateLaw(
       "agency-disclosure",

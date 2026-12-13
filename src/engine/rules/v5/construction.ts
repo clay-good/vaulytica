@@ -174,7 +174,9 @@ const ARCHITECT = pack("architect-agreement", C, [
   },
   {
     id: "CON-111",
-    ver: "1.1.0",
+    // Both halves of its name: either alone is boilerplate.
+    all: true,
+    ver: "1.2.0",
     name: "Compensation, reimbursables, and phase caps",
     cite: standardForm(
       "AIA Document B101",
@@ -280,7 +282,9 @@ const PRELIEN = pack("preliminary-lien-notice", C, [
   },
   {
     id: "CON-117",
-    ver: "1.2.0",
+    // Both halves of its name: either alone is boilerplate.
+    all: true,
+    ver: "1.3.0",
     name: "Service method and deadline recital",
     cite: stateLaw(
       "lien-notice-service",

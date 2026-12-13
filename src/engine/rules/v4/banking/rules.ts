@@ -1268,6 +1268,9 @@ const UCC1_RULES: Rule[] = [
   }),
   presence({
     id: "BNK-046",
+    // Both halves of its name: either alone is boilerplate.
+    require_all_present: true,
+    version: "1.1.0",
     name: "Secured party name + address",
     description: "UCC-1 must list secured party name and address (§ 9-502).",
     citation: ucc("9-502", "Contents of financing statement"),

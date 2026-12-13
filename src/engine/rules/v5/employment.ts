@@ -523,7 +523,9 @@ const INTERNSHIP = pack("internship-agreement", C, [
   },
   {
     id: "EMP-133",
-    ver: "1.1.0",
+    // Both halves of its name: either alone is boilerplate.
+    all: true,
+    ver: "1.2.0",
     name: "IP assignment and confidentiality",
     cite: practice("intern-ip", "IP assignment and confidentiality in internship agreements"),
     pat: [
