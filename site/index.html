@@ -2784,6 +2784,19 @@
             </fieldset>
           </details>
         </div>
+        <!-- The CLI's --sec-exhibit. Static markup, bound in src/ui/main.ts;
+             sec-exhibit-assertion.test.ts pins it. -->
+        <div class="regime-panel dropzone-extras" id="sec-exhibit-panel" role="group" aria-label="Assert an SEC exhibit">
+          <details class="regime-details">
+            <summary class="btn-link">Filing an exhibit with the SEC? Check its omission legend…</summary>
+            <fieldset class="regime-fieldset">
+              <legend>SEC exhibit</legend>
+              <input type="checkbox" id="sec-exhibit" data-role="sec-exhibit" />
+              <label for="sec-exhibit">This document is an SEC exhibit</label>
+              <div class="regime-hint">When the exhibit marks omitted text with <code>[***]</code> or similar, checks that its first page carries the statement 17 C.F.R. § 229.601(b)(10)(iv) asks for. Exhibit types the reviewer already recognizes are checked without this. It reads what the page says, not whether the omitted information was material.</div>
+            </fieldset>
+          </details>
+        </div>
 
         <ul class="facts" aria-label="At a glance">
           <li><strong data-rule-total>1,946</strong> deterministic rules</li>

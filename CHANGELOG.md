@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file. Format adap
 ## [Unreleased]
 
 ### Added
+- **The tab can mark a document as an SEC exhibit.** A new box beside the
+  drop zone ("Filing an exhibit with the SEC?") is the tab's counterpart of
+  the CLI's `--sec-exhibit`: the delivery scan then checks the document's
+  omission markers against the first-page statement 17 C.F.R.
+  § 229.601(b)(10)(iv) asks for (HANDOFF-008), on one document and on every
+  member of a dropped folder. Exhibit types the reviewer recognizes were
+  already checked; any other document, such as a lease filed as an exhibit,
+  could be checked only from the command line. The option-reach guard now
+  also counts options read while the document is prepared, so this one
+  cannot be dropped from the folder path unnoticed.
 - **STRUCT-020: notices sent to addresses the document does not state.** A
   notices clause that sends notices "to the addresses stated beneath the
   signatures", "on the signature page", "first written above" or "set out

@@ -57,7 +57,10 @@ function optionsReadBy(fn: string): Set<string> {
 
 describe("pipeline option reach: the bundle path reads what the single document does", () => {
   it("leaves no option wired into one path and silently dropped by the other", () => {
-    const single = optionsReadBy("runReport");
+    // The single-document path is `runPipeline` (which prepares the document)
+    // and `runReport` (which runs it): an option read while preparing, like
+    // `sec_exhibit` for the delivery scan, is as much the single path's.
+    const single = new Set([...optionsReadBy("runReport"), ...optionsReadBy("runPipeline")]);
     const bundle = optionsReadBy("prepareBundle");
 
     // Sanity: the slices found real bodies. Without this a selector typo would

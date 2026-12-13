@@ -559,6 +559,14 @@ export type PipelineOptions = {
    */
   estate_checks?: boolean;
   /**
+   * The tab's counterpart of the CLI's `--sec-exhibit`: the user asserts the
+   * document is an SEC exhibit, so the delivery scan reads its omission legend
+   * (HANDOFF-008) even when the document did not route to an SEC-exhibit
+   * type. In a bundle every member is held to it, as the CLI does per file.
+   * Omit for none (default).
+   */
+  sec_exhibit?: boolean;
+  /**
    * add-estate-planning-pack — normalized `us-xx` state for the verified
    * formalities overlay. Implies the estate-checks assertion. Omit for the
    * jurisdiction-neutral rules (default).
@@ -635,7 +643,11 @@ export async function prepareDocument(
    * it to — `compareRedline`'s two readings, as the CLI's `runIngested` takes
    * them. The routing match is still computed and recorded either way.
    */
-  reading: { revisions?: "accepted" | "rejected"; playbook_id?: string } = {},
+  reading: {
+    revisions?: "accepted" | "rejected";
+    playbook_id?: string;
+    sec_exhibit?: boolean;
+  } = {},
 ): Promise<PreparedDocument> {
   const buffer = await file.arrayBuffer();
   const dkbPromise = ensureDkb(config.dkb_base ?? DEFAULT_DKB_BASE);
@@ -730,6 +742,7 @@ export async function prepareDocument(
     text: flattenText(ingest.tree),
     parties: extracted.parties.map((p) => p.name),
     playbookId: playbook.id,
+    ...(reading.sec_exhibit ? { secExhibit: true } : {}),
   });
 
   return {
@@ -1215,7 +1228,15 @@ export async function runPipeline(
   config: PipelineConfig = {},
   options: PipelineOptions = {},
 ): Promise<PipelineResult & { prepared: PreparedDocument }> {
-  const prepared = await prepareDocument(file, kind, config, hooks);
+  // The SEC-exhibit assertion reaches the delivery scan, which runs while the
+  // document is prepared; every other option is read by the report.
+  const prepared = await prepareDocument(
+    file,
+    kind,
+    config,
+    hooks,
+    options.sec_exhibit ? { sec_exhibit: true } : {},
+  );
   const report = await runReport(prepared, hooks, options);
   return { ...report, prepared };
 }
@@ -1836,6 +1857,7 @@ export async function prepareBundle(
       text: flattenText(ingest.tree),
       parties: extracted.parties.map((p) => p.name),
       playbookId: playbook.id,
+      ...(options.sec_exhibit ? { secExhibit: true } : {}),
     });
 
     perDoc.push({

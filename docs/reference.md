@@ -125,16 +125,16 @@ flowchart LR
   style B fill:#00A883,color:#fff
 ```
 
-| Check         | Catches                                                                                                                                                 | Severity           | Cites                             |
-| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------ | --------------------------------- |
-| `HANDOFF-001` | residual **tracked changes** (`w:ins`/`w:del`/`w:move*`) — count, author, location                                                                      | critical           | the revision element              |
-| `HANDOFF-002` | live **comments / reviewer markup** (`word/comments.xml`; PDF sticky notes + text markup — highlight/underline/strikeout/squiggly) — author, excerpt    | critical           | the comment / annotation          |
-| `HANDOFF-003` | **hidden / non-printing** content (`w:vanish`, deleted-but-retained text)                                                                               | warning            | the recovered span                |
-| `HANDOFF-004` | **authoring metadata** (`core.xml`/`app.xml`, PDF Info) — flags a `Company`/`Template` naming an entity **absent from the parties** (cross-matter leak) | info → critical    | the metadata field                |
-| `HANDOFF-005` | **sensitive-data patterns** — SSN (structural), EIN, card (**Luhn**), routing (**ABA**), DOB, email/phone                                               | warning → critical | the **masked** span               |
-| `HANDOFF-006` | **liftable redaction (PDF)** — a redaction mark (`/Redact`) never applied, or a filled box or Square annotation painted over text still in the file     | critical           | the page and the **masked** shape |
-| `HANDOFF-007` | **hidden by color (DOCX)** — text painted in its own highlight or shading color, or white on the page; Save as PDF keeps it                             | critical           | the **masked** shape              |
-| `HANDOFF-008` | **SEC omission legend** — `[***]` markers without the first-page statement (17 C.F.R. § 229.601(b)(10)(iv)); SEC exhibits or `--sec-exhibit`            | warning            | the elements found                |
+| Check         | Catches                                                                                                                                                                  | Severity           | Cites                             |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------ | --------------------------------- |
+| `HANDOFF-001` | residual **tracked changes** (`w:ins`/`w:del`/`w:move*`) — count, author, location                                                                                       | critical           | the revision element              |
+| `HANDOFF-002` | live **comments / reviewer markup** (`word/comments.xml`; PDF sticky notes + text markup — highlight/underline/strikeout/squiggly) — author, excerpt                     | critical           | the comment / annotation          |
+| `HANDOFF-003` | **hidden / non-printing** content (`w:vanish`, deleted-but-retained text)                                                                                                | warning            | the recovered span                |
+| `HANDOFF-004` | **authoring metadata** (`core.xml`/`app.xml`, PDF Info) — flags a `Company`/`Template` naming an entity **absent from the parties** (cross-matter leak)                  | info → critical    | the metadata field                |
+| `HANDOFF-005` | **sensitive-data patterns** — SSN (structural), EIN, card (**Luhn**), routing (**ABA**), DOB, email/phone                                                                | warning → critical | the **masked** span               |
+| `HANDOFF-006` | **liftable redaction (PDF)** — a redaction mark (`/Redact`) never applied, or a filled box or Square annotation painted over text still in the file                      | critical           | the page and the **masked** shape |
+| `HANDOFF-007` | **hidden by color (DOCX)** — text painted in its own highlight or shading color, or white on the page; Save as PDF keeps it                                              | critical           | the **masked** shape              |
+| `HANDOFF-008` | **SEC omission legend** — `[***]` markers without the first-page statement (17 C.F.R. § 229.601(b)(10)(iv)); SEC exhibits, `--sec-exhibit`, or the tab's SEC-exhibit box | warning            | the elements found                |
 
 Three invariants make it safe to point at your most sensitive file:
 

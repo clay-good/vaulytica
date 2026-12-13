@@ -67,6 +67,8 @@ let activeCourt: CourtAssertion;
  * register's court-day offsets stay "verify manually".
  */
 let activeDeadline: DeadlineAssertion;
+/** The CLI's `--sec-exhibit`: the document is asserted to be an SEC exhibit. */
+let activeSecExhibit = false;
 
 /**
  * The asserted-pack options every analysis takes — privacy regimes, estate
@@ -81,7 +83,13 @@ function assertedPacks(
   pipeline: Pick<typeof import("./pipeline.js"), "getCourtProfile" | "getDeadlineProfile">,
 ): Pick<
   import("./pipeline.js").PipelineOptions,
-  "regimes" | "estate_checks" | "estate_state" | "readability" | "filing" | "deadline"
+  | "regimes"
+  | "estate_checks"
+  | "estate_state"
+  | "readability"
+  | "filing"
+  | "deadline"
+  | "sec_exhibit"
 > {
   const profile = activeCourt && pipeline.getCourtProfile(activeCourt.id);
   const counting = activeDeadline && pipeline.getDeadlineProfile(activeDeadline.id);
@@ -94,6 +102,7 @@ function assertedPacks(
     deadline: counting
       ? { profile: counting, service_method: activeDeadline!.service_method }
       : undefined,
+    sec_exhibit: activeSecExhibit || undefined,
   };
 }
 
@@ -142,6 +151,7 @@ export async function bootUi(opts: {
   courtPanelContainer?: HTMLElement | null;
   /** Container for the deadline-profile picker (add-deadline-computation). */
   deadlinePanelContainer?: HTMLElement | null;
+  secExhibitPanelContainer?: HTMLElement | null;
 }): Promise<void> {
   if (opts.playbookPanelContainer) {
     bindPlaybookPanel(opts.playbookPanelContainer, {
@@ -188,6 +198,17 @@ export async function bootUi(opts: {
       onChange: (deadline) => {
         activeDeadline = deadline;
       },
+    });
+  }
+
+  const secToggle = opts.secExhibitPanelContainer?.querySelector<HTMLInputElement>(
+    '[data-role="sec-exhibit"]',
+  );
+  if (secToggle) {
+    secToggle.addEventListener("click", (e) => e.stopPropagation());
+    secToggle.addEventListener("change", (e) => {
+      e.stopPropagation();
+      activeSecExhibit = secToggle.checked;
     });
   }
 
@@ -1345,6 +1366,7 @@ if (typeof document !== "undefined") {
     const readabilityHost = document.getElementById("readability-panel") ?? undefined;
     const courtHost = document.getElementById("court-panel") ?? undefined;
     const deadlineHost = document.getElementById("deadline-panel") ?? undefined;
+    const secExhibitHost = document.getElementById("sec-exhibit-panel") ?? undefined;
     void bootUi({
       dropzone: dz,
       folderPickContainer: folderHost,
@@ -1355,6 +1377,7 @@ if (typeof document !== "undefined") {
       readabilityPanelContainer: readabilityHost,
       courtPanelContainer: courtHost,
       deadlinePanelContainer: deadlineHost,
+      secExhibitPanelContainer: secExhibitHost,
     });
     void registerServiceWorker({ badge: document.getElementById("offline-badge") });
     void hydrateDkbValidation();
