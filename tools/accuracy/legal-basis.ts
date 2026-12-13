@@ -37,14 +37,18 @@ export const LEDGER_PATH = join(REPO_ROOT, "docs", "legal-basis", "ledger.json")
  * One cited authority backing a rule's claim (spec-v5 §12). Extends the v1
  * "every rule cites ≥1 DKB entry" invariant from "has a citation" to "the
  * citation actually supports the claim, confirmed by a human" — so every
- * authority is pinned to a DKB node the engine already carries.
+ * authority is pinned to something the engine already carries: a DKB node, or
+ * the citation id of the very rule being signed (see {@link danglingAuthorities}).
  */
 export const LegalAuthoritySchema = z.object({
   /** The authority, e.g. "45 C.F.R. § 164.410" or "UCC § 2-207". */
   authority: z.string().min(1),
   /** Pinpoint within the authority, e.g. "(a)(1)". Optional for short cites. */
   pinpoint: z.string().optional(),
-  /** Id of the DKB node that materializes this authority. Must exist in the DKB. */
+  /**
+   * Id of what the engine carries for this authority: a DKB node, or one of
+   * the signed rule's own `dkb_citations` (its source citation's id).
+   */
   dkb_node: z.string().min(1),
 });
 export type LegalAuthority = z.infer<typeof LegalAuthoritySchema>;
@@ -87,7 +91,7 @@ export const LegalBasisEntrySchema = z
     rule_id: z.string().min(1),
     /** Plain-language statement of what the rule asserts about the law. */
     claim: z.string().min(1),
-    /** Non-empty, DKB-linked (spec-v5 §12: "must be non-empty and DKB-linked"). */
+    /** Non-empty, and each pinned to what the engine carries (spec-v5 §12: "non-empty and DKB-linked"). */
     legal_basis: z.array(LegalAuthoritySchema).min(1),
     review: LegalReviewSchema,
     notes: z.string().optional(),
@@ -113,6 +117,25 @@ export async function loadLegalBasisLedger(path: string = LEDGER_PATH): Promise<
   }
   const parsed: unknown = JSON.parse(raw);
   return LegalBasisLedgerSchema.parse(parsed);
+}
+
+/**
+ * The authorities in `entry` that pin to nothing the engine carries, as
+ * "RULE-ID → node". An authority pins to a DKB node, or to one of the signed
+ * rule's OWN citation ids: 1,817 of 1,945 rules cite their source by an id
+ * derived from its citation text, which the DKB does not carry as a node, and
+ * the reviewer is confirming exactly that source. Another rule's citation id
+ * is not accepted — it would let one rule's sign-off borrow another's source.
+ */
+export function danglingAuthorities(
+  entry: LegalBasisEntry,
+  ruleCitations: ReadonlyMap<string, readonly string[]>,
+  dkbNodes: ReadonlySet<string>,
+): string[] {
+  const own = new Set(ruleCitations.get(entry.rule_id) ?? []);
+  return entry.legal_basis
+    .filter((basis) => !dkbNodes.has(basis.dkb_node) && !own.has(basis.dkb_node))
+    .map((basis) => `${entry.rule_id} → ${basis.dkb_node}`);
 }
 
 /** Index a ledger by `rule_id`. Asserts no duplicate rule_id (§12: one record per rule). */

@@ -122,6 +122,12 @@ All notable changes to this project will be documented in this file. Format adap
   folds move no finding.
 
 ### Fixed
+- **A rule can be signed in the legal-basis ledger against its own
+  citation.** The ledger check required every authority to pin to a DKB
+  node, and only 32 of 1,945 rules cite one; it now also accepts the signed
+  rule's own citation id (never another rule's). Its list of real rules also
+  skipped the v5, v6 and v7 waves, so 817 rules could not have been signed
+  at all. The draft helper and the ledger README say so.
 - **The abstract's `assignment` cell reads the instrument by the name it
   calls itself**: "an Order", "this Subcontract", "this letter", and "its
   rights or obligations under this Agreement" (4 more specimens filled).

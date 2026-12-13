@@ -53,10 +53,17 @@ describe("draftLedgerEntry", () => {
     expect(LegalBasisEntrySchema.safeParse(signed).success).toBe(true);
   });
 
-  it("names a cited id the DKB does not carry, and leaves its authority blank", () => {
-    const r = draftLedgerEntry("T-2", [rule("T-2", ["not-a-node"])], dkb, []);
+  it("names the rule's own citation ids, which the ledger accepts, and leaves their authority blank", () => {
+    const r = draftLedgerEntry("T-2", [rule("T-2", ["usc-35-261"])], dkb, []);
     expect(r.ok && r.draft.legal_basis[0]!.authority).toBe("");
-    expect(r.ok && r.draft.notes).toContain("Not DKB nodes: not-a-node.");
+    expect(r.ok && r.draft.notes).toContain("own citation ids, not DKB nodes: usc-35-261.");
+    expect(r.ok && r.draft.notes).toContain("The ledger accepts them for this rule");
+  });
+
+  it("says a rule that cites nothing needs a DKB node", () => {
+    const r = draftLedgerEntry("T-4", [rule("T-4", [])], dkb, []);
+    expect(r.ok && r.draft.legal_basis).toEqual([]);
+    expect(r.ok && r.draft.notes).toContain("cites no source");
   });
 
   it("refuses an unknown rule and one already signed", () => {

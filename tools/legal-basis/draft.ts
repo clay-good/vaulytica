@@ -7,9 +7,11 @@
  * the claim to check, and one `legal_basis` row per DKB citation, carrying the
  * statute's standard citation where the node is a statute.
  *
- * A cited id the DKB does not carry is named in `notes`: the ledger check
- * rejects such an authority, and most rules cite one (1,816 of 1,945 when
- * this was written).
+ * A cited id the DKB does not carry is the rule's own citation id (1,817 of
+ * 1,945 rules cite their source that way). The ledger check accepts it for
+ * this rule (`danglingAuthorities`), but the DKB cannot name the authority, so
+ * `notes` asks the reviewer to write it. A rule that cites nothing (96) can
+ * only be signed against a DKB node, and `notes` says so.
  *
  * The draft is deliberately NOT a valid entry. The sign-off block (reviewer,
  * credential, date, verdict, tier) is left blank, and so is any authority the
@@ -59,9 +61,9 @@ export function draftLedgerEntry(
     ),
   );
   // Most rules cite an id derived from their citation text, not a node the
-  // DKB carries, and the ledger check rejects such an authority. Say so in the
-  // draft rather than let the reviewer find out from CI after signing.
-  const missing = rule.dkb_citations.filter((node) => !carried.has(node));
+  // DKB carries. The ledger accepts the rule's own id, but the authority's
+  // text has to come from the reviewer.
+  const own = rule.dkb_citations.filter((node) => !carried.has(node));
   return {
     ok: true,
     draft: {
@@ -74,9 +76,11 @@ export function draftLedgerEntry(
       })),
       review: { reviewer: "", credential: "", date: "", verdict: "", tier: "" },
       notes:
-        missing.length === 0
-          ? ""
-          : `Not DKB nodes: ${missing.join(", ")}. The ledger check rejects an authority whose dkb_node the DKB does not carry; add the node, or cite one it carries.`,
+        rule.dkb_citations.length === 0
+          ? "This rule cites no source. The ledger needs at least one authority pinned to a DKB node."
+          : own.length === 0
+            ? ""
+            : `The rule's own citation ids, not DKB nodes: ${own.join(", ")}. The ledger accepts them for this rule; write each authority as the source states it.`,
     },
   };
 }

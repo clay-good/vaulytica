@@ -29,8 +29,15 @@
       covered and nothing built): `npm run draft:legal -- <RULE-ID>`
       (`tools/legal-basis/draft.ts`) prints an entry with the claim and cited DKB
       nodes filled in and the sign-off blank, so it never validates unsigned.
-- [ ] **Open, needs a decision:** the ledger check requires each
-      `dkb_node` to exist in the DKB, and only 32 of 1,945 rules cite nodes the
-      DKB carries (1,816 cite none; most rule citation ids are derived from the
-      citation text). Either the DKB gains those nodes or the check accepts the
-      rule's own citation id. The draft helper names the missing ids per rule.
+- [x] **Decided 2026-12-13 (owner): accept the rule's own citation id.** An
+      authority's `dkb_node` may be a DKB node or one of the signed rule's own
+      `dkb_citations` — never another rule's, so one sign-off cannot borrow
+      another rule's source (`danglingAuthorities` in
+      `tools/accuracy/legal-basis.ts`; a test signs a v5 rule against its own
+      id and against a v4 rule's). Measured: 32 rules cite DKB nodes, 1,817
+      cite their own ids, 96 cite nothing (signable only against a DKB node);
+      the 22 cross-document rules cite nothing. Building it found a second
+      gate: the ledger test's "real rule" list was launch + v3 + v4 only, so a
+      signed v5/v6/v7 rule (817) would have been refused; it now reads every
+      wave. The draft helper's note says the own id is accepted and asks the
+      reviewer to write the authority's text, which the rule does not carry.

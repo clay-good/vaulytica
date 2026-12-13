@@ -21,14 +21,39 @@ import {
   tierForRule,
   ledgerCoverage,
   LegalBasisEntrySchema,
+  danglingAuthorities,
+  type LegalBasisLedger,
 } from "../../tools/accuracy/legal-basis.js";
 import { loadStarterDkbSync } from "../../src/engine/_test-fixtures.js";
-import { LAUNCH_RULES, V3_RULES, V4_RULES } from "../../src/engine/index.js";
+import {
+  LAUNCH_RULES,
+  V3_RULES,
+  V4_RULES,
+  V5_RULES,
+  V6_RULES,
+  V7_RULES,
+} from "../../src/engine/index.js";
 import { ALL_CONSISTENCY_RULES } from "../../src/engine/consistency/rules/index.js";
 import type { RuleTier } from "../../src/engine/index.js";
 
-/** The live single-document catalog, exactly as the UI runs it. */
-const SINGLE_DOC_RULES = [...LAUNCH_RULES, ...V3_RULES, ...V4_RULES];
+/**
+ * The live single-document catalog, every wave of it. It once listed only the
+ * launch, v3 and v4 rules, so a signed v5/v6/v7 rule (817 of them) would have
+ * been rejected as "not a real rule".
+ */
+const SINGLE_DOC_RULES = [
+  ...LAUNCH_RULES,
+  ...V3_RULES,
+  ...V4_RULES,
+  ...V5_RULES,
+  ...V6_RULES,
+  ...V7_RULES,
+];
+/** Each rule's own citation ids, which a legal_basis authority may pin to. */
+// Cross-document rules carry no citation, so they sign against DKB nodes only.
+const RULE_CITATIONS = new Map<string, readonly string[]>(
+  SINGLE_DOC_RULES.map((r) => [r.id, r.dkb_citations]),
+);
 /** Every rule id the ledger may legitimately reference (single-doc + cross-doc). */
 const ALL_RULE_IDS = new Set<string>([
   ...SINGLE_DOC_RULES.map((r) => r.id),
@@ -67,16 +92,40 @@ describe("legal-basis ledger (spec-v5 §12–§15, Step 75)", () => {
     expect(unknown, "ledger references rules that do not exist").toEqual([]);
   });
 
-  it("every legal_basis authority pins to a DKB node the engine carries", async () => {
+  it("every legal_basis authority pins to a DKB node or the rule's own citation", async () => {
     const ledger = await loadLegalBasisLedger();
     const dkbNodes = allDkbNodeIds();
-    const dangling: string[] = [];
-    for (const entry of ledger) {
-      for (const basis of entry.legal_basis) {
-        if (!dkbNodes.has(basis.dkb_node)) dangling.push(`${entry.rule_id} → ${basis.dkb_node}`);
-      }
-    }
-    expect(dangling, "legal_basis cites DKB nodes that do not exist").toEqual([]);
+    const dangling = ledger.flatMap((e) => danglingAuthorities(e, RULE_CITATIONS, dkbNodes));
+    expect(dangling, "legal_basis cites nothing the engine carries").toEqual([]);
+  });
+
+  it("accepts a rule's own citation id, and refuses another rule's", () => {
+    const v5 = V5_RULES.find(
+      (r) => r.dkb_citations.length > 0 && !allDkbNodeIds().has(r.dkb_citations[0]!),
+    )!;
+    const other = V4_RULES.find(
+      (r) => r.dkb_citations[0] && r.dkb_citations[0] !== v5.dkb_citations[0],
+    )!;
+    expect(ALL_RULE_IDS.has(v5.id)).toBe(true);
+    const signed = (node: string): LegalBasisLedger[number] =>
+      LegalBasisEntrySchema.parse({
+        rule_id: v5.id,
+        claim: v5.description,
+        legal_basis: [{ authority: "Source as cited", dkb_node: node }],
+        review: {
+          reviewer: "att-000",
+          credential: "JD, licensed (number on file)",
+          date: "2026-12-13",
+          verdict: "sound",
+          tier: "established",
+        },
+      });
+    const dkbNodes = allDkbNodeIds();
+    expect(danglingAuthorities(signed(v5.dkb_citations[0]!), RULE_CITATIONS, dkbNodes)).toEqual([]);
+    expect(danglingAuthorities(signed(other.dkb_citations[0]!), RULE_CITATIONS, dkbNodes)).toEqual([
+      `${v5.id} → ${other.dkb_citations[0]}`,
+    ]);
+    expect(danglingAuthorities(signed("no-such-node"), RULE_CITATIONS, dkbNodes)).toHaveLength(1);
   });
 
   it("every Rule.tier set inline is backed by a matching signed ledger entry", async () => {

@@ -43,11 +43,14 @@ One record per rule, validated by `LegalBasisEntrySchema`
 }
 ```
 
-- **`legal_basis` is non-empty and DKB-linked.** Each authority pins to a
-  `dkb_node` the engine already carries. This extends the v1 invariant ("every
-  rule cites ≥1 DKB entry") from _has a citation_ to _the citation actually
-  supports the claim, confirmed by a human._ The machine-mirror test rejects an
-  entry whose `dkb_node` is not present in the DKB.
+- **`legal_basis` is non-empty and pinned to what the engine carries.** Each
+  authority's `dkb_node` is either a DKB node or one of the signed rule's own
+  citation ids (its `dkb_citations`): 1,817 of 1,945 rules cite their source
+  by an id derived from its citation text, and that source is what you are
+  confirming. This extends the v1 invariant ("every rule cites ≥1 DKB entry")
+  from _has a citation_ to _the citation actually supports the claim, confirmed
+  by a human._ The machine-mirror test rejects an entry whose `dkb_node` is
+  neither, including another rule's citation id.
 - **`verdict`** ∈ `sound` · `sound-but-narrow` · `disputed` · `unsound`.
   An `unsound` verdict triggers the retirement path (§14): the rule moves to
   retired status, referencing playbooks drop it, and the reason is recorded.
@@ -88,10 +91,10 @@ The queue is data, not a suggestion box. Here is the loop, start to finish:
 5. **Write the entry** into [`ledger.json`](ledger.json) in the shape above.
    `npm run draft:legal -- <RULE-ID>` prints a draft with the claim and the
    cited DKB nodes filled in and the sign-off blank; it fails validation until
-   you complete it. Its `notes` names any cited id the DKB does not carry,
-   which the ledger check rejects: today only 32 of 1,945 rules cite nodes
-   the DKB carries, so most rules need a DKB node added before they can be
-   signed. Check or complete
+   you complete it. Its `notes` names the rule's own citation ids the DKB does
+   not carry as nodes: the ledger accepts them for that rule, but you write
+   the authority as the source states it. A rule that cites nothing (96 of
+   1,945) can be signed only against a DKB node. Check or complete
    `rule_id`, `claim`, DKB-linked `legal_basis`, and a `review` block with your
    opaque `reviewer` id, redacted `credential`, a fixed ISO `date`, the
    `verdict`, and the `tier`. **You may not sign a rule you authored** (§13:
@@ -131,8 +134,9 @@ a P0-adjacent change — not an incidental one.
 
 1. Every entry validates against `LegalBasisEntrySchema` (strict — no stray keys).
 2. No duplicate `rule_id` (one record per rule).
-3. Every `rule_id` names a real rule in the live catalog (LAUNCH + V3 + V4 + cross-doc).
-4. Every `legal_basis[].dkb_node` exists in the committed DKB.
+3. Every `rule_id` names a real rule in the live catalog (launch, v3–v7, and cross-doc).
+4. Every `legal_basis[].dkb_node` is a node in the committed DKB or one of that
+   rule's own citation ids.
 5. Every `Rule.tier` set inline in `src/` is backed by a signed ledger entry whose
    derived tier matches (an unsigned tier inline is rejected; this is what keeps a
    surfaced "established" badge from ever being author-asserted).
