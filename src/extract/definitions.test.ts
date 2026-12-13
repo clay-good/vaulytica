@@ -3066,3 +3066,39 @@ describe("extractDefinitions — single quotes and every definition verb", () =>
     },
   );
 });
+
+describe("extractDefinitions — a definitions section in single quotes", () => {
+  const terms = (...paras: string[]) =>
+    extractDefinitions(buildTree(["Agreement", ...paras] as [string, ...string[]])).entries.map(
+      (e) => e.term,
+    );
+
+  it.each(["'Good Reason' means", "‘Good Reason’ means", "'Good Reason' shall mean"])(
+    "defines the term in %s after an apostrophe earlier in the paragraph",
+    (lead) => {
+      expect(
+        terms(
+          `A knowing violation of law in the Company's business. ${lead} a material reduction in base salary.`,
+        ),
+      ).toContain("Good Reason");
+    },
+  );
+
+  it.each(["'Release Condition'", "‘Release Condition’"])(
+    "reads %s has the meaning given in",
+    (q) => {
+      expect(
+        terms(`${q} has the meaning given in Section 5.1.`, "5.1 Release Conditions."),
+      ).toContain("Release Condition");
+    },
+  );
+
+  it.each([
+    ["'You' and 'Your' mean", ["You", "Your"]],
+    ['"YOU" and "YOUR" mean', ["YOU", "YOUR"]],
+  ] as const)("defines both terms of %s", (lead, want) => {
+    const got = terms(`${lead} Defendant Pacific Ridge, Inc. and its agents.`);
+    expect(got).toEqual(expect.arrayContaining([...want]));
+    expect(got.some((t) => /['’]/.test(t))).toBe(false);
+  });
+});

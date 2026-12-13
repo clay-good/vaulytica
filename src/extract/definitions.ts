@@ -66,7 +66,7 @@ const INSTRUMENT_NAME_TAIL =
 // is no inline definition at all. A facility agreement's definitions schedule
 // set as a table defined nothing.
 const DEFINITION_INLINE =
-  /(?:["“”']([A-Z][\w\s\-&/'’.]{1,80}?)["“”']\s*(?:\|\s*)?|^\s*([A-Z][\w\s\-&/'’.]{1,60}?)\s*\|\s*)(?:,\s*(?:as|when)\s+used\b[^,.]{0,40},\s*)?(?:shall\s+|will\s+)?means?\b/gi;
+  /(?:(?<!\w)["“”'‘’]([A-Z][\w\s\-&/'’.]{1,80}?)["“”'‘’]\s*(?:\|\s*)?|^\s*([A-Z][\w\s\-&/'’.]{1,60}?)\s*\|\s*)(?:,\s*(?:as|when)\s+used\b[^,.]{0,40},\s*)?(?:shall\s+|will\s+)?means?\b/gi;
 // The other inline defining verbs — `"Effective Date" refers to …`, `"Territory"
 // is defined as …`, `"Deliverables" shall refer to …`. DEFINITION_INLINE knows
 // only "means"/"shall mean", so these terms went unregistered and STRUCT-006
@@ -77,7 +77,7 @@ const DEFINITION_INLINE =
 // as`, and `is defined to include` — the modal/adverb variants of the plain
 // `is defined as` form.
 const DEFINITION_INLINE_REFERS =
-  /["“”']([A-Z][\w\s\-&/'’.]{1,80}?)["“”']\s+(?:(?:shall|will|must)\s+)?(?:collectively\s+)?(?:refers?\s+to|denotes?|(?:(?:is|are)(?:\s+hereby)?|shall\s+be|will\s+be)\s+defined\s+(?:as|to\s+(?:mean|include)\b))/gi;
+  /(?<!\w)["“”'‘’]([A-Z][\w\s\-&/'’.]{1,80}?)["“”'‘’]\s+(?:(?:shall|will|must)\s+)?(?:collectively\s+)?(?:refers?\s+to|denotes?|(?:(?:is|are)(?:\s+hereby)?|shall\s+be|will\s+be)\s+defined\s+(?:as|to\s+(?:mean|include)\b))/gi;
 // A term defined by a plain COPULA and a value — `The "Valuation Cap" is
 // $12,000,000`, `The "Discount Rate" is twenty percent (20%)`, `The "Cure
 // Period" shall be ten (10) business days`. This is ordinary drafting for a
@@ -90,7 +90,7 @@ const DEFINITION_INLINE_REFERS =
 // not `gi`: under the `i` flag `[A-Z]` matches lowercase too, so the leading
 // article is matched explicitly instead.
 const DEFINITION_INLINE_COPULA =
-  /\b[Tt]he\s+["“”']([A-Z][\w\s\-&/'’.]{1,80}?)["“”']\s+(?:is|are|shall\s+be|will\s+be|must\s+be)\s+(?=[^.]{0,60}?(?:[$€£¥₹₩₽]\s?\d|\b\d))/g;
+  /\b[Tt]he\s+(?<!\w)["“”'‘’]([A-Z][\w\s\-&/'’.]{1,80}?)["“”'‘’]\s+(?:is|are|shall\s+be|will\s+be|must\s+be)\s+(?=[^.]{0,60}?(?:[$€£¥₹₩₽]\s?\d|\b\d))/g;
 // The same copula with the definiendum at the END of the clause — `The Escrow
 // Amount, together with all interest and earnings on it, is the "Escrow Fund"`,
 // `Sections 8, 9 and 13, collectively, are the "Surviving Provisions"`. The
@@ -109,21 +109,21 @@ const DEFINITION_TRAILING_COPULA =
   // capture swallowed it and defined "Parties." instead of "Parties". The
   // optional period before the closing quote is what keeps the sentence's own
   // punctuation out of the term.
-  /\b(?:is|are|shall\s+be|will\s+be|must\s+be|constitutes?|constitute)\s+(?:collectively\s*,?\s*)?the\s+["“”']([A-Z][\w\s\-&/'’.]{1,80}?)\.?["“”']\s*(?=[.;,)]|$)/g;
+  /\b(?:is|are|shall\s+be|will\s+be|must\s+be|constitutes?|constitute)\s+(?:collectively\s*,?\s*)?the\s+(?<!\w)["“”'‘’]([A-Z][\w\s\-&/'’.]{1,80}?)\.?["“”'‘’]\s*(?=[.;,)]|$)/g;
 // A period / term defined by its BOUNDS rather than by "means" — `The "Tolling
 // Period" shall begin on the Effective Date and shall continue until …`, `the
 // "Restricted Period" shall commence on the Closing`. The quoted term is the
 // definitional marker; the loop keeps only a term ending in Period/Term (a
 // bounded temporal defined term) so an ordinary quoted usage is not swept in.
 const DEFINITION_INLINE_PERIOD =
-  /["“”']([A-Z][\w\s\-&/'’.]{1,60}?)["“”']\s+(?:shall|will|must)\s+(?:begin|commence|start|run)\b/gi;
+  /(?<!\w)["“”'‘’]([A-Z][\w\s\-&/'’.]{1,60}?)["“”'‘’]\s+(?:shall|will|must)\s+(?:begin|commence|start|run)\b/gi;
 // A role a party occupies CONDITIONALLY — "each party may act as a 'Disclosing
 // Party' when it discloses … and as a 'Receiving Party' when it receives". Both
 // parties share each role, so it is never introduced with a "(the 'X')"
 // parenthetical or "means"; the quoted term followed by "when it/the/such …" is
 // the definition. This is the mutual-NDA idiom STRUCT-006 flagged as undefined.
 const DEFINITION_ROLE_WHEN =
-  /["“”']([A-Z][\w\s\-&/'’.]{1,40}?)["“”']\s+when\s+(?:it|the|such|either|each|a\s+party)\b/gi;
+  /(?<!\w)["“”'‘’]([A-Z][\w\s\-&/'’.]{1,40}?)["“”'‘’]\s+when\s+(?:it|the|such|either|each|a\s+party)\b/gi;
 // The bare (unquoted) glossary form carries the period in its term class for the
 // same reason the quoted matchers do — "U.S. Person means …", "Non-U.S. Holder
 // means …" are unquoted defined terms in interpretation sections. This matcher
@@ -137,7 +137,7 @@ const DEFINITION_BARE = /^\s*([A-Z][\w\s\-&.]{1,80}?)\s+(?:(?:shall|will|must)\s
 // the laws of Delaware`). Common in definition schedules and data-processing
 // addenda. Used ONLY in Pass 1 (section-scoped) and anchored at paragraph start
 // so an ordinary mid-sentence quotation followed by a colon is not swept in.
-const GLOSSARY_ENTRY = /^\s*["“”']([A-Z][\w\s\-&/'’.]{1,80}?)["“”']\s*[:—–]\s+\S/;
+const GLOSSARY_ENTRY = /^\s*(?<!\w)["“”'‘’]([A-Z][\w\s\-&/'’.]{1,80}?)["“”'‘’]\s*[:—–]\s+\S/;
 
 /**
  * The double-alias definition: `"Protected Health Information" or "PHI"
@@ -152,7 +152,7 @@ const DEFINITION_ALIASED =
   // the unparenthesized form matched neither term, so the definition was lost
   // entirely and "Your Contributions" was reported as never defined.
   new RegExp(
-    String.raw`["“”']([A-Z][\w\s\-&/'’.]{1,80}?)["“”']\s*(?:\(\s*)?or\s+["“”']([A-Z][\w\s\-&/'’.]{1,60}?)["“”']\s*\)?\s*(?:${DEFINITION_VERB})\b`,
+    String.raw`(?<!\w)["“”'‘’]([A-Z][\w\s\-&/'’.]{1,80}?)["“”'‘’]\s*(?:\(\s*)?(?:or|and)\s+(?<!\w)["“”'‘’]([A-Z][\w\s\-&/'’.]{1,60}?)["“”'‘’]\s*\)?\s*(?:${DEFINITION_VERB})\b`,
     "gi",
   );
 
@@ -348,10 +348,10 @@ const DEFINITION_CONSTRUED_TAIL =
 
 /** A quoted Title-Case name conferred by a naming verb: designated the "X", known as "X". */
 const DESIGNATED_NAME =
-  /\b(?:designated|named|known|referred\s+to|styled|called|titled|entitled)\s+(?:as\s+)?(?:the\s+|an?\s+)?["“]([A-Z][\w\s\-&/'’.]{0,60}?)["”]/g;
+  /\b(?:designated|named|known|referred\s+to|styled|called|titled|entitled)\s+(?:as\s+)?(?:the\s+|an?\s+)?["“'‘’]([A-Z][\w\s\-&/'’.]{0,60}?)["”]/g;
 
 /** A quoted Title-Case phrase inside a term list. */
-const QUOTED_TERM = /["“]([A-Z][\w\s\-&/'’.]{0,60}?)["”]/g;
+const QUOTED_TERM = /(?<!\w)["“'‘’]([A-Z][\w\s\-&/'’.]{0,60}?)["”'’](?!\w)/g;
 
 /**
  * A cover-block field label: `Issue Date: May 15, 2026` / `Principal
@@ -2241,40 +2241,47 @@ function scanInlineDefinitions(text: string, base: DocPosition): DefinitionEntry
   }
   DEFINITION_INLINE.lastIndex = 0;
   while ((m = DEFINITION_INLINE.exec(text)) !== null) {
-    const term = (m[1] ?? m[2]!).trim();
-    // The pattern needs its `i` flag for the case-varying defining verb, which
-    // also weakens its leading `[A-Z]` to "any letter" — so a LOWERCASE quoted
-    // phrase registered as a defined term. A trust amendment reading `All
-    // references in the Trust to "this Trust" MEAN the Trust as amended`
-    // yielded a term named "this Trust", which STRUCT-005 then reported as
-    // defined and never used. The anchor is restored explicitly here rather
-    // than by dropping the flag, which would lose every ALL-CAPS definition.
-    if (!/^[A-Z]/.test(term)) continue;
-    const after = text
-      .slice(m.index + m[0].length, m.index + m[0].length + DEFINITION_TEXT_MAX)
-      .trim();
-    if (!after) continue;
-    // Only the term's own defining clause (up to the first sentence break) can
-    // supply its by-reference target — otherwise an unrelated later sentence in
-    // the same paragraph ("… Exhibit B for reference only.") is mis-attributed
-    // as this term's reference.
-    const reference = cleanRef(DEFINITION_REFERENCE.exec(firstClause(after))?.[1]);
-    const scope = cleanRef(
-      DEFINITION_SCOPE.exec(text.slice(Math.max(0, m.index - DEFINITION_TEXT_MAX), m.index))?.[1],
-    );
-    out.push({
-      term,
-      definition: after,
-      defined_at: {
-        section_id: base.section_id,
-        paragraph_id: base.paragraph_id,
-        start: base.start + m.index,
-        end: base.start + m.index + m[0].length,
-      },
-      used_at: [],
-      ...(reference ? { reference } : {}),
-      ...(scope ? { scope } : {}),
-    });
+    // A term may carry a straight or curly apostrophe ("Sellers' Representative"),
+    // so with single quotes the lazy capture can run across a quote boundary:
+    // `'You' and 'Your' mean …` captured one term, "You' and 'Your". Split it
+    // where a closing quote meets the next opening one, as the double-quoted
+    // pair already arrives.
+    for (const coordinated of (m[1] ?? m[2]!).split(/['’]\s*,?\s*(?:and|or|,)\s+['‘]/)) {
+      const term = coordinated.trim();
+      // The pattern needs its `i` flag for the case-varying defining verb, which
+      // also weakens its leading `[A-Z]` to "any letter" — so a LOWERCASE quoted
+      // phrase registered as a defined term. A trust amendment reading `All
+      // references in the Trust to "this Trust" MEAN the Trust as amended`
+      // yielded a term named "this Trust", which STRUCT-005 then reported as
+      // defined and never used. The anchor is restored explicitly here rather
+      // than by dropping the flag, which would lose every ALL-CAPS definition.
+      if (!/^[A-Z]/.test(term)) continue;
+      const after = text
+        .slice(m.index + m[0].length, m.index + m[0].length + DEFINITION_TEXT_MAX)
+        .trim();
+      if (!after) continue;
+      // Only the term's own defining clause (up to the first sentence break) can
+      // supply its by-reference target — otherwise an unrelated later sentence in
+      // the same paragraph ("… Exhibit B for reference only.") is mis-attributed
+      // as this term's reference.
+      const reference = cleanRef(DEFINITION_REFERENCE.exec(firstClause(after))?.[1]);
+      const scope = cleanRef(
+        DEFINITION_SCOPE.exec(text.slice(Math.max(0, m.index - DEFINITION_TEXT_MAX), m.index))?.[1],
+      );
+      out.push({
+        term,
+        definition: after,
+        defined_at: {
+          section_id: base.section_id,
+          paragraph_id: base.paragraph_id,
+          start: base.start + m.index,
+          end: base.start + m.index + m[0].length,
+        },
+        used_at: [],
+        ...(reference ? { reference } : {}),
+        ...(scope ? { scope } : {}),
+      });
+    }
   }
   DEFINITION_INLINE_REFERS.lastIndex = 0;
   while ((m = DEFINITION_INLINE_REFERS.exec(text)) !== null) {

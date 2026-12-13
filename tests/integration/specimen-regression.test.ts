@@ -1614,7 +1614,9 @@ export const EXPECTED: Record<string, Expectation> = {
   // internal reference to a "section 2033.010".
   "requests-for-admission.txt": {
     playbook: "requests-for-admission",
-    findings: ["STRUCT-005", "STRUCT-018"],
+    // STRUCT-005 removed: '"YOU" and "YOUR" mean' defined only YOUR, so YOUR
+    // read as never used; YOU, which it possesses, is used throughout.
+    findings: ["STRUCT-018"],
   },
 
   // An SEC Form 10-K Item 1A. A narrative disclosure section: no parties, no

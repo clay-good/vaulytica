@@ -180,6 +180,24 @@ const FOLDS: Array<[string, (t: string) => string, number, readonly string[]]> =
     80,
     [],
   ],
+  // The definitions section in single quotes, straight and curly, and every
+  // quoted term in the document set that way. A straight apostrophe earlier in
+  // the paragraph ("the Company's business. 'Good Reason' means") opened the
+  // match and swallowed the real definition; the meaning-reference subject
+  // read double quotes only; and 'You' and 'Your' became one term.
+  [
+    "\"X\" means → 'X' means",
+    (t) => t.replace(/"([A-Z][^"]{1,40})"(?=\s+(?:means|shall mean|has the meaning))/g, "'$1'"),
+    80,
+    [],
+  ],
+  [
+    '"X" means → ‘X’ means',
+    (t) => t.replace(/"([A-Z][^"]{1,40})"(?=\s+(?:means|shall mean|has the meaning))/g, "‘$1’"),
+    80,
+    [],
+  ],
+  ["every \"X\" → 'X'", (t) => t.replace(/"([A-Z][^"\n]{1,40})"/g, "'$1'"), 250, []],
 ];
 
 const findings = (r: Awaited<ReturnType<typeof analyzeText>>): string[] =>

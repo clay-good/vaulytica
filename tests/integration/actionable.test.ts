@@ -99,8 +99,11 @@ describe("actionable", { timeout: 600_000 }, () => {
     // told only Buyer bears indemnification (an info finding, never a task).
     // 1598 → 1597 (951 → 950 actionable): STRUCT-006 1.13.0 no longer reads "Invention Assignment",
     // one item of an offer letter's enclosed agreement name, as a term.
-    expect(all).toHaveLength(1597);
-    expect(tasks).toHaveLength(950);
+    // 1597 → 1596 (950 → 949 actionable): STRUCT-005 no longer reads YOUR
+    // as never used on requests-for-admission — '"YOU" and "YOUR" mean' now
+    // defines both.
+    expect(all).toHaveLength(1596);
+    expect(tasks).toHaveLength(949);
     const silent = all.filter((f) => !isActionable(f) && f.severity !== "info");
     // The one non-info observation is a clause being present, not a gap.
     expect([...new Set(silent.map((f) => `${f.rule_id} ${f.title}`))]).toEqual([

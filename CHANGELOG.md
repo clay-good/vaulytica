@@ -110,6 +110,17 @@ All notable changes to this project will be documented in this file. Format adap
   folds move no finding.
 
 ### Fixed
+- **A definitions section in single quotes.** `‘Good Reason’ means …`, the
+  form a UK Word document carries, moved 59 specimens: the definition readers'
+  quote classes had no curly single quotes. Three more seams sat behind it:
+  a straight apostrophe earlier in the paragraph ("the Company's business.
+  'Good Reason' means") opened the match and swallowed the real definition;
+  the `has the meaning given in` subject read double quotes only; and
+  `'You' and 'Your' mean` became one term. And on the ORIGINAL text,
+  `"YOU" and "YOUR" mean` defined only YOUR, so a set of requests for
+  admission was told YOUR is never used (STRUCT-005, now removed). Every
+  single-quote form now moves nothing.
+
 - **Single-quoted terms and every definition verb.** Two more drafting
   conventions each moved findings across the corpus, and both now move none:
   - `(the 'Company')`, the UK and Commonwealth convention, moved 105
