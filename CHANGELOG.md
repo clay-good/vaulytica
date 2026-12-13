@@ -164,6 +164,16 @@ All notable changes to this project will be documented in this file. Format adap
   `boilerplate-satisfaction.test.ts` fails on any two-pillar "X and Y"
   check read either-or whose pillar plain boilerplate satisfies, unless it
   is listed with its reason.
+- **Five checks with three pillars need all of them.** SET-022 (tolling
+  period start and end), CON-019 (lien-waiver signature, date and statutory
+  notice), CON-024 (payment-bond claimant and notice), CON-025
+  (performance-bond default and remedies) and EST-045 (prenup execution)
+  each passed on any one pillar, and boilerplate satisfies one: the
+  Effective Date, "notice", "default", "date". Every specimen of each type
+  satisfies all three, once SET-022 reads "the period from March 2" and
+  CON-019 a "/s/" signature (and, as the notation folds then demanded,
+  SET-022 an abbreviated month and CON-024 "90 (ninety) days"). INS-002 stays either-or: its specimen states
+  a policy period with neither word "inception" nor "expiration".
 - **No pattern starts a match inside a word.** Running every letter-led
   pattern under `src/engine/rules` against the corpus found 459 that
   could, across 406 rules. Among them: "ucc" inside "successor" (a UCC

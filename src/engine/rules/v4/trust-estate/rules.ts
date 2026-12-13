@@ -969,7 +969,9 @@ const PRENUP_RULES: Rule[] = [
   }),
   presence({
     id: "EST-045",
-    version: "1.3.0",
+    // Every pillar its name lists; any one alone is boilerplate.
+    require_all_present: true,
+    version: "1.4.0",
     name: "Execution — signatures + notarial acknowledgment + time-before-marriage",
     description:
       "Prenup must be in a record signed by both parties; notarization is customary but not required by the UPMAA; should be signed adequately before the wedding.",

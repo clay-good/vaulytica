@@ -446,7 +446,9 @@ const LIEN_WAIVER_RULES: Rule[] = [
   }),
   presence({
     id: "CON-019",
-    version: "1.1.0",
+    // Every pillar its name lists; any one alone is boilerplate.
+    require_all_present: true,
+    version: "1.2.0",
     name: "Signature + date + statutory form recital",
     description:
       "Lien waiver must be signed and dated; in states using prescribed forms, the form recital must appear verbatim.",
@@ -459,7 +461,7 @@ const LIEN_WAIVER_RULES: Rule[] = [
     recommendation:
       "Use the state-prescribed form text verbatim where required; add signature + date + claimant title.",
     present_patterns: [
-      /\b(signature|signed|dated)/i,
+      /\b(signature|signed|dated)|\/s\//i,
       /(notice|warning|important)/i,
       /(this\s+document|the\s+claimant)/i,
     ],
@@ -577,6 +579,9 @@ const BOND_RULES: Rule[] = [
   }),
   presence({
     id: "CON-024",
+    // Every pillar its name lists; any one alone is boilerplate.
+    require_all_present: true,
+    version: "1.1.0",
     name: "Claimant definition + notice procedure (payment bond)",
     description:
       "Payment bonds must define claimants and the notice / suit procedure (Miller Act 90-day / 1-year deadlines).",
@@ -590,14 +595,16 @@ const BOND_RULES: Rule[] = [
       "Add 'Claimants' definition and 'Notice / Suit Procedure' with applicable 90-day notice and 1-year suit limit.",
     present_patterns: [
       /(claimant|persons\s+having\s+a\s+direct\s+contract|second.tier)/i,
-      /(90\s*\)?\s*days?|ninety\s+days?|notice)/i,
-      /(1\s*\)?\s*year|one\s+year|suit\s+limit)/i,
+      /(90\s*\)?\s*days?|ninety\s*\)?\s+days?|notice)/i,
+      /(1\s*\)?\s*year|one\s*\)?\s+year|suit\s+limit)/i,
     ],
     default_severity: "warning",
   }),
   presence({
     id: "CON-025",
-    version: "1.2.0",
+    // Every pillar its name lists; any one alone is boilerplate.
+    require_all_present: true,
+    version: "1.3.0",
     name: "Performance-bond default + remedies",
     description:
       "Performance bond must specify default mechanics — declaration of default, surety options (complete / pay / tender).",

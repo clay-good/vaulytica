@@ -134,6 +134,31 @@ describe("a column named for two things needs both", () => {
       "Claimant seeks interest at the statutory rate.",
       "Claimant is entitled to damages of $2,037,400.",
     ],
+    [
+      "SET-022",
+      "This Agreement is effective as of the Effective Date.",
+      "The Tolling Period runs from March 2, 2026 and ends on September 2, 2026.",
+    ],
+    [
+      "CON-019",
+      "Notice is given to the claimant.",
+      "NOTICE: This document waives rights. Signed by the claimant: /s/ Devon Achebe",
+    ],
+    [
+      "CON-024",
+      "Notice shall be given in writing.",
+      "A claimant shall give notice within ninety (90) days and sue within one year.",
+    ],
+    [
+      "CON-025",
+      "Notice of default shall be given in writing.",
+      "On notice of default, the surety may complete the work or tender a new contractor.",
+    ],
+    [
+      "EST-045",
+      "Signed on the date below.",
+      "Signed thirty days prior to marriage and acknowledged before a notary.",
+    ],
   ])("%s is not satisfied by one half alone", (id, half, both) => {
     expect(probe(half, id)).toBe(false);
     expect(probe(both, id)).toBe(true);

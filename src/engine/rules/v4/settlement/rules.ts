@@ -765,7 +765,9 @@ const TOLLING_RULES: Rule[] = [
   }),
   presence({
     id: "SET-022",
-    version: "1.2.0",
+    // Every pillar its name lists; any one alone is boilerplate.
+    require_all_present: true,
+    version: "1.3.0",
     name: "Tolling period — start and end dates / triggering events",
     description:
       "Tolling agreement must state the tolling period (start date / end date / triggers).",
@@ -780,7 +782,7 @@ const TOLLING_RULES: Rule[] = [
       "Add 'Tolling Period' specifying the start date, end date or terminating event, and any notice requirements.",
     present_patterns: [
       /(tolling\s+period|effective\s+date)/i,
-      /\b(commences?|begin|start)/i,
+      /\b(commences?|begin|start|(?:period\s+)?from\s+(?:[a-z]+\.?\s+\d{1,2}|\d))/i,
       /\b(?:terminates?|ends?|expires?|expiry|expiration)\b/i,
     ],
   }),
