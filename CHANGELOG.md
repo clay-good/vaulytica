@@ -110,6 +110,23 @@ All notable changes to this project will be documented in this file. Format adap
   folds move no finding.
 
 ### Fixed
+- **The "hereinafter" definition forms read like `(the "X")`.** Rewriting
+  every `("X")` as `(hereinafter "X")` moved findings on 31 specimens, and
+  `(the "X")` as `(hereinafter referred to as the "X")` moved 10. Both now
+  move none:
+  - Party roles: every role parenthetical in the party extractor admitted
+    only an article, so `(hereinafter "Seller")` left the party roleless and
+    the asymmetry checks (OBLI-002, RISK-002) went blind; one residential
+    contract reported no parties at all. "hereinafter", "referred to as" and
+    "called" are now read there, in instrument aliases, and in obligation
+    subjects.
+  - A Title-Case phrase just before a long-form parenthetical is its
+    subject, not an undefined term ("Trademark Trial and Appeal Board").
+  - FIN-005 (1.13.0) reads "shall pay … within 30 days" across a longer
+    defining parenthetical.
+  The unmodified corpus moved no finding. Both forms are now guards in
+  `notation-invariance.test.ts`.
+
 - **Entity suffixes, with or without periods, move no finding.** Rewriting
   "LLC" as "L.L.C." and "Inc." as "Inc" found four seams, two of them wrong
   answers on the original text:

@@ -354,7 +354,7 @@ const STATUTE_LABEL_DECLARATION_LEADING =
 // (the "ESA")" — and an Ontario employment agreement's "section 67.2 of the
 // ESA" was reported as a broken reference to its own outline.
 const STATUTE_ACRONYM_DEFINITION =
-  /\b[A-Z][A-Za-z]+(?:\s+(?:[A-Z][A-Za-z]+|of|and|the)){0,8}\s+(?:Code|Acts?|Laws?|Regulations?)\b(?:\s+of\s+\d{4}|,\s*\d{4})?(?:\s*\([A-Z][A-Za-z]+(?:\s+[A-Z][A-Za-z]+)?\))?\s*\(\s*(?:the\s+)?["“]([A-Z][A-Za-z]{1,10})["”]\s*\)/g;
+  /\b[A-Z][A-Za-z]+(?:\s+(?:[A-Z][A-Za-z]+|of|and|the)){0,8}\s+(?:Code|Acts?|Laws?|Regulations?)\b(?:\s+of\s+\d{4}|,\s*\d{4})?(?:\s*\([A-Z][A-Za-z]+(?:\s+[A-Z][A-Za-z]+)?\))?\s*\(\s*(?:hereinafter,?\s+(?:(?:referred\s+to|called)\s+(?:as\s+)?)?)?(?:the\s+)?["“]([A-Z][A-Za-z]{1,10})["”]\s*\)/g;
 
 /**
  * An acronym the document defines for ANOTHER INSTRUMENT — 'the Amended and
@@ -381,7 +381,7 @@ const STATUTE_ACRONYM_DEFINITION =
  * admitted because Word inserts the curly one.
  */
 const INSTRUMENT_ACRONYM_DEFINITION =
-  /\b[A-Z][A-Za-z’']*(?:\s+(?:[A-Z][A-Za-z’']*|of|and|the)){0,8}\s+(?:Agreements?|Leases?|Notes?|Indentures?|Plans?|Polic(?:y|ies)|Contracts?|Charters?|By-?laws?|Declarations?|Orders?|Certificates?)\b(?:\s+of\s+even\s+date(?:\s+herewith)?)?\s*\(\s*(?:the\s+)?["“]([A-Za-z][A-Za-z\s'’-]{1,40})["”]\s*\)/g;
+  /\b[A-Z][A-Za-z’']*(?:\s+(?:[A-Z][A-Za-z’']*|of|and|the)){0,8}\s+(?:Agreements?|Leases?|Notes?|Indentures?|Plans?|Polic(?:y|ies)|Contracts?|Charters?|By-?laws?|Declarations?|Orders?|Certificates?)\b(?:\s+of\s+even\s+date(?:\s+herewith)?)?\s*\(\s*(?:hereinafter,?\s+(?:(?:referred\s+to|called)\s+(?:as\s+)?)?)?(?:the\s+)?["“]([A-Za-z][A-Za-z\s'’-]{1,40})["”]\s*\)/g;
 
 // A section reference trailed by "of (the) <ACRONYM>" — "Section 262 of the
 // DGCL". Checked against the collected / seeded statute-acronym set.

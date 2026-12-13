@@ -103,7 +103,7 @@ const PAYMENT_TERMS = new RegExp(
     // upon completion and monitoring of each visit, within forty-five (45)
     // days after receipt of a proper invoice" is a plainly stated payment
     // term, and one hyphen stopped the branch from reaching it.
-    `\\b${OBLIGATION_MODAL}${MODAL_QUALIFIER}(?:pay|fund|advance|disburse|reimburse)\\b[\\s\\w,()${CURRENCY_GLYPHS}."'“”’\\-/:;&%–—]{0,160}?(?:within|not?\\s+later\\s+than)\\s+${NUM_WORDS}\\s*(?:\\(${NUM_WORDS}\\))?\\s*(?:business\\s+|calendar\\s+|working\\s+)?days?`,
+    `\\b${OBLIGATION_MODAL}${MODAL_QUALIFIER}(?:pay|fund|advance|disburse|reimburse)\\b[\\s\\w,()${CURRENCY_GLYPHS}."'“”’\\-/:;&%–—]{0,200}?(?:within|not?\\s+later\\s+than)\\s+${NUM_WORDS}\\s*(?:\\(${NUM_WORDS}\\))?\\s*(?:business\\s+|calendar\\s+|working\\s+)?days?`,
     // A recurring charge states its term as a DUE DATE, not an interval from
     // an invoice: "Base Rent: $20,000 per month, payable in advance on the
     // first of each month" is a payment term, and every branch above is
@@ -225,7 +225,7 @@ const ANY_PAYMENT = /\b(fee|payment|invoice|amount\s+due|payable)\b/i;
 /** FIN-005 — Payment terms presence and parseability (warning). */
 export const rule: Rule = {
   id: "FIN-005",
-  version: "1.12.0",
+  version: "1.13.0",
   name: "Payment terms presence and parseability",
   category: "financial",
   default_severity: "warning",

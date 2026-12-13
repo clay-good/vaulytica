@@ -1444,9 +1444,11 @@ function resolveObligorInner(
   // Therapeutics AS ("Vantablack") will exchange confidential information" is
   // both parties' duty, and naming only the last term made OBLI-002 report a
   // one-sided confidentiality obligation.
-  const definedTerms = [...trimmed.matchAll(/\(\s*(?:the\s+)?["“]([^"”]{1,40})["”]\s*\)/g)].map(
-    (d) => d[1]!.trim().toLowerCase(),
-  );
+  const definedTerms = [
+    ...trimmed.matchAll(
+      /\(\s*(?:hereinafter,?\s+(?:(?:referred\s+to|called)\s+(?:as\s+)?)?)?(?:the\s+)?["“]([^"”]{1,40})["”]\s*\)/g,
+    ),
+  ].map((d) => d[1]!.trim().toLowerCase());
   if (
     definedTerms.length >= 2 &&
     /\band\b/i.test(trimmed) &&

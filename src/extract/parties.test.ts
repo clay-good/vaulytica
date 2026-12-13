@@ -1577,3 +1577,31 @@ describe("a preamble dated with an abbreviated month", () => {
     expect(names).toEqual(expect.arrayContaining(["Devon Achebe", "Priya Venkataraman"]));
   });
 });
+
+describe('extractParties — the "hereinafter" role parenthetical', () => {
+  const roles = (paras: [string, ...string[]]) =>
+    extractParties(buildTree(paras))
+      .map((p) => p.role)
+      .filter(Boolean);
+  it.each([
+    ['(hereinafter "Seller")', '(hereinafter "Buyer")'],
+    ['(hereinafter referred to as the "Seller")', '(hereinafter referred to as the "Buyer")'],
+    ['(hereinafter called the "Seller")', '(hereinafter called the "Buyer")'],
+  ])("reads %s and %s as roles", (a, b) => {
+    expect(
+      roles([
+        "Asset Purchase Agreement",
+        `This Agreement is made between Harrow Milling Corp., a Delaware corporation ${a}, and Tamsin Foods, Inc., an Ohio corporation ${b}.`,
+      ]),
+    ).toEqual(expect.arrayContaining(["Seller", "Buyer"]));
+  });
+
+  it("reads a natural-person seller introduced by role", () => {
+    expect(
+      roles([
+        "Residential Contract",
+        '1. PARTIES. The seller, Thomas Harper and Eleanor Harper (hereinafter referred to as the "Seller"), agrees to sell to the buyer, Nadia Okonkwo (hereinafter referred to as the "Buyer").',
+      ]),
+    ).toEqual(expect.arrayContaining(["Seller", "Buyer"]));
+  });
+});

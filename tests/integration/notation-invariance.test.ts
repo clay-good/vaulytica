@@ -129,6 +129,22 @@ const FOLDS: Array<[string, (t: string) => string, number, readonly string[]]> =
   // period joined the label after it ("Inc Plan Year:").
   ["LLC → L.L.C.", (t) => t.replace(/\bLLC\b/g, "L.L.C."), 150, []],
   ["Inc. → Inc", (t) => t.replace(/\bInc\./g, "Inc"), 200, []],
+  // The "hereinafter" definition forms. The bare one moved 31 specimens:
+  // every party-role parenthetical in parties.ts admitted only an article,
+  // so the roles vanished and the asymmetry checks went blind. The long form
+  // also hid a defined instrument alias, an antecedent, and a payment term.
+  [
+    '(the "X") → (hereinafter referred to as the "X")',
+    (t) => t.replace(/\(the "([A-Z][^"]{1,40})"\)/g, '(hereinafter referred to as the "$1")'),
+    200,
+    [],
+  ],
+  [
+    '("X") → (hereinafter "X")',
+    (t) => t.replace(/\("([A-Z][^"]{1,40})"\)/g, '(hereinafter "$1")'),
+    150,
+    [],
+  ],
 ];
 
 const findings = (r: Awaited<ReturnType<typeof analyzeText>>): string[] =>

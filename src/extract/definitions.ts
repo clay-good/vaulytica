@@ -1544,8 +1544,8 @@ export function extractDefinitions(tree: DocumentTree): DefinitionMap {
       // 'Handbook') …" defined the whole phrase as "Handbook"; its words are
       // not a separate undefined term.
       if (
-        /^[^().;]{0,40}\(\s*(?:the|this|each|an?|collectively|together|individually|hereinafter|referred\s+to\s+as)?[,]?\s*["“]/.test(
-          ctx.text.slice(m.index + phrase.length, m.index + phrase.length + 60),
+        /^[^().;]{0,40}\(\s*(?:(?:the|this|each|an?|collectively|together|individually|hereinafter|(?:referred\s+to|called)(?:\s+as)?),?\s+){0,4}["“]/.test(
+          ctx.text.slice(m.index + phrase.length, m.index + phrase.length + 100),
         )
       ) {
         continue;

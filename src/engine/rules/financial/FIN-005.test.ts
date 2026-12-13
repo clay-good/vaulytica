@@ -633,3 +633,15 @@ describe("FIN-005 — an abbreviated cross-reference does not strand the deadlin
     ).toBeNull();
   });
 });
+
+describe("FIN-005 — a long defining parenthetical between the verb and the due date", () => {
+  it("reads the payment term past a hereinafter parenthetical", () => {
+    expect(
+      FIN_005.check(
+        doc(
+          'Halloran shall pay Ridgeline One Million Six Hundred Thousand Dollars ($1,600,000) (hereinafter referred to as the "Settlement Payment") by wire transfer to the trust account of Ridgeline\'s counsel within thirty (30) days after the Effective Date.',
+        ),
+      ),
+    ).toBeNull();
+  });
+});

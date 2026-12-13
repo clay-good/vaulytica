@@ -3002,3 +3002,19 @@ describe("extractDefinitions — a legal name's suffix is not part of the label 
     expect(d.entries.map((e) => e.term)).not.toContain("Inc Plan Year");
   });
 });
+
+describe("extractDefinitions — a long-form defining parenthetical names its subject", () => {
+  it.each(["the", "hereinafter referred to as the"])(
+    'does not report "Trademark Trial" before (%s "Opposition")',
+    (lead) => {
+      const d = extractDefinitions(
+        buildTree([
+          "Agreement",
+          `Halcyon filed a Notice of Opposition before the Trademark Trial and Appeal Board (${lead} "Opposition").`,
+          "The parties will file a stipulation with the Trademark Trial and Appeal Board. Halcyon will withdraw the Opposition.",
+        ]),
+      );
+      expect(d.undefined_capitalized.map((u) => u.term)).not.toContain("Trademark Trial");
+    },
+  );
+});

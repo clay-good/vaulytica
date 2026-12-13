@@ -1513,3 +1513,18 @@ describe("extractCrossRefs — a dotted initialism in another instrument's name"
     expect(refs.filter((r) => r.unresolved && r.raw_text.includes("5.4"))).toEqual([]);
   });
 });
+
+describe('extractCrossRefs — an instrument alias given "hereinafter"', () => {
+  it.each(["the", "hereinafter referred to as the"])(
+    'reads Section 3.1 of the IRA as external after (%s "IRA")',
+    (lead) => {
+      const t = buildTree([
+        "Side Letter",
+        `This letter supplements the Amended and Restated Investors' Rights Agreement (${lead} "IRA").`,
+        "The Company will deliver the financial statements described in Section 3.1 of the IRA.",
+      ]);
+      const refs = extractCrossRefs(t, extractSections(t));
+      expect(refs.filter((r) => r.unresolved && r.raw_text.includes("3.1"))).toEqual([]);
+    },
+  );
+});
