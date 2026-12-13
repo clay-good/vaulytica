@@ -1,4 +1,5 @@
 import type { DocumentTree } from "../ingest/types.js";
+import { DEFINITION_LEAD_WORD } from "./definition-lead.js";
 import type { DefinitionMap, DefinitionEntry, DocPosition } from "./types.js";
 import { forEachParagraph, forEachSection, posInParagraph, SENTENCE_END } from "./walk.js";
 
@@ -211,8 +212,10 @@ function namedPhraseBefore(text: string, index: number): string {
   return phrase;
 }
 
-const DEFINITION_PARENTHETICAL =
-  /\((?:\s*(?:(?:each|collectively|together|individually)\s+(?:such\s+)?[a-z][a-z\s]{0,30}?,|the|this|these|each|an?|its|his|her|their|your|our|collectively|together|individually|hereinafter|referred\s+to\s+as|THE|THIS|THESE|EACH|AN?|ITS|HIS|HER|THEIR|YOUR|OUR|COLLECTIVELY|TOGETHER|INDIVIDUALLY|HEREINAFTER|REFERRED\s+TO\s+AS)[,]?\s+)*["\u201C](?:(?:[Tt]he|[Tt]his|[Aa]n?)\s+)?([A-Z][\w\s\-&/'’\u2019.]{1,60}?)["\u201D]\s*\)/g;
+const DEFINITION_PARENTHETICAL = new RegExp(
+  String.raw`\((?:\s*(?:(?:each|collectively|together|individually)\s+(?:such\s+)?[a-z][a-z\s]{0,30}?,|the|this|these|each|an?|its|his|her|their|your|our|collectively|together|individually|${DEFINITION_LEAD_WORD}|THE|THIS|THESE|EACH|AN?|ITS|HIS|HER|THEIR|YOUR|OUR|COLLECTIVELY|TOGETHER|INDIVIDUALLY)[,]?\s+)*["\u201C](?:(?:[Tt]he|[Tt]his|[Aa]n?)\s+)?([A-Z][\w\s\-&/'’\u2019.]{1,60}?)["\u201D]\s*\)`,
+  "g",
+);
 
 /**
  * The paired collective/individual parenthetical \u2014 the party-definition idiom
@@ -230,8 +233,10 @@ const DEFINITION_PARENTHETICAL =
  * ("Limited Partner", "Party") and often the collective ("Partners") as
  * used-but-never-defined.
  */
-const DEFINITION_PAIR_PARENTHETICAL =
-  /\((?:\s*(?:the|this|these|each|an?|collectively|together|individually|severally|hereinafter|THE|THIS|THESE|EACH|AN?|COLLECTIVELY|TOGETHER|INDIVIDUALLY|SEVERALLY|HEREINAFTER)[,]?\s+)*["\u201C]([A-Z][\w\s\-&/'’\u2019.]{1,60}?)["\u201D][\s,]+and\b[^)]*?\b(?:collectively|together|individually|each|severally)\b[^)]*?\bthe\s+["\u201C]([A-Z][\w\s\-&/'’\u2019.]{1,60}?)["\u201D]\s*\)/g;
+const DEFINITION_PAIR_PARENTHETICAL = new RegExp(
+  String.raw`\((?:\s*(?:the|this|these|each|an?|collectively|together|individually|severally|${DEFINITION_LEAD_WORD}|THE|THIS|THESE|EACH|AN?|COLLECTIVELY|TOGETHER|INDIVIDUALLY|SEVERALLY)[,]?\s+)*["\u201C]([A-Z][\w\s\-&/'’\u2019.]{1,60}?)["\u201D][\s,]+and\b[^)]*?\b(?:collectively|together|individually|each|severally)\b[^)]*?\bthe\s+["\u201C]([A-Z][\w\s\-&/'’\u2019.]{1,60}?)["\u201D]\s*\)`,
+  "g",
+);
 
 /**
  * The OR-ALIAS parenthetical: TWO names for ONE thing, introduced together.
@@ -246,8 +251,10 @@ const DEFINITION_PAIR_PARENTHETICAL =
  * the `and` of the paired collective/individual idiom above: these are
  * alternative names, not two different groups.
  */
-const DEFINITION_OR_ALIAS_PARENTHETICAL =
-  /\((?:\s*(?:the|this|these|each|an?|collectively|together|individually|hereinafter)[,]?\s+)*["\u201C]([A-Z][\w\s\-&/'’\u2019.]{1,60}?)["\u201D]\s+or\s+(?:(?:the|an?)\s+)?["\u201C]([A-Z][\w\s\-&/'’\u2019.]{1,60}?)["\u201D]\s*\)/g;
+const DEFINITION_OR_ALIAS_PARENTHETICAL = new RegExp(
+  String.raw`\((?:\s*(?:the|this|these|each|an?|collectively|together|individually|${DEFINITION_LEAD_WORD})[,]?\s+)*["\u201C]([A-Z][\w\s\-&/'’\u2019.]{1,60}?)["\u201D]\s+or\s+(?:(?:the|an?)\s+)?["\u201C]([A-Z][\w\s\-&/'’\u2019.]{1,60}?)["\u201D]\s*\)`,
+  "g",
+);
 
 /**
  * The two-term parenthetical WITHOUT a collective connective — the shape
@@ -271,8 +278,10 @@ const DEFINITION_OR_ALIAS_PARENTHETICAL =
  * services under all SOWs, the "Consulting Services")` is the same pair with
  * no serial comma, and requiring it lost both terms again.
  */
-const DEFINITION_APPOSITIVE_PAIR_PARENTHETICAL =
-  /\((?:\s*(?:the|this|these|each|an?|collectively|together|individually|severally|hereinafter)[,]?\s+)*["\u201C]([A-Z][\w\s\-&/'’\u2019.]{1,60}?)["\u201D]\s*,?\s+and\b[^)"\u201C\u201D]{0,200},\s+(?:collectively\s+|together\s+|individually\s+)?the\s+["\u201C]([A-Z][\w\s\-&/'’\u2019.]{1,60}?)["\u201D]\s*\)/g;
+const DEFINITION_APPOSITIVE_PAIR_PARENTHETICAL = new RegExp(
+  String.raw`\((?:\s*(?:the|this|these|each|an?|collectively|together|individually|severally|${DEFINITION_LEAD_WORD})[,]?\s+)*["\u201C]([A-Z][\w\s\-&/'’\u2019.]{1,60}?)["\u201D]\s*,?\s+and\b[^)"\u201C\u201D]{0,200},\s+(?:collectively\s+|together\s+|individually\s+)?the\s+["\u201C]([A-Z][\w\s\-&/'’\u2019.]{1,60}?)["\u201D]\s*\)`,
+  "g",
+);
 
 /**
  * A single defined term that trails a PROSE preamble inside its parenthetical:
@@ -1544,9 +1553,9 @@ export function extractDefinitions(tree: DocumentTree): DefinitionMap {
       // 'Handbook') …" defined the whole phrase as "Handbook"; its words are
       // not a separate undefined term.
       if (
-        /^[^().;]{0,40}\(\s*(?:(?:the|this|each|an?|collectively|together|individually|hereinafter|(?:referred\s+to|called)(?:\s+as)?),?\s+){0,4}["“]/.test(
-          ctx.text.slice(m.index + phrase.length, m.index + phrase.length + 100),
-        )
+        new RegExp(
+          String.raw`^[^().;]{0,40}\(\s*(?:(?:the|this|each|an?|collectively|together|individually|${DEFINITION_LEAD_WORD}),?\s+){0,6}["“]`,
+        ).test(ctx.text.slice(m.index + phrase.length, m.index + phrase.length + 100))
       ) {
         continue;
       }

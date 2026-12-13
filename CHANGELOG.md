@@ -110,6 +110,17 @@ All notable changes to this project will be documented in this file. Format adap
   folds move no finding.
 
 ### Fixed
+- **One list of the words a defining parenthetical may open with.** Fifteen
+  recognizers each carried their own copy, and the copies disagreed: after
+  "hereinafter" was taught to the party patterns, `(hereafter "Seller")`
+  still moved 49 specimens and `(referred to herein as the "Company")` 86 —
+  lost party roles, terms reported as undefined, "No defined terms
+  detected" on documents full of them. `DEFINITION_LEAD_WORD`
+  (`src/extract/definition-lead.ts`) is now the one list (hereinafter,
+  hereafter, herein, referred to, called, known, designated, sometimes,
+  also, as), and a guard fails if an extractor grows its own. Both forms
+  now move nothing; the unmodified corpus moved no finding.
+
 - **The "hereinafter" definition forms read like `(the "X")`.** Rewriting
   every `("X")` as `(hereinafter "X")` moved findings on 31 specimens, and
   `(the "X")` as `(hereinafter referred to as the "X")` moved 10. Both now

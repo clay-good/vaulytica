@@ -1,4 +1,5 @@
 import type { DocumentTree } from "../ingest/types.js";
+import { DEFINITION_LEAD_WORD } from "./definition-lead.js";
 import { ATTACHMENT_KIND } from "./attachment-kinds.js";
 import type { CrossRef, SectionOutline } from "./types.js";
 import { forEachParagraph, posInParagraph } from "./walk.js";
@@ -353,8 +354,10 @@ const STATUTE_LABEL_DECLARATION_LEADING =
 // jurisdiction in parentheses — "the Employment Standards Act, 2000 (Ontario)
 // (the "ESA")" — and an Ontario employment agreement's "section 67.2 of the
 // ESA" was reported as a broken reference to its own outline.
-const STATUTE_ACRONYM_DEFINITION =
-  /\b[A-Z][A-Za-z]+(?:\s+(?:[A-Z][A-Za-z]+|of|and|the)){0,8}\s+(?:Code|Acts?|Laws?|Regulations?)\b(?:\s+of\s+\d{4}|,\s*\d{4})?(?:\s*\([A-Z][A-Za-z]+(?:\s+[A-Z][A-Za-z]+)?\))?\s*\(\s*(?:hereinafter,?\s+(?:(?:referred\s+to|called)\s+(?:as\s+)?)?)?(?:the\s+)?["“]([A-Z][A-Za-z]{1,10})["”]\s*\)/g;
+const STATUTE_ACRONYM_DEFINITION = new RegExp(
+  String.raw`\b[A-Z][A-Za-z]+(?:\s+(?:[A-Z][A-Za-z]+|of|and|the)){0,8}\s+(?:Code|Acts?|Laws?|Regulations?)\b(?:\s+of\s+\d{4}|,\s*\d{4})?(?:\s*\([A-Z][A-Za-z]+(?:\s+[A-Z][A-Za-z]+)?\))?\s*\(\s*(?:(?:${DEFINITION_LEAD_WORD}),?\s+){0,4}(?:the\s+)?["“]([A-Z][A-Za-z]{1,10})["”]\s*\)`,
+  "g",
+);
 
 /**
  * An acronym the document defines for ANOTHER INSTRUMENT — 'the Amended and
@@ -380,8 +383,10 @@ const STATUTE_ACRONYM_DEFINITION =
  * in an instrument word rather than a statute word. Both apostrophes are
  * admitted because Word inserts the curly one.
  */
-const INSTRUMENT_ACRONYM_DEFINITION =
-  /\b[A-Z][A-Za-z’']*(?:\s+(?:[A-Z][A-Za-z’']*|of|and|the)){0,8}\s+(?:Agreements?|Leases?|Notes?|Indentures?|Plans?|Polic(?:y|ies)|Contracts?|Charters?|By-?laws?|Declarations?|Orders?|Certificates?)\b(?:\s+of\s+even\s+date(?:\s+herewith)?)?\s*\(\s*(?:hereinafter,?\s+(?:(?:referred\s+to|called)\s+(?:as\s+)?)?)?(?:the\s+)?["“]([A-Za-z][A-Za-z\s'’-]{1,40})["”]\s*\)/g;
+const INSTRUMENT_ACRONYM_DEFINITION = new RegExp(
+  String.raw`\b[A-Z][A-Za-z’']*(?:\s+(?:[A-Z][A-Za-z’']*|of|and|the)){0,8}\s+(?:Agreements?|Leases?|Notes?|Indentures?|Plans?|Polic(?:y|ies)|Contracts?|Charters?|By-?laws?|Declarations?|Orders?|Certificates?)\b(?:\s+of\s+even\s+date(?:\s+herewith)?)?\s*\(\s*(?:(?:${DEFINITION_LEAD_WORD}),?\s+){0,4}(?:the\s+)?["“]([A-Za-z][A-Za-z\s'’-]{1,40})["”]\s*\)`,
+  "g",
+);
 
 // A section reference trailed by "of (the) <ACRONYM>" — "Section 262 of the
 // DGCL". Checked against the collected / seeded statute-acronym set.

@@ -3018,3 +3018,19 @@ describe("extractDefinitions — a long-form defining parenthetical names its su
     },
   );
 });
+
+describe("extractDefinitions — every lead word in DEFINITION_LEAD_WORD", () => {
+  it.each(['(hereafter "Effective Date")', '(referred to herein as the "Effective Date")'])(
+    "defines the term in %s",
+    (paren) => {
+      const d = extractDefinitions(
+        buildTree([
+          "Agreement",
+          `This Agreement takes effect on March 2, 2026 ${paren}.`,
+          "Each payment is due thirty days after the Effective Date.",
+        ]),
+      );
+      expect(d.entries.map((e) => e.term)).toContain("Effective Date");
+    },
+  );
+});

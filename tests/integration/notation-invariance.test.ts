@@ -144,6 +144,19 @@ const FOLDS: Array<[string, (t: string) => string, number, readonly string[]]> =
     (t) => t.replace(/\("([A-Z][^"]{1,40})"\)/g, '(hereinafter "$1")'),
     150,
     [],
+  ], // …and the two forms that no recognizer's copy of the list carried at all,
+  // which moved 49 and 86 specimens. They now share DEFINITION_LEAD_WORD.
+  [
+    '("X") → (hereafter "X")',
+    (t) => t.replace(/\("([A-Z][^"]{1,40})"\)/g, '(hereafter "$1")'),
+    150,
+    [],
+  ],
+  [
+    '(the "X") → (referred to herein as the "X")',
+    (t) => t.replace(/\(the "([A-Z][^"]{1,40})"\)/g, '(referred to herein as the "$1")'),
+    200,
+    [],
   ],
 ];
 

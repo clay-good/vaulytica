@@ -1,4 +1,5 @@
 import type { DocumentTree } from "../ingest/types.js";
+import { DEFINITION_LEAD_WORD } from "./definition-lead.js";
 import type { Obligation, Party } from "./types.js";
 import { AMOUNT_IN_WORDS, CURRENCY_TOKEN } from "./amounts.js";
 import {
@@ -1446,7 +1447,10 @@ function resolveObligorInner(
   // one-sided confidentiality obligation.
   const definedTerms = [
     ...trimmed.matchAll(
-      /\(\s*(?:hereinafter,?\s+(?:(?:referred\s+to|called)\s+(?:as\s+)?)?)?(?:the\s+)?["“]([^"”]{1,40})["”]\s*\)/g,
+      new RegExp(
+        String.raw`\(\s*(?:(?:${DEFINITION_LEAD_WORD}),?\s+){0,4}(?:the\s+)?["“]([^"”]{1,40})["”]\s*\)`,
+        "g",
+      ),
     ),
   ].map((d) => d[1]!.trim().toLowerCase());
   if (

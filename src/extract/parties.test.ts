@@ -1605,3 +1605,20 @@ describe('extractParties — the "hereinafter" role parenthetical', () => {
     ).toEqual(expect.arrayContaining(["Seller", "Buyer"]));
   });
 });
+
+describe("extractParties — every lead word in DEFINITION_LEAD_WORD", () => {
+  it.each([
+    '(hereafter "Seller")',
+    '(referred to herein as the "Seller")',
+    '(sometimes referred to as "Seller")',
+    '(HEREINAFTER "Seller")',
+  ])("reads the role in %s", (paren) => {
+    const parties = extractParties(
+      buildTree([
+        "Asset Purchase Agreement",
+        `This Agreement is made between Harrow Milling Corp., a Delaware corporation ${paren}, and Tamsin Foods, Inc., an Ohio corporation (the "Buyer").`,
+      ]),
+    );
+    expect(parties.map((p) => p.role)).toEqual(expect.arrayContaining(["Seller", "Buyer"]));
+  });
+});

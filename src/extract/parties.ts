@@ -1,4 +1,5 @@
 import type { DocumentTree } from "../ingest/types.js";
+import { DEFINITION_LEAD_WORD } from "./definition-lead.js";
 import type { Party, DocPosition } from "./types.js";
 import { forEachParagraph, trimEdges, trimEnd } from "./walk.js";
 import { ATTACHMENT_KIND } from "./attachment-kinds.js";
@@ -227,7 +228,7 @@ const PARTY_DECL = new RegExp(
     // The gap and the parenthetical are ONE optional group: with the gap
     // optional and non-greedy on its own, the engine always matched it empty
     // and the role was never reached.
-    String.raw`(?:(?:\.(?!\s+[A-Z]))?\s*(?:(?!\band\b)[^.;()]){0,120}?\s*\(\s*(?:(?:the|each|collectively(?:,)?|together|individually|hereinafter,?|(?:referred\s+to|called)(?:\s+as)?)\s+){0,4}["“”']([^"”'’\)]+)["“”']\s*\))?`,
+    String.raw`(?:(?:\.(?!\s+[A-Z]))?\s*(?:(?!\band\b)[^.;()]){0,120}?\s*\(\s*(?:(?:the|each|collectively(?:,)?|together|individually|(?:${DEFINITION_LEAD_WORD}),?)\s+){0,6}["“”']([^"”'’\)]+)["“”']\s*\))?`,
   "g",
 );
 
@@ -607,7 +608,7 @@ const ONE_SIDED_ROLE = String.raw`Guarantor|Grantor|Grantee|Settlor|Trustor|Trus
 // The name must START at a word edge: without one, "Manchester M4 5CD (the
 // "Employee")" registered a party "CD" out of the tail of a UK postcode.
 const ROLE_LABELED_PARTY = new RegExp(
-  String.raw`(?<![\w&.'’-])([A-Z][\w&.,'’-]{0,80}(?:\s+[A-Z][\w&.,'’-]{0,80}){0,5})\s*\(\s*(?:hereinafter,?\s+(?:(?:referred\s+to|called)\s+(?:as\s+)?)?)?(?:the\s+)?["“”'](${ONE_SIDED_ROLE})["“”'][^)]{0,60}\)`,
+  String.raw`(?<![\w&.'’-])([A-Z][\w&.,'’-]{0,80}(?:\s+[A-Z][\w&.,'’-]{0,80}){0,5})\s*\(\s*(?:(?:${DEFINITION_LEAD_WORD}),?\s+){0,4}(?:the\s+)?["“”'](${ONE_SIDED_ROLE})["“”'][^)]{0,60}\)`,
   "g",
 );
 
@@ -695,7 +696,7 @@ const FOREIGN_SUFFIX_TAIL = new RegExp(
 );
 
 const FOREIGN_ENTITY_ROLE_PARTY = new RegExp(
-  String.raw`([A-Z][\w&.'’-]{0,80}(?:\s+[A-Z][\w&.'’-]{0,80}){0,5})\s+(${FOREIGN_ENTITY_SUFFIX})\s*\(\s*(?:(?:the|each|collectively,?|together|individually|hereinafter,?|(?:referred\s+to|called)(?:\s+as)?)\s+){0,4}["“”']([^"”'’)]{1,60})["“”']\s*\)`,
+  String.raw`([A-Z][\w&.'’-]{0,80}(?:\s+[A-Z][\w&.'’-]{0,80}){0,5})\s+(${FOREIGN_ENTITY_SUFFIX})\s*\(\s*(?:(?:the|each|collectively,?|together|individually|(?:${DEFINITION_LEAD_WORD}),?)\s+){0,6}["“”']([^"”'’)]{1,60})["“”']\s*\)`,
   "g",
 );
 
@@ -708,7 +709,7 @@ const FOREIGN_ENTITY_ROLE_PARTY = new RegExp(
  * capitalized — so "sells and transfers to" cannot join it.
  */
 const ADDRESSED_PERSON_ROLE_PARTY = new RegExp(
-  String.raw`([A-Z][\w&.'’-]{0,80}(?:\s+[A-Z][\w&.'’-]{0,80}){1,4})\s*,?\s+(?:of|residing\s+at|whose\s+address\s+is)\s+\d[^)(]{0,160}?\(\s*(?:hereinafter,?\s+(?:(?:referred\s+to|called)\s+(?:as\s+)?)?)?(?:the\s+)?["“”'’](${NATURAL_PERSON_ROLE})["“”'’][^)]{0,60}\)`,
+  String.raw`([A-Z][\w&.'’-]{0,80}(?:\s+[A-Z][\w&.'’-]{0,80}){1,4})\s*,?\s+(?:of|residing\s+at|whose\s+address\s+is)\s+\d[^)(]{0,160}?\(\s*(?:(?:${DEFINITION_LEAD_WORD}),?\s+){0,4}(?:the\s+)?["“”'’](${NATURAL_PERSON_ROLE})["“”'’][^)]{0,60}\)`,
   "g",
 );
 
@@ -722,12 +723,12 @@ const ADDRESSED_PERSON_ROLE_PARTY = new RegExp(
  * required, which ordinary prose never carries.
  */
 const REGISTERED_COMPANY_PARTY = new RegExp(
-  String.raw`(?<![\w&.'’-])([A-Z][\w&.'’-]*(?:\s+[A-Z][\w&.'’-]*){0,6}\s+(?:Limited|Ltd\.?|PLC|plc|LLP))\s*,\s*(?:a\s+company\s+)?(?:incorporated|registered)\b[^()]{0,240}?\(\s*(?:hereinafter,?\s+(?:(?:referred\s+to|called)\s+(?:as\s+)?)?)?(?:the\s+)?["“”']([^"“”')]{1,40})["“”']\s*\)`,
+  String.raw`(?<![\w&.'’-])([A-Z][\w&.'’-]*(?:\s+[A-Z][\w&.'’-]*){0,6}\s+(?:Limited|Ltd\.?|PLC|plc|LLP))\s*,\s*(?:a\s+company\s+)?(?:incorporated|registered)\b[^()]{0,240}?\(\s*(?:(?:${DEFINITION_LEAD_WORD}),?\s+){0,4}(?:the\s+)?["“”']([^"“”')]{1,40})["“”']\s*\)`,
   "g",
 );
 
 const NATURAL_PERSON_ROLE_PARTY = new RegExp(
-  String.raw`([A-Z][\w&.'’-]{0,80}(?:\s+[A-Z][\w&.'’-]{0,80}){0,5})\s*,\s*(?:an?|the)\s+(?:${NATURAL_PERSON_NOUN})\b[^)(]{0,240}?\(\s*(?:hereinafter,?\s+(?:(?:referred\s+to|called)\s+(?:as\s+)?)?)?(?:the\s+)?["“”'’](${NATURAL_PERSON_ROLE})["“”'’][^)]{0,60}\)`,
+  String.raw`([A-Z][\w&.'’-]{0,80}(?:\s+[A-Z][\w&.'’-]{0,80}){0,5})\s*,\s*(?:an?|the)\s+(?:${NATURAL_PERSON_NOUN})\b[^)(]{0,240}?\(\s*(?:(?:${DEFINITION_LEAD_WORD}),?\s+){0,4}(?:the\s+)?["“”'’](${NATURAL_PERSON_ROLE})["“”'’][^)]{0,60}\)`,
   "gi",
 );
 
@@ -1534,8 +1535,9 @@ function computeAliases(party: Party): string[] {
  * that only the Company indemnified — in a section where each side indemnifies
  * the other, sentence by sentence.
  */
-const ROLE_PAREN =
-  /\(\s*(?:(?:the|a|an|each|collectively(?:,)?|together|individually|hereinafter,?|(?:referred\s+to|called)(?:\s+as)?)\s+){0,4}["“”']([^"”'’)]+)["“”']\s*\)\s*[,;]?\s*$/;
+const ROLE_PAREN = new RegExp(
+  String.raw`\(\s*(?:(?:the|a|an|each|collectively(?:,)?|together|individually|(?:${DEFINITION_LEAD_WORD}),?)\s+){0,6}["“”']([^"”'’)]+)["“”']\s*\)\s*[,;]?\s*$`,
+);
 
 /**
  * The COLLECTIVE parenthetical: `Antonia Pike (each, a "Principal" and
