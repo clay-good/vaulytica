@@ -132,6 +132,12 @@ All notable changes to this project will be documented in this file. Format adap
   4" passed as the carve-out, which hid its absence. It now also accepts
   "government agencies". SET-016 read a cease-and-desist's protected mark
   from "market".
+- **EST-015 reads the settlor's will, not the verb.** The pour-over check
+  accepted any "will", so "the Trustee will distribute" satisfied it and no
+  revocable trust could be told it never mentions the will it coordinates
+  with. It now reads the settlor's will, a will "of the Grantor", or an
+  additions clause that receives property "by will". DPA-038 reads "Annex
+  I", not "Annex Information" or "Schedule annually".
 - **No pattern starts a match inside a word.** Running every letter-led
   pattern under `src/engine/rules` against the corpus found 459 that
   could, across 406 rules. Among them: "ucc" inside "successor" (a UCC

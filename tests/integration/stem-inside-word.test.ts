@@ -235,3 +235,39 @@ describe("a short keyword ends where its word ends", () => {
     expect(run("SET-016", [head, "You are using our client's mark and must stop."])).toBeNull();
   });
 });
+
+describe("a keyword that is also a common word is read as the noun", () => {
+  const run = (rules: typeof V4_RULES, id: string, lines: [string, ...string[]]) => {
+    const r = rules.find((x) => x.id === id);
+    if (!r) throw new Error(`no rule ${id}`);
+    const ctx = buildContext(lines);
+    const pb = r.applies_to_playbooks?.[0];
+    return r.check(pb ? { ...ctx, playbook: { id: pb, version: "1.0.0" } } : ctx);
+  };
+  const TRUST = "Revocable Living Trust Agreement";
+
+  it("EST-015 is not satisfied by the verb 'will'", () => {
+    expect(
+      run(V4_RULES, "EST-015", [TRUST, "The Trustee will distribute the income quarterly."]),
+    ).not.toBeNull();
+  });
+
+  it("EST-015 reads the settlor's will, and property received by will", () => {
+    expect(
+      run(V4_RULES, "EST-015", [TRUST, "The Settlor's will leaves the residue to this Trust."]),
+    ).toBeNull();
+    expect(
+      run(V4_RULES, "EST-015", [TRUST, "The Settlor may add property to the Trust by will."]),
+    ).toBeNull();
+  });
+
+  it("DPA-038 reads 'Annex I', not 'Annex Information'", () => {
+    const head = "Data Processing Addendum";
+    expect(
+      run(V3_RULES, "DPA-038", [head, "The Annex Information Security Measures apply."]),
+    ).not.toBeNull();
+    expect(
+      run(V3_RULES, "DPA-038", [head, "Annex I describes the processing operations."]),
+    ).toBeNull();
+  });
+});

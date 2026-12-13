@@ -342,7 +342,7 @@ const REVOCABLE_TRUST_RULES: Rule[] = [
   }),
   presence({
     id: "EST-015",
-    version: "1.1.0",
+    version: "1.2.0",
     name: "Pour-over reference (to coordinate with will)",
     description:
       "Revocable trust + pour-over will is a common pattern; trust should reference the pour-over will.",
@@ -358,7 +358,15 @@ const REVOCABLE_TRUST_RULES: Rule[] = [
       "Pour-over wills devise residuary to the trust. Coordination prevents probate of trust-funded property — but unfunded property must be addressed.",
     recommendation:
       "Add 'Pour-Over' clause referencing the testator's pour-over will (or noting absence).",
-    present_patterns: [/(pour.?over|pourover)/i, /\b(will|last\s+will)/i],
+    // The settlor's WILL, not the word: a bare "will" was satisfied by every
+    // "the Trustee will distribute", so no revocable trust was ever told it
+    // never mentions the will it is meant to coordinate with.
+    present_patterns: [
+      /(pour.?over|pourover)/i,
+      // An additions clause that receives property "by will" is the trust's
+      // half of a pour-over, and counts.
+      /\b(?:settlor|grantor|trustor|testator)s?['’]s?\s+(?:last\s+)?will\b|\b(?:last\s+)?will\s+(?:and\s+testament\s+)?of\s+(?:the\s+|either\s+|any\s+)?(?:settlor|grantor|trustor|testator)s?\b|\b(?:by|under|pursuant\s+to)\s+(?:(?:the|a|any)\s+)?(?:last\s+)?will\b(?!\s+(?:be|not|have|pay|make|hold|distribute)\b)/i,
+    ],
     default_severity: "warning",
   }),
   presence({

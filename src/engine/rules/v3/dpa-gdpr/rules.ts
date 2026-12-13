@@ -1089,7 +1089,7 @@ export const DPA_GDPR_RULES: Rule[] = [
   }),
   presence({
     id: "DPA-038",
-    version: "1.1.0",
+    version: "1.2.0",
     name: "Personal data scope defined or annexed",
     description: "DPA should define personal data scope in an Annex (Annex I for SCCs).",
     citation: "GDPR Art. 28(3) intro / SCC Annex I",
@@ -1098,7 +1098,8 @@ export const DPA_GDPR_RULES: Rule[] = [
     explanation:
       "Modern DPAs and SCCs require an Annex describing the parties, transfer scope, and processing operations.",
     recommendation: "Add an 'Annex I — Description of Transfer' or equivalent appendix.",
-    present_patterns: [/\b(annexure|annex|appendix|exhibit|schedule)\s+(I|1|A)/i],
+    // "Annex I", not "Annex Information" or "Schedule annually".
+    present_patterns: [/\b(annexure|annex|appendix|exhibit|schedule)\s+(I|1|A)\b/i],
     default_severity: "warning",
   }),
   presence({
