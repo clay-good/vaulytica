@@ -82,12 +82,19 @@ const SUBLEASE = pack("sublease-agreement", C, [
   },
   {
     id: "RE-106",
+    ver: "1.1.0",
     name: "Attornment on prime-lease termination",
     cite: practice(
       "sublease-attornment",
       "direct-lease attornment on termination of the prime lease",
     ),
-    pat: [/attorn/i, /(direct\s+lease|recogni[sz]e\s+the\s+subtenant|non-?disturbance)/i],
+    // A bare "attorn" stem matched "reasonable ATTORNeys' fees", which every
+    // sublease indemnity names, so a sublease with no attornment clause was
+    // never told so.
+    pat: [
+      /\battorn(?:s|ed|ing|ment)?\b/i,
+      /(direct\s+lease|recogni[sz]e\s+the\s+subtenant|non-?disturbance)/i,
+    ],
     why: "Without an attornment or recognition agreement from the landlord, termination of the prime lease extinguishes the sublease no matter how well the subtenant has performed.",
     fix: "Obtain the landlord's recognition and non-disturbance in the consent, and add a subtenant attornment covenant on prime-lease termination.",
   },

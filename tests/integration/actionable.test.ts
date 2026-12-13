@@ -107,8 +107,11 @@ describe("actionable", { timeout: 600_000 }, () => {
     // 1595 → 1596 (948 → 949 actionable): OBLI-008 reads "reasonable
     // endeavours" on the UK master services agreement as the undefined
     // standard it is.
-    expect(all).toHaveLength(1596);
-    expect(tasks).toHaveLength(949);
+    // 1596 → 1598 (949 → 951 actionable): RE-106 no longer reads "reasonable
+    // ATTORNeys' fees" as an attornment clause, so both subleases are told
+    // they have none.
+    expect(all).toHaveLength(1598);
+    expect(tasks).toHaveLength(951);
     const silent = all.filter((f) => !isActionable(f) && f.severity !== "info");
     // The one non-info observation is a clause being present, not a gap.
     expect([...new Set(silent.map((f) => `${f.rule_id} ${f.title}`))]).toEqual([

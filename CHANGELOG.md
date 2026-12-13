@@ -110,6 +110,15 @@ All notable changes to this project will be documented in this file. Format adap
   folds move no finding.
 
 ### Fixed
+- **RE-106 (1.1.0): an attorney is not an attornment.** The sublease
+  attornment check matched a bare "attorn" stem, so "reasonable attorneys'
+  fees", which every sublease indemnity names, satisfied it, and both
+  sublease specimens (one of which states that the sublease ends with the
+  prime lease) were never told they have no attornment clause. Found by
+  rewriting "attorneys' fees" as "legal costs" and watching the finding
+  appear. The stem is now bounded the way the SNDA attornment rule already
+  bounds it.
+
 - **"Wilful misconduct" and a "remedy period".** Two more English spellings
   of clauses the rules already know. Rewriting "willful" as "wilful" moved 19
   specimens: RISK-006 (1.7.0) counted one fewer liability-cap carve-out on

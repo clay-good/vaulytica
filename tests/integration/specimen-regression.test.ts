@@ -3083,7 +3083,7 @@ export const EXPECTED: Record<string, Expectation> = {
 
   "sublease-office.txt": {
     playbook: "sublease-agreement",
-    findings: ["OBLI-005", "OBLI-006", "OBLI-008", "RISK-010", "RISK-011", "STRUCT-018"],
+    findings: ["RE-106", "OBLI-005", "OBLI-006", "OBLI-008", "RISK-010", "RISK-011", "STRUCT-018"],
   },
 
   "mutual-nda-letter.txt": {
@@ -3529,7 +3529,16 @@ export const EXPECTED: Record<string, Expectation> = {
     // RISK-015 came off in 9.363.0 with the family override: a leasehold
     // indemnity is not capped, and `lease-assignment` — the nearest sibling —
     // has skipped the check since it was written.
-    findings: ["RE-103", "RISK-005", "STRUCT-018", "OBLI-005", "OBLI-006", "RISK-010", "RISK-011"],
+    findings: [
+      "RE-103",
+      "RE-106",
+      "RISK-005",
+      "STRUCT-018",
+      "OBLI-005",
+      "OBLI-006",
+      "RISK-010",
+      "RISK-011",
+    ],
   },
 
   // Buyer-form purchase order terms: standing terms nobody signs and no two

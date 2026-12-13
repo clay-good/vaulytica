@@ -1570,3 +1570,28 @@ describe("settlement agreement routing", () => {
     expect(r.run.playbook_id).toBe("family-msa");
   });
 });
+
+describe("RE-106 — attornment is not an attorney", () => {
+  const re106 = () => V5_RULES.find((x) => x.id === "RE-106")!;
+  it("is not satisfied by 'reasonable attorneys' fees'", () => {
+    expect(
+      re106().check(
+        buildContext([
+          "Sublease",
+          "Subtenant shall indemnify Sublandlord against all claims, damages, and reasonable attorneys' fees arising out of Subtenant's use of the Premises.",
+        ]),
+      ),
+    ).not.toBeNull();
+  });
+
+  it("is satisfied by an attornment covenant", () => {
+    expect(
+      re106().check(
+        buildContext([
+          "Sublease",
+          "If the Prime Lease terminates, Subtenant shall attorn to Prime Landlord on the terms of this Sublease.",
+        ]),
+      ),
+    ).toBeNull();
+  });
+});
