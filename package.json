@@ -67,6 +67,7 @@
     "accuracy": "tsx tools/accuracy/run.ts",
     "golden:churn": "node tools/golden-churn.mjs",
     "queue:legal": "tsx tools/legal-basis/queue.ts",
+    "draft:legal": "tsx tools/legal-basis/draft.ts",
     "citation:check": "tsx tools/citation-check/run.ts",
     "a11y:script": "tsx tools/a11y/write-listening-script.ts",
     "cli": "tsx tools/cli/run.ts",

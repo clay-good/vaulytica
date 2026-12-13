@@ -9,7 +9,7 @@
 
 Measurement (the [accuracy harness](../../tools/accuracy/)) tells us whether a
 rule matches a credentialed human's annotations. It does **not** tell us whether
-the rule's *legal premise* is sound — two annotators could share the same
+the rule's _legal premise_ is sound — two annotators could share the same
 misconception. This ledger grounds each rule in authority a third party can
 check, and records a licensed attorney's sign-off on it. It is the launch
 artifact for the trust claim the way [`LAUNCH.md`](../../LAUNCH.md) is for the
@@ -26,23 +26,27 @@ One record per rule, validated by `LegalBasisEntrySchema`
   "rule_id": "BAA-019",
   "claim": "A BAA must require the business associate to report breaches of unsecured PHI to the covered entity.",
   "legal_basis": [
-    { "authority": "45 C.F.R. § 164.410", "pinpoint": "(a)(1)", "dkb_node": "hipaa-baa-breach-notification" }
+    {
+      "authority": "45 C.F.R. § 164.410",
+      "pinpoint": "(a)(1)",
+      "dkb_node": "hipaa-baa-breach-notification",
+    },
   ],
   "review": {
     "reviewer": "att-007",
     "credential": "JD, licensed NY bar (number on file)",
     "date": "2026-06-15",
     "verdict": "sound",
-    "tier": "established"
+    "tier": "established",
   },
-  "notes": "Distinct from § 164.404 (CE→individual) and § 164.408 (CE→HHS); this rule targets BA→CE only."
+  "notes": "Distinct from § 164.404 (CE→individual) and § 164.408 (CE→HHS); this rule targets BA→CE only.",
 }
 ```
 
 - **`legal_basis` is non-empty and DKB-linked.** Each authority pins to a
   `dkb_node` the engine already carries. This extends the v1 invariant ("every
-  rule cites ≥1 DKB entry") from *has a citation* to *the citation actually
-  supports the claim, confirmed by a human.* The machine-mirror test rejects an
+  rule cites ≥1 DKB entry") from _has a citation_ to _the citation actually
+  supports the claim, confirmed by a human._ The machine-mirror test rejects an
   entry whose `dkb_node` is not present in the DKB.
 - **`verdict`** ∈ `sound` · `sound-but-narrow` · `disputed` · `unsound`.
   An `unsound` verdict triggers the retirement path (§14): the rule moves to
@@ -66,8 +70,8 @@ The queue is data, not a suggestion box. Here is the loop, start to finish:
 2. **Read the rule's claim and its authorities.** The queue row names the DKB
    `dkb_node`s to check. Confirm each cited authority actually supports the
    plain-language claim the rule asserts about the law — not merely that a
-   citation exists. This is the invariant §12 upgrades: *has a citation* →
-   *the citation supports the claim, confirmed by a human.*
+   citation exists. This is the invariant §12 upgrades: _has a citation_ →
+   _the citation supports the claim, confirmed by a human._
 3. **Assign a verdict** (`sound` · `sound-but-narrow` · `disputed` · `unsound`):
    - `sound` — the premise holds as the rule states it.
    - `sound-but-narrow` — holds, but the rule fires more broadly than the
@@ -75,13 +79,19 @@ The queue is data, not a suggestion box. Here is the loop, start to finish:
    - `disputed` — contestable; may ship only downgraded to `tier: opinion`.
    - `unsound` — the premise does not hold; the rule takes the retirement path
      (§14), it is not surfaced.
-4. **Assign a tier** (what signing *attests to the reader*):
+4. **Assign a tier** (what signing _attests to the reader_):
    - `established` — black-letter law or model-code text (a statute, a
      regulation, a uniform act).
    - `prevailing-practice` — a widely-followed drafting convention that is not
      itself codified (e.g. a 30-day breach-notice window).
    - `opinion` — a defensible-but-contestable drafting preference.
-5. **Write the entry** into [`ledger.json`](ledger.json) in the shape above:
+5. **Write the entry** into [`ledger.json`](ledger.json) in the shape above.
+   `npm run draft:legal -- <RULE-ID>` prints a draft with the claim and the
+   cited DKB nodes filled in and the sign-off blank; it fails validation until
+   you complete it. Its `notes` names any cited id the DKB does not carry,
+   which the ledger check rejects: today only 32 of 1,945 rules cite nodes
+   the DKB carries, so most rules need a DKB node added before they can be
+   signed. Check or complete
    `rule_id`, `claim`, DKB-linked `legal_basis`, and a `review` block with your
    opaque `reviewer` id, redacted `credential`, a fixed ISO `date`, the
    `verdict`, and the `tier`. **You may not sign a rule you authored** (§13:
@@ -112,7 +122,7 @@ report DOCX / JSON / rule card show the tier badge     (Step 81)
 
 Because no entry is signed yet, **no rule carries a `tier`, no finding carries a
 `tier`, and `result_hash` is byte-identical to before Step 75.** The first
-signed entry is a *deliberate* golden-baseline regen (spec-v5 §15), reviewed as
+signed entry is a _deliberate_ golden-baseline regen (spec-v5 §15), reviewed as
 a P0-adjacent change — not an incidental one.
 
 ## Invariants the CI test enforces
@@ -126,7 +136,7 @@ a P0-adjacent change — not an incidental one.
 5. Every `Rule.tier` set inline in `src/` is backed by a signed ledger entry whose
    derived tier matches (an unsigned tier inline is rejected; this is what keeps a
    surfaced "established" badge from ever being author-asserted).
-6. Coverage is reported, never silently rounded: *N of M rules signed.*
+6. Coverage is reported, never silently rounded: _N of M rules signed._
 
 ## Why the ledger is build-and-CI-only
 

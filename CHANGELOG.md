@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file. Format adap
 ## [Unreleased]
 
 ### Added
+- **`npm run draft:legal -- <RULE-ID>`** drafts a legal-basis ledger entry
+  for a reviewer: the claim and cited DKB nodes filled in, the sign-off left
+  blank so the draft cannot validate unsigned. The attorney-review proposal
+  promised it and no task covered it. It also names cited ids the DKB does
+  not carry, which the ledger check rejects; only 32 of 1,945 rules cite
+  nodes it carries, recorded as an open decision in the spec.
+
 - **`compare` takes the asserted-pack flags.** The tab runs every comparison
   under the base's assertions (court, privacy regimes, estate checks,
   readability statute); `compare` took none of the flags, so a revision the tab

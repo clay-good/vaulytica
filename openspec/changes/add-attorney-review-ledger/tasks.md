@@ -22,3 +22,15 @@
   header says so honestly; firing refines the order automatically once real
   annotated documents land, with no code change. Build-and-CI-only, never
   imported by `src/`.
+
+## Added 2026-12-12
+
+- [x] Draft helper (proposal: "a CLI helper to draft entries", which no task
+      covered and nothing built): `npm run draft:legal -- <RULE-ID>`
+      (`tools/legal-basis/draft.ts`) prints an entry with the claim and cited DKB
+      nodes filled in and the sign-off blank, so it never validates unsigned.
+- [ ] **Open, needs a decision:** the ledger check requires each
+      `dkb_node` to exist in the DKB, and only 32 of 1,945 rules cite nodes the
+      DKB carries (1,816 cite none; most rule citation ids are derived from the
+      citation text). Either the DKB gains those nodes or the check accepts the
+      rule's own citation id. The draft helper names the missing ids per rule.
