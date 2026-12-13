@@ -110,8 +110,11 @@ describe("actionable", { timeout: 600_000 }, () => {
     // 1596 → 1598 (949 → 951 actionable): RE-106 no longer reads "reasonable
     // ATTORNeys' fees" as an attornment clause, so both subleases are told
     // they have none.
-    expect(all).toHaveLength(1598);
-    expect(tasks).toHaveLength(951);
+    // 1598 → 1600 (951 → 953 actionable): MNA-104 and MNA-107 need both
+    // halves of their names, and the MIPA states no condition to closing and
+    // never mentions its operating agreement.
+    expect(all).toHaveLength(1600);
+    expect(tasks).toHaveLength(953);
     const silent = all.filter((f) => !isActionable(f) && f.severity !== "info");
     // The one non-info observation is a clause being present, not a gap.
     expect([...new Set(silent.map((f) => `${f.rule_id} ${f.title}`))]).toEqual([

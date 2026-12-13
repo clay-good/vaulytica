@@ -59,14 +59,19 @@ const MIPA = pack("membership-interest-purchase-agreement", C, [
     // Also accepts the HYPHENATED spelling of the compound this rule's own
     // name hyphenates — the ordinary spelling when it is used as an
     // adjective (`v5/title-vacuity.test.ts`).
-    ver: "1.1.0",
+    //
+    // BOTH halves of its name (1.2.0). Read as either-or, any "consent" in a
+    // membership-interest purchase satisfied it — "shall not, without Buyer's
+    // consent, incur Indebtedness" — with no operating agreement in sight.
+    ver: "1.2.0",
+    all: true,
     name: "Operating-agreement consents and admission of the buyer",
     cite: practice(
       "llc-admission",
       "member admission and transfer consents under an operating agreement",
     ),
     pat: [
-      /(operating[-\s]+agreement|llc\s+agreement)/i,
+      /(operating[-\s]+agreement|llc\s+agreement|limited\s+liability\s+company\s+agreement)/i,
       /(consent|admit(ted)?\s+as\s+a\s+member|substitute\s+member|amend(ed|ment)\s+to\s+(the\s+)?(operating|llc)\s+agreement)/i,
     ],
     why: "An assignee of an LLC interest gets economic rights only; admission as a member requires the consent the operating agreement specifies. Without it the buyer has bought distributions, not control.",
@@ -114,7 +119,11 @@ const MIPA = pack("membership-interest-purchase-agreement", C, [
   },
   {
     id: "MNA-107",
-    ver: "1.1.0",
+    // BOTH halves (1.2.0): any "deliver" satisfied it, so a purchase that
+    // signs before it closes and states no condition to closing passed on
+    // "Buyer shall deliver … a statement" of post-closing working capital.
+    ver: "1.2.0",
+    all: true,
     name: "Closing conditions and deliverables",
     cite: practice("closing-conditions", "conditions precedent and closing deliverables"),
     pat: [

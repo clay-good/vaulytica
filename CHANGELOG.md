@@ -148,6 +148,15 @@ All notable changes to this project will be documented in this file. Format adap
   read the stock closing formula as an attestation by witnesses, so a will
   that closes with it and has no attesting witnesses passed. SET-124 read a
   demand's "counts" from "counterparts".
+- **MNA-104 and MNA-107 need both halves of their names.** Read as
+  either-or, any "consent" satisfied "operating-agreement consents and
+  admission of the buyer", and any "deliver" satisfied "closing conditions
+  and deliverables"; the MIPA specimen, which signs before it closes,
+  states neither. A probe of all 26 two-pillar "X and Y" checks whose
+  pillar plain boilerplate satisfies found six more that would move a
+  specimen, and in each the OTHER pillar was too narrow to require (it
+  missed "Employee works in Idaho", a named operator, "damages of
+  $2,037,400"), so those six and the 18 that move nothing stay either-or.
 - **No pattern starts a match inside a word.** Running every letter-led
   pattern under `src/engine/rules` against the corpus found 459 that
   could, across 406 rules. Among them: "ucc" inside "successor" (a UCC

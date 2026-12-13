@@ -1523,6 +1523,10 @@ export const EXPECTED: Record<string, Expectation> = {
     playbook: "membership-interest-purchase-agreement",
     findings: [
       "MNA-103",
+      // Signs before it closes, yet states no condition to closing, and
+      // never mentions the operating agreement the buyer is admitted under.
+      "MNA-104",
+      "MNA-107",
       "IPDATA-001",
       "STRUCT-006",
       "STRUCT-018",
