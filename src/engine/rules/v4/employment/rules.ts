@@ -538,7 +538,7 @@ const SEPARATION_RULES: Rule[] = [
   }),
   presence({
     id: "EMP-021",
-    version: "1.2.0",
+    version: "1.3.0",
     name: "Protected-rights carve-out",
     description:
       "Separation agreements must preserve employee's right to communicate with government agencies (SEC Rule 21F-17, EEOC, NLRB).",
@@ -557,7 +557,10 @@ const SEPARATION_RULES: Rule[] = [
       // right to file). "shall not disclose … to any government agency" names
       // the same words but is the prohibition the carve-out is supposed to
       // undo, so it must not satisfy this presence check.
-      /(?:may|nothing[^.]{0,40}(?:prevent|prohibit|restrict|limit)|retains?\s+the\s+right|right\s+to\s+(?:file|report|communicate)|permitted\s+to)[^.]{0,80}(government\s+agency|sec|eeoc|nlrb)/is,
+      //
+      // The agency is a WORD: "sec" alone was the start of "Section", so
+      // "Employer may terminate under Section 4" passed as a carve-out.
+      /\b(?:may|nothing[^.]{0,40}(?:prevent|prohibit|restrict|limit)|retains?\s+the\s+right|right\s+to\s+(?:file|report|communicate)|permitted\s+to)[^.]{0,80}\b(government\s+agenc(?:y|ies)|sec|eeoc|nlrb)\b/is,
       /(whistleblower|whistle.blower)/i,
     ],
     denied_if: expressDenial(

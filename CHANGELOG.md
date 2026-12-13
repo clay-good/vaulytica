@@ -125,6 +125,13 @@ All notable changes to this project will be documented in this file. Format adap
   "disaster", so a disaster-recovery clause passed for secure-development
   testing; DPA-045, built from a template string, read "termination"
   inside "determination".
+- **A short keyword ends where its word ends.** The same runtime scan, run
+  for matches that END inside a word (inflections set aside), found EMP-021
+  reading the SEC in a separation agreement's whistleblower carve-out from
+  the start of "Section": "Employer may withhold the payment under Section
+  4" passed as the carve-out, which hid its absence. It now also accepts
+  "government agencies". SET-016 read a cease-and-desist's protected mark
+  from "market".
 - **No pattern starts a match inside a word.** Running every letter-led
   pattern under `src/engine/rules` against the corpus found 459 that
   could, across 406 rules. Among them: "ucc" inside "successor" (a UCC

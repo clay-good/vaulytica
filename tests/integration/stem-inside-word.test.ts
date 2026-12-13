@@ -34,6 +34,7 @@ import { describe, expect, it } from "vitest";
 import { recognizerSources, sourceFiles } from "./_recognizer-sources.js";
 import { buildContext } from "../../src/engine/_test-fixtures.js";
 import { V3_RULES } from "../../src/engine/rules/v3/index.js";
+import { V4_RULES } from "../../src/engine/rules/v4/index.js";
 
 const DIR = join(process.cwd(), "tests", "fixtures", "specimens");
 
@@ -198,5 +199,39 @@ describe("a keyword in the middle of an alternation starts at a word too", () =>
     expect(
       run("DPA-045", "Upon termination, Processor shall delete all Personal Data."),
     ).toBeNull();
+  });
+});
+
+describe("a short keyword ends where its word ends", () => {
+  const run = (id: string, lines: [string, ...string[]]) => {
+    const r = V4_RULES.find((x) => x.id === id);
+    if (!r) throw new Error(`no rule ${id}`);
+    const ctx = buildContext(lines);
+    const pb = r.applies_to_playbooks?.[0];
+    return r.check(pb ? { ...ctx, playbook: { id: pb, version: "1.0.0" } } : ctx);
+  };
+
+  it("EMP-021 does not read 'sec' at the start of 'Section'", () => {
+    const head = "Separation Agreement and General Release";
+    expect(
+      run("EMP-021", [
+        head,
+        "Employer may withhold the payment under Section 4 of this Agreement.",
+      ]),
+    ).not.toBeNull();
+    expect(
+      run("EMP-021", [
+        head,
+        "Nothing in this Agreement prevents Employee from reporting to the SEC.",
+      ]),
+    ).toBeNull();
+  });
+
+  it("SET-016 does not read 'mark' at the start of 'market'", () => {
+    const head = "Cease and Desist Letter";
+    expect(
+      run("SET-016", [head, "You are selling a competing product in our market and must stop."]),
+    ).not.toBeNull();
+    expect(run("SET-016", [head, "You are using our client's mark and must stop."])).toBeNull();
   });
 });

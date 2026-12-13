@@ -592,7 +592,7 @@ const DEMAND_LETTER_RULES: Rule[] = [
 const CEASE_DESIST_RULES: Rule[] = [
   presence({
     id: "SET-016",
-    version: "1.1.0",
+    version: "1.2.0",
     name: "Identification of protected IP / right",
     description:
       "Cease-and-desist must identify the specific IP, mark, copyrighted work, or right alleged to be infringed.",
@@ -606,7 +606,8 @@ const CEASE_DESIST_RULES: Rule[] = [
     recommendation:
       "Identify the specific trademark (with reg. no.), copyright (with cert. no.), patent (with patent no.), or right alleged to be infringed.",
     present_patterns: [
-      /\b(trademark|service\s+mark|mark)/i,
+      // A mark, not "market": the word ends where the noun does.
+      /\b(trademarks?|service\s+marks?|marks?)\b/i,
       /(copyright|registration|reg\.?\s*no\.?|patent\s+no\.?)/i,
       /(®|™|©|u\.?s\.?\s+pat)/i,
     ],
