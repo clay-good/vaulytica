@@ -31,6 +31,8 @@ import { PACK_SPECS } from "./v5/_pack.js";
 import { V4_PRESENCE_SPECS } from "./v4/_helpers.js";
 import { V4_RULES } from "./v4/index.js";
 import { V5_RULES } from "./v5/index.js";
+import { V6_RULES } from "./v6/index.js";
+import { V7_RULES } from "./v7/index.js";
 
 /**
  * A contract with a preamble, a definitions cross-reference, an intent
@@ -201,7 +203,9 @@ describe("no two-pillar 'X and Y' check passes on a pillar boilerplate satisfies
   const EITHER_OR: Record<string, string> = {};
 
   it("every such check requires both pillars, or is listed with its reason", () => {
-    const names = new Map([...V4_RULES, ...V5_RULES].map((r) => [r.id, r.name]));
+    const names = new Map(
+      [...V4_RULES, ...V5_RULES, ...V6_RULES, ...V7_RULES].map((r) => [r.id, r.name]),
+    );
     const loose: string[] = [];
     for (const specs of [PACK_SPECS, V4_PRESENCE_SPECS] as Map<
       string,
