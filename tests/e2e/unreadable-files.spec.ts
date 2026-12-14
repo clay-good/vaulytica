@@ -8,14 +8,10 @@
  * file and a zero-byte or corrupt PDF must each stop in "error" (never a
  * spinner that never ends, never a results page about nothing).
  *
- * KNOWN BUG (marked `test.fail` below): the error state's "Try another file"
- * button does nothing. It has no click listener, and `bindDropzone`'s click
- * handler deliberately ignores clicks on buttons inside the drop zone. The
- * error template also replaces the drop zone's markup, which removes the
- * hidden file input `bindDropzone` injected, so a keyboard user has no way to
- * pick another file without reloading. Once the button is wired, that test
- * passes, Playwright reports an unexpected pass, and the `test.fail` line
- * should be removed.
+ * The error template replaces the drop zone's markup, which removes the
+ * hidden file input `bindDropzone` injected, so "Try another file" is the
+ * only way a keyboard user can pick the next file. Its test drives it with
+ * the keyboard; it failed until `bindDropzone` routed the button to the picker.
  */
 import { test, expect, type Page } from "@playwright/test";
 import { readFileSync } from "node:fs";
@@ -81,11 +77,14 @@ for (const [name, bytes] of [
 }
 
 test('the error state\'s "Try another file" opens the file picker', async ({ page }) => {
-  test.fail(true, "KNOWN BUG: [data-role=error-reset] has no click handler (see header)");
   await drop(page, "old-contract.doc", Buffer.from("legacy word binary"));
   const reset = page.locator('[data-role="error-reset"]');
   await expect(reset).toBeVisible();
-  await Promise.all([page.waitForEvent("filechooser", { timeout: 5_000 }), reset.click()]);
+  await reset.focus();
+  await Promise.all([
+    page.waitForEvent("filechooser", { timeout: 5_000 }),
+    page.keyboard.press("Enter"),
+  ]);
 });
 
 test("an empty .txt is reviewed, and the page says the document was empty", async ({ page }) => {

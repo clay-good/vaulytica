@@ -262,6 +262,13 @@ export function bindDropzone(dz: HTMLElement, opts: DropzoneOptions): () => void
       onPickFolder();
       return;
     }
+    // The error state's "Try another file" is the only control left in the
+    // zone after a failure (the state's markup replaced the file input), so
+    // it is how a keyboard user picks the next file.
+    if (target?.closest('[data-role="error-reset"]')) {
+      onPick();
+      return;
+    }
     // The dropzone hosts interactive children in the "complete" / "error"
     // states (download anchors, retry button, "why this playbook?"
     // disclosure). Clicks on those must NOT also re-open the file
