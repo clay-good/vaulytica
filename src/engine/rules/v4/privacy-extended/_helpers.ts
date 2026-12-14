@@ -101,14 +101,3 @@ export function edpb(slug: string, label: string): SourceCitation {
     license_url: "https://www.edpb.europa.eu/",
   });
 }
-
-/** Practitioner reference. */
-export function prvPractice(slug: string, label: string, url: string): SourceCitation {
-  return v4Cite({
-    id: `prv-practice-${slug}`,
-    source: label,
-    source_url: url,
-    license: "Practitioner reference — fair-use citation",
-    license_url: url,
-  });
-}

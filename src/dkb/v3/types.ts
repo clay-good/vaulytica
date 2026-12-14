@@ -134,5 +134,3 @@ export type V3DkbNode =
   | SubprocessorRequirement
   | InsuranceNorm
   | ConsistencyCheck;
-
-export type V3NodeType = V3DkbNode["node_type"];

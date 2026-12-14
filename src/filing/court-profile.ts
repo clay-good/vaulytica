@@ -41,7 +41,6 @@ export const COUNT_EXCLUSIONS = [
   "certificate-of-service",
   "signature-block",
 ] as const;
-export type CountExclusion = (typeof COUNT_EXCLUSIONS)[number];
 
 const citation = z
   .object({

@@ -28,14 +28,12 @@ import type { SourceCitation } from "../../../dkb/types.js";
 export {
   buildV4PresenceRule as presenceRule,
   buildV4LanguageRule as languageRule,
-  buildV4CompoundRule as compoundRule,
   expressDenial,
   fullText,
   docTop,
   v4Cite,
   type V4PresenceSpec as PresenceSpec,
   type V4LanguageSpec as LanguageSpec,
-  type V4CompoundSpec as CompoundSpec,
 } from "../v4/_helpers.js";
 
 /** Slugify a citation label into a stable, lowercase DKB id fragment. */

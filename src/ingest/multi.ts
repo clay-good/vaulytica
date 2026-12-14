@@ -516,8 +516,3 @@ export async function ingestBundle(
   if (!plan.ok) throw new Error(plan.reason);
   return ingestEntries(plan.entries, options);
 }
-
-/* ---------------- Re-exports for tests ---------------- */
-
-/** `strFromU8` re-export for tests that need to decode UTF-8 zip entries. */
-export const _internal = { strFromU8 };

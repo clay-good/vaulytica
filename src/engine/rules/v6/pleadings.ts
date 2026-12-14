@@ -14,7 +14,7 @@
  */
 
 import type { Rule } from "../../finding.js";
-import { pack, frcp, localRule, practice } from "./_helpers.js";
+import { pack, frcp, practice } from "./_helpers.js";
 
 const C = "pleadings";
 
@@ -282,11 +282,5 @@ const ANSWER = pack("answer", C, [
     fix: "Add a certificate of service naming every party served, the method for each, and the date.",
   },
 ]);
-
-/** Local-rule caveat used by the pleading pack's own documentation. */
-export const PLEADING_LOCAL_RULE_NOTE = localRule(
-  "pleadings",
-  "caption format, paragraph numbering, jury-demand placement, and certificate-of-service practice",
-);
 
 export const PLEADING_RULES: readonly Rule[] = [...COMPLAINT, ...ANSWER];
