@@ -2687,3 +2687,36 @@ describe("signed copy against the final", () => {
     expect(seen.size).toBe(3);
   });
 });
+
+describe("renderState — keyboard focus survives a state change", () => {
+  // Replacing the zone's markup removes the element a keyboard user had
+  // focused (the file input, "Try another file"), dropping focus to <body>:
+  // a screen-reader user heard nothing when the analysis started or finished.
+  it("moves focus to the new state's title when focus was inside the zone", () => {
+    const dz = document.createElement("div");
+    document.body.appendChild(dz);
+    const input = document.createElement("input");
+    dz.appendChild(input);
+    input.focus();
+    expect(document.activeElement).toBe(input);
+
+    renderState(dz, { kind: "analyzing", filename: "nda.docx" });
+    expect(document.activeElement).toBe(select(dz, "analyzing-filename"));
+
+    renderState(dz, { kind: "error", message: "Ingest failed: bad bytes." });
+    expect(document.activeElement).toBe(select(dz, "error-title"));
+    dz.remove();
+  });
+
+  it("leaves focus alone when it was outside the zone (a mouse drop)", () => {
+    const dz = document.createElement("div");
+    const outside = document.createElement("button");
+    document.body.append(dz, outside);
+    outside.focus();
+
+    renderState(dz, { kind: "analyzing", filename: "nda.docx" });
+    expect(document.activeElement).toBe(outside);
+    dz.remove();
+    outside.remove();
+  });
+});
