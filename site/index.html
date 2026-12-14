@@ -1104,6 +1104,24 @@
         border: 1px solid var(--border, #ddd);
         border-radius: 8px;
         padding: 6px 10px;
+        /* A fieldset defaults to min-inline-size: min-content, so a select with
+           a long option (the readability statutes) widened it to ~600 px and
+           scrolled a phone sideways. Let it shrink; the select caps at 100%. */
+        min-inline-size: 0;
+      }
+      .regime-fieldset select {
+        max-width: 100%;
+      }
+      /* A bare checkbox (Reply brief, SEC exhibit) is its own click target:
+         give it room so it clears WCAG 2.5.8 (24 px target or spacing). */
+      .regime-fieldset > input[type="checkbox"] {
+        width: 18px;
+        height: 18px;
+        margin: 10px 6px 4px 0;
+        vertical-align: middle;
+      }
+      .regime-fieldset > input[type="checkbox"] + label {
+        display: inline;
       }
       .regime-fieldset legend {
         font-size: 13px;
@@ -2331,6 +2349,7 @@
          link is listed here, so the decision stays in one place rather than
          being rediscovered per link. */
       .section-lead a,
+      .bullets-large a,
       .review-coverage a,
       .scope-note a,
       .disclaimer a {
