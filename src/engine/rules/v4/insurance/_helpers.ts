@@ -72,24 +72,6 @@ export function caCiv2782(): SourceCitation {
   });
 }
 
-/** NY Gen. Oblig. § 5-322.1 (NY construction anti-indemnity). */
-export function ny5322(): SourceCitation {
-  return v4Cite({
-    id: "ny-gol-5-322-1",
-    source: "N.Y. Gen. Oblig. § 5-322.1 — anti-indemnity for own negligence (construction)",
-    source_url: "https://www.nysenate.gov/legislation/laws/GOB/5-322.1",
-  });
-}
-
-/** TX Ins. § 151 (TX Anti-Indemnity Act). */
-export function txIns151(): SourceCitation {
-  return v4Cite({
-    id: "tx-ins-151",
-    source: "Tex. Ins. § 151 — Texas Anti-Indemnity Act (construction)",
-    source_url: "https://statutes.capitol.texas.gov/Docs/IN/htm/IN.151.htm",
-  });
-}
-
 /** Generic insurance practitioner reference. */
 export function insPractice(slug: string, label: string, url: string): SourceCitation {
   return v4Cite({

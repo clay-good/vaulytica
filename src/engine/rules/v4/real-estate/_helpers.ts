@@ -98,16 +98,6 @@ export function hoaStatutes(): SourceCitation {
   });
 }
 
-/** CA Civ. Code § 1542 release waiver context (for landlord/tenant settlements). */
-export function caCivil1542(): SourceCitation {
-  return v4Cite({
-    id: "ca-civ-1542",
-    source: "Cal. Civ. Code § 1542 (general-release waiver)",
-    source_url:
-      "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1542",
-  });
-}
-
 /** IRC § 1031 like-kind exchange. */
 export function irc1031(): SourceCitation {
   return v4Cite({

@@ -31,7 +31,7 @@ describe("RISK-009 — uncapped liability", () => {
 });
 
 describe("RISK-009 — uncapped liability recognizes 'no limit on' & 'shall not be limited' (v1.1.0)", () => {
-  const fires = (b: string) => !!RISK_009.check(buildContext(["Liability", b]) as any);
+  const fires = (b: string) => !!RISK_009.check(buildContext(["Liability", b]));
 
   it.each([
     "Each party's liability under this Agreement is unlimited.",

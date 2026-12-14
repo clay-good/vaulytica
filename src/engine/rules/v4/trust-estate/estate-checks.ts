@@ -594,8 +594,6 @@ export const ESTATE_CHECK_RULES: readonly Rule[] = [
   EST_304,
 ];
 
-export const ESTATE_CHECK_RULE_IDS: readonly string[] = ESTATE_CHECK_RULES.map((r) => r.id);
-
 // ────────────────────────────────────────────────────────────────────
 // Overlay-aware variants (--state). With a verified state-formalities
 // overlay, the recital rules speak the asserted state's law instead of
