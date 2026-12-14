@@ -195,7 +195,7 @@ function prodPaddingInconsistency(groups: Map<string, BatesId[]>): ProdFinding |
 function prodDuplicates(bates: readonly BatesId[]): ProdFinding | null {
   const byKey = new Map<string, BatesId[]>();
   for (const b of bates) {
-    const key = `${b.prefix.toUpperCase()} ${b.number}`;
+    const key = `${b.prefix.toUpperCase()}\0${b.number}`;
     const list = byKey.get(key);
     if (list) list.push(b);
     else byKey.set(key, [b]);

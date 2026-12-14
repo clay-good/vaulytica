@@ -2185,7 +2185,7 @@ export function detectCircularDefinitions(entries: DefinitionEntry[]): {
         const cycle = [...path];
         const min = cycle.indexOf([...cycle].sort()[0]!);
         const rotated = [...cycle.slice(min), ...cycle.slice(0, min)];
-        cyclesByKey.set(rotated.join(" "), rotated);
+        cyclesByKey.set(rotated.join("\0"), rotated);
       } else if (!seen.has(next)) {
         seen.add(next);
         visit(start, next, [...path, next], seen);
