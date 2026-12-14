@@ -13,6 +13,8 @@
  *     crowded by the controls around them (WCAG 2.5.8 target-size);
  *   - the "Where it is known to be wrong" link was told apart from its list
  *     text by color alone (WCAG 1.4.1 link-in-text-block).
+ * It also pins where keyboard focus goes when an analysis finishes: the zone
+ * re-renders its markup, which used to drop focus to <body> unannounced.
  * This spec drives the live app (the JS-mounted panels only exist there).
  */
 
@@ -54,4 +56,16 @@ test("open disclosures have zero axe violations (WCAG 2.2 AA)", async ({ page })
       .map((v) => `${v.id} (${v.nodes.map((n) => n.target).join(", ")})`)
       .join("; "),
   ).toEqual([]);
+});
+
+test("a keyboard user's focus lands on the result, not <body>, when analysis finishes", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.locator("#dropzone[data-state]").first().waitFor({ state: "attached" });
+  const input = page.locator('#dropzone input[type="file"]:not([webkitdirectory])');
+  await input.focus();
+  await input.setInputFiles("tests/e2e/v3/baa-minimal-pass.docx");
+  await page.locator('[data-role="download-fold"] > summary').waitFor({ state: "visible" });
+  await expect(page.locator('[data-role="complete-filename"]')).toBeFocused();
 });

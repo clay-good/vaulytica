@@ -1047,6 +1047,11 @@ const TEMPLATES: Record<DropzoneState["kind"], string> = {
 };
 
 export function renderState(dz: HTMLElement, state: DropzoneState): void {
+  // Replacing the markup removes whatever a keyboard user had focused here
+  // (the file input, a reset button) and drops focus to <body>, so nothing
+  // was announced when an analysis started or finished. Carry focus to the
+  // new state's title instead; a mouse drop (focus elsewhere) is untouched.
+  const hadFocus = dz.contains(document.activeElement);
   dz.setAttribute("data-state", state.kind);
   dz.innerHTML = TEMPLATES[state.kind];
 
@@ -1511,6 +1516,11 @@ export function renderState(dz: HTMLElement, state: DropzoneState): void {
         action.on_click();
       });
     }
+  }
+  const title = hadFocus ? dz.querySelector<HTMLElement>(".dropzone-title") : null;
+  if (title) {
+    title.tabIndex = -1;
+    title.focus();
   }
 }
 
