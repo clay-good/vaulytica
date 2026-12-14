@@ -14,7 +14,7 @@ fork → branch → npm install → npm run lint && typecheck && test → PR
 git clone https://github.com/<your-fork>/vaulytica.git
 cd vaulytica
 npm install
-npm run dev     # http://127.0.0.1:5173
+npm run dev     # http://localhost:5173 (Vite takes the next free port if it is busy)
 ```
 
 Useful scripts:
@@ -53,7 +53,7 @@ npm run typecheck
 npm test
 ```
 
-CI in [.github/workflows/ci.yml](.github/workflows/ci.yml) re-runs all three — plus `npm run format:check` and `npm run coverage` — on every push to `main` and on every PR. (`deploy.yml` has no `pull_request` trigger; it only runs on push to `main`.) **Do not** open a PR with failing checks expecting CI to surface what local would have caught.
+CI in [.github/workflows/ci.yml](.github/workflows/ci.yml) runs `typecheck`, `lint`, `format:check`, `coverage` (the test suite under coverage) and `build`, then the Playwright browser suite, on every push to `main` and on every PR. `npm run verify` runs exactly those steps in the same order (`tests/integration/verify-mirrors-ci.test.ts` keeps the two in sync). (`deploy.yml` has no `pull_request` trigger; it runs on push to `main` or a manual dispatch.) **Do not** open a PR with failing checks expecting CI to surface what local would have caught.
 
 For DKB changes, also run:
 
@@ -114,14 +114,14 @@ Discuss in an issue first. Extractor changes touch the deterministic contract; m
 - Prettier handles formatting. Run `npm run format` before pushing if your editor doesn't auto-format.
 - ESLint (flat config, `eslint.config.js`) flags the obvious mistakes: `no-explicit-any` and unused vars are warnings (prefix an intentionally-unused name with `_` to opt out); `no-console` is an **error** in shipped `src/` code (build tooling under `tools/`/`dkb/` and tests may log freely); and `tsc`'s `noUnusedLocals`/`noUnusedParameters` make unused locals/parameters hard build errors. Don't disable rules without a clear reason in the PR description.
 - TypeScript is strict mode. No `// @ts-ignore` without a comment explaining why.
-- Comments default to **off** — well-named identifiers are better than running commentary. Comment when the *why* is non-obvious, never the *what*.
+- Comments default to **off** — well-named identifiers are better than running commentary. Comment when the _why_ is non-obvious, never the _what_.
 
 ## Documentation
 
 When you add a feature, also update:
 
 - [`README.md`](README.md) if it changes the user-facing summary.
-- [`spec.md`](docs/spec.md) — only if the change is *substantive enough* to alter the project's contract. Most PRs do not touch spec.md.
+- [`spec.md`](docs/spec.md) — only if the change is _substantive enough_ to alter the project's contract. Most PRs do not touch spec.md.
 - [`docs/`](docs/) — the appropriate guide. New extractor → update `architecture.md`. New rule → no doc change needed unless the helper API moved.
 - [`BUILD_PROGRESS.md`](BUILD_PROGRESS.md) — only updated during the 17-step build; closed PRs after launch do not touch this file.
 
@@ -134,7 +134,7 @@ Open an issue with:
 3. A minimal reproduction — a snippet that triggers the misbehavior, or a redacted fixture.
 4. The expected vs. observed behavior.
 
-For security issues, **do not** open a public issue. Email the address in [`SECURITY.md`](SECURITY.md).
+For security issues, **do not** open a public issue. Report them privately as [`SECURITY.md`](SECURITY.md) describes.
 
 ## Reviewing
 

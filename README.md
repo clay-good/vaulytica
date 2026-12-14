@@ -33,7 +33,7 @@ Drop in a contract, get back a report of what looks wrong or missing. No sign-up
 Run the same checks from a terminal (Node 22+). Reports land in the `report` folder:
 
 ```bash
-git clone https://github.com/clay-good/vaulytica.git && cd vaulytica && npm install
+git clone https://github.com/clay-good/vaulytica.git ~/vaulytica && cd ~/vaulytica && npm install
 ```
 
 ```bash
