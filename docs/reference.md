@@ -1535,7 +1535,7 @@ npm run dev          # open the printed URL
 `npm run verify` **is** the CI gate — the same commands CI runs, in the same order, pinned to `.github/workflows/ci.yml` by [`verify-mirrors-ci.test.ts`](../tests/integration/verify-mirrors-ci.test.ts) so the two cannot drift. Run it before pushing; the individual steps below are for iterating.
 
 ```
-npm run verify       # typecheck + lint + format:check + coverage + build — exactly what CI runs
+npm run verify       # typecheck + lint + format:check + coverage + build + browser suite — exactly what CI runs
 npm run build        # static site → dist/
 npm run typecheck    # tsc --noEmit
 npm run lint         # eslint
@@ -1550,7 +1550,7 @@ npm run redline:exports  # writes the five-kind redline fixture and prints how t
 npm run cli -- analyze <path> --format sarif,html,json   # v8 headless CLI (also: diff, compare, compare-coherence, coherence-trend, coherence-shift-trend, coherence-arc, coherence-exposure, coherence-persistence, coherence-breadth, coherence-recurrence, coherence-volatility, coherence-synchrony, coherence-settling, coherence-onset, coherence-latency, coherence-concurrency, coherence-relapse, coherence-tenure, coherence-affinity, coherence-recovery-affinity, coherence-opposition, coherence-precedence, coherence-concession, coherence-recovery-order, coherence-weak-front, coherence-cadence, coherence-duration, coherence-durability, coherence-chain, coherence-recovery-chain, coherence-matrix, verify)
 ```
 
-The CI gate (`.github/workflows/ci.yml`) runs typecheck + lint + **coverage** + build on Ubuntu; the test matrix re-runs the plain suite on Ubuntu/macOS/Windows for cross-OS determinism, and Lighthouse enforces the mobile performance budget. Mutation testing runs on its own weekly/on-demand workflow, never the per-push path. A commit is "green" only when the per-push gates pass.
+The CI gate (`.github/workflows/ci.yml`) runs typecheck + lint + format:check + **coverage** + build, then the Playwright browser suite, on Ubuntu; the test matrix re-runs the plain suite on Ubuntu/macOS/Windows for cross-OS determinism, and Lighthouse enforces the mobile performance budget. Mutation testing runs on its own weekly/on-demand workflow, never the per-push path. A commit is "green" only when the per-push gates pass.
 
 ### Coverage — measured, then gated (spec-v7 Part VIII)
 
@@ -1639,7 +1639,7 @@ tools/accuracy/ v5 Ground Truth harness (corpus loader, κ, metrics, scoreboard,
 tools/cli/     v8 headless API (`api.ts`: analyzeText/analyzeFile/analyzeDocument, analyzeFolder, compareFiles, exportArtifacts, listDocumentTypes, describeDocumentType, explainRule — values in, values out, no argv and no stdout; `artifacts.ts` renders, `inputs.ts` resolves) + `vaulytica analyze | diff | compare | compare-coherence | posture-review | coherence-trend | coherence-shift-trend | coherence-arc | coherence-exposure | coherence-persistence | coherence-breadth | coherence-recurrence | coherence-volatility | coherence-synchrony | coherence-settling | coherence-onset | coherence-latency | coherence-concurrency | coherence-relapse | coherence-tenure | coherence-affinity | coherence-recovery-affinity | coherence-opposition | coherence-precedence | coherence-concession | coherence-recovery-order | coherence-weak-front | coherence-cadence | coherence-duration | coherence-durability | coherence-chain | coherence-recovery-chain | coherence-matrix | verify` CLI dispatcher
 tools/citation-check/ v8 build-only citation URL well-formedness + scheduled reachability
 corpus/        real-document accuracy corpus (build/CI-only; never in the bundle)
-docs/          architecture, determinism, threat model, legal-basis ledger, specs v1–v18
+docs/          architecture, determinism, threat model, legal-basis ledger, specs v2–v53
 playbooks/     served playbook JSON; tools/ bundles the v3+v4 catalog
 ```
 

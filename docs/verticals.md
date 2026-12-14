@@ -39,9 +39,11 @@ gate, or an assertion gate that is not registered.
 
 ### Assertion-gate registry
 
-| Assertion       | Pack                               | Status                                                                                                                                                                                    |
-| --------------- | ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `estate-checks` | estate deepening (EST-1xx/2xx/3xx) | Shipped — gated because the will/trust playbooks already ship, so playbook gating alone would change existing hashes. Runs only under `--estate-checks` (or `--state`, which implies it). |
+| Assertion       | Pack                                       | Status                                                                                                                                                                                    |
+| --------------- | ------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `estate-checks` | estate deepening (EST-1xx/2xx/3xx)         | Shipped — gated because the will/trust playbooks already ship, so playbook gating alone would change existing hashes. Runs only under `--estate-checks` (or `--state`, which implies it). |
+| `sec-exhibit`   | SEC exhibit redaction legend (HANDOFF-008) | Shipped — a document no SEC-exhibit type matched is checked only under `--sec-exhibit`, which implies `--delivery`.                                                                       |
+| `readability`   | readability statutes (READ-001/002/003)    | Shipped — nothing in a document says where it was filed, so the standard applies only under `--readability <id>`.                                                                         |
 
 ### Shipped packs
 

@@ -68,17 +68,19 @@ Each extractor is a **pure function** from the `DocumentTree` (and the outputs o
 
 ## Stage 3 — DKB ([src/dkb/](../src/dkb/), [dkb/dist/](../dkb/dist/))
 
-The DKB is a versioned bundle of seven JSON files shipped at `/dkb/<version>/`:
+The DKB is a versioned bundle of nine JSON files plus a manifest, shipped at `/dkb/<version>/`:
 
 ```
-dkb-manifest.json            # versions, build date, file hashes
-dkb-clauses.json             # standard clause library
-dkb-jurisdictions.json       # jurisdiction reference
-dkb-definitions.json         # definition templates
-dkb-dark-patterns.json       # dark-pattern catalog
-dkb-statutes.json            # statutory citation index
-dkb-classifier-vocab.json    # TF-IDF vocabulary
-dkb-classifier-patterns.json # regex overrides
+dkb-manifest.json              # versions, build date, file hashes
+dkb-clauses.json               # standard clause library
+dkb-jurisdictions.json         # jurisdiction reference
+dkb-definitions.json           # definition templates
+dkb-dark-patterns.json         # dark-pattern catalog
+dkb-statutes.json              # statutory citation index
+dkb-classifier-vocab.json      # TF-IDF vocabulary
+dkb-classifier-patterns.json   # regex overrides
+dkb-mandated-texts.json        # statutory text a document must reproduce
+dkb-readability-standards.json # readability statutes (--readability)
 ```
 
 `loadDkb()` fetches the manifest, then the files, validates every one against [`schema.ts`](../src/dkb/schema.ts), and caches the aggregate in IndexedDB keyed by `manifest.version`. The DKB is rebuilt weekly by [.github/workflows/dkb-rebuild.yml](../.github/workflows/dkb-rebuild.yml); see [data-sources.md](data-sources.md) for the source catalog and [`dkb/build/`](../dkb/build/) for the pipeline.
@@ -116,7 +118,7 @@ Every citation is rendered by the shared `citations.ts` formatter, so a finding'
 
 ## Headless surface ([tools/cli/](../tools/cli/))
 
-The same engine runs outside the browser via a Node API + CLI, proven **byte-identical** to the tab by `parity.test.ts` (the CLI composes `src/` ingest with the parity-proven `runIngested`). One dispatcher exposes four commands: `analyze` (run the engine in CI / a folder sweep, `--fail-on` gating), `diff` (structural diff of two custom playbooks), `compare` (version-compare two documents + emit the redline, a CI redline gate), and `verify` (re-derive a saved `result_hash`). The DKB ships with the tool, so it opens **no socket** — "nothing leaves your machine" holds headless too. `tools/` is build/CI-only and never imported by `src/` (a guard test asserts the direction).
+The same engine runs outside the browser via a Node API + CLI, proven **byte-identical** to the tab by `parity.test.ts` (the CLI composes `src/` ingest with the parity-proven `runIngested`). One dispatcher exposes 35 commands. The four everyday ones are `analyze` (run the engine in CI / a folder sweep, `--fail-on` gating), `diff` (structural diff of two custom playbooks), `compare` (version-compare two documents + emit the redline, a CI redline gate), and `verify` (re-derive a saved `result_hash`); the rest are `init` and the posture-coherence reads (`vaulytica --help` lists them). The DKB ships with the tool, so it opens **no socket** — "nothing leaves your machine" holds headless too. `tools/` is build/CI-only and never imported by `src/` (a guard test asserts the direction).
 
 `analyze` over two or more inputs also reads them **as a bundle** when asked: `--consistency` runs the cross-document engine (the CC-\* / CROSS-\* rules the browser has run on every multi-document drop since v3), `--emit-consistency` writes the whole `ConsistencyRun`, and `--fail-on-consistency` gates on it — a flag of its own, so turning cross-document checks on never changes the exit code of a job that was already passing. It is asserted rather than inferred because **a directory is not a bundle**: "these two documents name different governing law" is a conflict only between documents from the same deal. With `--format sarif` or `html` the conflicts ride into code scanning and the standalone report, each attached to the document its first excerpt names.
 

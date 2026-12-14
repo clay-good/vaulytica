@@ -60,7 +60,7 @@ the canonicalized payload.
 > `elapsed_ms` **is** part of the canonicalized payload, "rounded to 3 decimals
 > via `formatElapsed`", and that it "participates in the hash only at the
 > rounded-3-decimal precision, which is stable." All three claims were false.
-> `formatElapsed` is a **report-render** helper and has never touched the hash;
+> `formatElapsed` was a **report-render** helper (since removed) that never touched the hash;
 > the canonicalization blanks the field outright; and rounding would not have
 > saved it anyway — the same rule on the same document was measured at
 > **2.96 ms and 0.06 ms** on two consecutive runs of the same machine, which no
