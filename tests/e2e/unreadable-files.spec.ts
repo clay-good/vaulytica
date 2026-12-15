@@ -102,7 +102,9 @@ test("an empty .txt is reviewed, and the page says the document was empty", asyn
   );
 });
 
-test("a .zip bundle reviews its documents and not the image beside them", async ({ page }) => {
+test("a .zip bundle reviews its documents and lists the image beside them as skipped", async ({
+  page,
+}) => {
   const zip = zipSync({
     "master-services-agreement.docx": readFileSync(join(BUNDLE, "master-services-agreement.docx")),
     "statement-of-work.docx": readFileSync(join(BUNDLE, "statement-of-work.docx")),
@@ -119,4 +121,6 @@ test("a .zip bundle reviews its documents and not the image beside them", async 
   await expect(cards.filter({ hasText: "master-services-agreement.docx" })).toHaveCount(1);
   await expect(cards.filter({ hasText: "statement-of-work.docx" })).toHaveCount(1);
   await expect(cards.filter({ hasText: "logo.png" })).toHaveCount(0);
+  // Left out, but not silently: the "Skipped" list names it and says why.
+  await expect(page.locator('[data-role="bundle-rejected-list"]')).toContainText("logo.png");
 });

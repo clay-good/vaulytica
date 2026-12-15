@@ -29,7 +29,7 @@ describe("expandBundleInputs", () => {
     expect(candidates[0]!.size_bytes).toBe(candidates[0]!.bytes.byteLength);
   });
 
-  it("drops unsupported extensions silently in the multi-file path", async () => {
+  it("leaves unsupported extensions out of the multi-file path, and names them", async () => {
     // The dropzone already filters folder-pick + drag-drop to .pdf/.docx,
     // but multi-file paste / picker could include arbitrary mime types.
     // `expandBundleInputs` should defensively drop anything classify-
@@ -37,8 +37,22 @@ describe("expandBundleInputs", () => {
     const ok = fakeBlobFile("contract.pdf", strToU8("pdf"));
     const junk = fakeBlobFile("cover.png", strToU8("png"));
     const rtf = fakeBlobFile("notes.rtf", strToU8("notes"));
-    const candidates = await expandBundleInputs([ok, junk, rtf]);
+    const skipped: Array<{ filename: string; reason: string }> = [];
+    const candidates = await expandBundleInputs([ok, junk, rtf], skipped);
     expect(candidates.map((c) => c.filename)).toEqual(["contract.pdf"]);
+    // Left out of the run, but named for the "Skipped" list: the user chose
+    // these files, and a bundle that silently shrinks reads as a lost file.
+    expect(skipped.map((s) => s.filename)).toEqual(["cover.png", "notes.rtf"]);
+    expect(skipped[0]!.reason).toContain('not "cover.png"');
+  });
+
+  it("does not name hidden files a folder or archive carries", async () => {
+    const skipped: Array<{ filename: string; reason: string }> = [];
+    await expandBundleInputs(
+      [fakeBlobFile("a.pdf", strToU8("a")), fakeBlobFile(".DS_Store", strToU8("x"))],
+      skipped,
+    );
+    expect(skipped).toEqual([]);
   });
 
   it("keeps text files as bundle members, as the command line does", async () => {
@@ -62,10 +76,12 @@ describe("expandBundleInputs", () => {
       "cover.png": strToU8("ignored"),
     });
     const zipFile = fakeBlobFile("docs.zip", archive, "application/zip");
-    const candidates = await expandBundleInputs([zipFile]);
+    const skipped: Array<{ filename: string; reason: string }> = [];
+    const candidates = await expandBundleInputs([zipFile], skipped);
     expect(candidates.map((c) => c.filename).sort()).toEqual(["first.pdf", "second.docx"]);
-    // The image is silently skipped per spec-v4 §8 (zip path); the
-    // candidate list contains only the accepted entries.
+    expect(skipped.map((s) => s.filename)).toEqual(["cover.png"]);
+    // The image is not a candidate per spec-v4 §8 (zip path); it is named
+    // in `skipped` instead.
     for (const c of candidates) {
       expect(c.bytes.byteLength).toBeGreaterThan(0);
       expect(c.size_bytes).toBe(c.bytes.byteLength);

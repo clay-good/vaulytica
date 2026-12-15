@@ -292,6 +292,7 @@ function readAllDirectoryEntries(reader: FileSystemDirectoryReader): Promise<Fil
  */
 export function extractZipEntries(
   archive: ArrayBuffer,
+  skipped?: string[],
 ): Array<{ filename: string; bytes: ArrayBuffer; size_bytes: number }> {
   // Decompression-ratio guard (spec-v8 §8): inspect each entry's *declared*
   // sizes via fflate's filter — which runs BEFORE the entry is inflated — and
@@ -314,6 +315,10 @@ export function extractZipEntries(
       // are inflated; anything else is skipped (not inflated). The privilege log
       // is subject to the same decompression-ratio / budget guards as documents.
       if (classifyExtension(basename) === null && classifyDataMember(basename) === null) {
+        // Named for the caller's "Skipped" list, so a file the user put in the
+        // archive does not simply vanish. Hidden files (.DS_Store) are clutter
+        // the user never chose, and stay unnamed.
+        if (!basename.startsWith(".")) skipped?.push(basename);
         return false;
       }
       const ratio = file.size > 0 ? file.originalSize / file.size : file.originalSize;

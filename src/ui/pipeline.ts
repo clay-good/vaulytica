@@ -20,6 +20,7 @@ import {
   extractZipEntries,
   filesToCandidates,
   planBundle,
+  rejectionForFilename,
   selectPrivilegeLogMember,
   BUNDLE_CAP_MESSAGE,
   type MultiIngestEntry,
@@ -1555,19 +1556,32 @@ export type PreparedBundle = {
  */
 export async function expandBundleInputs(
   files: ReadonlyArray<File>,
+  skipped?: Array<{ filename: string; reason: string }>,
 ): Promise<Array<{ filename: string; bytes: ArrayBuffer; size_bytes: number }>> {
   if (files.length === 1 && files[0]!.name.toLowerCase().endsWith(".zip")) {
     const bytes = await files[0]!.arrayBuffer();
-    return extractZipEntries(bytes);
+    const names: string[] = [];
+    const entries = extractZipEntries(bytes, names);
+    for (const n of names) skipped?.push({ filename: n, reason: rejectionForFilename(n) });
+    return entries;
   }
   // Defensive: ignore unsupported extensions up-front; `planBundle`
   // would reject them with per-file messages, but for the UI we want a
-  // tighter, deterministic list to feed the engine. Documents plus the
-  // `.csv` privilege-log data member (add-production-qa-pack) are kept;
-  // `prepareBundle` partitions the log out before doc planning.
-  const accepted = files.filter(
-    (f) => classifyExtension(f.name) !== null || classifyDataMember(f.name) !== null,
-  );
+  // tighter, deterministic list to feed the engine (an unsupported file
+  // must not count toward the bundle caps or be read into memory).
+  // Documents plus the `.csv` privilege-log data member
+  // (add-production-qa-pack) are kept; `prepareBundle` partitions the log
+  // out before doc planning. The rest are named in `skipped`, so the
+  // "Skipped" list says why the count went down; hidden files (.DS_Store)
+  // are clutter the user never chose and stay unnamed.
+  const accepted: File[] = [];
+  for (const f of files) {
+    if (classifyExtension(f.name) !== null || classifyDataMember(f.name) !== null) {
+      accepted.push(f);
+    } else if (!f.name.startsWith(".")) {
+      skipped?.push({ filename: f.name, reason: rejectionForFilename(f.name) });
+    }
+  }
   return filesToCandidates(accepted);
 }
 
@@ -1590,7 +1604,8 @@ export async function prepareBundle(
   // 1. Resolve raw bytes (handles single-zip and multi-file). The candidate
   // list may include a `.csv` privilege-log data member (add-production-qa-pack)
   // for either input path — a multi-file/folder drop or a `.zip` bundle.
-  const candidates = await expandBundleInputs(files);
+  const skippedInputs: Array<{ filename: string; reason: string }> = [];
+  const candidates = await expandBundleInputs(files, skippedInputs);
 
   // 1b. Partition the privilege-log `.csv` out of the candidates before doc
   // planning: it is the privilege log, not a document to ingest. Done at the
@@ -1612,7 +1627,7 @@ export async function prepareBundle(
   const rejected: Array<{ filename: string; reason: string }> = plan.entries
     .filter((e): e is Extract<MultiIngestEntry, { ok: false }> => !e.ok)
     .map((e) => ({ filename: e.filename, reason: e.reason }))
-    .concat(dataRejected);
+    .concat(dataRejected, skippedInputs);
 
   if (accepted.length < 2) {
     // Spec-v4 §8: the bundle path is for ≥ 2 ingestable documents.
