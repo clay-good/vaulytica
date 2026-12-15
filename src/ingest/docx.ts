@@ -83,6 +83,23 @@ async function loadMammoth(): Promise<MammothLike> {
  */
 export type DocxReading = { revisions?: "accepted" | "rejected" };
 
+export const UNREADABLE_DOCX =
+  "This Word file could not be opened. It may be damaged, empty, or not really a .docx. Open it in Word or Google Docs and save it as .docx again, then come back.";
+
+/**
+ * A zip ends with an end-of-central-directory record (PK\x05\x06) within its
+ * last 65,557 bytes (22 bytes plus a comment of at most 65,535). It is the
+ * first thing the zip reader looks for, so a file without one can only fail
+ * there.
+ */
+export function isZipContainer(buf: ArrayBuffer): boolean {
+  const b = new Uint8Array(buf);
+  for (let i = b.length - 22; i >= Math.max(0, b.length - 65_557); i -= 1) {
+    if (b[i] === 0x50 && b[i + 1] === 0x4b && b[i + 2] === 0x05 && b[i + 3] === 0x06) return true;
+  }
+  return false;
+}
+
 export async function ingestDocx(file: File, options: DocxReading = {}): Promise<IngestResult> {
   const buf = await file.arrayBuffer();
   return ingestDocxBuffer(buf, options);
@@ -93,6 +110,10 @@ export async function ingestDocxBuffer(
   options: DocxReading = {},
 ): Promise<IngestResult> {
   assertDocumentBytes(source.byteLength); // spec-v8 §7 — reject before parsing
+  // A .docx is a zip. Without this check, an empty or misnamed file reached
+  // the zip library and the user read its message ("Can't find end of central
+  // directory : is this a zip file ?", with a link to its documentation).
+  if (!isZipContainer(source)) throw new Error(UNREADABLE_DOCX);
   const rejected = options.revisions === "rejected";
   const buf = rejected ? withRevisionsRejected(source) : source;
   const warnings: string[] = [];

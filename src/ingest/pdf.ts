@@ -94,6 +94,9 @@ export async function loadPdfJs(): Promise<PdfJsLike> {
   return pdfjs;
 }
 
+export const UNREADABLE_PDF =
+  "This PDF could not be opened. It may be damaged, empty, or not really a PDF. Open it and save or print it to PDF again, then come back.";
+
 export async function ingestPdf(file: File, options: IngestPdfOptions = {}): Promise<IngestResult> {
   const buf = await file.arrayBuffer();
   return ingestPdfBuffer(buf, options);
@@ -111,7 +114,17 @@ export async function ingestPdfBuffer(
   // container again). Hashed first all the same.
   const sha256 = await sha256Hex(buf);
   const pdfjs = await loadPdfJs();
-  const pdfDoc = await pdfjs.getDocument({ data: buf.slice(0), useSystemFonts: true }).promise;
+  // An empty or misnamed file used to surface pdf.js's own wording ("The PDF
+  // file is empty, i.e. its size is zero bytes.", "Invalid PDF structure.").
+  if (buf.byteLength === 0) throw new Error(UNREADABLE_PDF);
+  const pdfDoc = await pdfjs
+    .getDocument({ data: buf.slice(0), useSystemFonts: true })
+    .promise.catch((err: unknown) => {
+      if (err instanceof Error && err.name === "InvalidPDFException") {
+        throw new Error(UNREADABLE_PDF);
+      }
+      throw err;
+    });
 
   const pages: PageContent[] = [];
   let markupAnnotations = 0;

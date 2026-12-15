@@ -71,7 +71,14 @@ for (const [name, bytes] of [
   test(`${name} ends in the error state, not a results page`, async ({ page }) => {
     await drop(page, name, bytes);
     await expect(dropzone(page)).toHaveAttribute("data-state", "error", { timeout: 30_000 });
-    await expect(page.locator('[data-role="error-message"]')).not.toBeEmpty();
+    const message = page.locator('[data-role="error-message"]');
+    // The reader's words, not the zip library's or pdf.js's: those used to
+    // show through ("Can't find end of central directory : is this a zip
+    // file ?", with a link to the library's documentation).
+    await expect(message).toContainText(
+      name.endsWith(".pdf") ? "This PDF could not be opened" : "This Word file could not be opened",
+    );
+    await expect(message).not.toContainText("http");
     await expect(page.locator('[data-role="download-fold"]')).toHaveCount(0);
   });
 }

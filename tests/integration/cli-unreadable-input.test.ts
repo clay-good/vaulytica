@@ -124,7 +124,7 @@ describe("a bundle survives one unreadable file", () => {
     };
     expect(bundle.rejected).toHaveLength(1);
     expect(bundle.rejected![0]!.filename).toBe("broken.docx");
-    expect(bundle.rejected![0]!.reason).toMatch(/zip|central directory/i);
+    expect(bundle.rejected![0]!.reason).toMatch(/Word file could not be opened/);
   }, 300_000);
 
   it("says nothing of the kind when every file could be read", async () => {

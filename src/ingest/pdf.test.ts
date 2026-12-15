@@ -11,7 +11,7 @@ const ocrText = vi.hoisted(() => ({
 }));
 vi.mock("./ocr.js", () => ({ runOcr: async () => ocrText.value }));
 
-import { ingestPdfBuffer, assessTextLayer, markupAnnotationNotice } from "./pdf.js";
+import { ingestPdfBuffer, assessTextLayer, markupAnnotationNotice, UNREADABLE_PDF } from "./pdf.js";
 
 // The first call lazily loads pdfjs (`legacy/build/pdf.mjs`) — a heavy module
 // whose cold init can exceed vitest's default 5s timeout on slower CI runners
@@ -483,5 +483,13 @@ describe("ingestPdfBuffer leaves the caller's bytes usable", () => {
     const before = buf.byteLength;
     await ingestPdfBuffer(buf, { allowOcr: false });
     expect(buf.byteLength).toBe(before);
+  });
+});
+
+describe("a file that is not a PDF", () => {
+  it("is refused in the reader's words, not pdf.js's", async () => {
+    await expect(ingestPdfBuffer(new ArrayBuffer(0))).rejects.toThrow(UNREADABLE_PDF);
+    const text = new TextEncoder().encode("plain text wearing a .pdf name").buffer as ArrayBuffer;
+    await expect(ingestPdfBuffer(text)).rejects.toThrow(UNREADABLE_PDF);
   });
 });

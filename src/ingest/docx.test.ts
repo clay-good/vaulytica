@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseDocxHtml } from "./docx.js";
+import { ingestDocxBuffer, isZipContainer, parseDocxHtml, UNREADABLE_DOCX } from "./docx.js";
 
 describe("parseDocxHtml", () => {
   it("uses the first heading as the top section heading", () => {
@@ -105,5 +105,28 @@ describe("parseDocxHtml — Word's automatic numbering", () => {
         "<ol><li>Services.</li><li>Fees.</li></ol><h1>EXHIBIT A</h1><ol><li>Scope.</li></ol>",
       ),
     ).toContain("1. Scope.");
+  });
+});
+
+describe("a file that is not a zip", () => {
+  const bytes = (s: string): ArrayBuffer => new TextEncoder().encode(s).buffer as ArrayBuffer;
+
+  it("is refused in the reader's words, not the zip library's", async () => {
+    await expect(ingestDocxBuffer(new ArrayBuffer(0))).rejects.toThrow(UNREADABLE_DOCX);
+    await expect(ingestDocxBuffer(bytes("plain text wearing a .docx name"))).rejects.toThrow(
+      UNREADABLE_DOCX,
+    );
+  });
+
+  it("is told from a zip by its end-of-central-directory record", () => {
+    const eocd = new Uint8Array(22);
+    eocd.set([0x50, 0x4b, 0x05, 0x06]);
+    expect(isZipContainer(eocd.buffer)).toBe(true);
+    // A zip comment after the record (up to 65,535 bytes) is still a zip.
+    const commented = new Uint8Array(22 + 1000);
+    commented.set([0x50, 0x4b, 0x05, 0x06]);
+    expect(isZipContainer(commented.buffer)).toBe(true);
+    expect(isZipContainer(bytes("PK not a zip"))).toBe(false);
+    expect(isZipContainer(new ArrayBuffer(0))).toBe(false);
   });
 });
