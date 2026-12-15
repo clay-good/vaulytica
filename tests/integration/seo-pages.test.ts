@@ -102,6 +102,18 @@ describe("sample report", () => {
     expect(out).toContain("<h1>Findings</h1>");
     expect(out).not.toMatch(/<script(?![^>]*ld\+json)/);
   });
+
+  it("carries the share tags every other indexed page has", () => {
+    const out = decorateSampleReport("<html><head><title>x</title></head><body></body></html>");
+    for (const tag of [
+      'property="og:title" content="Sample Contract Review | Vaulytica"',
+      'property="og:url" content="https://vaulytica.com/sample-report"',
+      'property="og:image" content="https://vaulytica.com/og-image.png"',
+      'name="twitter:card" content="summary_large_image"',
+    ]) {
+      expect(out).toContain(tag);
+    }
+  });
 });
 
 describe("404 page", () => {

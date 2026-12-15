@@ -30,14 +30,34 @@ import { resolveJurisdictionId } from "../../src/dkb/jurisdiction-ids.js";
 export const SAMPLE_SOURCE = "tests/fixtures/contracts/bad-nda.docx";
 export const SAMPLE_NAME = "sample-mutual-nda.docx";
 
-const BANNER = `<div style="background:#161b26;border:1px solid #e3b341;border-radius:10px;padding:14px 18px;margin:0 0 24px;font:15px/1.5 ui-sans-serif,-apple-system,sans-serif;color:#c9c6bc">
-<strong style="color:#f3efe4">This is a sample report.</strong> It is the page Vaulytica shows for a deliberately flawed mutual NDA from its public test fixtures, with every item opened — the same page you get for your own document. <a href="/" style="color:#e9c05a">Review your document — free →</a>
-</div>`;
+const TITLE = "Sample Contract Review | Vaulytica";
+const DESCRIPTION =
+  "A real Vaulytica contract review: what to raise before signing, each item with the clause, the reason, the rule's suggested change and its source. Generated from a sample NDA.";
+
+// The banner is the page's header and carries its one <h1> (the results page
+// starts at <h2>). Its link is underlined: the gold differs from the text
+// around it by color alone (WCAG 1.4.1, axe `link-in-text-block`).
+const BANNER = `<header class="sample-banner" style="background:#161b26;border:1px solid #e3b341;border-radius:10px;padding:14px 18px;margin:0 0 24px;font:15px/1.5 ui-sans-serif,-apple-system,sans-serif;color:#c9c6bc">
+<h1 style="margin:0 0 6px;font-size:20px;line-height:1.3;color:#f3efe4">Sample contract review</h1>
+<p style="margin:0"><strong style="color:#f3efe4">This is a sample report.</strong> It is the page Vaulytica shows for a deliberately flawed mutual NDA from its public test fixtures, with every item opened — the same page you get for your own document. <a href="/" style="color:#e9c05a;text-decoration:underline">Review your document — free →</a></p>
+</header>`;
 
 const HEAD = `<link rel="canonical" href="${ORIGIN}/sample-report" />
-<meta name="description" content="A real Vaulytica contract review: what to raise before signing, each item with the clause, the reason, the rule's suggested change and its source. Generated from a sample NDA." />
+<meta name="description" content="${DESCRIPTION}" />
 <meta name="robots" content="index, follow" />
-<link rel="icon" href="/favicon.svg" type="image/svg+xml" />`;
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Vaulytica" />
+<meta property="og:url" content="${ORIGIN}/sample-report" />
+<meta property="og:title" content="${TITLE}" />
+<meta property="og:description" content="${DESCRIPTION}" />
+<meta property="og:image" content="${ORIGIN}/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="${TITLE}" />
+<meta name="twitter:description" content="${DESCRIPTION}" />
+<meta name="twitter:image" content="${ORIGIN}/og-image.png" />`;
 
 /** Add the banner and head tags to a page. Pure. */
 export function decorateSampleReport(html: string): string {
@@ -45,7 +65,7 @@ export function decorateSampleReport(html: string): string {
     throw new Error("sample-report: the report HTML has no <head> or <body>");
   }
   return html
-    .replace(/<title>[^<]*<\/title>/i, "<title>Sample Contract Review | Vaulytica</title>")
+    .replace(/<title>[^<]*<\/title>/i, `<title>${TITLE}</title>`)
     .replace(/<\/head>/i, `${HEAD}\n</head>`)
     .replace(/(<body[^>]*>)/i, `$1\n${BANNER}`);
 }
@@ -104,7 +124,7 @@ export async function writeSampleReport(root: string, outFile: string): Promise<
 <title>Sample</title>
 <style>${siteCss(root)}
 .sample-body { padding: 16px; }
-.sample-body > div:first-child { max-width: 760px; margin: 0 auto 24px !important; }
+.sample-body > .sample-banner { max-width: 760px; margin: 0 auto 24px !important; }
 .sample-wrap { max-width: 760px; margin: 0 auto; padding: 0 0 48px; }
 .sample-wrap .result-row__toggle { cursor: default; }
 .sample-wrap .result-row__toggle::after { content: none; }
