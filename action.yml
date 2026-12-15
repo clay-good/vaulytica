@@ -27,7 +27,7 @@ inputs:
     required: false
     default: ""
   format:
-    description: "Output format(s). analyze: comma list of json,sarif,html,md,csv,docx,docx-comments,bundle-json,bundle-docx,bundle-zip,checklist-md,checklist-csv,dates-md,dates-ics,obligations-csv,deadlines-ics,posture-md,posture-csv,posture-sheet,definitions-csv,brief-json,triage-md,triage-json,abstract-json,abstract-csv,inventory-csv,inventory-json (default sarif) — the checklist-* formats need the closing checklist and the dates-* formats need the critical-dates register, both of which the CLI computes only when asserted. `docx` is the full attorney-facing report and `docx-comments` a commented copy of the input; both are binary and need `out`. The `bundle-*` values write one consolidated artifact for the whole set (implies the cross-document run, needs 2+ inputs and `out`). compare: json|markdown (default markdown). Leave empty to take each command's default."
+    description: "Output format(s). analyze: comma list of json,sarif,html,md,csv,docx,docx-comments,bundle-json,bundle-docx,bundle-zip,checklist-md,checklist-csv,dates-md,dates-ics,obligations-csv,deadlines-ics,posture-md,posture-csv,posture-sheet,definitions-csv,brief-json,triage-md,triage-json,abstract-json,abstract-csv,inventory-csv,inventory-json (default sarif) — the checklist-* formats need the closing checklist and the dates-* formats need the critical-dates register, both of which the CLI computes only when asserted. `docx` is the full attorney-facing report and `docx-comments` a commented copy of the input; both are binary and need `out`. The `bundle-*` values write one consolidated artifact for the whole set (implies the cross-document run, needs 2+ inputs and `out`). compare: json|markdown|docx (default markdown; docx needs `out`, and --executed-set writes json or markdown only). Leave empty to take each command's default."
     required: false
     default: ""
   fail-on:
@@ -39,7 +39,7 @@ inputs:
     required: false
     default: ""
   out:
-    description: "analyze only: directory to write one file per document per format (e.g. for SARIF upload)."
+    description: "analyze: directory to write one file per document per format (e.g. for SARIF upload). compare with format docx: the path of the Word report (e.g. report/comparison.docx)."
     required: false
     default: ""
   consistency:
@@ -362,8 +362,14 @@ runs:
         [ -n "$FORMAT" ] && args+=(--format "$FORMAT")
         [ -n "$PLAYBOOK" ] && args+=(--playbook "$PLAYBOOK")
         [ -n "$FAIL_ON" ] && args+=(--fail-on "$FAIL_ON")
-        if [ "$CMD" = "analyze" ] && [ -n "$OUT" ]; then
-          args+=(--out "$OUT")
+        # analyze writes one file per document per format into the `out`
+        # folder; compare's only binary format is its Word report, which goes
+        # to the `out` path. The text formats go to stdout, and compare
+        # refuses `--out` with them, so it is passed only for docx.
+        if [ -n "$OUT" ]; then
+          if [ "$CMD" = "analyze" ] || { [ "$CMD" = "compare" ] && [ "$FORMAT" = "docx" ]; }; then
+            args+=(--out "$OUT")
+          fi
         fi
         # The pre-disclosure scan and its gate. `--fail-on-delivery` implies the
         # scan, so the flag is enough on its own; `--fail-on` does NOT gate on

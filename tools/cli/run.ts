@@ -78,7 +78,7 @@
  * rungs were computed against; `--baseline-coherence` refuses to diff it against
  * a round computed on a different ladder (a cross-ladder compare is meaningless).
  *   tsx tools/cli/run.ts diff <playbook-a.json> <playbook-b.json> [--format markdown|json] [--exit-code]
- *   tsx tools/cli/run.ts compare <base> <revised> [--fail-on <sev>] [--fail-on-regression] [--format json|markdown]
+ *   tsx tools/cli/run.ts compare <base> <revised> [--fail-on <sev>] [--fail-on-regression] [--format json|markdown|docx] [--out <path>]
  *   tsx tools/cli/run.ts compare-coherence <base.coherence.json> <revised.coherence.json> [--format markdown|json] [--fail-on-coherence-regression]
  *   tsx tools/cli/run.ts coherence-trend <r1.coherence.json> <r2.coherence.json> [<r3…> …] [--format markdown|json] [--fail-on-coherence-regression] [--fail-on-net-regression]
  *   tsx tools/cli/run.ts coherence-shift-trend <r1.coherence.json> <r2.coherence.json> [<r3…> …] [--format markdown|json] [--fail-on-fracture] [--fail-on-net-fracture]
@@ -2434,7 +2434,7 @@ ${usageFormatLines()}
                           --playbook-file takes). To compare two analyses of a
                           document, use the compare command instead.
   compare <base> <revised> [--playbook <id>] [--playbook-file <path>] [--posture]
-                          [--format json|markdown]
+                          [--format json|markdown|docx] [--out <path>]
                           [--fail-on critical|warning|info] [--fail-on-regression]
                           [--confirm-pairing] [--dkb <dir>]
                           [--court <id> [--reply]] [--regime <ids>]

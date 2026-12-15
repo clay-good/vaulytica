@@ -66,6 +66,12 @@ describe("usage text (spec-v50 §7)", () => {
   it("names the formats added after the stream contract was written", () => {
     expect(USAGE).toMatch(/machine formats:[^.]*dates-ics/);
   });
+
+  it("lists compare's Word report and its --out path, as compare's own usage does", () => {
+    // The top-level help said json|markdown for months after compare took
+    // docx, so `--help` hid the one comparison format a reviewer opens.
+    expect(commandUsage("compare")).toContain("[--format json|markdown|docx] [--out <path>]");
+  });
 });
 
 describe("splitGlob (CLI glob resolution)", () => {

@@ -172,6 +172,19 @@ describe("the Action composes the argv it advertises", () => {
     expect(argv({ CMD: "compare", BASE: "a.docx", REVISED: "b.docx" })).not.toContain("--format");
   });
 
+  it("gives compare's Word report the out path, and the text formats none", () => {
+    // `out` used to reach analyze only, and the CLI refuses compare docx
+    // without --out, so the Action could not write a comparison report.
+    const base = { CMD: "compare", BASE: "a.docx", REVISED: "b.docx", OUT: "report/cmp.docx" };
+    expect(argv({ ...base, FORMAT: "docx" })).toBe(
+      "compare a.docx b.docx --format docx --out report/cmp.docx",
+    );
+    // compare refuses --out with a text format, so a workflow that sets `out`
+    // for its analyze step and reuses it here must not break.
+    expect(argv({ ...base, FORMAT: "markdown" })).toBe("compare a.docx b.docx --format markdown");
+    expect(argv({ ...base, FORMAT: "" })).toBe("compare a.docx b.docx");
+  });
+
   it("fails loudly when a required input is missing", () => {
     expect(() => argv({ FILES: "" })).toThrow();
     expect(() => argv({ CMD: "compare", BASE: "a.docx", REVISED: "" })).toThrow();
