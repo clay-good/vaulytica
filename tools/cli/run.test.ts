@@ -979,6 +979,15 @@ describe("analyze — the pre-disclosure gate", () => {
     expect(code).toBe(2);
   }, 120_000);
 
+  it("--fail-on-delivery runs the scan it gates on, without --delivery", async () => {
+    const { dir, file } = await memoDir();
+    const argv = [file, "--format", "json", "--out", dir, "--fail-on-delivery", "critical"];
+    expect((await run(argv)).code).toBe(2);
+    // A project file's `delivery: false` does not switch a typed gate off.
+    await writeFile(join(dir, "vaulytica.config.json"), JSON.stringify({ delivery: false }));
+    expect((await run(argv)).code).toBe(2);
+  }, 120_000);
+
   it("--fail-on alone still does not gate, but no longer does so silently", async () => {
     // The exit code is deliberately unchanged — a job passing today keeps
     // passing — and the silence is what made it dangerous.
