@@ -954,6 +954,29 @@ function cachedPattern(source: string): RegExp {
   return re;
 }
 
+/** What may follow a phrase whose last token is short: a plural, then no word character. */
+const SHORT_TOKEN_END = /(?:es|s)?(?![a-z0-9])/y;
+
+/**
+ * Whether `pin` occurs in `hay` at the start of a word and, when `end` is
+ * given, is followed by what that sticky pattern allows.
+ *
+ * The same test as `(?<![a-z0-9])<pin><end>`, found by `indexOf` instead. A
+ * pattern that opens with a lookbehind is tried at every character of the
+ * document, and this runs for every phrase in the catalog on every document:
+ * written as a regex, it made the test suite outgrow its CI time limits.
+ * Both sides must already be lower-cased, as every corpus here is.
+ */
+function includesAtWordStart(hay: string, pin: string, end?: RegExp): boolean {
+  for (let at = hay.indexOf(pin); at !== -1; at = hay.indexOf(pin, at + 1)) {
+    if (at > 0 && /[a-z0-9]/.test(hay.charAt(at - 1))) continue;
+    if (!end) return true;
+    end.lastIndex = at + pin.length;
+    if (end.test(hay)) return true;
+  }
+  return false;
+}
+
 /**
  * A GAP in a feature: "amendment to the … trust" reads up to this many words
  * where the ellipsis stands.
@@ -1011,10 +1034,10 @@ function matchesIn(corpus: Corpus, feature: string): boolean {
       // "side a" in "inSIDE A", "s 1" in "tlS 1.2".
       const lastToken = pin.split(/\s+/).pop() ?? "";
       if (lastToken.length >= INFLECTABLE_TOKEN_MIN_LENGTH) {
-        if (cachedPattern(`(?<![a-z0-9])${escaped}`).test(hay)) return true;
+        if (includesAtWordStart(hay, pin)) return true;
         continue;
       }
-      if (cachedPattern(`(?<![a-z0-9])${escaped}(?:es|s)?(?![a-z0-9])`).test(hay)) return true;
+      if (includesAtWordStart(hay, pin, SHORT_TOKEN_END)) return true;
       continue;
     }
     if (cachedPattern(`(?:^|[^a-z0-9])${escaped}(?![a-z0-9])`).test(hay)) return true;
@@ -1029,7 +1052,7 @@ function matchesIn(corpus: Corpus, feature: string): boolean {
  * threshold, so the match result names no features to assert on.
  */
 export function matchesFeature(corpusRaw: string, feature: string): boolean {
-  return matchesIn(buildCorpus(corpusRaw), feature);
+  return matchesIn(buildCorpus(corpusRaw.toLowerCase()), feature);
 }
 
 /**

@@ -330,4 +330,14 @@ describe("a feature phrase starts at a word", () => {
       matchesFeature("The aforementioned stenographic record.", "mentioned stenographic"),
     ).toBe(false);
   });
+
+  it("keeps looking after an occurrence that does not count", () => {
+    // The first hit starts inside a word; the second is the phrase itself.
+    expect(matchesFeature("Work that will end is at will.", "at will")).toBe(true);
+    // The first hit runs on into "annex iii"; the second is "annex i".
+    expect(matchesFeature("See Annex III and Annex I.", "annex i")).toBe(true);
+    expect(matchesFeature("See Annex III and Annex II.", "annex i")).toBe(false);
+    // A short last word still takes a plural.
+    expect(matchesFeature("Hourly rates apply.", "hourly rate")).toBe(true);
+  });
 });
