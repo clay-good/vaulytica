@@ -235,7 +235,8 @@ export function shownPath(file: string, zip: ZipView | undefined): string {
  *
  * `deal.md` beside `deal.txt` used to write one `deal.json` and report two. A
  * stem no other input shares is used as it always was; a shared one keeps its
- * extension (`deal.md.json`).
+ * extension (`deal.md.json`), and so does one that name would overwrite
+ * (`deal.md.txt`).
  *
  * With `root` — the folder or archive that was walked — each stem is the
  * input's path RELATIVE to it, so the reports mirror the input's layout and
@@ -243,29 +244,30 @@ export function shownPath(file: string, zip: ZipView | undefined): string {
  * or a glob), a shared file name keeps its folders in the name instead.
  */
 export function outputStems(inputs: readonly string[], root?: string): Map<string, string> {
-  const fold = (x: string): string => x.toLowerCase();
   const stemOf = (f: string): string => basename(f, extname(f));
+  const folder = (f: string): string => (root === undefined ? "" : dirname(relative(root, f)));
   // Compared case-folded: `Deal.txt` and `deal.md` are one file on macOS and Windows.
+  const stemKey = (f: string): string => join(folder(f), stemOf(f)).toLowerCase();
+  const nameKey = (f: string): string => join(folder(f), basename(f)).toLowerCase();
   const count = (key: (f: string) => string): Map<string, number> => {
     const m = new Map<string, number>();
     for (const f of inputs) m.set(key(f), (m.get(key(f)) ?? 0) + 1);
     return m;
   };
-  const out = new Map<string, string>();
-  if (root !== undefined) {
-    const folder = (f: string): string => dirname(relative(root, f));
-    const stems = count((f) => fold(join(folder(f), stemOf(f))));
-    for (const f of inputs) {
-      const shared = stems.get(fold(join(folder(f), stemOf(f)))) !== 1;
-      out.set(f, join(folder(f), shared ? basename(f) : stemOf(f)));
-    }
-    return out;
+  const stems = count(stemKey);
+  const names = count(nameKey);
+  // An input that keeps its extension takes a name `deal.md.txt` may have for
+  // its stem, which then keeps its own extension too. A stem is always shorter
+  // than its file's name, so shortest first settles every such chain.
+  const whole = new Set<string>();
+  for (const f of [...inputs].sort((a, b) => nameKey(a).length - nameKey(b).length)) {
+    if (stems.get(stemKey(f)) !== 1 || whole.has(stemKey(f))) whole.add(nameKey(f));
   }
-  const stems = count((f) => fold(stemOf(f)));
-  const names = count((f) => fold(basename(f)));
+  const out = new Map<string, string>();
   for (const f of inputs) {
-    if (stems.get(fold(stemOf(f))) === 1) out.set(f, stemOf(f));
-    else if (names.get(fold(basename(f))) === 1) out.set(f, basename(f));
+    if (!whole.has(nameKey(f))) out.set(f, join(folder(f), stemOf(f)));
+    else if (root !== undefined || names.get(nameKey(f)) === 1)
+      out.set(f, join(folder(f), basename(f)));
     else out.set(f, f.replace(/^[./\\]+/, "").replace(/[\\/:]+/g, "__"));
   }
   return out;
