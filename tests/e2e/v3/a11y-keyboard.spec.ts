@@ -117,6 +117,40 @@ test("v3 compliance-frame chip row is keyboard-operable", async ({ page }) => {
   expect(after, "chip must flip aria-checked on Space").not.toBe(before);
 });
 
+test("toggling a compliance-frame chip keeps focus on that chip after the re-run", async ({
+  page,
+}) => {
+  // A toggle re-runs the review and re-renders the results. A keyboard user
+  // who pressed Space on a chip must land back on that chip, with the fold
+  // that holds it still open — not at the top of the page.
+  await page.addInitScript(() => {
+    delete (window as { showSaveFilePicker?: unknown }).showSaveFilePicker;
+  });
+  await page.goto("/");
+  await page
+    .locator('#dropzone input[type="file"]:not([webkitdirectory])')
+    .setInputFiles(BAA_FIXTURE);
+  await page.locator('[data-role="download-fold"] > summary').waitFor({
+    state: "visible",
+    timeout: 60_000,
+  });
+  await page.locator('[data-role="covered-fold"] > summary').click();
+  const chips = page.locator('[data-role="compliance-frame-chips"] [role="switch"]');
+  test.skip((await chips.count()) === 0, "fixture resolved to a playbook with no frames");
+
+  const frame = await chips.first().getAttribute("data-frame");
+  const before = await chips.first().getAttribute("aria-checked");
+  await chips.first().focus();
+  await page.keyboard.press("Space");
+
+  const chip = page.locator(`[data-role="compliance-frame-chips"] [data-frame="${frame}"]`);
+  await expect(chip).toHaveAttribute("aria-checked", before === "true" ? "false" : "true", {
+    timeout: 60_000,
+  });
+  await page.locator('[data-role="download-fold"] > summary').waitFor({ state: "visible" });
+  await expect(chip, "the chip the user toggled keeps focus").toBeFocused();
+});
+
 test("multi-doc card download buttons are keyboard-operable", async ({ page }) => {
   const dir = join(__dirname, "..", "..", "fixtures", "contracts");
   const A = join(dir, "mutual-nda.docx");

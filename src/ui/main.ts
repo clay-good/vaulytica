@@ -323,6 +323,12 @@ async function runFile(dz: HTMLElement, file: File, kind: AcceptedKind): Promise
         return;
       }
       rerunInFlight = true;
+      // The toggle that called us still has focus. Re-rendering replaces it,
+      // so note which chip it was and hand focus back to it afterward.
+      const focusedFrame =
+        document.activeElement instanceof HTMLElement
+          ? document.activeElement.getAttribute("data-frame")
+          : null;
       try {
         setState(dz, { kind: "analyzing", filename: file.name });
         const fresh = await runReport(result.prepared as PreparedDocument, undefined, {
@@ -336,6 +342,7 @@ async function runFile(dz: HTMLElement, file: File, kind: AcceptedKind): Promise
           ...assertedPacks(pipelineModule),
         });
         renderCompleteState(dz, file.name, stem, fresh, countsBySeverity, frames, rerun, file);
+        if (focusedFrame) restoreChipFocus(dz, focusedFrame);
       } catch (err) {
         const message = err instanceof Error ? err.message : String(err);
         setState(dz, { kind: "error", message });
@@ -363,6 +370,20 @@ async function runFile(dz: HTMLElement, file: File, kind: AcceptedKind): Promise
     const message = err instanceof Error ? err.message : String(err);
     setState(dz, { kind: "error", message });
   }
+}
+
+/**
+ * After a compliance-frame re-run, reopen the fold that holds the chips and
+ * put focus back on the chip the user toggled.
+ */
+function restoreChipFocus(dz: HTMLElement, frame: string): void {
+  const chip = dz.querySelector<HTMLElement>(
+    `[data-role="compliance-frame-chips"] [data-frame="${CSS.escape(frame)}"]`,
+  );
+  if (!chip) return;
+  const fold = chip.closest("details");
+  if (fold) fold.open = true;
+  chip.focus();
 }
 
 /**
