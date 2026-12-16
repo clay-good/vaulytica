@@ -122,6 +122,7 @@
     "mammoth": {
       "argparse": "^2.0.1"
     },
-    "minimatch": "^11.0.10"
+    "minimatch": "^11.0.10",
+    "semver@^7": "^7.8.6"
   }
 }
