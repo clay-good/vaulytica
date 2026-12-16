@@ -28,7 +28,8 @@
  * outside `run.findings` behind their own `delivery_hash`, so `--fail-on` never
  * saw them: `--delivery --fail-on critical` passed a document carrying an
  * unmasked SSN. A separate flag, so no existing exit code changes; the
- * ungated combination now warns rather than passing in silence.
+ * ungated combination now warns rather than passing in silence. It implies
+ * `--delivery`.
  *
  * `--fail-on-posture <rung>` gates on THIS document's posture: exit 2 when any
  * dimension sits at or below the given rung. `--fail-on-divergence` compares the
@@ -859,6 +860,9 @@ async function applyProjectConfig(args: Args, typed: readonly string[]): Promise
 export async function resolveAnalyzeArgs(argv: string[]): Promise<Args> {
   const args = parseArgs(argv);
   await applyProjectConfig(args, argv.slice(1));
+  // The gate needs the scan it reads. Set after the file, whose
+  // `delivery: false` would otherwise switch a typed gate off.
+  if (args.failOnDelivery) args.delivery = true;
   checkPackArgs(args);
   // The service method only adds days under a deadline profile; alone it
   // changed nothing, and the run said nothing. Checked after the file, whose
